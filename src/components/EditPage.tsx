@@ -16,7 +16,8 @@ export function EditPage() {
   const [series, setSeries] = useState("");
   const [kind, setKind] = useState<QueueItem["kind"] | "">("");
   const [skipped, setSkipped] = useState<string[]>([]);
-  const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
+  // Message du dernier enregistrement. Une erreur ne concerne que l'élément qui l'a causée (itemId).
+  const [message, setMessage] = useState<{ error: boolean; text: string; itemId?: string } | null>(null);
   const [saving, setSaving] = useState(false);
 
   const load = () =>
@@ -38,7 +39,7 @@ export function EditPage() {
     if (result.ok) {
       setMessage({ error: false, text: `${result.note ?? "Enregistré."} (${item.file})` });
       await load();
-    } else setMessage({ error: true, text: result.error });
+    } else setMessage({ error: true, text: result.error, itemId: item.id });
   };
 
   if (!queue) return <p className="help">Chargement…</p>;
@@ -58,7 +59,7 @@ export function EditPage() {
       <div className="row2">
         <label className="book">
           <span className="visually-hidden">Série</span>
-          <select value={series} onChange={(e) => setSeries(e.target.value)}>
+          <select value={series} onChange={(e) => (setSeries(e.target.value), setMessage(null))}>
             <option value="">Toutes les séries</option>
             {seriesList.map(([id, title]) => (
               <option key={id} value={id}>
@@ -69,7 +70,7 @@ export function EditPage() {
         </label>
         <label className="book">
           <span className="visually-hidden">Sorte</span>
-          <select value={kind} onChange={(e) => setKind(e.target.value as QueueItem["kind"] | "")}>
+          <select value={kind} onChange={(e) => (setKind(e.target.value as QueueItem["kind"] | ""), setMessage(null))}>
             <option value="">Tout</option>
             {(Object.keys(KINDS) as QueueItem["kind"][]).map((k) => (
               <option key={k} value={k}>
@@ -86,10 +87,10 @@ export function EditPage() {
         <p className="help">Rien à faire ici. {skipped.length > 0 && <button className="link" onClick={() => setSkipped([])}>Revoir les éléments passés</button>}</p>
       ) : (
         // La clé recrée l'éditeur à chaque élément : ses champs repartent du texte actuel.
-        <ItemEditor key={item.id} item={item} saving={saving} onSave={(fr, en) => void save(item, fr, en)} onSkip={() => setSkipped([...skipped, item.id])} />
+        <ItemEditor key={item.id} item={item} saving={saving} onSave={(fr, en) => void save(item, fr, en)} onSkip={() => (setSkipped([...skipped, item.id]), setMessage(null))} />
       )}
       {/* Le message suit l'éditeur, là où l'on vient de cliquer. */}
-      {message && <p className={message.error ? "banner" : "help"}>{message.text}</p>}
+      {message && (!message.error || message.itemId === item?.id) && <p className={message.error ? "banner" : "help"}>{message.text}</p>}
     </div>
   );
 }
