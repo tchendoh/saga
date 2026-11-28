@@ -1,14 +1,14 @@
-# API 891, seasons: s1, s2, s3, s4
+# API 891, seasons: s01, s02, s03, s04
 # played by: Art Parkinson
 # titles: Prince of Winterfell | Heir to Winterfell
 # culture: Northmen
 # born: In 295 AC, at Winterfell
 id: rickon-stark
-introduced: s1
+introduced: s01
 names:
   - value: Rickon Stark
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: stark-of-winterfell
-    since: s1
+    since: s01

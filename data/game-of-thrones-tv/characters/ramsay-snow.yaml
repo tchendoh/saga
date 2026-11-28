@@ -1,21 +1,21 @@
 
 # book name: Ramsay Snow
 
-# API 849, seasons: s3, s4, s5, s6
+# API 849, seasons: s03, s04, s05, s06
 # played by: Iwan Rheon
 # aliases: Ramsay Bolton | The Bastard of Bolton | The Bastard of the Dreadfort | Reek | Red Helm | Monster
 # titles: Lord of the Hornwood | Lord of Winterfell | Castellan of the Dreadfort
 # culture: Northmen
 # born: In 282 AC or before
 id: ramsay-snow
-introduced: s3
+introduced: s03
 names:
   - value: Ramsay Snow
-    since: s3
+    since: s03
   # Légitimé par Roose à la fin de la saison 4.
   - value: Ramsay Bolton
-    since: s5
+    since: s05
 gender: m
 houses:
   - value: bolton-of-the-dreadfort
-    since: s3
+    since: s03

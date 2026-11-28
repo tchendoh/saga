@@ -1,9 +1,9 @@
-# API 28, seasons: s5, s6
+# API 28, seasons: s05, s06
 # played by: Hannah Waddingham
 # titles: Septa
 id: unella
-introduced: s5
+introduced: s05
 names:
   - value: Unella
-    since: s5
+    since: s05
 gender: f

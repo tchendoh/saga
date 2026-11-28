@@ -1,4 +1,4 @@
-# API 547, seasons: s1, s2, s3
+# API 547, seasons: s01, s02, s03
 # played by: James Cosmo
 # aliases: The Old Bear
 # titles: Lord of Bear Island (formerly) | Lord Commander of the Night's Watch
@@ -6,11 +6,11 @@
 # born: In 230 AC
 # died: In 299 AC, at Craster's Keep
 id: jeor-mormont
-introduced: s1
+introduced: s01
 names:
   - value: Jeor Mormont
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: mormont-of-bear-island
-    since: s1
+    since: s01

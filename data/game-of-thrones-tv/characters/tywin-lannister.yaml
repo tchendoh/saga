@@ -1,15 +1,15 @@
-# API 27, seasons: s1, s2, s3, s4
+# API 27, seasons: s01, s02, s03, s04
 # played by: Charles Dance
 # aliases: The Lion of Lannister | The Old Lion | The Great Lion of the Rock
 # titles: Lord of Casterly Rock | Shield of Lannisport | Warden of the West | Hand of the King | Savior of the City (of King's Landing)
 # born: In 242 AC
 # died: In 300 AC, at King's Landing
 id: tywin-lannister
-introduced: s1
+introduced: s01
 names:
   - value: Tywin Lannister
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: lannister-of-casterly-rock
-    since: s1
+    since: s01

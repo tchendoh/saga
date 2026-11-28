@@ -1,10 +1,10 @@
-# API 1903, seasons: s1, s2, s4
+# API 1903, seasons: s01, s02, s04
 # played by: Unknown extra | Andy Beckwith
 # aliases: Broken Nose | The Mad Dog of Saltpans | The Hound (II)
 # died: In 300 AC, at the inn at the crossroads
 id: rorge
-introduced: s1
+introduced: s01
 names:
   - value: Rorge
-    since: s1
+    since: s01
 gender: m

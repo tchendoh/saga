@@ -1,13 +1,13 @@
 
 # book name: Karl
 
-# API 1577, seasons: s3, s4
+# API 1577, seasons: s03, s04
 # played by: Burn Gorman
 # aliases: Clubfoot Karl
 # died: In 300 AC, at the haunted forest
 id: karl
-introduced: s3
+introduced: s03
 names:
   - value: Karl Tanner
-    since: s3
+    since: s03
 gender: m

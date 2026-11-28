@@ -15,9 +15,9 @@ const root = join(import.meta.dirname, "..");
 const seriesDir = join(root, "data/game-of-thrones-tv");
 const charactersDir = join(seriesDir, "characters");
 
-// "Season 3" dans l'API -> "s3" dans series.yaml.
-const SEASONS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"];
-const seasonId = (label: string) => `s${label.replace(/^Season /, "")}`;
+// "Season 3" dans l'API -> "s03" dans series.yaml.
+const SEASONS = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08"];
+const seasonId = (label: string) => `s${label.replace(/^Season /, "").padStart(2, "0")}`;
 
 type ApiCharacter = {
   url: string;

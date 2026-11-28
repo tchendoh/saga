@@ -1,17 +1,17 @@
-# API 223, seasons: s3, s4, s6
+# API 223, seasons: s03, s04, s06
 # played by: Clive Russell
 # aliases: Blackfish | Ser Brynden the Blackfish | Brynden Blackfish
 # titles: Ser | Warden of the Southern Marches | Knight of the Gate (formerly)
 # culture: Rivermen
 # born: In or between 242 AC and 245 AC
 id: brynden-tully
-introduced: s3
+introduced: s03
 names:
   - value: Brynden Tully
-    since: s3
+    since: s03
 gender: m
 houses:
   - value: arryn-of-the-eyrie
-    since: s3
+    since: s03
   - value: tully-of-riverrun
-    since: s3
+    since: s03

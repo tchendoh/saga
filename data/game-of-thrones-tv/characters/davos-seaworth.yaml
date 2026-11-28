@@ -1,17 +1,17 @@
-# API 1319, seasons: s2, s3, s4, s5, s6
+# API 1319, seasons: s02, s03, s04, s05, s06
 # played by: Liam Cunningham
 # aliases: Onion Knight | Davos Shorthand | Ser Onions | Onion Lord | Smuggler
 # titles: Ser | Lord of the Rainwood | Admiral of the Narrow Sea | Hand of the King
 # culture: Westeros
 # born: In 260 AC or before, at King's Landing
 id: davos-seaworth
-introduced: s2
+introduced: s02
 names:
   - value: { en: Davos Seaworth, fr: Davos Mervault }
-    since: s2
+    since: s02
 gender: m
 houses:
   - value: baratheon-of-dragonstone
-    since: s2
+    since: s02
   - value: seaworth-of-cape-wrath
-    since: s2
+    since: s02

@@ -1,14 +1,14 @@
-# API 1766, seasons: s5, s6
+# API 1766, seasons: s05, s06
 # played by: Jessica Henwick
 # aliases: Lady Nym
 # culture: Dornish
 # born: In 274 AC or 275 AC
 id: nymeria-sand
-introduced: s5
+introduced: s05
 names:
   - value: Nymeria Sand
-    since: s5
+    since: s05
 gender: f
 houses:
   - value: nymeros-martell-of-sunspear
-    since: s5
+    since: s05

@@ -1,14 +1,14 @@
-# API 533, seasons: s1, s2, s4, s5
+# API 533, seasons: s01, s02, s04, s05
 # played by: Dominic Carter
 # titles: Commander of the City Watch Lord of Harrenhal
 # born: In or between 278 AC and 260 AC, at King's Landing
 # died: In 300 AC, at Castle Black
 id: janos-slynt
-introduced: s1
+introduced: s01
 names:
   - value: Janos Slynt
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: slynt-of-harrenhal
-    since: s1
+    since: s01

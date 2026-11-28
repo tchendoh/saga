@@ -1,15 +1,15 @@
-# API 325, seasons: s2, s4
+# API 325, seasons: s02, s04
 # played by: Tony Way
 # aliases: Dontos the Red | Dontos the Drunk | Florian
 # titles: Ser
 # born: In or between 261 AC and 263 AC, at near Duskendale
 # died: In 300 AC, at Blackwater Bay
 id: dontos-hollard
-introduced: s2
+introduced: s02
 names:
   - value: Dontos Hollard
-    since: s2
+    since: s02
 gender: m
 houses:
   - value: hollard
-    since: s2
+    since: s02

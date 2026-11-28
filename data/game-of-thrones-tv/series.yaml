@@ -1,5 +1,5 @@
 # Game of Thrones, the HBO series (2011-2019), adapted from George R. R. Martin.
-# Each season plays the role of a book: `since: s3` means known from season 3 on.
+# Each season plays the role of a book: `since: s03` means known from season 3 on.
 # Houses imported from An API of Ice and Fire (anapioficeandfire.com), via the Cekidon project.
 # TODO: add French dub names for houses.
 id: game-of-thrones-tv
@@ -7,28 +7,28 @@ title: Game of Thrones
 author: HBO
 medium: tv
 books:
-  - id: s1
+  - id: s01
     title: { en: Season 1, fr: Saison 1 }
     episodes: 10
-  - id: s2
+  - id: s02
     title: { en: Season 2, fr: Saison 2 }
     episodes: 10
-  - id: s3
+  - id: s03
     title: { en: Season 3, fr: Saison 3 }
     episodes: 10
-  - id: s4
+  - id: s04
     title: { en: Season 4, fr: Saison 4 }
     episodes: 10
-  - id: s5
+  - id: s05
     title: { en: Season 5, fr: Saison 5 }
     episodes: 10
-  - id: s6
+  - id: s06
     title: { en: Season 6, fr: Saison 6 }
     episodes: 10
-  - id: s7
+  - id: s07
     title: { en: Season 7, fr: Saison 7 }
     episodes: 7
-  - id: s8
+  - id: s08
     title: { en: Season 8, fr: Saison 8 }
     episodes: 6
 colors: []

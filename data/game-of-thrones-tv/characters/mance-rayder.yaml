@@ -1,12 +1,12 @@
-# API 1666, seasons: s3, s4, s5
+# API 1666, seasons: s03, s04, s05
 # played by: Ciarán Hinds
 # aliases: The Mance | Abel | The Unburnt King
 # titles: King-Beyond-the-Wall
 # culture: Free folk
 # born: , at Beyond the Wall
 id: mance-rayder
-introduced: s3
+introduced: s03
 names:
   - value: Mance Rayder
-    since: s3
+    since: s03
 gender: m

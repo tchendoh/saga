@@ -1,11 +1,11 @@
-# API 1630, seasons: s2, s3
+# API 1630, seasons: s02, s03
 # played by: Edward Dogliani
 # aliases: Rattleshirt | Lord o' Bones | Bag o' Bones
 # culture: Free Folk
 # died: In 300 AC, at Castle Black
 id: lord-of-bones
-introduced: s2
+introduced: s02
 names:
   - value: { en: Lord of Bones, fr: Seigneur des Os }
-    since: s2
+    since: s02
 gender: m

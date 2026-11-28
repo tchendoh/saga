@@ -1,12 +1,12 @@
-# API 1787, seasons: s1, s2, s3, s6
+# API 1787, seasons: s01, s02, s03, s06
 # played by: Natalia Tena
 # culture: Free Folk
 id: osha
-introduced: s1
+introduced: s01
 names:
   - value: Osha
-    since: s1
+    since: s01
 gender: f
 houses:
   - value: stark-of-winterfell
-    since: s1
+    since: s01

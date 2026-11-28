@@ -1,20 +1,20 @@
 
 # book name: Asha Greyjoy
 
-# API 150, seasons: s2, s3, s4
+# API 150, seasons: s02, s03, s04
 # played by: Gemma Whelan
 # aliases: Esgred | The Kraken's Daughter
 # titles: Princess | Captain of the Black Wind | Conqueror of Deepwood Motte
 # culture: Ironborn
 # born: In 275 AC or 276 AC, at Pyke
 id: asha-greyjoy
-introduced: s2
+introduced: s02
 names:
   - value: Yara Greyjoy
-    since: s2
+    since: s02
 gender: f
 houses:
   - value: greyjoy-of-pyke
-    since: s2
+    since: s02
   - value: ironmaker
-    since: s2
+    since: s02

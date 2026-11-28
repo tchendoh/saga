@@ -1,10 +1,10 @@
-# API 2118, seasons: s5, s6
+# API 2118, seasons: s05, s06
 # played by: Ian Whyte
 # aliases: Wun Wun
 # born: At Beyond the Wall
 id: wun-weg-wun-dar-wun
-introduced: s5
+introduced: s05
 names:
   - value: Wun Weg Wun Dar Wun
-    since: s5
+    since: s05
 gender: m

@@ -1,9 +1,9 @@
-# API 829, seasons: s1, s3, s4
+# API 829, seasons: s01, s03, s04
 # played by: Jozef Altin
 # aliases: Pyp | Monkey | Mummer's Monkey
 id: pypar
-introduced: s1
+introduced: s01
 names:
   - value: Pypar
-    since: s1
+    since: s01
 gender: m

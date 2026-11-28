@@ -1,15 +1,15 @@
-# API 1084, seasons: s4, s5, s6
+# API 1084, seasons: s04, s05, s06
 # played by: Elizabeth Webster
 # aliases: Fat Walda | Walda Bolton
 # born: In 283 AC or 284 AC
 id: walda-frey
-introduced: s4
+introduced: s04
 names:
   - value: Walda Frey
-    since: s4
+    since: s04
 gender: f
 houses:
   - value: bolton-of-the-dreadfort
-    since: s4
+    since: s04
   - value: frey-of-the-crossing
-    since: s4
+    since: s04

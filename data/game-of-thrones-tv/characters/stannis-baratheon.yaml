@@ -1,11 +1,11 @@
-# API 1963, seasons: s2, s3, s4, s5
+# API 1963, seasons: s02, s03, s04, s05
 # played by: Stephen Dillane
 # aliases: The King in the Narrow Sea | The King of the Painted Table | The King of Dragonstone | The King at the Wall | Azor Ahai reborncome again
 # titles: Master of ships (formerly) | Lord of Dragonstone | Lord of Storm's End | Lord Paramount of the Stormlands | King of Westeros
 # born: 264 AC
 id: stannis-baratheon
-introduced: s2
+introduced: s02
 names:
   - value: Stannis Baratheon
-    since: s2
+    since: s02
 gender: m

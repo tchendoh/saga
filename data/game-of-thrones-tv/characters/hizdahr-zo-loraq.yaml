@@ -1,11 +1,11 @@
-# API 1501, seasons: s4, s5
+# API 1501, seasons: s04, s05
 # played by: Joel Fry
 # aliases: Hizdak | Hizdahr of the tepid kisses
 # titles: King of Meereen | Scion of Ghis | Octarch of the Old Empire | Master of the Skahazadhan, Consort to Dragons | Blood of the Harpy
 # culture: Ghiscari
 id: hizdahr-zo-loraq
-introduced: s4
+introduced: s04
 names:
   - value: Hizdahr zo Loraq
-    since: s4
+    since: s04
 gender: m

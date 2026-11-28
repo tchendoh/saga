@@ -1,11 +1,11 @@
-# API 743, seasons: s2, s3, s4, s5, s6
+# API 743, seasons: s02, s03, s04, s05, s06
 # played by: Carice van Houten
 # aliases: The Red Priestess | The Red Woman | The King's Red Shadow | Lady Red | Lot Seven
 # culture: Asshai
 # born: At Unknown
 id: melisandre
-introduced: s2
+introduced: s02
 names:
   - value: { en: Melisandre, fr: Mélisandre }
-    since: s2
+    since: s02
 gender: f

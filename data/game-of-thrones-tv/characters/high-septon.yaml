@@ -1,10 +1,10 @@
-# API 15, seasons: s5, s6
+# API 15, seasons: s05, s06
 # played by: Jonathan Pryce
 # aliases: The High Sparrow
 # titles: High Septon | His High Holiness | Father of the Faithful | Voice of the Seven on Earth
 id: high-septon
-introduced: s5
+introduced: s05
 names:
   - value: { en: High Septon, fr: Grand Septon }
-    since: s5
+    since: s05
 gender: m

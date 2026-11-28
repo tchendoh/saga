@@ -1,15 +1,15 @@
-# API 208, seasons: s1, s2, s3, s4, s6
+# API 208, seasons: s01, s02, s03, s04, s06
 # played by: Isaac Hempstead-Wright
 # aliases: Bran | Bran the Broken | The Winged Wolf
 # titles: Prince of Winterfell
 # culture: Northmen
 # born: In 290 AC, at Winterfell
 id: brandon-stark
-introduced: s1
+introduced: s01
 names:
   - value: Brandon Stark
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: stark-of-winterfell
-    since: s1
+    since: s01

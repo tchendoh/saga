@@ -1,13 +1,13 @@
-# API 521, seasons: s1, s2
+# API 521, seasons: s01, s02
 # played by: Wilko Johnson
 # titles: Ser King's Justice
 # culture: Westeros
 id: ilyn-payne
-introduced: s1
+introduced: s01
 names:
   - value: Ilyn Payne
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: payne
-    since: s1
+    since: s01

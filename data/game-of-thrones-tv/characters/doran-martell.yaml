@@ -1,14 +1,14 @@
-# API 326, seasons: s5, s6
+# API 326, seasons: s05, s06
 # played by: Alexander Siddig
 # titles: Prince of Dorne
 # culture: Dornish
 # born: In 247 AC or 248 AC, at Sunspear
 id: doran-martell
-introduced: s5
+introduced: s05
 names:
   - value: Doran Martell
-    since: s5
+    since: s05
 gender: m
 houses:
   - value: nymeros-martell-of-sunspear
-    since: s5
+    since: s05

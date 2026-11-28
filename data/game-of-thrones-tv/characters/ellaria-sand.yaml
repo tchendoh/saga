@@ -1,15 +1,15 @@
-# API 364, seasons: s4, s5
+# API 364, seasons: s04, s05
 # played by: Indira Varma
 # aliases: The serpent's whore
 # culture: Dornish
 id: ellaria-sand
-introduced: s4
+introduced: s04
 names:
   - value: Ellaria Sand
-    since: s4
+    since: s04
 gender: f
 houses:
   - value: nymeros-martell-of-sunspear
-    since: s4
+    since: s04
   - value: uller-of-hellholt
-    since: s4
+    since: s04

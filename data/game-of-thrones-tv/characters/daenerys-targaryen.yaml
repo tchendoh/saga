@@ -1,15 +1,15 @@
-# API 1303, seasons: s1, s2, s3, s4, s5, s6
+# API 1303, seasons: s01, s02, s03, s04, s05, s06
 # played by: Emilia Clarke
 # aliases: Dany | Daenerys Stormborn | The Unburnt | Mother of Dragons | Mother | Mhysa | The Silver Queen | Silver Lady | Dragonmother | The Dragon Queen | The Mad King's daughter
 # titles: Queen of the Andals and the Rhoynar and the First Men, Lord of the Seven Kingdoms | Khaleesi of the Great Grass Sea | Breaker of Shackles/Chains | Queen of Meereen | Princess of Dragonstone
 # culture: Valyrian
 # born: In 284 AC, at Dragonstone
 id: daenerys-targaryen
-introduced: s1
+introduced: s01
 names:
   - value: Daenerys Targaryen
-    since: s1
+    since: s01
 gender: f
 houses:
   - value: targaryen-of-king-s-landing
-    since: s1
+    since: s01

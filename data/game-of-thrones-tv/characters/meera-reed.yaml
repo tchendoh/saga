@@ -1,13 +1,13 @@
-# API 735, seasons: s3, s4, s6
+# API 735, seasons: s03, s04, s06
 # played by: Ellie Kendrick
 # culture: Crannogmen
 # born: In 283 AC, at Greywater Watch
 id: meera-reed
-introduced: s3
+introduced: s03
 names:
   - value: Meera Reed
-    since: s3
+    since: s03
 gender: f
 houses:
   - value: reed-of-greywater-watch
-    since: s3
+    since: s03

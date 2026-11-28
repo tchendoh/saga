@@ -1,4 +1,4 @@
-# API 232, seasons: s1, s2, s3
+# API 232, seasons: s01, s02, s03
 # played by: Michelle Fairley
 # aliases: Catelyn Tully | Lady Stoneheart | The Silent Sistet | Mother Mercilesr | The Hangwomans
 # titles: Lady of Winterfell
@@ -6,13 +6,13 @@
 # born: In 264 AC, at Riverrun
 # died: In 299 AC, at the Twins
 id: catelyn-stark
-introduced: s1
+introduced: s01
 names:
   - value: Catelyn Stark
-    since: s1
+    since: s01
 gender: f
 houses:
   - value: stark-of-winterfell
-    since: s1
+    since: s01
   - value: tully-of-riverrun
-    since: s1
+    since: s01

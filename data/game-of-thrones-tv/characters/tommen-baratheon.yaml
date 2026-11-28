@@ -1,11 +1,11 @@
-# API 1029, seasons: s1, s2, s4, s5
+# API 1029, seasons: s01, s02, s04, s05
 # played by: Callum Wharry | Dean-Charles Chapman
 # aliases: The Boy King
 # titles: King of the Andals, the Rhoynar and the First Men | Lord of the Seven Kingdoms
 # born: 291 AC
 id: tommen-baratheon
-introduced: s1
+introduced: s01
 names:
   - value: Tommen Baratheon
-    since: s1
+    since: s01
 gender: m

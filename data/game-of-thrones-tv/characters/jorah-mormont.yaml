@@ -1,17 +1,17 @@
-# API 1560, seasons: s1, s2, s3, s4, s5, s6
+# API 1560, seasons: s01, s02, s03, s04, s05, s06
 # played by: Iain Glen
 # aliases: Jorah the Andal | Bear
 # titles: Ser | Lord of Bear Island (stripped)
 # culture: Northmen
 # born: In 254 AC (roughly)
 id: jorah-mormont
-introduced: s1
+introduced: s01
 names:
   - value: Jorah Mormont
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: mormont-of-bear-island
-    since: s1
+    since: s01
   - value: targaryen-of-king-s-landing
-    since: s1
+    since: s01

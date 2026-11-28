@@ -1,11 +1,11 @@
-# API 1427, seasons: s2, s3, s4, s5, s6
+# API 1427, seasons: s02, s03, s04, s05, s06
 # played by: Hannah Murray
 # aliases: the rabbit keeper
 # culture: Free Folk
 # born: In either 282 AC, 283 AC or 284 AC, at Craster's Keep
 id: gilly
-introduced: s2
+introduced: s02
 names:
   - value: { en: Gilly, fr: Vère }
-    since: s2
+    since: s02
 gender: f

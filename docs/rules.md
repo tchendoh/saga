@@ -6,8 +6,8 @@ Comment Saga décide de ce qu'il montre. La vision est dans `vision.md`, le form
 
 | Notion | Livres (`medium: books`) | Série télé (`medium: tv`) |
 |---|---|---|
-| Unité de progression | le tome (`rr`, `gs`…) | la saison (`s1`, `s2`…) |
-| Unité fine (à venir) | le chapitre (`gs:12`) | l'épisode (`s3:9`) |
+| Unité de progression | le tome (`rr`, `gs`…) | la saison (`s01`, `s02`…) |
+| Unité fine | le chapitre (à venir, `gs:12`) | l'épisode (`s03e09`) |
 | Ce qui change les noms et les termes | l'édition lue (originale ou traduite) | la version regardée (originale ou doublée) |
 | Verbe dans l'interface | lire | regarder |
 
@@ -33,19 +33,21 @@ Dans le code et les données, une saison est rangée dans `books` : seul le voca
 2. **Les noms de la version doublée** remplacent ceux de la version originale quand ils diffèrent (Grey Worm / Ver Gris).
 3. **Seules les apparitions à l'écran comptent.** Un personnage seulement mentionné n'est pas introduit.
 
-## À décider : l'épisode
+## Série télé : l'épisode
 
-Avec la saison seule, un spectateur au début de la saison 3 ne voit rien de ce que la saison 3 révèle, même s'il en est à l'avant-dernier épisode. L'épisode réglerait ce problème.
+Avec la saison seule, un spectateur au milieu de la saison 3 ne verrait rien de ce que la saison 3 révèle. L'épisode règle ce problème.
 
-Proposition, conforme à `vision.md` :
+Décidé :
 
-- une position s'écrit `s3:9` (saison 3, épisode 9) ; `s3` seul reste synonyme de « début de la saison 3 » : les données existantes restent valides ;
-- le spectateur choisit sa saison puis, s'il le veut, son épisode ;
-- **la position `s3:9` veut dire « au début de l'épisode 9 »** : on a vu les épisodes 1 à 8, pas encore le 9 (décidé). C'est la même logique que `s3`, « au début de la saison 3 » ;
-- **chaque saison déclare son nombre d'épisodes** dans `series.yaml` (`episodes: 10`), pour construire le menu des épisodes (décidé) ;
-- la règle 4 s'applique donc à l'épisode : ce qui arrive dans `s3:9` est daté `s3:10`. Une révélation dans le dernier épisode d'une saison est datée du début de la saison suivante (`s4`).
+- **Code télé usuel** : une saison s'écrit `s03`, un épisode `s03e09`.
+- **Chaque saison déclare son nombre d'épisodes** dans `series.yaml` (`episodes: 10`), pour construire le menu des épisodes.
+- **Les données disent quand ça arrive** : une mort dans l'épisode 9 de la saison 3 est étiquetée `s03e09`. On ne calcule pas « l'épisode suivant » : c'est l'interface qui décide quoi montrer.
+- **Le spectateur indique le dernier épisode vu** (« J'ai vu jusqu'à S03E08 »). L'app montre tout ce qui arrive dans les épisodes vus, et rien de la suite.
+
+Attention : pour les séries télé, cette convention remplace les règles communes 3 et 4 (« visible à partir du début de l'unité », « daté de l'unité suivante »).
 
 Questions ouvertes :
 
-- **L'épisode est-il facultatif dans les données ?** Une fiche datée seulement par saison resterait valide, mais moins précise.
-- **Le chapitre pour les livres** : le même mécanisme servirait (`gs:12`). Le fait-on en même temps, ou plus tard ?
+- **Une étiquette sans épisode** (`s03`) voudrait dire « arrive quelque part pendant la saison 3 », donc visible seulement une fois la saison 3 entièrement vue. Les 116 fiches actuelles sont datées par saison seulement : il faudra leur ajouter l'épisode d'introduction (le wiki Fandom indique « First seen »).
+- **Red Rising suit la convention inverse** (une révélation est datée du tome suivant). Garde-t-on deux conventions, ou convertit-on Red Rising ?
+- **Le chapitre pour les livres** : le même mécanisme servirait. Le fait-on en même temps, ou plus tard ?

@@ -1,9 +1,9 @@
-# API 1667, seasons: s2, s3, s4, s5
+# API 1667, seasons: s02, s03, s04, s05
 # played by: Josephine Gillan
 # born: In 280 AC or before
 id: marei
-introduced: s2
+introduced: s02
 names:
   - value: Marei
-    since: s2
+    since: s02
 gender: f

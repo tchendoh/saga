@@ -1,9 +1,9 @@
-# API 1532, seasons: s2, s6
+# API 1532, seasons: s02, s06
 # played by: Tom Wlaschiha | Patrick O'Kane
 # aliases: Lorath
 id: jaqen-h-ghar
-introduced: s2
+introduced: s02
 names:
   - value: Jaqen H'ghar
-    since: s2
+    since: s02
 gender: m

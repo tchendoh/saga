@@ -1,7 +1,7 @@
 
 # book name: Aemon Targaryen
 
-# API 54, seasons: s1, s3, s4, s5
+# API 54, seasons: s01, s03, s04, s05
 # played by: Peter Vaughan
 # aliases: Aemon Targaryen | Maester Aemon | Uncle Maester
 # titles: Maester
@@ -9,8 +9,8 @@
 # born: In 198 AC, at King's Landing
 # died: In 300 AC, at the Cinnamon Wind, off the coast of Dorne, at the Summer Sea
 id: aemon-targaryen
-introduced: s1
+introduced: s01
 names:
   - value: Aemon
-    since: s1
+    since: s01
 gender: m

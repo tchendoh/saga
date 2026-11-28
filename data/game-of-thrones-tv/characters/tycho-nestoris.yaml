@@ -1,10 +1,10 @@
-# API 2040, seasons: s4, s5
+# API 2040, seasons: s04, s05
 # played by: Mark Gatiss
 # aliases: The Braavosi
 # culture: Braavosi
 id: tycho-nestoris
-introduced: s4
+introduced: s04
 names:
   - value: Tycho Nestoris
-    since: s4
+    since: s04
 gender: m

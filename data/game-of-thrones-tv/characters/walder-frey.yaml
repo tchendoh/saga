@@ -1,15 +1,15 @@
-# API 1093, seasons: s1, s3, s6
+# API 1093, seasons: s01, s03, s06
 # played by: David Bradley
 # aliases: The Late Lord Frey | Old Frey
 # titles: Lord of the Crossing
 # culture: Rivermen
 # born: In 208 AC
 id: walder-frey
-introduced: s1
+introduced: s01
 names:
   - value: Walder Frey
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: frey-of-the-crossing
-    since: s1
+    since: s01

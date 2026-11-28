@@ -1,17 +1,17 @@
 
 # book name: Gendry
 
-# API 1418, seasons: s1, s2, s3
+# API 1418, seasons: s01, s02, s03
 # played by: Joe Dempsie
 # aliases: The Bull | Ser Gendry of the hollow hill
 # titles: Ser
 # born: In 284 AC, at King's Landing
 id: gendry
-introduced: s1
+introduced: s01
 names:
   - value: Gendry
-    since: s1
+    since: s01
   # Légitimé par Daenerys en saison 8.
   - value: Gendry Baratheon
-    since: s8
+    since: s08
 gender: m

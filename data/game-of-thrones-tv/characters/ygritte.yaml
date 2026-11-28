@@ -1,11 +1,11 @@
-# API 2126, seasons: s2, s3, s4
+# API 2126, seasons: s02, s03, s04
 # played by: Rose Leslie
 # culture: Free Folk
 # born: In 280 AC
 # died: In 299 AC, at Castle Black
 id: ygritte
-introduced: s2
+introduced: s02
 names:
   - value: { en: Ygritte, fr: Ygrid }
-    since: s2
+    since: s02
 gender: f

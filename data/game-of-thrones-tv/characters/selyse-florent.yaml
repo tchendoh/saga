@@ -1,18 +1,18 @@
 
 # book name: Selyse Florent
 
-# API 1935, seasons: s2, s3, s4
+# API 1935, seasons: s02, s03, s04
 # played by: Sarah MacKeever | Tara Fitzgerald
 # aliases: Light of the North
 # titles: Lady | Queen
 id: selyse-florent
-introduced: s2
+introduced: s02
 names:
   - value: Selyse Baratheon
-    since: s2
+    since: s02
 gender: f
 houses:
   - value: baratheon-of-dragonstone
-    since: s2
+    since: s02
   - value: florent-of-brightwater-keep
-    since: s2
+    since: s02

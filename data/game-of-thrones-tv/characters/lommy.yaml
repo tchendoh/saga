@@ -1,10 +1,10 @@
-# API 1626, seasons: s1, s2
+# API 1626, seasons: s01, s02
 # played by: Eros Vlahos
 # aliases: Lommy Greenhands
 # died: In 299 AC, at Riverlands
 id: lommy
-introduced: s1
+introduced: s01
 names:
   - value: Lommy
-    since: s1
+    since: s01
 gender: m

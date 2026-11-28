@@ -1,13 +1,13 @@
-# API 775, seasons: s1, s2, s5, s6
+# API 775, seasons: s01, s02, s05, s06
 # played by: Aimee Richardson | Nell Tiger Free
 # titles: Princess
 # born: In 290 AC, at King's Landing
 id: myrcella-baratheon
-introduced: s1
+introduced: s01
 names:
   - value: Myrcella Baratheon
-    since: s1
+    since: s01
 gender: f
 houses:
   - value: baratheon-of-king-s-landing
-    since: s1
+    since: s01

@@ -1,14 +1,14 @@
-# API 1340, seasons: s1, s2
+# API 1340, seasons: s01, s02
 # played by: Roxanne McKee
 # culture: Lysene
 # born: In 278 or 279 AC
 # died: In 299 AC, at Red waste
 id: doreah
-introduced: s1
+introduced: s01
 names:
   - value: Doreah
-    since: s1
+    since: s01
 gender: f
 houses:
   - value: targaryen-of-king-s-landing
-    since: s1
+    since: s01

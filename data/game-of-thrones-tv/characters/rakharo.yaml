@@ -1,13 +1,13 @@
-# API 1856, seasons: s1, s2
+# API 1856, seasons: s01, s02
 # played by: Elyes Gabel
 # titles: Ko | Bloodrider of Daenerys Targaryen
 # culture: Dothraki
 id: rakharo
-introduced: s1
+introduced: s01
 names:
   - value: Rakharo
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: targaryen-of-king-s-landing
-    since: s1
+    since: s01

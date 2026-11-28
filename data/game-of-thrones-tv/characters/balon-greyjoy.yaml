@@ -1,11 +1,11 @@
-# API 12, seasons: s2, s3, s6
+# API 12, seasons: s02, s03, s06
 # played by: Patrick Malahide
 # aliases: Balon the Brave | Balon the Blessed | Balon the Twice Crowned | Balon the Widowmaker | The Kraken King
 # titles: Iron King | King of the Isles and the North | King of Salt and Rock | Son of the Sea Wind | Lord Reaper of Pyke | The Greyjoy | Captain of the Great Kraken
 # died: 299 AC, at Pyke
 id: balon-greyjoy
-introduced: s2
+introduced: s02
 names:
   - value: Balon Greyjoy
-    since: s2
+    since: s02
 gender: m

@@ -1,13 +1,13 @@
-# API 79, seasons: s1, s4, s5, s6
+# API 79, seasons: s01, s04, s05, s06
 # played by: Owen Teale
 # titles: Ser
 # born: In 248 AC (roughly)
 id: alliser-thorne
-introduced: s1
+introduced: s01
 names:
   - value: Alliser Thorne
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: thorne
-    since: s1
+    since: s01

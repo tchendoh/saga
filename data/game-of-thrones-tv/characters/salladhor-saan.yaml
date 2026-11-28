@@ -1,14 +1,14 @@
-# API 1925, seasons: s2, s3, s4
+# API 1925, seasons: s02, s03, s04
 # played by: Lucian Msamati
 # aliases: Salla
 # titles: Prince of the Narrow Sea | Lord of Blackwater Bay
 # culture: Lysene
 id: salladhor-saan
-introduced: s2
+introduced: s02
 names:
   - value: { en: Salladhor Saan, fr: Sladhor Saan }
-    since: s2
+    since: s02
 gender: m
 houses:
   - value: baratheon-of-dragonstone
-    since: s2
+    since: s02

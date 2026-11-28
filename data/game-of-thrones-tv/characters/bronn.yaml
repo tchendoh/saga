@@ -1,14 +1,14 @@
-# API 217, seasons: s1, s2, s3, s4, s6
+# API 217, seasons: s01, s02, s03, s04, s06
 # played by: Jerome Flynn
 # aliases: Ser Bronn of the Blackwater | Lord Stokeworth
 # titles: Ser | Lord Protector of Stokeworth
 # born: In or between 264 AC and 268 AC
 id: bronn
-introduced: s1
+introduced: s01
 names:
   - value: Bronn
-    since: s1
+    since: s01
 gender: m
 houses:
   - value: stokeworth-of-stokeworth
-    since: s1
+    since: s01
