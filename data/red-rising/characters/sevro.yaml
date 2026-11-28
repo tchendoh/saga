@@ -12,9 +12,6 @@ colors:
   - value: gold
     since: rr
 gender: m
-houses:
-  - value: barca
-    since: gs
 facts:
   - since: rr
     value:
@@ -34,8 +31,13 @@ facts:
       fr: "Howler, époux de Victra."
   - since: da
     value:
-      fr: "Meilleur ami de Darrow et chef de son équipe d'élite, haut gradé de la République. Époux de Victra."
-      en: "Darrow's best friend and leader of his elite team, a high-ranking Republic officer. Husband of Victra."
+      fr: "Meilleur ami de Darrow et chef de son équipe d'élite, haut gradé de la
+        République. Époux de Victra."
+      en: "Darrow's best friend and leader of his elite team, a high-ranking Republic
+        officer. Husband of Victra."
+memberships:
+  - group: barca
+    since: gs
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Chef des Howlers, fils de Fitchner.

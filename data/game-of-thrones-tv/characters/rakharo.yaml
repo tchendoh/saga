@@ -11,6 +11,7 @@ names:
   - value: Rakharo
     since: s01e03
 gender: m
-allegiances:
-  - value: house-targaryen
+memberships:
+  - group: targaryen
+    how: sworn
     since: s01e03

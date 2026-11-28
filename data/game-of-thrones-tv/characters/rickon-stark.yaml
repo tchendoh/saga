@@ -12,6 +12,7 @@ names:
   - value: Rickon Stark
     since: s01e01
 gender: m
-houses:
-  - value: stark
+memberships:
+  - group: stark
+    how: birth
     since: s01e01

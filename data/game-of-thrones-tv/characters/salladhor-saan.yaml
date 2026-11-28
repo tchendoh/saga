@@ -12,6 +12,7 @@ names:
   - value: { en: Salladhor Saan, fr: Sladhor Saan }
     since: s02e02
 gender: m
-allegiances:
-  - value: house-baratheon-of-dragonstone
+memberships:
+  - group: baratheon
+    how: sworn
     since: s02e02

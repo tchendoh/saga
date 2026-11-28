@@ -11,12 +11,13 @@ names:
   - value: Alliser Thorne
     since: s01e03
 gender: m
-houses:
-  - value: thorne
+memberships:
+  - group: thorne
+    how: birth
     since: s01e03
-allegiances:
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s01e03
     until: s01e03
-  - value: night-s-watch
+  - group: night-s-watch
     since: s01e03

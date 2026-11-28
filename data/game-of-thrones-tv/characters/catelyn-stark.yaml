@@ -15,9 +15,11 @@ names:
   - value: Catelyn Stark
     since: s01e01
 gender: f
-houses:
+memberships:
   # Tully de naissance, Stark par mariage : le nom de mariage reste affiché.
-  - value: tully
+  - group: tully
+    how: birth
     since: s01e01
-  - value: stark
+  - group: stark
+    how: marriage
     since: s01e01

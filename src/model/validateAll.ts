@@ -1,8 +1,8 @@
 import { parse } from "yaml";
-import { Character, House, Series } from "./schema.ts";
-import { checkCharacter, checkHouse } from "./validate.ts";
+import { Character, Group, Series } from "./schema.ts";
+import { checkCharacter, checkGroup } from "./validate.ts";
 
-export type LoadedSeries = { series: Series; characters: Character[]; houses: House[] };
+export type LoadedSeries = { series: Series; characters: Character[]; groups: Group[] };
 
 /**
  * Analyse et valide toutes les séries à partir d'un dictionnaire { chemin: texte YAML }.
@@ -26,24 +26,24 @@ export function validateAll(files: Record<string, string>): LoadedSeries[] {
     }
     const series = parsedSeries.data;
 
-    // Fiches de maison : elles s'ajoutent à la liste courte de series.yaml (id, nom, couleur).
-    const houses: House[] = [];
-    const housePaths = new Map<string, string>();
+    // Fiches de groupe : elles s'ajoutent à la liste courte de series.yaml (id, nom, sorte, couleur).
+    const groups: Group[] = [];
+    const groupPaths = new Map<string, string>();
     for (const path of Object.keys(files)
-      .filter((p) => p.startsWith(`${folder}houses/`))
+      .filter((p) => p.startsWith(`${folder}groups/`))
       .sort()) {
-      const parsed = House.safeParse(parse(files[path]));
+      const parsed = Group.safeParse(parse(files[path]));
       if (!parsed.success) {
         problems.push(`${path}: ${parsed.error.message}`);
         continue;
       }
-      const house = parsed.data;
-      if (series.houses.some((h) => h.id === house.id)) problems.push(`${path}: duplicate house id "${house.id}" (also in series.yaml or another sheet)`);
-      series.houses.push({ id: house.id, name: house.name, ...(house.hex ? { hex: house.hex } : {}) });
-      housePaths.set(house.id, path);
-      houses.push(house);
+      const group = parsed.data;
+      if (series.groups.some((g) => g.id === group.id)) problems.push(`${path}: duplicate group id "${group.id}" (also in series.yaml or another sheet)`);
+      series.groups.push({ id: group.id, name: group.name, kind: group.kind, ...(group.hex ? { hex: group.hex } : {}) });
+      groupPaths.set(group.id, path);
+      groups.push(group);
     }
-    for (const house of houses) problems.push(...checkHouse(series, house).map((p) => `${housePaths.get(house.id)}: ${p}`));
+    for (const group of groups) problems.push(...checkGroup(series, group).map((p) => `${groupPaths.get(group.id)}: ${p}`));
 
     const characters: Character[] = [];
     const paths = new Map<string, string>();
@@ -61,7 +61,7 @@ export function validateAll(files: Record<string, string>): LoadedSeries[] {
     for (const character of characters) {
       problems.push(...checkCharacter(series, character, characters).map((p) => `${paths.get(character.id)}: ${p}`));
     }
-    result.push({ series, characters, houses });
+    result.push({ series, characters, groups });
   }
 
   if (problems.length > 0) throw new Error(`Invalid data:\n- ${problems.join("\n- ")}`);

@@ -7,15 +7,15 @@ names:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: valii-rath
-    since: ig
 
 facts:
   - since: ig
     draft: true # à réécrire
     value:
       fr: "Frère d'Apollonius."
+memberships:
+  - group: valii-rath
+    since: ig
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Frère d'Apollonius.

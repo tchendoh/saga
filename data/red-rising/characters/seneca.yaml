@@ -6,18 +6,17 @@ names:
 colors:
   - value: gold
     since: da
-houses:
-  - value: cern
-    since: da
-allegiances:
-  - value: society
-    since: da
 
 facts:
   - since: da
     value:
       fr: "Officier de la Société, bras droit d'Ajax au sein de sa légion."
       en: "Society officer, Ajax's second-in-command in his legion."
+memberships:
+  - group: cern
+    since: da
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Dux d'Ajax, centurion des Iron Leopards.

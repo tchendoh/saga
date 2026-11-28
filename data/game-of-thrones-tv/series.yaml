@@ -1,7 +1,7 @@
 # Game of Thrones, the HBO series (2011-2019), adapted from George R. R. Martin.
 # Each season plays the role of a book: `since: s03` means known from season 3 on.
-# Allegiances from the Game of Thrones Wiki (Fandom), via scripts/fandom-houses.ts.
-# Houses have their own sheets in houses/; their colors come from the Cekidon project (HouseColors.swift),
+# Groups (factions, institutions) and memberships from the Game of Thrones Wiki (Fandom), via scripts/fandom-groups.ts.
+# Families have their own sheets in groups/; their colors come from the Cekidon project (HouseColors.swift),
 # with Greyjoy lightened for the dark background.
 # TODO: add French dub names for houses.
 id: game-of-thrones-tv
@@ -34,43 +34,26 @@ books:
     title: { en: Season 8, fr: Saison 8 }
     episodes: 6
 colors: []
-allegiances:
-  - { id: bran-stark, name: Bran Stark }
-  - { id: brotherhood-without-banners, name: Brotherhood Without Banners }
-  - { id: brynden-rivers, name: Brynden Rivers }
-  - { id: burned-men, name: Burned Men }
-  - { id: children-of-the-forest, name: Children of the Forest }
-  - { id: faceless-men, name: Faceless Men }
-  - { id: faith-militant, name: Faith Militant }
-  - { id: faith-of-the-seven, name: Faith of the Seven }
-  - { id: golden-company, name: Golden Company }
-  - { id: good-masters, name: Good Masters }
-  - { id: great-masters, name: Great Masters }
-  - { id: house-arryn, name: House Arryn }
-  - { id: house-baratheon, name: House Baratheon }
-  - { id: house-baratheon-of-dragonstone, name: House Baratheon of Dragonstone }
-  - { id: house-baratheon-of-king-s-landing, name: House Baratheon of King's Landing }
-  - { id: house-bolton, name: House Bolton }
-  - { id: house-greyjoy, name: House Greyjoy }
-  - { id: house-lannister, name: House Lannister }
-  - { id: house-lorch, name: House Lorch }
-  - { id: house-martell, name: House Martell }
-  - { id: house-royce, name: House Royce }
-  - { id: house-smallwood, name: House Smallwood }
-  - { id: house-stark, name: House Stark }
-  - { id: house-targaryen, name: House Targaryen }
-  - { id: house-tully, name: House Tully }
-  - { id: illyrio-mopatis, name: Illyrio Mopatis }
-  - { id: iron-bank-of-braavos, name: Iron Bank of Braavos }
-  - { id: jon-snow, name: Jon Snow }
-  - { id: lord-of-light, name: Lord of Light }
-  - { id: mutineers, name: Mutineers }
-  - { id: night-s-watch, name: Night's Watch }
-  - { id: order-of-maesters, name: Order of Maesters }
-  - { id: sansa-stark, name: Sansa Stark }
-  - { id: second-sons, name: Second Sons }
-  - { id: sparrows, name: Sparrows }
-  - { id: tobho-mott, name: Tobho Mott }
-  - { id: unsullied, name: Unsullied }
-  - { id: white-walkers, name: White Walkers }
-  - { id: xaro-xhoan-daxos, name: Xaro Xhoan Daxos }
+groups:
+  - { id: brotherhood-without-banners, name: Brotherhood Without Banners, kind: faction }
+  - { id: burned-men, name: Burned Men, kind: faction }
+  - { id: children-of-the-forest, name: Children of the Forest, kind: faction }
+  - { id: city-watch-of-king-s-landing, name: City Watch of King's Landing, kind: institution }
+  - { id: faceless-men, name: Faceless Men, kind: faction }
+  - { id: faith-militant, name: Faith Militant, kind: faction }
+  - { id: faith-of-the-seven, name: Faith of the Seven, kind: faction }
+  - { id: golden-company, name: Golden Company, kind: faction }
+  - { id: good-masters, name: Good Masters, kind: faction }
+  - { id: great-masters, name: Great Masters, kind: faction }
+  - { id: iron-bank-of-braavos, name: Iron Bank of Braavos, kind: institution }
+  - { id: kingsguard, name: Kingsguard, kind: institution }
+  - { id: lord-of-light, name: Lord of Light, kind: faction }
+  - { id: mutineers, name: Mutineers, kind: faction }
+  - { id: night-s-watch, name: Night's Watch, kind: faction }
+  - { id: order-of-maesters, name: Order of Maesters, kind: institution }
+  - { id: queensguard, name: Queensguard, kind: institution }
+  - { id: second-sons, name: Second Sons, kind: faction }
+  - { id: small-council, name: Small Council, kind: institution }
+  - { id: sparrows, name: Sparrows, kind: faction }
+  - { id: unsullied, name: Unsullied, kind: faction }
+  - { id: white-walkers, name: White Walkers, kind: faction }

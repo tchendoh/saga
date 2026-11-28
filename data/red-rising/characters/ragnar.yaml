@@ -7,9 +7,6 @@ names:
 colors:
   - value: obsidian
     since: ms
-allegiances:
-  - value: sons-of-ares
-    since: ms
 # TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
   since: da
@@ -26,6 +23,9 @@ facts:
     value:
       fr: "Frère de Sefi, ancien guide des Obsidiens et ami de Darrow."
       en: "Sefi's brother, former leader of the Obsidians and Darrow's friend."
+memberships:
+  - group: sons-of-ares
+    since: ms
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Nouveau Howler.

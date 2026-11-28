@@ -14,12 +14,6 @@ aliases:
   - value: { en: The Reaper, fr: le Faucheur }
     since: gs
 gender: m
-houses:
-  - value: andromedus
-    since: gs
-allegiances:
-  - value: sons-of-ares
-    since: gs
 relations:
   - value: { type: spouse, target: eo }
     since: rr
@@ -47,8 +41,15 @@ facts:
       fr: "ArchImperator de la Republic, époux de Virginia."
   - since: da
     value:
-      fr: "Ancien commandant suprême des armées de la République, destitué par le Sénat. Époux de Virginia."
-      en: "Former supreme commander of the Republic's forces, stripped of his rank by the Senate. Husband of Virginia."
+      fr: "Ancien commandant suprême des armées de la République, destitué par le
+        Sénat. Époux de Virginia."
+      en: "Former supreme commander of the Republic's forces, stripped of his rank by
+        the Senate. Husband of Virginia."
+memberships:
+  - group: andromedus
+    since: gs
+  - group: sons-of-ares
+    since: gs
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: ArchPrimus de l'Institute of Mars, lancier de House Augustus.

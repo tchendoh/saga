@@ -12,6 +12,7 @@ names:
   - value: Tommen Baratheon
     since: s01e01
 gender: m
-houses:
-  - value: baratheon
+memberships:
+  - group: baratheon
+    how: birth
     since: s01e01

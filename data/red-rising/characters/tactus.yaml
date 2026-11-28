@@ -6,15 +6,15 @@ names:
 colors:
   - value: gold
     since: rr
-houses:
-  - value: rath
-    since: rr
 
 facts:
   - since: gs
     draft: true # à réécrire
     value:
       fr: "Lancier de House Augustus."
+memberships:
+  - group: rath
+    since: rr
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lancier de House Augustus.

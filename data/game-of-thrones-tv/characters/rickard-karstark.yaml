@@ -13,9 +13,10 @@ names:
   - value: Rickard Karstark
     since: s01e10
 gender: m
-houses:
-  - value: karstark
+memberships:
+  - group: karstark
+    how: birth
     since: s01e10
-allegiances:
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s01e10

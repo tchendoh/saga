@@ -7,9 +7,6 @@ names:
 colors:
   - value: gray
     since: ms
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: ms
@@ -18,8 +15,13 @@ facts:
       fr: "Légionnaire, sœur de Trigg."
   - since: da
     value:
-      fr: "Grise de la Terre, sœur aînée de Trigg, membre de la garde personnelle de Virginia."
-      en: "Gray from Earth, Trigg's older sister, a member of Virginia's personal guard."
+      fr: "Grise de la Terre, sœur aînée de Trigg, membre de la garde personnelle de
+        Virginia."
+      en: "Gray from Earth, Trigg's older sister, a member of Virginia's personal
+        guard."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Légionnaire, sœur de Trigg.

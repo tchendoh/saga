@@ -12,9 +12,10 @@ names:
   - value: Myrcella Baratheon
     since: s01e01
 gender: f
-houses:
-  - value: baratheon
+memberships:
+  - group: baratheon
+    how: birth
     since: s01e01
-allegiances:
-  - value: house-martell
+  - group: martell
+    how: sworn
     since: s02e06

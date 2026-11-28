@@ -6,15 +6,17 @@ names:
 colors:
   - value: gold
     since: rr
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Or de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis l'Institut."
-      en: "Gold from Mars, one of the original members of Darrow's elite team since the Institute."
+      fr: "Or de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis
+        l'Institut."
+      en: "Gold from Mars, one of the original members of Darrow's elite team since
+        the Institute."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Howler, client de House Augustus.

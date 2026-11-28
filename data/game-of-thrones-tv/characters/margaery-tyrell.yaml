@@ -13,8 +13,10 @@ names:
   - value: Margaery Tyrell
     since: s02e03
 gender: f
-houses:
-  - value: tyrell
+memberships:
+  - group: tyrell
+    how: birth
     since: s02e03
-  - value: baratheon
+  - group: baratheon
+    how: marriage
     since: s02e03

@@ -9,8 +9,9 @@ names:
   - value: { en: Grey Worm, fr: Ver Gris }
     since: s03e05
 gender: m
-allegiances:
-  - value: unsullied
+memberships:
+  - group: unsullied
     since: s03e05
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s03e05

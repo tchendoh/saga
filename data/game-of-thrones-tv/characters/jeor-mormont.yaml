@@ -14,11 +14,12 @@ names:
   - value: Jeor Mormont
     since: s01e03
 gender: m
-houses:
-  - value: mormont
+memberships:
+  - group: mormont
+    how: birth
     since: s01e03
-allegiances:
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s01e03
-  - value: night-s-watch
+  - group: night-s-watch
     since: s01e03

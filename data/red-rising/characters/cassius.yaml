@@ -9,15 +9,14 @@ aliases:
 colors:
   - value: gold
     since: rr
-houses:
-  - value: bellona
-    since: rr
 
 facts:
   - since: rr
     value:
-      fr: Élève de l'Institut issu d'une puissante famille. Charismatique et sûr de lui, frère de Julian.
-      en: Institute student from a powerful family. Charismatic and confident, Julian's brother.
+      fr: Élève de l'Institut issu d'une puissante famille. Charismatique et sûr de
+        lui, frère de Julian.
+      en: Institute student from a powerful family. Charismatic and confident,
+        Julian's brother.
   - since: gs
     draft: true # à réécrire
     value:
@@ -30,6 +29,9 @@ facts:
     draft: true # à réécrire
     value:
       fr: "Ancien Morning Knight, tuteur de Lysander."
+memberships:
+  - group: bellona
+    since: rr
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Héritier de House Bellona, fils de Tiberius, lancier de House Bellona.

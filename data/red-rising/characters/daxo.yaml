@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: gs
-houses:
-  - value: telemanus
-    since: gs
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: gs
@@ -25,8 +19,14 @@ facts:
       fr: "Héritier et fils de Kavax."
   - since: da
     value:
-      fr: "Fils de Kavax et de Niobe, héritier de la maison Telemanus et sénateur qui représente les Ors."
+      fr: "Fils de Kavax et de Niobe, héritier de la maison Telemanus et sénateur qui
+        représente les Ors."
       en: "Son of Kavax and Niobe, heir to House Telemanus and senator for the Golds."
+memberships:
+  - group: telemanus
+    since: gs
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Héritier et fils de Kavax, frère de Pax.

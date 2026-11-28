@@ -9,18 +9,19 @@ aliases:
 colors:
   - value: gold
     since: da
-houses:
-  - value: raa
-    since: da
-allegiances:
-  - value: society
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Chevalier de la Peur de la Société, frère cadet de Romulus au Raa. Il mène une guérilla sur Mercure."
-      en: "Fear Knight of the Society and younger brother of Romulus au Raa. He leads a guerrilla campaign on Mercury."
+      fr: "Chevalier de la Peur de la Société, frère cadet de Romulus au Raa. Il mène
+        une guérilla sur Mercure."
+      en: "Fear Knight of the Society and younger brother of Romulus au Raa. He leads
+        a guerrilla campaign on Mercury."
+memberships:
+  - group: raa
+    since: da
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Frère de Romulus au Raa, Legate de la Zero Legion (les Gorgons), ancien pupille de House Lune, client de House Grimmus.

@@ -6,14 +6,12 @@ names:
 colors:
   - value: red
     since: rr
-allegiances:
-  - value: sons-of-ares
-    since: gs
 
 facts:
   - since: rr
     value:
-      fr: Rouge au visage marqué d'une grave brulure, directe et dure dans ses manières.
+      fr: Rouge au visage marqué d'une grave brulure, directe et dure dans ses
+        manières.
       en: A Red whose face bears a severe burn scar, blunt and hard in her ways.
   - since: gs
     draft: true # à réécrire
@@ -21,8 +19,13 @@ facts:
       fr: "Lieutenante de Dancer."
   - since: da
     value:
-      fr: "Ancienne lieutenante des Fils d'Arès, à la tête de la Main rouge, un groupe terroriste rouge."
-      en: "Former Sons of Ares lieutenant, now leading the Red Hand, a Red terrorist group."
+      fr: "Ancienne lieutenante des Fils d'Arès, à la tête de la Main rouge, un groupe
+        terroriste rouge."
+      en: "Former Sons of Ares lieutenant, now leading the Red Hand, a Red terrorist
+        group."
+memberships:
+  - group: sons-of-ares
+    since: gs
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lieutenante de Dancer.

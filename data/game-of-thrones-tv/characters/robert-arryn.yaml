@@ -15,9 +15,10 @@ names:
   - value: Robin Arryn
     since: s01e05
 gender: m
-houses:
-  - value: arryn
+memberships:
+  - group: arryn
+    how: birth
     since: s01e05
-allegiances:
-  - value: house-royce
+  - group: royce
+    how: sworn
     since: s05e01

@@ -13,12 +13,16 @@ names:
   - value: Pycelle
     since: s01e03
 gender: m
-allegiances:
-  - value: order-of-maesters
+memberships:
+  - group: order-of-maesters
+    how: office
     since: s01e03
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s01e03
-  - value: house-lannister
+  - group: lannister
+    how: sworn
     since: s01e03
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s01e03

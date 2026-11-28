@@ -12,10 +12,11 @@ names:
   - value: Edmure Tully
     since: s03e03
 gender: m
-houses:
-  - value: tully
+memberships:
+  - group: tully
+    how: birth
     since: s03e03
-allegiances:
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s03e03
     until: s03e09

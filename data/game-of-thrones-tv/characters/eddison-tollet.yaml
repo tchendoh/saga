@@ -12,11 +12,11 @@ names:
   - value: Eddison Tollett
     since: s02e01
 gender: m
-houses:
-  - value: tollett
+memberships:
+  - group: tollett
+    how: birth
     since: s02e01
-allegiances:
-  - value: night-s-watch
+  - group: night-s-watch
     since: s02e01
-  - value: white-walkers
+  - group: white-walkers
     since: s02e01

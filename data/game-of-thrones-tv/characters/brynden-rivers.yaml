@@ -16,7 +16,7 @@ names:
   - value: { en: Three-Eyed Raven, fr: Corneille à trois yeux }
     since: s01e04
 gender: m
-allegiances:
+memberships:
   # Bran le rejoint, avec les Enfants de la forêt, en s04e10. Le reste vient de son passé dans les livres.
-  - value: children-of-the-forest
+  - group: children-of-the-forest
     since: s04e10

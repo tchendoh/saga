@@ -10,8 +10,9 @@ names:
   - value: Daario Naharis
     since: s03e08
 gender: m
-allegiances:
-  - value: second-sons
+memberships:
+  - group: second-sons
     since: s03e08
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s03e08

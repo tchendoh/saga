@@ -7,15 +7,15 @@ names:
 colors:
   - value: gold
     since: ms
-houses:
-  - value: faran
-    since: ms
 
 facts:
   - since: ms
     draft: true # à réécrire
     value:
       fr: "Compagne du Jackal, cheffe des Boneriders."
+memberships:
+  - group: faran
+    since: ms
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Compagne du Jackal, cheffe des Boneriders.

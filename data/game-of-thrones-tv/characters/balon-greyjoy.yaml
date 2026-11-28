@@ -12,10 +12,11 @@ names:
   - value: Balon Greyjoy
     since: s02e02
 gender: m
-houses:
-  - value: greyjoy
+memberships:
+  - group: greyjoy
+    how: birth
     since: s02e02
-allegiances:
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s02e02
     until: s02e02

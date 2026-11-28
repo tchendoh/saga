@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: arcos
-    since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: ig
@@ -21,8 +15,15 @@ facts:
       fr: "Petit-fils aîné de Lorn, Howler."
   - since: da
     value:
-      fr: "Petit-fils aîné de Lorn au Arcos et héritier de sa maison. Lancier de Darrow."
-      en: "Eldest grandson of Lorn au Arcos and heir to his house. One of Darrow's lancers."
+      fr: "Petit-fils aîné de Lorn au Arcos et héritier de sa maison. Lancier de
+        Darrow."
+      en: "Eldest grandson of Lorn au Arcos and heir to his house. One of Darrow's
+        lancers."
+memberships:
+  - group: arcos
+    since: ig
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Petit-fils aîné de Lorn, Howler.

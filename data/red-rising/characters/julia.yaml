@@ -6,18 +6,18 @@ names:
 colors:
   - value: gold
     since: gs
-houses:
-  - value: bellona
-    since: da
-allegiances:
-  - value: society
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Mère de Cassius et de Karnus, à la tête de la maison Bellona. Ennemie jurée de Darrow."
+      fr: "Mère de Cassius et de Karnus, à la tête de la maison Bellona. Ennemie jurée
+        de Darrow."
       en: "Mother of Cassius and Karnus, head of House Bellona. Darrow's sworn enemy."
+memberships:
+  - group: bellona
+    since: da
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Mère de Cassius, dont elle est éloignée, ennemie de Darrow, Primus de ce qui reste de House Bellona.

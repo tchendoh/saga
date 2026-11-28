@@ -9,18 +9,19 @@ aliases:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: grimmus
-    since: da
-allegiances:
-  - value: society
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Fils d'Aja au Grimmus et héritier de sa maison. Chevalier de la Tempête de la Société, il commande une légion."
-      en: "Son of Aja au Grimmus and heir to her house. Storm Knight of the Society, he commands a legion."
+      fr: "Fils d'Aja au Grimmus et héritier de sa maison. Chevalier de la Tempête de
+        la Société, il commande une légion."
+      en: "Son of Aja au Grimmus and heir to her house. Storm Knight of the Society,
+        he commands a legion."
+memberships:
+  - group: grimmus
+    since: da
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Fils d'Aja au Grimmus et d'Atlas au Raa, héritier de House Grimmus, Legate des Iron Leopards.

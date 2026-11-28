@@ -10,15 +10,15 @@ aliases:
 colors:
   - value: gold
     since: ms
-houses:
-  - value: tanus
-    since: ms
 
 facts:
   - since: ms
     draft: true # à réécrire
     value:
       fr: "Ancienne Howler, maintenant lieutenante des Boneriders."
+memberships:
+  - group: tanus
+    since: ms
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Ancienne Howler, maintenant lieutenante des Boneriders.

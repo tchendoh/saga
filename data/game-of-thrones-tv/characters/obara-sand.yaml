@@ -11,6 +11,7 @@ names:
   - value: Obara Sand
     since: s05e04
 gender: f
-allegiances:
-  - value: house-martell
+memberships:
+  - group: martell
+    how: sworn
     since: s05e04

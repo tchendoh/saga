@@ -10,9 +10,10 @@ names:
   - value: Meryn Trant
     since: s01e08
 gender: m
-houses:
-  - value: trant
+memberships:
+  - group: trant
+    how: birth
     since: s01e08
-titles:
-  - value: Kingsguard
+  - group: kingsguard
+    how: office
     since: s01e08

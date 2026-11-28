@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: grimmus
-    since: ig
-allegiances:
-  - value: society
-    since: da
 
 facts:
   - since: ig
@@ -21,8 +15,15 @@ facts:
       fr: "Fille du Ash Lord."
   - since: da
     value:
-      fr: "Fille cadette de Magnus au Grimmus, sœur d'Aja et de Moira. Elle a pris la tête de ce qui reste de la Société."
-      en: "Youngest daughter of Magnus au Grimmus, sister of Aja and Moira. She now leads what remains of the Society."
+      fr: "Fille cadette de Magnus au Grimmus, sœur d'Aja et de Moira. Elle a pris la
+        tête de ce qui reste de la Société."
+      en: "Youngest daughter of Magnus au Grimmus, sister of Aja and Moira. She now
+        leads what remains of the Society."
+memberships:
+  - group: grimmus
+    since: ig
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Fille du Ash Lord.

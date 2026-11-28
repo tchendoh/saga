@@ -10,9 +10,6 @@ aliases:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: valii-rath
-    since: ig
 
 facts:
   - since: ig
@@ -21,8 +18,13 @@ facts:
       fr: "Héritier de House Valii-Rath."
   - since: da
     value:
-      fr: "Héritier de la maison Valii-Rath, surnommé le Minotaure, aussi bavard que dangereux."
-      en: "Heir to House Valii-Rath, known as the Minotaur, as talkative as he is dangerous."
+      fr: "Héritier de la maison Valii-Rath, surnommé le Minotaure, aussi bavard que
+        dangereux."
+      en: "Heir to House Valii-Rath, known as the Minotaur, as talkative as he is
+        dangerous."
+memberships:
+  - group: valii-rath
+    since: ig
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Héritier de House Valii-Rath.

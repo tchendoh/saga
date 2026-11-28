@@ -14,11 +14,13 @@ names:
   - value: Cersei Lannister
     since: s01e01
 gender: f
-houses:
-  - value: lannister
+memberships:
+  - group: lannister
+    how: birth
     since: s01e01
-  - value: baratheon
+  - group: baratheon
+    how: marriage
     since: s01e01
-titles:
-  - value: Small Council
+  - group: small-council
+    how: office
     since: s02e01

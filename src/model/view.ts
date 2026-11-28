@@ -1,6 +1,19 @@
 import { isVisible, labelIndex, type Position } from "./position.ts";
-import type { Character, Edition, EditionText, Gender, Language, RelationType, Role, Series } from "./schema.ts";
+import type { Character, Edition, EditionText, Gender, GroupKind, Language, MembershipWay, RelationType, Role, Series } from "./schema.ts";
 import { inEdition, resolveTerms } from "./text.ts";
+
+/**
+ * The line of the card where a membership is shown. It follows the group's kind, except that
+ * a sworn membership is an allegiance whatever the group (Bronn sworn to the Lannisters).
+ */
+export type GroupRole = "family" | "schoolHouse" | "allegiance" | "office" | "caste";
+export const GROUP_ROLES: GroupRole[] = ["family", "schoolHouse", "allegiance", "office", "caste"];
+
+export function roleOf(kind: GroupKind, how?: MembershipWay): GroupRole {
+  if (how === "sworn") return "allegiance";
+  const byKind: Record<GroupKind, GroupRole> = { family: "family", "school-house": "schoolHouse", faction: "allegiance", institution: "office", caste: "caste" };
+  return byKind[kind];
+}
 
 /** What the reader is allowed to see of a character, resolved for one edition and language. */
 export type CharacterView = {
@@ -12,12 +25,12 @@ export type CharacterView = {
   /** Absent when the series has no colors. */
   color?: { id: string; name: string; hex: string; particle?: string };
   roles: Role[];
-  house?: string;
-  /** Color of the house, used to tint the card when the series has no colors. */
-  houseHex?: string;
-  allegiance?: string;
-  /** Allegiances and titles that have ended, oldest first. */
-  formerAllegiances: string[];
+  /** Current group for each line of the card (family, allegiance…), by name. */
+  groups: Partial<Record<GroupRole, string>>;
+  /** Color of the family, used to tint the card when the series has no colors. */
+  familyHex?: string;
+  /** Groups and titles that have ended, oldest first. `sworn` marks a former allegiance to a family. */
+  formerGroups: { name: string; sworn?: boolean }[];
   title?: string;
   relations: { type: RelationType; targetId: string; targetName: string; targetGender?: Gender }[];
   /** Index of the book where the character first appears. */
@@ -66,26 +79,34 @@ export function viewCharacter(
   const color = series.colors.find((c) => c.id === colorId);
   const death = character.death && isVisible(series, character.death.since, position) ? resolveTerms(character.death.value[language], series, edition) : undefined;
 
-  const nameOf = (id: string, list: { id: string; name: EditionText }[]) => {
-    const item = list.find((x) => x.id === id);
-    return item && inEdition(item.name, edition);
-  };
   // Un lien à date de fin inconnue reste masqué ; un lien terminé n'est plus actuel.
-  type Ranged<T> = { value: T; since: string; until?: string };
-  const known = <T>(entries: Ranged<T>[]) => visible(entries).filter((e) => e.until !== "unknown");
-  const ended = <T>(e: Ranged<T>) => e.until !== undefined && isVisible(series, e.until, position);
-  const current = <T>(entries: Ranged<T>[]) => known(entries).filter((e) => !ended(e)).at(-1)?.value;
-  const houseId = current(character.houses);
-  const allegianceId = current(character.allegiances);
-  // Anciennes allégeances et anciens titres, dans une seule liste « Anciennement ».
-  const formerAllegiances = [
-    ...known(character.allegiances)
-      .filter(ended)
-      .map((e) => nameOf(e.value, series.allegiances))
-      .filter((name): name is string => name !== undefined),
+  // Générique sur l'entrée entière, pour garder ses autres champs (group, how).
+  type Ranged = { since: string; until?: string };
+  const known = <E extends Ranged>(entries: E[]) => visible(entries).filter((e) => e.until !== "unknown");
+  const ended = (e: Ranged) => e.until !== undefined && isVisible(series, e.until, position);
+  const current = <T>(entries: (Ranged & { value: T })[]) => known(entries).filter((e) => !ended(e)).at(-1)?.value;
+  // Appartenances : la plus récente de chaque ligne (famille, allégeance…), parmi celles qui ne sont pas terminées.
+  const memberships = known(character.memberships);
+  const groupOf = (id: string) => series.groups.find((g) => g.id === id);
+  const groups: Partial<Record<GroupRole, string>> = {};
+  let familyHex: string | undefined;
+  for (const m of memberships.filter((m) => !ended(m))) {
+    const group = groupOf(m.group);
+    if (!group) continue;
+    const role = roleOf(group.kind, m.how);
+    groups[role] = inEdition(group.name, edition);
+    if (role === "family") familyHex = group.hex;
+  }
+  // Anciennes appartenances et anciens titres, dans une seule liste « Anciennement ».
+  const formerGroups = [
+    ...memberships.filter(ended).flatMap((m) => {
+      const group = groupOf(m.group);
+      // Une ancienne allégeance envers une famille est précisée : « Baratheon (allégeance) » pour Stannis.
+      return group ? [{ name: inEdition(group.name, edition), ...(m.how === "sworn" && group.kind === "family" ? { sworn: true } : {}) }] : [];
+    }),
     ...known(character.titles)
       .filter(ended)
-      .map((e) => inEdition(e.value, edition)),
+      .map((e) => ({ name: inEdition(e.value, edition) })),
   ];
   const title = current(character.titles);
 
@@ -98,10 +119,9 @@ export function viewCharacter(
 
   return {
     id: character.id,
-    house: houseId && nameOf(houseId, series.houses),
-    houseHex: houseId ? series.houses.find((h) => h.id === houseId)?.hex : undefined,
-    allegiance: allegianceId && nameOf(allegianceId, series.allegiances),
-    formerAllegiances,
+    groups,
+    familyHex,
+    formerGroups,
     title: title && inEdition(title, edition),
     relations,
     introducedIndex: labelIndex(series, character.introduced),
@@ -146,14 +166,13 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
     ...character.aliases,
     ...character.colors,
     ...character.roles,
-    ...character.houses,
-    ...character.allegiances,
+    ...character.memberships,
     ...character.titles,
     ...character.relations,
     ...character.facts,
     ...(character.death ? [character.death] : []),
     // La fin d'un lien est aussi une nouvelle information.
-    ...[...character.houses, ...character.allegiances, ...character.titles].flatMap((e) => (e.until && e.until !== "unknown" ? [{ since: e.until }] : [])),
+    ...[...character.memberships, ...character.titles].flatMap((e) => (e.until && e.until !== "unknown" ? [{ since: e.until }] : [])),
   ];
   return entries.some((entry) => {
     const index = labelIndex(series, entry.since);
@@ -161,14 +180,14 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
   });
 }
 
-export type GroupBy = "name" | "house" | "allegiance";
+export type GroupBy = "name" | "family" | "allegiance";
 
 /** Splits views into titled groups; characters without a value go last, under `otherLabel`. */
 export function groupViews(views: CharacterView[], by: GroupBy, otherLabel: string): { title?: string; views: CharacterView[] }[] {
   if (by === "name") return [{ views }];
   const groups = new Map<string, CharacterView[]>();
   for (const view of views) {
-    const key = view[by] ?? "";
+    const key = view.groups[by] ?? "";
     groups.set(key, [...(groups.get(key) ?? []), view]);
   }
   return [...groups.entries()]

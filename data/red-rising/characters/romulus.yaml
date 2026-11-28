@@ -10,12 +10,6 @@ aliases:
 colors:
   - value: gold
     since: ms
-houses:
-  - value: raa
-    since: ms
-allegiances:
-  - value: rim-dominion
-    since: da
 # TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
   since: da
@@ -34,8 +28,15 @@ facts:
       fr: "Chef de House Raa, Sovereign du Rim Dominion."
   - since: da
     value:
-      fr: "Ancien souverain du Dominion de la Bordure, mort en marchant vers le tombeau de ses ancêtres."
-      en: "Former Sovereign of the Rim Dominion, who died walking to his ancestors' tomb."
+      fr: "Ancien souverain du Dominion de la Bordure, mort en marchant vers le
+        tombeau de ses ancêtres."
+      en: "Former Sovereign of the Rim Dominion, who died walking to his ancestors'
+        tomb."
+memberships:
+  - group: raa
+    since: ms
+  - group: rim-dominion
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Chef de House Raa, ArchGovernor d'Io.

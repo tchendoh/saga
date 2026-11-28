@@ -10,6 +10,7 @@ names:
   - value: Osha
     since: s01e06
 gender: f
-allegiances:
-  - value: house-stark
+memberships:
+  - group: stark
+    how: sworn
     since: s01e06

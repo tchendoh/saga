@@ -13,10 +13,10 @@ names:
   - value: Arya Stark
     since: s01e01
 gender: f
-houses:
-  - value: stark
+memberships:
+  - group: stark
+    how: birth
     since: s01e01
-allegiances:
-  - value: faceless-men
+  - group: faceless-men
     since: s05e02
     until: s06e08

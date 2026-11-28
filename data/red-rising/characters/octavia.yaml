@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: gs
-houses:
-  - value: lune
-    since: gs
-allegiances:
-  - value: society
-    since: da
 # TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
   since: da
@@ -29,6 +23,11 @@ facts:
     value:
       fr: "Ancienne souveraine de la Société, grand-mère de Lysander."
       en: "Former Sovereign of the Society, Lysander's grandmother."
+memberships:
+  - group: lune
+    since: gs
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Sovereign régnante de la Society.

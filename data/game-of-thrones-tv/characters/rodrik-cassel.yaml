@@ -14,9 +14,10 @@ names:
   - value: Rodrik Cassel
     since: s01e01
 gender: m
-houses:
-  - value: cassel
+memberships:
+  - group: cassel
+    how: birth
     since: s01e01
-allegiances:
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s01e01

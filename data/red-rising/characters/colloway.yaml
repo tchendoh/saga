@@ -6,15 +6,17 @@ names:
 colors:
   - value: blue
     since: ms
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Pilote de la marine de la République, ancien pirate devenu héros de guerre et adulé du public. Fait partie de l'équipe d'élite de Darrow."
-      en: "Republic Navy pilot, a former pirate turned war hero and a public darling. Member of Darrow's elite team."
+      fr: "Pilote de la marine de la République, ancien pirate devenu héros de guerre
+        et adulé du public. Fait partie de l'équipe d'élite de Darrow."
+      en: "Republic Navy pilot, a former pirate turned war hero and a public darling.
+        Member of Darrow's elite team."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Pilote, as en titre de la marine de la Republic, Howler.

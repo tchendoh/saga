@@ -6,15 +6,15 @@ names:
 colors:
   - value: pink
     since: gs
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
       fr: "Rose de Luna, à la tête des services de renseignement de Virginia."
       en: "Pink from Luna, head of Virginia's intelligence services."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Cheffe des agents Splinter, cliente de House Augustus.

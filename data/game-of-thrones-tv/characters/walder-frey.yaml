@@ -14,12 +14,14 @@ names:
   - value: Walder Frey
     since: s01e09
 gender: m
-houses:
-  - value: frey
+memberships:
+  - group: frey
+    how: birth
     since: s01e09
-allegiances:
-  - value: house-tully
+  - group: tully
+    how: sworn
     since: s01e09
     until: s03e09
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s03e10

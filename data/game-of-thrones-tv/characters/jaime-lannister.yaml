@@ -14,13 +14,15 @@ names:
   - value: Jaime Lannister
     since: s01e01
 gender: m
-houses:
-  - value: lannister
+memberships:
+  - group: lannister
+    how: birth
     since: s01e01
-titles:
-  - value: Kingsguard
+  - group: kingsguard
+    how: office
     since: s01e01
     until: s06e06
-  - value: Small Council
+  - group: small-council
+    how: office
     since: s06e03
     until: s07e07

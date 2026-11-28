@@ -14,8 +14,10 @@ names:
   - value: Joyeuse Frey
     since: s01e09
 gender: f
-houses:
-  - value: erenford
+memberships:
+  - group: erenford
+    how: birth
     since: s01e09
-  - value: frey
+  - group: frey
+    how: marriage
     since: s01e09

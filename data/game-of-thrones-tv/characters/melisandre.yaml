@@ -12,8 +12,6 @@ names:
   - value: { en: Melisandre, fr: Mélisandre }
     since: s02e01
 gender: f
-allegiances:
-  - value: lord-of-light
+memberships:
+  - group: lord-of-light
     since: s02e01
-  - value: jon-snow
-    since: s06e03

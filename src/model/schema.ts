@@ -34,6 +34,27 @@ export const Book = z.object({
 });
 export type Book = z.infer<typeof Book>;
 
+const Hex = z.string().regex(/^#[0-9a-f]{6}$/i);
+
+/**
+ * What a group is. The same notions recur across series:
+ * family (Stark, Weasley, Augustus), school-house (Gryffindor, House Mars at the Institute),
+ * faction (Night's Watch, Order of the Phoenix, Sons of Ares), institution (Small Council, Ministry),
+ * caste (a social rank; Red Rising's Colors stay in `colors` for now).
+ */
+export const GROUP_KINDS = ["family", "school-house", "faction", "institution", "caste"] as const;
+export const GroupKind = z.enum(GROUP_KINDS);
+export type GroupKind = z.infer<typeof GroupKind>;
+
+const GroupRef = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: EditionText,
+  kind: GroupKind,
+  /** Color used to tint its members' cards (families only), when the series has no colors. */
+  hex: Hex.optional(),
+});
+export type GroupRef = z.infer<typeof GroupRef>;
+
 export const Series = z.object({
   id: z.string(),
   title: EditionText,
@@ -51,10 +72,11 @@ export const Series = z.object({
       particle: EditionText.optional(),
     }),
   ),
-  /** Noble or family houses, e.g. Augustus. */
-  houses: z.array(z.object({ id: z.string(), name: EditionText, hex: z.string().regex(/^#[0-9a-f]{6}$/i).optional() })).default([]),
-  /** Factions and allegiances, e.g. Sons of Ares. */
-  allegiances: z.array(z.object({ id: z.string(), name: EditionText })).default([]),
+  /**
+   * Groups a character can belong to (families, factions…), short form: id, name, kind, color.
+   * A group may instead have its own sheet in groups/<id>.yaml. See docs/data.md.
+   */
+  groups: z.array(GroupRef).default([]),
   /**
    * Universe vocabulary that differs between editions (e.g. Howlers), referenced
    * from descriptions with a {term:id} marker and replaced for the reader's edition.
@@ -99,6 +121,18 @@ const Fact = dated(PartialText)
   .extend({ draft: z.boolean().optional() })
   .refine((f) => f.draft || (f.value.fr && f.value.en), "a fact needs fr and en unless it is a draft");
 
+/**
+ * How a character entered a group: born into it, married into it, adopted, sworn to it,
+ * sorted into it (a school house), or appointed to it (an office). Optional.
+ */
+export const MEMBERSHIP_WAYS = ["birth", "marriage", "adoption", "sworn", "sorted", "office"] as const;
+export const MembershipWay = z.enum(MEMBERSHIP_WAYS);
+export type MembershipWay = z.infer<typeof MembershipWay>;
+
+/** A dated link between a character and a group; `until` as for ranged entries. */
+const Membership = z.object({ group: z.string(), how: MembershipWay.optional(), since: BookId, until: BookId.optional() });
+export type Membership = z.infer<typeof Membership>;
+
 export const Character = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   /** Book where the character first appears. */
@@ -109,8 +143,8 @@ export const Character = z.object({
   colors: z.array(dated(z.string())).default([]),
   gender: Gender.optional(),
   roles: z.array(dated(Role)).default([]),
-  houses: z.array(ranged(z.string())).default([]),
-  allegiances: z.array(ranged(z.string())).default([]),
+  /** Groups the character belongs to, each with how and when. See docs/data.md. */
+  memberships: z.array(Membership).default([]),
   /** Rank, function or title as written in the books (e.g. Lancer). */
   titles: z.array(ranged(EditionText)).default([]),
   relations: z.array(dated(z.object({ type: RelationType, target: z.string() }))).default([]),
@@ -120,15 +154,11 @@ export const Character = z.object({
 export type Character = z.infer<typeof Character>;
 
 /**
- * A house (or family) with its own sheet, in data/<series>/houses/<id>.yaml.
- * Same dating rules as a character; texts written in our own words.
+ * A group with its own sheet, in data/<series>/groups/<id>.yaml: everything a short GroupRef says,
+ * plus dated information. Same dating rules as a character; texts written in our own words.
  */
-export const House = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
-  name: EditionText,
-  /** Color used to tint its members' cards when the series has no colors. */
-  hex: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
-  /** Unit where the house is first mentioned; absent = known from the very start. */
+export const Group = GroupRef.extend({
+  /** Unit where the group is first mentioned; absent = known from the very start. */
   introduced: BookId.optional(),
   /** Region, as written in the work (e.g. the North). */
   region: EditionText.optional(),
@@ -138,8 +168,8 @@ export const House = z.object({
   sigil: z.array(dated(LocalizedText)).default([]),
   /** Seats; a seat can be lost (Winterfell, taken by the Boltons). */
   seats: z.array(ranged(EditionText)).default([]),
-  /** Liege houses, by id. */
+  /** Groups this one answers to (liege houses), by id. */
   overlords: z.array(ranged(z.string())).default([]),
   facts: z.array(Fact).default([]),
 });
-export type House = z.infer<typeof House>;
+export type Group = z.infer<typeof Group>;

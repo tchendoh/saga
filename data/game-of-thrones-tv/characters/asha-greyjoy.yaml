@@ -15,9 +15,10 @@ names:
   - value: Yara Greyjoy
     since: s02e02
 gender: f
-houses:
-  - value: greyjoy
+memberships:
+  - group: greyjoy
+    how: birth
     since: s02e02
-allegiances:
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s02e02

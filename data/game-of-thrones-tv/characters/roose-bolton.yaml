@@ -14,12 +14,14 @@ names:
   - value: Roose Bolton
     since: s02e04
 gender: m
-houses:
-  - value: bolton
+memberships:
+  - group: bolton
+    how: birth
     since: s02e04
-allegiances:
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s02e04
     until: s03e09
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s03e10

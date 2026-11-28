@@ -8,23 +8,26 @@ names:
 colors:
   - value: gold
     since: rr
-houses:
-  - value: augustus
-    since: gs
 
 facts:
   - since: rr
     value:
-      fr: Élève de l'Institut qu'on connait d'abord par sa réputation inquiétante et ses tactiques redoutables.
-      en: Institute student known at first only by his unsettling reputation and ruthless tactics.
+      fr: Élève de l'Institut qu'on connait d'abord par sa réputation inquiétante et
+        ses tactiques redoutables.
+      en: Institute student known at first only by his unsettling reputation and
+        ruthless tactics.
   - since: gs
     draft: true # à réécrire
     value:
-      fr: "Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de Virginia."
+      fr: "Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de
+        Virginia."
   - since: ms
     draft: true # à réécrire
     value:
       fr: "ArchGovernor de Mars, frère jumeau de Virginia."
+memberships:
+  - group: augustus
+    since: gs
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de Virginia.

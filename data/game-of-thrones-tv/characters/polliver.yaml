@@ -12,8 +12,10 @@ names:
   - value: Polliver
     since: s02e03
 gender: m
-allegiances:
-  - value: house-lorch
+memberships:
+  - group: lorch
+    how: sworn
     since: s02e03
-  - value: house-lannister
+  - group: lannister
+    how: sworn
     since: s02e03

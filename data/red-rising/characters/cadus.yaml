@@ -6,15 +6,17 @@ names:
 colors:
   - value: orange
     since: ms
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Orange venu de la Terre, l'un des plus hauts officiers de l'armée de la République."
-      en: "Orange from Earth, one of the highest-ranking officers of the Republic's army."
+      fr: "Orange venu de la Terre, l'un des plus hauts officiers de l'armée de la
+        République."
+      en: "Orange from Earth, one of the highest-ranking officers of the Republic's
+        army."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Imperator de la Republic, commandant en second des Free Legions.

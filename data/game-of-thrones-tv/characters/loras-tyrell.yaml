@@ -13,15 +13,16 @@ names:
   - value: Loras Tyrell
     since: s01e05
 gender: m
-houses:
-  - value: tyrell
+memberships:
+  - group: tyrell
+    how: birth
     since: s01e05
-allegiances:
-  - value: house-baratheon
+  - group: baratheon
+    how: sworn
     since: s02e03
     until: s02e05
-  - value: faith-militant
-    since: s06e10
-titles:
-  - value: Kingsguard
+  - group: kingsguard
+    how: office
     since: s02e03
+  - group: faith-militant
+    since: s06e10

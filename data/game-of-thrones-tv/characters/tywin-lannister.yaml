@@ -14,15 +14,17 @@ names:
   - value: Tywin Lannister
     since: s01e07
 gender: m
-houses:
-  - value: lannister
+memberships:
+  - group: lannister
+    how: birth
     since: s01e07
-allegiances:
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s01e07
     until: s01e07
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s01e10
-titles:
-  - value: Small Council
+  - group: small-council
+    how: office
     since: s01e10

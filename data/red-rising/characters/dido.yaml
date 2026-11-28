@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: raa
-    since: ig
-allegiances:
-  - value: rim-dominion
-    since: da
 
 facts:
   - since: ig
@@ -23,6 +17,11 @@ facts:
     value:
       fr: "Veuve de Romulus au Raa, originaire d'une grande maison de Vénus."
       en: "Widow of Romulus au Raa, born into a great house of Venus."
+memberships:
+  - group: raa
+    since: ig
+  - group: rim-dominion
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Épouse de Romulus, née Dido au Saud.

@@ -12,11 +12,13 @@ names:
   - value: Doran Martell
     since: s05e02
 gender: m
-houses:
-  - value: martell
+memberships:
+  - group: martell
+    how: birth
     since: s05e02
-allegiances:
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s05e02
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s05e02

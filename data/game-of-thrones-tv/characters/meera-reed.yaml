@@ -11,9 +11,10 @@ names:
   - value: Meera Reed
     since: s03e02
 gender: f
-houses:
-  - value: reed
+memberships:
+  - group: reed
+    how: birth
     since: s03e02
-allegiances:
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s03e02

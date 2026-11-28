@@ -18,6 +18,7 @@ names:
   - value: Ramsay Bolton
     since: s04e08
 gender: m
-houses:
-  - value: bolton
+memberships:
+  - group: bolton
+    how: birth
     since: s04e08

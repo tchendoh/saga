@@ -9,9 +9,6 @@ aliases:
 colors:
   - value: gold
     since: rr
-houses:
-  - value: barca
-    since: rr
 # TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
   since: da
@@ -32,6 +29,9 @@ facts:
     value:
       fr: "Ancien chef des Fils d'Arès, père de Sevro."
       en: "Former leader of the Sons of Ares, Sevro's father."
+memberships:
+  - group: barca
+    since: rr
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Ancien Proctor de Mars, père de Sevro.

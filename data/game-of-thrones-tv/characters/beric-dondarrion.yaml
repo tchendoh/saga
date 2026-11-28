@@ -14,11 +14,12 @@ names:
   - value: Beric Dondarrion
     since: s01e06
 gender: m
-houses:
-  - value: dondarrion
+memberships:
+  - group: dondarrion
+    how: birth
     since: s01e06
-allegiances:
-  - value: house-baratheon
+  - group: baratheon
+    how: sworn
     since: s01e06
-  - value: brotherhood-without-banners
+  - group: brotherhood-without-banners
     since: s01e06

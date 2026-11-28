@@ -13,13 +13,15 @@ names:
   - value: Varys
     since: s01e03
 gender: m
-allegiances:
-  - value: house-baratheon-of-king-s-landing
+memberships:
+  - group: baratheon
+    how: sworn
     since: s01e03
     until: s04e10
-  - value: house-targaryen
+  - group: small-council
+    how: office
+    since: s01e03
+    until: s04e10
+  - group: targaryen
+    how: sworn
     since: s05e01
-titles:
-  - value: Small Council
-    since: s01e03
-    until: s04e10

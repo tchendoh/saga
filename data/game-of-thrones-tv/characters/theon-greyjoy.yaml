@@ -14,13 +14,16 @@ names:
   - value: Theon Greyjoy
     since: s01e01
 gender: m
-houses:
-  - value: greyjoy
-    since: s01e04
-allegiances:
-  - value: house-stark
+memberships:
+  - group: stark
+    how: sworn
     since: s01e01
-  - value: house-bolton
+  - group: greyjoy
+    how: birth
+    since: s01e04
+  - group: bolton
+    how: sworn
     since: s04e02
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s06e10

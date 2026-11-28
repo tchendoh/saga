@@ -7,15 +7,15 @@ names:
 colors:
   - value: gold
     since: ms
-houses:
-  - value: sarna
-    since: ms
 
 facts:
   - since: ms
     draft: true # à réécrire
     value:
       fr: "Ancien de House Mars, lieutenant des Boneriders."
+memberships:
+  - group: sarna
+    since: ms
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Ancien de House Mars, lieutenant des Boneriders.

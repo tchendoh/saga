@@ -15,6 +15,6 @@ names:
   - value: Timett
     since: s01e08
 gender: m
-allegiances:
-  - value: burned-men
+memberships:
+  - group: burned-men
     since: s01e08

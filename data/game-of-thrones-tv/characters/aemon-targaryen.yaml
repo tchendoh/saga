@@ -16,11 +16,12 @@ names:
   - value: Aemon
     since: s01e03
 gender: m
-houses:
-  - value: targaryen
+memberships:
+  - group: order-of-maesters
+    how: office
+    since: s01e03
+  - group: night-s-watch
+    since: s01e03
+  - group: targaryen
+    how: birth
     since: s01e09
-allegiances:
-  - value: order-of-maesters
-    since: s01e03
-  - value: night-s-watch
-    since: s01e03

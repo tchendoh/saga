@@ -11,6 +11,7 @@ names:
   - value: Irri
     since: s01e02
 gender: f
-allegiances:
-  - value: house-targaryen
+memberships:
+  - group: targaryen
+    how: sworn
     since: s01e02

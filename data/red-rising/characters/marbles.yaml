@@ -6,15 +6,16 @@ names:
 colors:
   - value: green
     since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Vert, pirate informatique de la République. Fait partie de l'équipe d'élite de Darrow."
+      fr: "Vert, pirate informatique de la République. Fait partie de l'équipe d'élite
+        de Darrow."
       en: "Green hacker for the Republic and a member of Darrow's elite team."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Howler, pirate informatique.

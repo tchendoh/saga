@@ -32,39 +32,38 @@ colors:
   - { id: violet, hex: "#a371f7", name: { en: Violet, fr: Violet } }
   - { id: yellow, hex: "#e3b341", name: { en: Yellow, fr: Jaune } }
   - { id: unknown, hex: "#8b949e", name: { en: Unknown, fr: Inconnue } }
-houses:
-  - { id: andromedus, name: Andromedus }
-  - { id: arcos, name: Arcos }
-  - { id: augustus, name: Augustus }
-  - { id: barca, name: Barca }
-  - { id: bellona, name: Bellona }
-  - { id: carthii, name: Carthii }
-  - { id: cern, name: Cern }
-  - { id: daan, name: Daan }
-  - { id: fabii, name: Fabii }
-  - { id: faran, name: Faran }
-  - { id: grimmus, name: Grimmus }
-  - { id: julii, name: Julii }
-  - { id: ladros, name: Ladros }
-  - { id: lune, name: Lune }
-  - { id: lux, name: Lux }
-  - { id: raa, name: Raa }
-  - { id: rath, name: Rath }
-  - { id: san, name: San }
-  - { id: sarna, name: Sarna }
-  - { id: severus-julii, name: Severus-Julii }
-  - { id: tanus, name: Tanus }
-  - { id: telemanus, name: Telemanus }
-  - { id: valii-rath, name: Valii-Rath }
-  - { id: velocitor, name: Velocitor }
-  - { id: votum, name: Votum }
-allegiances:
-  # TODO: verify French-edition names.
-  - { id: sons-of-ares, name: { en: Sons of Ares, fr: Fils d'Arès } }
-  - { id: society, name: { en: The Society, fr: La Société } }
-  - { id: republic, name: { en: The Solar Republic, fr: La République solaire } }
-  - { id: rim-dominion, name: { en: The Rim Dominion, fr: Le Dominion de la Bordure } }
 terms:
   # Vocabulaire de l'univers utilisé dans les descriptions avec {term:id}. Voir docs/data.md.
   # TODO: verify French-edition names before adding entries.
   []
+groups:
+  - { id: andromedus, name: Andromedus, kind: family }
+  - { id: arcos, name: Arcos, kind: family }
+  - { id: augustus, name: Augustus, kind: family }
+  - { id: barca, name: Barca, kind: family }
+  - { id: bellona, name: Bellona, kind: family }
+  - { id: carthii, name: Carthii, kind: family }
+  - { id: cern, name: Cern, kind: family }
+  - { id: daan, name: Daan, kind: family }
+  - { id: fabii, name: Fabii, kind: family }
+  - { id: faran, name: Faran, kind: family }
+  - { id: grimmus, name: Grimmus, kind: family }
+  - { id: julii, name: Julii, kind: family }
+  - { id: ladros, name: Ladros, kind: family }
+  - { id: lune, name: Lune, kind: family }
+  - { id: lux, name: Lux, kind: family }
+  - { id: raa, name: Raa, kind: family }
+  - { id: rath, name: Rath, kind: family }
+  - { id: san, name: San, kind: family }
+  - { id: sarna, name: Sarna, kind: family }
+  - { id: severus-julii, name: Severus-Julii, kind: family }
+  - { id: tanus, name: Tanus, kind: family }
+  - { id: telemanus, name: Telemanus, kind: family }
+  - { id: valii-rath, name: Valii-Rath, kind: family }
+  - { id: velocitor, name: Velocitor, kind: family }
+  - { id: votum, name: Votum, kind: family }
+  # TODO: verify French-edition names of the factions below.
+  - { id: sons-of-ares, name: { en: Sons of Ares, fr: Fils d'Arès }, kind: faction }
+  - { id: society, name: { en: The Society, fr: La Société }, kind: faction }
+  - { id: republic, name: { en: The Solar Republic, fr: La République solaire }, kind: faction }
+  - { id: rim-dominion, name: { en: The Rim Dominion, fr: Le Dominion de la Bordure }, kind: faction }

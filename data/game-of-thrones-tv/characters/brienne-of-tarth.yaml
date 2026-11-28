@@ -11,18 +11,19 @@ names:
   - value: { en: Brienne of Tarth, fr: Brienne de Torth }
     since: s02e03
 gender: f
-houses:
-  - value: tarth
+memberships:
+  - group: baratheon
+    how: sworn
+    since: s02e03
+  - group: kingsguard
+    how: office
+    since: s02e03
+  - group: tarth
+    how: birth
     since: s02e08
-allegiances:
-  - value: house-baratheon
-    since: s02e03
-  - value: sansa-stark
+  - group: stark
+    how: sworn
     since: s06e01
-  - value: bran-stark
-    since: s08e06
-titles:
-  - value: Kingsguard
-    since: s02e03
-  - value: Small Council
+  - group: small-council
+    how: office
     since: s08e06

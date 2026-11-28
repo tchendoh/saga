@@ -9,11 +9,6 @@ aliases:
 colors:
   - value: red
     since: rr
-allegiances:
-  - value: sons-of-ares
-    since: gs
-  - value: republic
-    since: da
 
 facts:
   - since: rr
@@ -30,8 +25,15 @@ facts:
       fr: "Sénateur de la Republic, lieutenant d'Ares."
   - since: da
     value:
-      fr: "Sénateur de la République, ancien lieutenant des Fils d'Arès, à la tête du bloc rouge au Sénat."
-      en: "Republic senator and former Sons of Ares lieutenant, leader of the Red bloc in the Senate."
+      fr: "Sénateur de la République, ancien lieutenant des Fils d'Arès, à la tête du
+        bloc rouge au Sénat."
+      en: "Republic senator and former Sons of Ares lieutenant, leader of the Red bloc
+        in the Senate."
+memberships:
+  - group: sons-of-ares
+    since: gs
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lieutenant d'Ares.

@@ -6,15 +6,15 @@ names:
 colors:
   - value: red
     since: rr
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
       fr: "Frère aîné de Darrow. Fait partie de son équipe d'élite."
       en: "Darrow's older brother and a member of his elite team."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Frère de Darrow, Howler.

@@ -12,8 +12,9 @@ names:
   - value: Missandei
     since: s03e01
 gender: f
-allegiances:
-  - value: good-masters
+memberships:
+  - group: good-masters
     since: s03e01
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s03e03

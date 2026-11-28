@@ -6,19 +6,21 @@ names:
 colors:
   - value: violet
     since: rr
-allegiances:
-  - value: sons-of-ares
-    since: gs
 
 facts:
   - since: rr
     value:
-      fr: Violet exubérant, « sculpteur » de chair qui considère ses transformations physiques comme un art.
-      en: Flamboyant Violet, a flesh "carver" who treats his physical transformations as art.
+      fr: Violet exubérant, « sculpteur » de chair qui considère ses transformations
+        physiques comme un art.
+      en: Flamboyant Violet, a flesh "carver" who treats his physical transformations
+        as art.
   - since: gs
     draft: true # à réécrire
     value:
       fr: "Carver."
+memberships:
+  - group: sons-of-ares
+    since: gs
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Carver.

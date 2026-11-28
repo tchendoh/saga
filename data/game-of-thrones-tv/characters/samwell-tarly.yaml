@@ -12,15 +12,16 @@ names:
   - value: Samwell Tarly
     since: s01e04
 gender: m
-houses:
-  - value: tarly
+memberships:
+  - group: tarly
+    how: birth
     since: s01e04
-allegiances:
-  - value: night-s-watch
+  - group: night-s-watch
     since: s01e04
     until: s08e06
-  - value: order-of-maesters
+  - group: order-of-maesters
+    how: office
     since: s08e06
-titles:
-  - value: Small Council
+  - group: small-council
+    how: office
     since: s08e06

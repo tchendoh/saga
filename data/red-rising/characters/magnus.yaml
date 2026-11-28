@@ -10,12 +10,6 @@ aliases:
 colors:
   - value: gold
     since: ms
-houses:
-  - value: grimmus
-    since: ms
-allegiances:
-  - value: society
-    since: da
 # TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
   since: da
@@ -34,8 +28,15 @@ facts:
       fr: "Ancien ArchImperator d'Octavia."
   - since: da
     value:
-      fr: "Surnommé le Seigneur de la Cendre, ancien commandant des armées d'Octavia, qui a fait brûler Rhea."
-      en: "Known as the Ash Lord, former commander of Octavia's armies, who burned Rhea."
+      fr: "Surnommé le Seigneur de la Cendre, ancien commandant des armées d'Octavia,
+        qui a fait brûler Rhea."
+      en: "Known as the Ash Lord, former commander of Octavia's armies, who burned
+        Rhea."
+memberships:
+  - group: grimmus
+    since: ms
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: ArchImperator de la Sovereign, père d'Aja.

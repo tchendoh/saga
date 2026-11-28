@@ -13,10 +13,13 @@ names:
   - value: Lysa Arryn
     since: s01e05
 gender: f
-houses:
-  - value: arryn
+memberships:
+  - group: arryn
+    how: marriage
     since: s01e05
-  - value: tully
+  - group: tully
+    how: birth
     since: s03e10
-  - value: baelish
+  - group: baelish
+    how: marriage
     since: s04e05

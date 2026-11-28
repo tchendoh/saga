@@ -14,16 +14,18 @@ names:
   - value: Jorah Mormont
     since: s01e01
 gender: m
-houses:
-  - value: mormont
+memberships:
+  - group: mormont
+    how: birth
     since: s01e01
-allegiances:
-  - value: golden-company
+  - group: golden-company
     since: s01e01
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s01e01
-  - value: house-stark
+  - group: queensguard
+    how: office
+    since: s01e01
+  - group: stark
+    how: sworn
     since: s01e02
-titles:
-  - value: Queensguard
-    since: s01e01

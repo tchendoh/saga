@@ -20,7 +20,7 @@ Dans le code et les données, une saison est rangée dans `books` : seul le voca
 3. **Chaque information est datée** par un `since` : elle est visible à partir du début de cette unité.
 4. **Ce qui arrive dans une unité n'est daté qu'à partir de l'unité suivante** : mort, trahison, vraie identité, lien de parenté révélé.
 5. **Un nom qui trahit une révélation** est daté comme la révélation (Sevro « au Barca », Ramsay « Bolton »).
-6. **Un lien peut prendre fin** (maison, allégeance) : `until` donne l'unité où il se termine. Avant, il est affiché comme actuel ; après, sous « Anciennement ». `until: unknown` signale une fin pas encore datée : le lien reste masqué, pour ne rien divulguer.
+6. **Un lien peut prendre fin** (appartenance à un groupe, titre) : `until` donne l'unité où il se termine. Avant, il est affiché comme actuel ; après, sous « Anciennement ». `until: unknown` signale une fin pas encore datée : le lien reste masqué, pour ne rien divulguer.
 7. **Quand plusieurs valeurs sont visibles**, l'app affiche la plus récente ; les anciens noms restent affichés comme anciens noms.
 8. **Trois niveaux de divulgâcheurs**, réglés pour chaque série :
    - « Rien » : ce qu'on sait au début de l'unité choisie ;

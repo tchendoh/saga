@@ -12,9 +12,10 @@ names:
   - value: Kevan Lannister
     since: s01e08
 gender: m
-houses:
-  - value: lannister
+memberships:
+  - group: lannister
+    how: birth
     since: s01e08
-allegiances:
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s01e08

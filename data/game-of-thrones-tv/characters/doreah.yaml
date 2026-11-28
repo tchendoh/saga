@@ -12,10 +12,7 @@ names:
   - value: Doreah
     since: s01e02
 gender: f
-allegiances:
-  - value: illyrio-mopatis
-    since: s01e02
-  - value: house-targaryen
-    since: s01e02
-  - value: xaro-xhoan-daxos
+memberships:
+  - group: targaryen
+    how: sworn
     since: s01e02

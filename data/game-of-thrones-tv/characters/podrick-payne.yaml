@@ -11,12 +11,13 @@ names:
   - value: Podrick Payne
     since: s02e02
 gender: m
-houses:
-  - value: payne
+memberships:
+  - group: payne
+    how: birth
     since: s02e02
-allegiances:
-  - value: house-lannister
+  - group: lannister
+    how: sworn
     since: s02e02
-titles:
-  - value: Kingsguard
+  - group: kingsguard
+    how: office
     since: s02e02

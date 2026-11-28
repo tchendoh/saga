@@ -7,9 +7,6 @@ names:
 colors:
   - value: red
     since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: ig
@@ -19,7 +16,11 @@ facts:
   - since: da
     value:
       fr: "Nièce de Darrow, fille aînée de Kieran. Pilote et lancière de Darrow."
-      en: "Darrow's niece, Kieran's eldest daughter. A pilot and one of Darrow's lancers."
+      en: "Darrow's niece, Kieran's eldest daughter. A pilot and one of Darrow's
+        lancers."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Nièce de Darrow.

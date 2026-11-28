@@ -8,15 +8,14 @@ names:
 colors:
   - value: gold
     since: rr
-houses:
-  - value: severus-julii
-    since: gs
 
 facts:
   - since: rr
     value:
-      fr: Élève de l'Institut, ambitieuse et compétitive, qui sait user de son charme pour arriver à ses fins.
-      en: Institute student, ambitious and competitive, who knows how to use her charm to get her way.
+      fr: Élève de l'Institut, ambitieuse et compétitive, qui sait user de son charme
+        pour arriver à ses fins.
+      en: Institute student, ambitious and competitive, who knows how to use her charm
+        to get her way.
   - since: gs
     draft: true # à réécrire
     value:
@@ -25,6 +24,9 @@ facts:
     draft: true # à réécrire
     value:
       fr: "Demi-sœur de Victra, fille d'Agrippina."
+memberships:
+  - group: severus-julii
+    since: gs
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Ancienne de House Mars, demi-sœur de Victra, fille d'Agrippina.

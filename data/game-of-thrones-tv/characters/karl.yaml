@@ -13,9 +13,9 @@ names:
   - value: Karl Tanner
     since: s03e03
 gender: m
-allegiances:
-  - value: night-s-watch
+memberships:
+  - group: night-s-watch
     since: s03e03
     until: s03e04
-  - value: mutineers
+  - group: mutineers
     since: s03e03

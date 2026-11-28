@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: telemanus
-    since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: ig
@@ -23,6 +17,11 @@ facts:
     value:
       fr: "Épouse de Kavax, mère de Daxo et de Thraxa."
       en: "Wife of Kavax, mother of Daxo and Thraxa."
+memberships:
+  - group: telemanus
+    since: ig
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Épouse de Kavax.

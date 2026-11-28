@@ -6,15 +6,17 @@ names:
 colors:
   - value: red
     since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Rouge spécialiste des explosifs dans l'armée de la République. Fait partie de l'équipe d'élite de Darrow."
-      en: "Red explosives expert in the Republic's army and a member of Darrow's elite team."
+      fr: "Rouge spécialiste des explosifs dans l'armée de la République. Fait partie
+        de l'équipe d'élite de Darrow."
+      en: "Red explosives expert in the Republic's army and a member of Darrow's elite
+        team."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Howler, tireuse d'élite et experte en munitions, cliente de House Barca.

@@ -11,11 +11,11 @@ names:
   - value: Lancel Lannister
     since: s01e03
 gender: m
-houses:
-  - value: lannister
+memberships:
+  - group: lannister
+    how: birth
     since: s01e03
-allegiances:
-  - value: sparrows
+  - group: sparrows
     since: s01e03
-  - value: faith-militant
+  - group: faith-militant
     since: s01e03

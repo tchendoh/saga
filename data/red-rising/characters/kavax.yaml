@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: gs
-houses:
-  - value: telemanus
-    since: gs
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: gs
@@ -27,6 +21,11 @@ facts:
     value:
       fr: "Chef de la maison Telemanus, fidèle allié de la maison Augustus."
       en: "Head of House Telemanus, a loyal ally of House Augustus."
+memberships:
+  - group: telemanus
+    since: gs
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Chef de House Telemanus, allié de House Augustus, père de Daxo et de Pax.

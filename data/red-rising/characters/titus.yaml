@@ -7,9 +7,6 @@ colors:
   - value: gold
     since: rr
 gender: m
-houses:
-  - value: ladros
-    since: rr
 facts:
   - since: rr
     value:
@@ -20,3 +17,6 @@ death:
   value:
     fr: Mort à l'Institut.
     en: Died at the Institute.
+memberships:
+  - group: ladros
+    since: rr

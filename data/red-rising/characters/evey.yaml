@@ -7,15 +7,15 @@ names:
 colors:
   - value: pink
     since: gs
-allegiances:
-  - value: sons-of-ares
-    since: gs
 
 facts:
   - since: gs
     draft: true # à réécrire
     value:
       fr: "Ancienne esclave de Mickey."
+memberships:
+  - group: sons-of-ares
+    since: gs
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Ancienne esclave de Mickey.

@@ -42,11 +42,19 @@ describe("loadSettings and saveSettings", () => {
       language: "fr" as const,
       edition: "en" as const,
       series: { "red-rising": { book: "gs", level: "finished" as const, favorites: ["sevro"], known: { darrow: 1 } } },
-      groupBy: "house" as const,
+      groupBy: "family" as const,
       seenHints: ["welcome"],
     };
     saveSettings(store, settings);
     expect(loadSettings(store)).toEqual(settings);
+  });
+
+  it("reads the old \"house\" grouping as \"family\", without losing the rest", () => {
+    const store = fakeStore();
+    store.setItem(STORAGE_KEY, JSON.stringify({ language: "fr", edition: "en", series: { "red-rising": { book: "gs", level: "none" } }, groupBy: "house" }));
+    const loaded = loadSettings(store);
+    expect(loaded.groupBy).toBe("family");
+    expect(loaded.series["red-rising"].book).toBe("gs");
   });
 
   it("returns defaults when nothing is stored", () => {

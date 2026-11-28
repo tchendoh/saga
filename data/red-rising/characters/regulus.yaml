@@ -10,9 +10,6 @@ aliases:
 colors:
   - value: silver
     since: ms
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: ms
@@ -25,8 +22,13 @@ facts:
       fr: "Homme le plus riche de la Republic."
   - since: da
     value:
-      fr: "Surnommé Quicksilver, l'Argent le plus riche de la République et cofondateur des Fils d'Arès."
-      en: "Known as Quicksilver, the richest Silver in the Republic and co-founder of the Sons of Ares."
+      fr: "Surnommé Quicksilver, l'Argent le plus riche de la République et
+        cofondateur des Fils d'Arès."
+      en: "Known as Quicksilver, the richest Silver in the Republic and co-founder of
+        the Sons of Ares."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Homme le plus riche de la Society.

@@ -6,15 +6,15 @@ names:
 colors:
   - value: blue
     since: da
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
       fr: "Bleue de Luna, à la tête de la flotte qui défend la lune."
       en: "Blue from Luna, in command of the fleet that defends the moon."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: ArchImperator de la Republic après la destitution de Darrow, commandante de la flotte de défense de Luna.

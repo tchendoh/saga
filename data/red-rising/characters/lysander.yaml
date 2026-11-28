@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: gs
-houses:
-  - value: lune
-    since: gs
-allegiances:
-  - value: society
-    since: da
 
 facts:
   - since: gs
@@ -25,8 +19,15 @@ facts:
       fr: "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
   - since: da
     value:
-      fr: "Petit-fils d'Octavia au Lune et héritier de sa maison. Il part comme émissaire du Dominion auprès de la Société."
-      en: "Grandson of Octavia au Lune and heir to her house. He travels as the Dominion's envoy to the Society."
+      fr: "Petit-fils d'Octavia au Lune et héritier de sa maison. Il part comme
+        émissaire du Dominion auprès de la Société."
+      en: "Grandson of Octavia au Lune and heir to her house. He travels as the
+        Dominion's envoy to the Society."
+memberships:
+  - group: lune
+    since: gs
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Petit-fils d'Octavia, héritier de House Lune.

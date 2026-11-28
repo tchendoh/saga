@@ -14,11 +14,13 @@ names:
   - value: Olenna Tyrell
     since: s03e02
 gender: f
-houses:
-  - value: redwyne
+memberships:
+  - group: redwyne
+    how: birth
     since: s03e02
-  - value: tyrell
+  - group: tyrell
+    how: marriage
     since: s03e02
-allegiances:
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s06e10

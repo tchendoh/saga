@@ -11,10 +11,13 @@ names:
   - value: Luwin
     since: s01e01
 gender: m
-allegiances:
-  - value: order-of-maesters
+memberships:
+  - group: order-of-maesters
+    how: office
     since: s01e01
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s01e01
-  - value: house-greyjoy
+  - group: greyjoy
+    how: sworn
     since: s01e01

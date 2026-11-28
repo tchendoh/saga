@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import type { STRINGS } from "../i18n";
-import { nameParts, type CharacterView } from "../model/view";
+import { GROUP_ROLES, nameParts, type CharacterView } from "../model/view";
 import { SwipeRow } from "./SwipeRow";
 
 type Props = {
@@ -20,12 +20,12 @@ type Props = {
 export function CharacterRow(props: Props) {
   const { view, t, favorite, known, isNew, onToggleFavorite, onToggleKnown, onAcknowledge } = props;
   const [showPrevious, setShowPrevious] = useState(false);
-  // La maison n'est affichée que si le nom ne la contient pas déjà : « Sevro au Barca » non, « Jon Snow » (Stark) oui.
+  // La famille n'est affichée que si le nom ne la contient pas déjà : « Sevro au Barca » non, « Jon Snow » (Stark) oui.
   // On compare le nom de famille seul, sans « of Winterfell ».
-  const houseWord = view.house?.split(/ of | de /)[0].toLowerCase();
-  const showHouse = houseWord !== undefined && !view.name.toLowerCase().includes(houseWord);
-  // Couleur de la fiche : la caste (Red Rising), sinon la maison (Game of Thrones), sinon neutre.
-  const tint = view.color?.hex ?? view.houseHex;
+  const familyWord = view.groups.family?.split(/ of | de /)[0].toLowerCase();
+  const lines = GROUP_ROLES.filter((role) => view.groups[role] && (role !== "family" || (familyWord !== undefined && !view.name.toLowerCase().includes(familyWord))));
+  // Couleur de la fiche : la caste (Red Rising), sinon la famille (Game of Thrones), sinon neutre.
+  const tint = view.color?.hex ?? view.familyHex;
   const color = (tint ? { "--c": tint } : {}) as CSSProperties;
 
   const name = (
@@ -85,30 +85,25 @@ export function CharacterRow(props: Props) {
         )}
 
         {/* Details: fixed fields, each shown only when it has a value */}
-        {(view.title || showHouse || view.allegiance || view.formerAllegiances.length > 0 || view.relations.length > 0) && (
+        {(view.title || lines.length > 0 || view.formerGroups.length > 0 || view.relations.length > 0) && (
         <dl className="card-details">
-          {showHouse && (
-            <div>
-              <dt>{t.house}</dt>
-              <dd>{view.house}</dd>
+          {/* Une ligne par sorte de groupe : famille, maison d'école, allégeance, fonction, caste. */}
+          {lines.map((role) => (
+            <div key={role}>
+              <dt>{t.groupRoles[role]}</dt>
+              <dd>{view.groups[role]}</dd>
             </div>
-          )}
+          ))}
           {view.title && (
             <div>
               <dt>{t.title}</dt>
               <dd>{view.title}</dd>
             </div>
           )}
-          {view.allegiance && (
+          {view.formerGroups.length > 0 && (
             <div>
-              <dt>{t.allegiance}</dt>
-              <dd>{view.allegiance}</dd>
-            </div>
-          )}
-          {view.formerAllegiances.length > 0 && (
-            <div>
-              <dt>{t.formerAllegiances}</dt>
-              <dd>{view.formerAllegiances.join(", ")}</dd>
+              <dt>{t.formerGroups}</dt>
+              <dd>{view.formerGroups.map((g) => (g.sworn ? `${g.name} (${t.groupRoles.allegiance.toLowerCase()})` : g.name)).join(", ")}</dd>
             </div>
           )}
           {view.relations.map((relation) => (

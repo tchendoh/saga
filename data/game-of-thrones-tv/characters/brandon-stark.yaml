@@ -13,9 +13,9 @@ names:
   - value: Bran Stark
     since: s01e01
 gender: m
-houses:
-  - value: stark
+memberships:
+  - group: stark
+    how: birth
     since: s01e01
-allegiances:
-  - value: children-of-the-forest
+  - group: children-of-the-forest
     since: s06e02

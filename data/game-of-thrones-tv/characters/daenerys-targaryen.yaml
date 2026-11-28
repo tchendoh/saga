@@ -14,6 +14,7 @@ names:
   - value: Daenerys Targaryen
     since: s01e01
 gender: f
-houses:
-  - value: targaryen
+memberships:
+  - group: targaryen
+    how: birth
     since: s01e01

@@ -12,8 +12,7 @@ const series: Series = {
     { id: "two", title: { en: "Two", fr: "Deux" } },
   ],
   colors: [],
-  houses: [],
-  allegiances: [],
+  groups: [],
   terms: [
     { id: "howlers", name: { en: "Howlers", fr: "Hurleurs" } },
     { id: "institute", name: "Institute" },

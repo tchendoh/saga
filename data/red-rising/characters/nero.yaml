@@ -6,19 +6,22 @@ names:
 colors:
   - value: gold
     since: rr
-houses:
-  - value: augustus
-    since: rr
 
 facts:
   - since: rr
     value:
-      fr: ArchiGouverneur de Mars. Puissant et calculateur, il gouverne la planète au nom de la Société.
-      en: ArchGovernor of Mars. Powerful and calculating, he rules the planet on behalf of the Society.
+      fr: ArchiGouverneur de Mars. Puissant et calculateur, il gouverne la planète au
+        nom de la Société.
+      en: ArchGovernor of Mars. Powerful and calculating, he rules the planet on
+        behalf of the Society.
   - since: gs
     draft: true # à réécrire
     value:
-      fr: "ArchGovernor de Mars, chef de House Augustus, père de Virginia et d'Adrius."
+      fr: "ArchGovernor de Mars, chef de House Augustus, père de Virginia et
+        d'Adrius."
+memberships:
+  - group: augustus
+    since: rr
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: ArchGovernor de Mars, chef de House Augustus, père de Virginia et d'Adrius.

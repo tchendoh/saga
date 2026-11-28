@@ -12,11 +12,12 @@ names:
   - value: Hizdahr zo Loraq
     since: s04e03
 gender: m
-houses:
-  - value: loraq
+memberships:
+  - group: loraq
+    how: birth
     since: s04e03
-allegiances:
-  - value: great-masters
+  - group: great-masters
     since: s04e03
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s04e03

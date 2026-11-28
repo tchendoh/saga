@@ -13,15 +13,19 @@ names:
   - value: Petyr Baelish
     since: s01e03
 gender: m
-houses:
-  - value: baelish
+memberships:
+  - group: baelish
+    how: birth
     since: s01e03
-allegiances:
-  - value: house-tully
+  - group: tully
+    how: sworn
     since: s01e03
-  - value: house-arryn
+  - group: arryn
+    how: sworn
     since: s01e03
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s01e03
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s06e09

@@ -11,8 +11,10 @@ names:
   - value: Walda Frey
     since: s04e02
 gender: f
-houses:
-  - value: frey
+memberships:
+  - group: frey
+    how: birth
     since: s04e02
-  - value: bolton
+  - group: bolton
+    how: marriage
     since: s04e02

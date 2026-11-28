@@ -14,15 +14,17 @@ names:
   - value: Barristan Selmy
     since: s01e03
 gender: m
-houses:
+memberships:
   # Le wiki cite s08e06 ; le nom « Selmy » est connu dès l'introduction.
-  - value: selmy
+  - group: selmy
+    how: birth
     since: s01e03
-allegiances:
-  - value: house-targaryen
+  - group: kingsguard
+    how: office
+    since: s01e03
+  - group: targaryen
+    how: sworn
     since: s03e01
-titles:
-  - value: Kingsguard
-    since: s01e03
-  - value: Queensguard
+  - group: queensguard
+    how: office
     since: s03e01

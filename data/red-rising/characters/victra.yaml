@@ -9,14 +9,6 @@ names:
 colors:
   - value: gold
     since: gs
-houses:
-  - value: julii
-    since: gs
-  - value: barca
-    since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: gs
@@ -31,6 +23,13 @@ facts:
     draft: true # à réécrire
     value:
       fr: "Épouse de Sevro, née Victra au Julii."
+memberships:
+  - group: julii
+    since: gs
+  - group: barca
+    since: ig
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lancière de House Augustus, demi-sœur d'Antonia, fille d'Agrippina.

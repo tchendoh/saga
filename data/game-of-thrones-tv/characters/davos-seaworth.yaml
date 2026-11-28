@@ -13,16 +13,18 @@ names:
   - value: { en: Davos Seaworth, fr: Davos Mervault }
     since: s02e01
 gender: m
-houses:
-  - value: seaworth
+memberships:
+  - group: seaworth
+    how: birth
     since: s02e01
-allegiances:
-  - value: house-baratheon-of-dragonstone
+  - group: baratheon
+    how: sworn
     since: s02e01
     until: s05e10
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s06e05
     until: s08e06
-titles:
-  - value: Small Council
+  - group: small-council
+    how: office
     since: s08e06

@@ -7,9 +7,6 @@ names:
 colors:
   - value: blue
     since: ms
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: ms
@@ -18,8 +15,12 @@ facts:
       fr: "Capitaine de vaisseau."
   - since: da
     value:
-      fr: "Bleue de Phobos, l'une des grandes commandantes de la marine de la République."
+      fr: "Bleue de Phobos, l'une des grandes commandantes de la marine de la
+        République."
       en: "Blue from Phobos, one of the great commanders of the Republic Navy."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Capitaine de vaisseau.

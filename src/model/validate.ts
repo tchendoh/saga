@@ -1,5 +1,5 @@
 import { labelIndex } from "./position.ts";
-import type { Character, House, Language, Series } from "./schema.ts";
+import type { Character, Group, Language, Series } from "./schema.ts";
 import { termIds } from "./text.ts";
 
 /**
@@ -26,8 +26,7 @@ export function checkCharacter(series: Series, character: Character, all: Charac
     aliases: character.aliases,
     colors: character.colors,
     roles: character.roles,
-    houses: character.houses,
-    allegiances: character.allegiances,
+    memberships: character.memberships,
     titles: character.titles,
     relations: character.relations,
     facts: character.facts,
@@ -54,15 +53,10 @@ export function checkCharacter(series: Series, character: Character, all: Charac
     if (!colorIds.has(entry.value)) problems.push(`${where}: colors[${i}] "${entry.value}" is not a known color`);
   });
 
-  for (const [field, list] of [
-    ["houses", series.houses],
-    ["allegiances", series.allegiances],
-  ] as const) {
-    const ids = new Set(list.map((item) => item.id));
-    character[field].forEach((entry, i) => {
-      if (!ids.has(entry.value)) problems.push(`${where}: ${field}[${i}] "${entry.value}" is not defined in the series`);
-    });
-  }
+  const groupIds = new Set(series.groups.map((group) => group.id));
+  character.memberships.forEach((entry, i) => {
+    if (!groupIds.has(entry.group)) problems.push(`${where}: memberships[${i}] "${entry.group}" is not a group of the series`);
+  });
 
   const byId = new Map(all.map((c) => [c.id, c]));
   character.relations.forEach((entry, i) => {
@@ -94,7 +88,7 @@ export function checkCharacter(series: Series, character: Character, all: Charac
   }
 
   // Un lien qui prend fin : la fin vient après le début (au plus tôt dans la même unité, pour la télé).
-  for (const field of ["houses", "allegiances", "titles"] as const) {
+  for (const field of ["memberships", "titles"] as const) {
     character[field].forEach((entry, i) => {
       if (!entry.until || entry.until === "unknown") return;
       const start = index(entry.since, `${field}[${i}].since`);
@@ -117,10 +111,10 @@ export function checkCharacter(series: Series, character: Character, all: Charac
   return problems;
 }
 
-/** Same spoiler-safety rules for a house sheet: known units, nothing before `introduced`, known overlords. */
-export function checkHouse(series: Series, house: House): string[] {
+/** Same spoiler-safety rules for a group sheet: known units, nothing before `introduced`, known overlords. */
+export function checkGroup(series: Series, group: Group): string[] {
   const problems: string[] = [];
-  const where = `house "${house.id}"`;
+  const where = `group "${group.id}"`;
   const index = (label: string, field: string): number | undefined => {
     try {
       return labelIndex(series, label);
@@ -129,27 +123,27 @@ export function checkHouse(series: Series, house: House): string[] {
       return undefined;
     }
   };
-  const introduced = house.introduced === undefined ? 0 : index(house.introduced, "introduced");
+  const introduced = group.introduced === undefined ? 0 : index(group.introduced, "introduced");
   if (introduced === undefined) return problems;
 
-  const datedFields = { words: house.words, sigil: house.sigil, seats: house.seats, overlords: house.overlords, facts: house.facts };
+  const datedFields = { words: group.words, sigil: group.sigil, seats: group.seats, overlords: group.overlords, facts: group.facts };
   for (const [field, entries] of Object.entries(datedFields)) {
     entries.forEach((entry, i) => {
       const since = index(entry.since, `${field}[${i}].since`);
-      if (since !== undefined && since < introduced) problems.push(`${where}: ${field}[${i}] is revealed before the house is introduced`);
+      if (since !== undefined && since < introduced) problems.push(`${where}: ${field}[${i}] is revealed before the group is introduced`);
     });
   }
   for (const field of ["seats", "overlords"] as const) {
-    house[field].forEach((entry, i) => {
+    group[field].forEach((entry, i) => {
       if (!entry.until || entry.until === "unknown") return;
       const start = index(entry.since, `${field}[${i}].since`);
       const end = index(entry.until, `${field}[${i}].until`);
       if (start !== undefined && end !== undefined && (series.medium === "books" ? end <= start : end < start)) problems.push(`${where}: ${field}[${i}] ends before it starts`);
     });
   }
-  const ids = new Set(series.houses.map((h) => h.id));
-  house.overlords.forEach((entry, i) => {
-    if (!ids.has(entry.value)) problems.push(`${where}: overlords[${i}] "${entry.value}" is not a known house`);
+  const ids = new Set(series.groups.map((g) => g.id));
+  group.overlords.forEach((entry, i) => {
+    if (!ids.has(entry.value)) problems.push(`${where}: overlords[${i}] "${entry.value}" is not a known group`);
   });
   return problems;
 }

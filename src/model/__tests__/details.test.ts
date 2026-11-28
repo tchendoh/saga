@@ -12,8 +12,10 @@ const series = Series.parse({
     { id: "two", title: "Two" },
   ],
   colors: [{ id: "red", name: "Red", hex: "#e5534b" }],
-  houses: [{ id: "mars", name: "Mars" }],
-  allegiances: [{ id: "rebels", name: { en: "Rebels", fr: "Rebelles" } }],
+  groups: [
+    { id: "mars", name: "Mars", kind: "family" },
+    { id: "rebels", name: { en: "Rebels", fr: "Rebelles" }, kind: "faction" },
+  ],
 });
 
 const base = (id: string, introduced: string) => ({
@@ -26,8 +28,10 @@ const base = (id: string, introduced: string) => ({
 const hero = Character.parse({
   ...base("hero", "one"),
   gender: "m",
-  houses: [{ value: "mars", since: "one" }],
-  allegiances: [{ value: "rebels", since: "two" }],
+  memberships: [
+    { group: "mars", how: "birth", since: "one" },
+    { group: "rebels", since: "two" },
+  ],
   titles: [{ value: { en: "Lancer", fr: "Lancier" }, since: "two" }],
   relations: [
     { value: { type: "spouse", target: "wife" }, since: "one" },
@@ -39,10 +43,10 @@ const brother = Character.parse(base("brother", "two"));
 const all = [hero, wife, brother];
 
 describe("character details", () => {
-  it("shows house, but not yet the allegiance, title or a later relation", () => {
+  it("shows the family, but not yet the allegiance, title or a later relation", () => {
     const view = viewCharacter(series, hero, 0, "en", "fr", all)!;
-    expect(view.house).toBe("Mars");
-    expect(view.allegiance).toBeUndefined();
+    expect(view.groups.family).toBe("Mars");
+    expect(view.groups.allegiance).toBeUndefined();
     expect(view.title).toBeUndefined();
     expect(view.relations).toEqual([{ type: "spouse", targetId: "wife", targetName: "Wife", targetGender: "f" }]);
     expect(view.introducedIndex).toBe(0);
@@ -50,14 +54,14 @@ describe("character details", () => {
 
   it("reveals the rest in the next book, in the reader's edition", () => {
     const view = viewCharacter(series, hero, 1, "fr", "fr", all)!;
-    expect(view.allegiance).toBe("Rebelles");
+    expect(view.groups.allegiance).toBe("Rebelles");
     expect(view.title).toBe("Lancier");
     expect(view.relations.map((r) => r.targetId)).toEqual(["wife", "brother"]);
   });
 });
 
 describe("checkCharacter with details", () => {
-  it("accepts valid houses, allegiances and relations", () => {
+  it("accepts valid memberships and relations", () => {
     expect(checkCharacter(series, hero, all)).toEqual([]);
   });
 
@@ -66,16 +70,14 @@ describe("checkCharacter with details", () => {
     expect(checkCharacter(series, early, [...all, early])).toEqual([expect.stringMatching(/revealed before "brother" is introduced/)]);
   });
 
-  it("rejects unknown houses, allegiances and relation targets", () => {
+  it("rejects unknown groups and relation targets", () => {
     const bad = Character.parse({
       ...base("bad", "one"),
-      houses: [{ value: "venus", since: "one" }],
-      allegiances: [{ value: "pirates", since: "one" }],
+      memberships: [{ group: "venus", since: "one" }],
       relations: [{ value: { type: "parent", target: "nobody" }, since: "one" }],
     });
     const problems = checkCharacter(series, bad, [bad]);
-    expect(problems).toContainEqual(expect.stringMatching(/houses\[0\] "venus"/));
-    expect(problems).toContainEqual(expect.stringMatching(/allegiances\[0\] "pirates"/));
+    expect(problems).toContainEqual(expect.stringMatching(/memberships\[0\] "venus"/));
     expect(problems).toContainEqual(expect.stringMatching(/unknown character "nobody"/));
   });
 });
@@ -87,8 +89,8 @@ describe("groupViews", () => {
     expect(groupViews(views, "name", "Other")).toEqual([{ views }]);
   });
 
-  it("groups by house, characters without one last", () => {
-    const groups = groupViews(views, "house", "Other");
+  it("groups by family, characters without one last", () => {
+    const groups = groupViews(views, "family", "Other");
     expect(groups.map((g) => g.title)).toEqual(["Mars", "Other"]);
     expect(groups[0].views.map((v) => v.id)).toEqual(["hero"]);
   });

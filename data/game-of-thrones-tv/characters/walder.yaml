@@ -10,6 +10,7 @@ names:
   - value: Hodor
     since: s01e01
 gender: m
-allegiances:
-  - value: house-stark
+memberships:
+  - group: stark
+    how: sworn
     since: s01e01

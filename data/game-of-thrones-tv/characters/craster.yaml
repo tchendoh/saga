@@ -11,6 +11,6 @@ names:
   - value: Craster
     since: s02e01
 gender: m
-allegiances:
-  - value: night-s-watch
+memberships:
+  - group: night-s-watch
     since: s02e01

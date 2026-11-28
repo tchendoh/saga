@@ -7,18 +7,17 @@ names:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: augustus
-    since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: ig
     draft: true # à réécrire
     value:
       fr: "Fils de Darrow et de Virginia."
+memberships:
+  - group: augustus
+    since: ig
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Fils de Darrow et de Virginia.

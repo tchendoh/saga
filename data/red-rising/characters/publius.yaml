@@ -7,9 +7,6 @@ names:
 colors:
   - value: copper
     since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: ig
@@ -20,6 +17,9 @@ facts:
     value:
       fr: "Cuivre de Luna, avocat et sénateur qui représente les Cuivres."
       en: "Copper from Luna, a lawyer and senator for the Coppers."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Le Copper Tribune, chef du Copper bloc.

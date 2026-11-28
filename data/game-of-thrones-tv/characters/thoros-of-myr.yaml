@@ -13,11 +13,12 @@ names:
   - value: Thoros
     since: s03e02
 gender: m
-allegiances:
-  - value: lord-of-light
+memberships:
+  - group: lord-of-light
     since: s03e02
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s03e02
     until: s03e02
-  - value: brotherhood-without-banners
+  - group: brotherhood-without-banners
     since: s03e02

@@ -7,21 +7,95 @@ Référence pour rédiger ou modifier les fichiers de `data/`. La vision d'ensem
 ```
 data/
   red-rising/
-    series.yaml          # tomes, couleurs, maisons, allégeances, termes
+    series.yaml          # tomes, couleurs, groupes (liste courte), termes
     characters/
       darrow.yaml        # une fiche par personnage
   game-of-thrones-tv/
-    series.yaml          # saisons, allégeances
-    houses/
-      stark.yaml         # une fiche par maison (facultatif)
+    series.yaml          # saisons, groupes (liste courte : factions, institutions)
+    groups/
+      stark.yaml         # une fiche par groupe qui a des choses à dire (familles)
     characters/
 ```
-
-- **Une maison** se déclare soit dans la liste courte de `series.yaml` (`id`, `name`, `hex`), soit dans sa propre fiche `houses/<id>.yaml`, qui peut aussi dire : `introduced`, `region`, `words` (devise), `sigil` (blason, dans nos mots), `seats` (sièges, qui peuvent prendre fin avec `until`), `overlords` (suzerains) et `facts`. Mêmes règles de datation que les personnages.
 
 - Le nom du fichier n'a pas d'importance, mais on le fait correspondre à l'`id`.
 - L'`id` est en minuscules, chiffres et tirets (`pax-telemanus`). Deux personnages qui portent le même nom ont deux `id` distincts (`pax` pour le fils de Darrow, `pax-telemanus` pour l'élève de l'Institut).
 - Les données sont validées au chargement : une erreur affiche la liste de tous les problèmes trouvés.
+
+## Qui représente quoi
+
+Saga ne connait que quatre sortes de choses. Le même modèle sert à toutes les séries.
+
+| Notion | Ce que c'est | Où | Exemples |
+|---|---|---|---|
+| **Personnage** | une personne de l'histoire | `characters/<id>.yaml` | Darrow, Jon Snow |
+| **Groupe** | un ensemble de personnes auquel on appartient | liste `groups` de `series.yaml`, ou fiche `groups/<id>.yaml` | Stark, Night's Watch, Sons of Ares |
+| **Appartenance** | le lien daté entre un personnage et un groupe | `memberships` dans la fiche du personnage | Jon dans la Night's Watch, de `s01e03` à… |
+| **Relation** | le lien daté entre deux personnages | `relations` dans la fiche du personnage | Eo, épouse de Darrow |
+
+Deux autres notions restent à part, pour des raisons pratiques :
+
+- **Couleur** (`colors`) : la caste de Red Rising. C'est en principe un groupe de sorte `caste`, mais elle sert aussi à teinter la fiche et à repérer la particule du nom (« au », « of ») ; elle garde donc son propre champ.
+- **Titre** (`titles`) : un rang ou un titre tel qu'écrit dans l'œuvre (« Lancer », « Lord of Winterfell »). Une fonction exercée au sein d'une institution (Small Council) est une appartenance, pas un titre.
+
+### Les sortes de groupes (`kind`)
+
+| `kind` | Ce que c'est | Ligne de la fiche | Exemples |
+|---|---|---|---|
+| `family` | une famille, une maison noble | Famille | Stark, Lannister, Weasley, Augustus |
+| `school-house` | une maison d'école, où l'on est réparti | Maison | Gryffondor ; Mars, à l'Institut |
+| `faction` | un ordre, une faction, une religion, un camp | Allégeance | Night's Watch, Ordre du Phénix, Sons of Ares |
+| `institution` | une institution où l'on exerce une fonction | Fonction | Small Council, Kingsguard, Ministère |
+| `caste` | un rang social | Caste | (réservé ; voir Couleur ci-dessus) |
+
+### La manière d'appartenir (`how`, facultatif)
+
+| `how` | Sens | Exemple |
+|---|---|---|
+| `birth` | né dans le groupe | Arya, Stark |
+| `marriage` | entré par mariage | Catelyn, Stark ; Cersei, Baratheon |
+| `adoption` | adopté, élevé comme membre | |
+| `sworn` | a juré allégeance ; s'affiche toujours comme **Allégeance**, même envers une famille | Bronn, Lannister |
+| `sorted` | réparti (maison d'école) | Harry, Gryffondor |
+| `office` | nommé à une fonction | Varys, Small Council |
+
+### Écrire une appartenance
+
+```yaml
+memberships:
+  - group: stark          # id d'un groupe de la série
+    how: birth
+    since: s01e01
+  - group: night-s-watch
+    since: s01e03
+  - group: small-council
+    how: office
+    since: s01e03
+    until: s04e10         # le lien prend fin : il passe sous « Anciennement »
+  - group: faceless-men
+    since: s05e02
+    until: unknown        # fin pas encore datée : le lien reste masqué
+```
+
+- Pour chaque ligne de la fiche (Famille, Allégeance…), l'app affiche l'appartenance **la plus récente qui n'est pas terminée**. À dates égales, la dernière écrite l'emporte : on écrit donc le nom de mariage après le nom de naissance.
+- La famille n'est pas affichée si le nom du personnage la contient déjà (« Arya Stark », « Sevro au Barca »).
+- Les appartenances terminées et les titres terminés sont regroupés sous **Anciennement**.
+
+### Une fiche de groupe
+
+Un groupe qui a des choses à dire reçoit sa fiche `groups/<id>.yaml`. Elle reprend `id`, `name`, `kind` et `hex`, et peut ajouter : `introduced`, `region`, `words` (devise), `sigil` (blason, dans nos mots), `seats` (sièges, qui peuvent prendre fin avec `until`), `overlords` (groupes suzerains) et `facts`. Mêmes règles de datation que les personnages.
+
+```yaml
+id: stark
+name: Stark
+kind: family
+hex: "#949ea8"
+words:
+  - value: { en: Winter Is Coming, fr: L'hiver vient }
+    since: s01e01
+seats:
+  - value: Winterfell
+    since: s01e01
+```
 
 ## Les tomes et le marqueur `since`
 
@@ -51,7 +125,7 @@ Vérifications automatiques (`validate.ts`) :
 
 - rien n'est révélé avant `introduced` ;
 - au moins un nom est visible dès `introduced`, et une couleur aussi si la série en déclare (Red Rising) ;
-- couleurs, maisons, allégeances et termes existent dans `series.yaml` ;
+- couleurs, groupes et termes existent dans la série (`series.yaml` ou `groups/`) ;
 - une relation n'est pas révélée avant que son personnage cible soit introduit ;
 - une mort est révélée après le tome d'introduction.
 

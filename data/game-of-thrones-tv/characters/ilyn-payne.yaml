@@ -11,11 +11,13 @@ names:
   - value: Ilyn Payne
     since: s01e02
 gender: m
-houses:
-  - value: payne
+memberships:
+  - group: payne
+    how: birth
     since: s01e02
-allegiances:
-  - value: house-lannister
+  - group: lannister
+    how: sworn
     since: s01e02
-  - value: house-baratheon-of-king-s-landing
+  - group: baratheon
+    how: sworn
     since: s01e02

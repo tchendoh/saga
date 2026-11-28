@@ -12,11 +12,13 @@ names:
   - value: Yohn Royce
     since: s04e08
 gender: m
-houses:
-  - value: royce
+memberships:
+  - group: royce
+    how: birth
     since: s04e08
-allegiances:
-  - value: house-arryn
+  - group: arryn
+    how: sworn
     since: s04e08
-  - value: house-stark
+  - group: stark
+    how: sworn
     since: s04e08

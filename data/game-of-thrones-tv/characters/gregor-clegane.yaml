@@ -13,14 +13,16 @@ names:
   - value: Gregor Clegane
     since: s01e04
 gender: m
-houses:
-  - value: clegane
+memberships:
+  - group: clegane
+    how: birth
     since: s01e04
-allegiances:
-  - value: house-lannister
+  - group: lannister
+    how: sworn
     since: s01e06
-titles:
-  - value: Kingsguard
+  - group: kingsguard
+    how: office
     since: s05e10
-  - value: Queensguard
+  - group: queensguard
+    how: office
     since: s07e01

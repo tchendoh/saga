@@ -7,12 +7,6 @@ names:
 colors:
   - value: gold
     since: ig
-houses:
-  - value: raa
-    since: ig
-allegiances:
-  - value: rim-dominion
-    since: da
 
 facts:
   - since: ig
@@ -23,6 +17,11 @@ facts:
     value:
       fr: "Fille de Romulus et de Dido, officier dans l'armée du Dominion."
       en: "Daughter of Romulus and Dido, an officer in the Dominion's army."
+memberships:
+  - group: raa
+    since: ig
+  - group: rim-dominion
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Fille de Romulus et de Dido.

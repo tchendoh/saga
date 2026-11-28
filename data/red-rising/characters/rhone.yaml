@@ -6,15 +6,17 @@ names:
 colors:
   - value: gray
     since: ms
-allegiances:
-  - value: society
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Gris de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
-      en: "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+      fr: "Gris de Luna, officier de la garde prétorienne, ancien instructeur de tir
+        de Lysander."
+      en: "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting
+        instructor."
+memberships:
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: SubPraetor Lunese, ancien second officier de la garde prétorienne XIII Dracones sous Aja.

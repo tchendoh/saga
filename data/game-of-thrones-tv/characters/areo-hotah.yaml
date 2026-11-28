@@ -12,6 +12,7 @@ names:
   - value: Areo Hotah
     since: s05e02
 gender: m
-allegiances:
-  - value: house-martell
+memberships:
+  - group: martell
+    how: sworn
     since: s05e02

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Character, House, type Series } from "../schema";
-import { checkCharacter, checkHouse } from "../validate";
+import { Character, Group, type Series } from "../schema";
+import { checkCharacter, checkGroup } from "../validate";
 
 const series: Series = {
   id: "test",
@@ -12,8 +12,7 @@ const series: Series = {
     { id: "two", title: "Two" },
   ],
   colors: [{ id: "red", name: "Red", hex: "#e5534b" }],
-  houses: [],
-  allegiances: [],
+  groups: [],
   terms: [{ id: "howlers", name: "Howlers" }],
 };
 
@@ -90,17 +89,17 @@ describe("checkCharacter", () => {
   });
 });
 
-describe("checkHouse", () => {
-  const withHouses: Series = { ...series, houses: [{ id: "stark", name: "Stark" }, { id: "tully", name: "Tully" }] };
-  const house = (overrides: object) => checkHouse(withHouses, House.parse({ id: "stark", name: "Stark", ...overrides }));
+describe("checkGroup", () => {
+  const withHouses: Series = { ...series, groups: [{ id: "stark", name: "Stark", kind: "family" }, { id: "tully", name: "Tully", kind: "family" }] };
+  const house = (overrides: object) => checkGroup(withHouses, Group.parse({ id: "stark", name: "Stark", kind: "family", ...overrides }));
 
   it("accepts a house sheet with dated words, seats and overlords", () => {
     expect(house({ words: [{ value: "Winter", since: "one" }], seats: [{ value: "Home", since: "one", until: "two" }], overlords: [{ value: "tully", since: "two" }] })).toEqual([]);
   });
   it("rejects information revealed before the house is introduced", () => {
-    expect(house({ introduced: "two", words: [{ value: "Winter", since: "one" }] })).toEqual([expect.stringMatching(/before the house is introduced/)]);
+    expect(house({ introduced: "two", words: [{ value: "Winter", since: "one" }] })).toEqual([expect.stringMatching(/before the group is introduced/)]);
   });
   it("rejects an unknown overlord", () => {
-    expect(house({ overlords: [{ value: "nobody", since: "one" }] })).toEqual([expect.stringMatching(/not a known house/)]);
+    expect(house({ overlords: [{ value: "nobody", since: "one" }] })).toEqual([expect.stringMatching(/not a known group/)]);
   });
 });

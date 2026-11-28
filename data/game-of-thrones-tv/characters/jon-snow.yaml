@@ -14,12 +14,13 @@ names:
   - value: Jon Snow
     since: s01e01
 gender: m
-houses:
-  - value: targaryen
-    since: s07e07
-allegiances:
-  - value: house-stark
+memberships:
+  - group: stark
+    how: sworn
     since: s01e01
   # Le wiki cite s08e06 ; Jon arrive à Castle Black en s01e03.
-  - value: night-s-watch
+  - group: night-s-watch
     since: s01e03
+  - group: targaryen
+    how: birth
+    since: s07e07

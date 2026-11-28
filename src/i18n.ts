@@ -1,6 +1,6 @@
 import type { SpoilerLevel } from "./model/position";
 import type { Edition, Gender, Language, RelationType, Role } from "./model/schema";
-import type { GroupBy } from "./model/view";
+import type { GroupBy, GroupRole } from "./model/view";
 
 type Gendered = { f: string; m: string; any: string };
 const pick = (labels: Gendered, gender?: Gender) => (gender ? labels[gender] : labels.any);
@@ -33,13 +33,13 @@ const fr = {
   editions: { en: "Anglaise (originale)", fr: "Française" } as Record<Edition, string>,
   storageNote: "Vos réglages sont enregistrés seulement dans ce navigateur.",
   reset: "Réinitialiser les réglages",
-  house: "Maison",
-  allegiance: "Allégeance",
-  formerAllegiances: "Anciennement",
+  /** Libellé de chaque ligne de groupe dans la fiche. */
+  groupRoles: { family: "Famille", schoolHouse: "Maison", allegiance: "Allégeance", office: "Fonction", caste: "Caste" } as Record<GroupRole, string>,
+  formerGroups: "Anciennement",
   title: "Titre",
   newInBook: "Nouveau dans ce tome",
   groupBy: "Regrouper",
-  groups: { name: "Par nom", house: "Par maison", allegiance: "Par allégeance" } as Record<GroupBy, string>,
+  groups: { name: "Par nom", family: "Par famille", allegiance: "Par allégeance" } as Record<GroupBy, string>,
   otherGroup: "Autres",
   relation: (type: RelationType, gender?: Gender) =>
     pick(
@@ -121,13 +121,12 @@ const en: Strings = {
   editions: { en: "English (original)", fr: "French" },
   storageNote: "Your settings are stored only in this browser.",
   reset: "Reset settings",
-  house: "House",
-  allegiance: "Allegiance",
-  formerAllegiances: "Formerly",
+  groupRoles: { family: "Family", schoolHouse: "House", allegiance: "Allegiance", office: "Office", caste: "Caste" },
+  formerGroups: "Formerly",
   title: "Title",
   newInBook: "New in this book",
   groupBy: "Group",
-  groups: { name: "By name", house: "By house", allegiance: "By allegiance" },
+  groups: { name: "By name", family: "By family", allegiance: "By allegiance" },
   otherGroup: "Others",
   relation: (type, gender) =>
     pick(

@@ -10,8 +10,9 @@ names:
   - value: { en: Biter, fr: Mordeur }
     since: s01e10
 gender: m
-allegiances:
-  - value: night-s-watch
+memberships:
+  - group: night-s-watch
     since: s01e10
-  - value: house-lannister
+  - group: lannister
+    how: sworn
     since: s02e08

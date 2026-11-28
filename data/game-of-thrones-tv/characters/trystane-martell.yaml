@@ -12,6 +12,7 @@ names:
   - value: { en: Trystane Martell, fr: Trystan Martell }
     since: s05e02
 gender: m
-houses:
-  - value: martell
+memberships:
+  - group: martell
+    how: birth
     since: s05e02

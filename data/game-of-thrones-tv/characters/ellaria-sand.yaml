@@ -11,8 +11,10 @@ names:
   - value: Ellaria Sand
     since: s04e01
 gender: f
-allegiances:
-  - value: house-martell
+memberships:
+  - group: martell
+    how: sworn
     since: s04e01
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s04e01

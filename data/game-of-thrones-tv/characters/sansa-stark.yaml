@@ -13,14 +13,17 @@ names:
   - value: Sansa Stark
     since: s01e01
 gender: f
-houses:
-  - value: stark
+memberships:
+  - group: stark
+    how: birth
     since: s01e01
-  - value: lannister
+  - group: lannister
+    how: marriage
     since: s03e08
-  - value: bolton
+  - group: bolton
+    how: marriage
     since: s05e06
-allegiances:
-  - value: house-targaryen
+  - group: targaryen
+    how: sworn
     since: s08e01
     until: s08e05

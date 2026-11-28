@@ -9,18 +9,19 @@ aliases:
 colors:
   - value: gold
     since: da
-houses:
-  - value: san
-    since: da
-allegiances:
-  - value: society
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Chevalier olympien de la Société, surnommée le Chevalier de l'Amour. Tante d'Alexandar au Arcos."
-      en: "Olympic Knight of the Society, known as the Love Knight. Aunt of Alexandar au Arcos."
+      fr: "Chevalier olympien de la Société, surnommée le Chevalier de l'Amour. Tante
+        d'Alexandar au Arcos."
+      en: "Olympic Knight of the Society, known as the Love Knight. Aunt of Alexandar
+        au Arcos."
+memberships:
+  - group: san
+    since: da
+  - group: society
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Olympic Knight, tante d'Alexandar au Arcos, cliente de House Grimmus.

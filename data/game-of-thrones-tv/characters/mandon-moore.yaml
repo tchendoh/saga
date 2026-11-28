@@ -12,9 +12,10 @@ names:
   - value: Mandon Moore
     since: s01e07
 gender: m
-houses:
-  - value: moore
+memberships:
+  - group: moore
+    how: birth
     since: s01e07
-titles:
-  - value: Kingsguard
+  - group: kingsguard
+    how: office
     since: s01e07

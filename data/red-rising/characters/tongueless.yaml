@@ -6,15 +6,17 @@ names:
 colors:
   - value: obsidian
     since: ig
-allegiances:
-  - value: republic
-    since: da
 
 facts:
   - since: da
     value:
-      fr: "Obsidien privé de sa langue, ancien prisonnier de Deepgrave libéré par l'équipe de Darrow."
-      en: "Obsidian whose tongue was cut out, a former Deepgrave prisoner freed by Darrow's team."
+      fr: "Obsidien privé de sa langue, ancien prisonnier de Deepgrave libéré par
+        l'équipe de Darrow."
+      en: "Obsidian whose tongue was cut out, a former Deepgrave prisoner freed by
+        Darrow's team."
+memberships:
+  - group: republic
+    since: da
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Ancien prisonnier de Deepgrave.
