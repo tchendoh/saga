@@ -1,10 +1,10 @@
-// Importe les personnages de Game of Thrones depuis An API of Ice and Fire (anapioficeandfire.com)
-// et écrit une fiche YAML par personnage dans data/game-of-thrones/characters/.
+// Importe les personnages de la série télé Game of Thrones depuis An API of Ice and Fire
+// (anapioficeandfire.com) et écrit une fiche YAML par personnage dans data/game-of-thrones-tv/characters/.
 //
-// Usage : node scripts/import-got.ts [--min-books=2]
+// Usage : node scripts/import-got.ts [--min-seasons=2]
 //
-// Seules les informations dont on connait le tome sont importées : nom, tome d'introduction,
-// genre, maisons et rôle de narrateur. Les alias, titres et morts n'ont pas de tome dans l'API :
+// Seules les informations dont on connait la saison sont importées : nom, saison d'introduction,
+// genre et maisons. Les alias, titres et morts viennent des livres et n'ont pas de saison dans l'API :
 // ils sont écrits en commentaire, pour être datés à la main. Une fiche existante n'est jamais écrasée.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -12,12 +12,12 @@ import { parse, stringify } from "yaml";
 
 const API = "https://anapioficeandfire.com/api";
 const root = join(import.meta.dirname, "..");
-const seriesDir = join(root, "data/game-of-thrones");
+const seriesDir = join(root, "data/game-of-thrones-tv");
 const charactersDir = join(seriesDir, "characters");
 
-// Numéro du tome dans l'API -> id du tome dans series.yaml (les nouvelles et les chroniques sont ignorées).
-const BOOKS: Record<string, string> = { "1": "agot", "2": "acok", "3": "asos", "5": "affc", "8": "adwd" };
-const BOOK_ORDER = Object.values(BOOKS);
+// "Season 3" dans l'API -> "s3" dans series.yaml.
+const SEASONS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"];
+const seasonId = (label: string) => `s${label.replace(/^Season /, "")}`;
 
 type ApiCharacter = {
   url: string;
@@ -29,12 +29,12 @@ type ApiCharacter = {
   titles: string[];
   aliases: string[];
   allegiances: string[];
-  books: string[];
-  povBooks: string[];
+  tvSeries: string[];
+  playedBy: string[];
 };
 type ApiHouse = { url: string; name: string };
 
-const minBooks = Number(process.argv.find((a) => a.startsWith("--min-books="))?.split("=")[1] ?? 2);
+const minSeasons = Number(process.argv.find((a) => a.startsWith("--min-seasons="))?.split("=")[1] ?? 2);
 
 const lastPart = (url: string) => url.split("/").at(-1)!;
 const slug = (text: string) =>
@@ -77,10 +77,10 @@ let kept = 0;
 
 for (const c of characters) {
   if (!c.name) continue;
-  // Tomes où le personnage apparait (y compris comme narrateur), dans l'ordre de lecture.
-  const appearances = new Set([...c.books, ...c.povBooks].map((u) => BOOKS[lastPart(u)]).filter(Boolean));
-  const books = BOOK_ORDER.filter((b) => appearances.has(b));
-  if (books.length < minBooks) continue;
+  // Saisons où le personnage apparait, dans l'ordre de diffusion.
+  const appearances = new Set(c.tvSeries.filter(Boolean).map(seasonId));
+  const seasons = SEASONS.filter((s) => appearances.has(s));
+  if (seasons.length < minSeasons) continue;
 
   let id = slug(c.name);
   if (usedIds.has(id)) {
@@ -89,7 +89,7 @@ for (const c of characters) {
   }
   usedIds.add(id);
 
-  const introduced = books[0];
+  const introduced = seasons[0];
   const houseIds = c.allegiances
     .map((u) => houseIdByUrl.get(lastPart(u)))
     .filter((h): h is string => {
@@ -97,22 +97,20 @@ for (const c of characters) {
       warnings.push(`${id}: house ${h} is not in series.yaml, skipped`);
       return false;
     });
-  const narratorBooks = BOOK_ORDER.filter((b) => c.povBooks.some((u) => BOOKS[lastPart(u)] === b));
 
   const sheet = {
     id,
     introduced,
     names: [{ value: c.name, since: introduced }],
     ...(c.gender === "Male" ? { gender: "m" } : c.gender === "Female" ? { gender: "f" } : {}),
-    // Le rôle de narrateur commence au premier tome raconté de son point de vue.
-    ...(narratorBooks.length > 0 ? { roles: [{ value: "narrator", since: narratorBooks[0] }] } : {}),
-    // À relire : l'API ne date pas l'allégeance, on la suppose connue dès l'introduction.
+    // À relire : l'API ne date pas l'allégeance (et la tire des livres), on la suppose connue dès l'introduction.
     ...(houseIds.length > 0 ? { houses: houseIds.map((h) => ({ value: h, since: introduced })) } : {}),
   };
 
-  // Ce que l'API sait sans le dater : à reporter à la main avec le bon tome.
+  // Ce que l'API sait sans le dater (surtout d'après les livres) : à reporter à la main avec la bonne saison.
   const notes = [
-    `API ${lastPart(c.url)}, books: ${books.join(", ")}`,
+    `API ${lastPart(c.url)}, seasons: ${seasons.join(", ")}`,
+    c.playedBy.filter(Boolean).length > 0 && `played by: ${c.playedBy.filter(Boolean).join(" | ")}`,
     c.aliases.filter(Boolean).length > 0 && `aliases: ${c.aliases.filter(Boolean).join(" | ")}`,
     c.titles.filter(Boolean).length > 0 && `titles: ${c.titles.filter(Boolean).join(" | ")}`,
     c.culture && `culture: ${c.culture}`,
@@ -129,5 +127,5 @@ for (const c of characters) {
   written++;
 }
 
-console.log(`${written} written, ${kept} existing kept (min books: ${minBooks})`);
+console.log(`${written} written, ${kept} existing kept (min seasons: ${minSeasons})`);
 if (warnings.length > 0) console.log(`Warnings:\n- ${warnings.join("\n- ")}`);
