@@ -18,6 +18,8 @@ memberships:
   - group: kingsguard
     how: office
     since: s02e03
+  - group: stormlanders
+    since: s02e08
   - group: tarth
     how: birth
     since: s02e08

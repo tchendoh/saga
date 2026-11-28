@@ -18,6 +18,8 @@ memberships:
   - group: stark
     how: sworn
     since: s01e01
+  - group: ironborn
+    since: s01e04
   - group: greyjoy
     how: birth
     since: s01e04

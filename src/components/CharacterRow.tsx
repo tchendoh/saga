@@ -21,21 +21,29 @@ type Props = {
 export function CharacterRow(props: Props) {
   const { view, t, favorite, known, isNew, onToggleFavorite, onToggleKnown, onAcknowledge } = props;
   const [showPrevious, setShowPrevious] = useState(false);
-  // La famille n'est affichée que si le nom ne la contient pas déjà : « Sevro au Barca » non, « Jon Snow » (Stark) oui.
-  // On compare le nom de famille seul, sans « of Winterfell ».
-  const familyWord = view.groups.family?.name.split(/ of | de /)[0].toLowerCase();
-  const lines = GROUP_ROLES.filter((role) => view.groups[role] && (role !== "family" || (familyWord !== undefined && !view.name.toLowerCase().includes(familyWord))));
+  // Une ligne par groupe actuel, famille comprise, même si le nom la contient déjà.
+  const lines = GROUP_ROLES.filter((role) => view.groups[role]);
+  // Dans le titre, le nom de famille (« Stark » dans « Arya Stark ») mène aussi à la page de la famille.
+  const family = view.groups.family;
+  const familyWord = family?.name.split(/ of | de /)[0].toLowerCase();
   // Couleur de la fiche : la caste (Red Rising), sinon la famille (Game of Thrones), sinon neutre.
   const tint = view.color?.hex ?? view.familyHex;
   const color = (tint ? { "--c": tint } : {}) as CSSProperties;
 
   const name = (
     <h2 className="name">
-      {nameParts(view.name, view.color?.particle).map((part, i) =>
+      {/* Découpé mot à mot, pour styliser la particule et rendre le nom de famille cliquable. */}
+      {nameParts(view.name, view.color?.particle)
+        .flatMap((part) => (part.isParticle ? [part] : part.text.split(/(\s+)/).map((text) => ({ text, isParticle: false }))))
+        .map((part, i) =>
           part.isParticle ? (
             <span key={i} className="particle">
               {part.text}
             </span>
+          ) : family && part.text.toLowerCase() === familyWord ? (
+            <button key={i} className="link name-link" onClick={(e) => (e.stopPropagation(), props.onOpenGroup(family.id))}>
+              {part.text}
+            </button>
           ) : (
             part.text
           ),

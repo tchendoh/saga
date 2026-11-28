@@ -12,6 +12,8 @@ names:
     since: s01e03
 gender: m
 memberships:
+  - group: crownlands-men
+    since: s01e03
   - group: thorne
     how: birth
     since: s01e03

@@ -15,3 +15,5 @@ memberships:
   - group: lannister
     how: sworn
     since: s01e09
+  - group: lorath
+    since: s02e09

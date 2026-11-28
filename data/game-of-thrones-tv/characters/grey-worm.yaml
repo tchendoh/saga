@@ -15,3 +15,5 @@ memberships:
   - group: targaryen
     how: sworn
     since: s03e05
+  - group: summer-isles
+    since: s04e03

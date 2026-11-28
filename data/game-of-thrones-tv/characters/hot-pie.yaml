@@ -9,3 +9,6 @@ names:
   - value: { en: Hot Pie, fr: Tourte-Chaude }
     since: s01e10
 gender: m
+memberships:
+  - group: crownlands-men
+    since: s01e10

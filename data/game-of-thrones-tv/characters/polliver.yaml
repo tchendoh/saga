@@ -13,6 +13,8 @@ names:
     since: s02e03
 gender: m
 memberships:
+  - group: westermen
+    since: s02e03
   - group: lorch
     how: sworn
     since: s02e03

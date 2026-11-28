@@ -18,3 +18,5 @@ memberships:
   - group: targaryen
     how: sworn
     since: s03e03
+  - group: naath
+    since: s04e04

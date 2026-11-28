@@ -38,25 +38,51 @@ books:
     episodes: 6
 colors: []
 groups:
+  - { id: asshai, name: Asshai, kind: people }
+  - { id: braavos, name: Braavos, kind: people }
   - { id: brotherhood-without-banners, name: Brotherhood Without Banners, kind: faction }
   - { id: burned-men, name: Burned Men, kind: faction }
   - { id: children-of-the-forest, name: Children of the Forest, kind: faction }
   - { id: city-watch-of-king-s-landing, name: City Watch of King's Landing, kind: institution }
+  - { id: crannogmen, name: Crannogmen, kind: people }
+  - { id: crownlands-men, name: Crownlands men, kind: people }
+  - { id: dornishmen, name: Dornishmen, kind: people }
+  - { id: dothraki, name: Dothraki, kind: people }
   - { id: faceless-men, name: Faceless Men, kind: faction }
   - { id: faith-militant, name: Faith Militant, kind: faction }
   - { id: faith-of-the-seven, name: Faith of the Seven, kind: faction }
+  - { id: free-folk, name: Free Folk, kind: people }
+  - { id: giants, name: Giants, kind: people }
   - { id: golden-company, name: Golden Company, kind: faction }
   - { id: good-masters, name: Good Masters, kind: faction }
   - { id: great-masters, name: Great Masters, kind: faction }
+  - { id: hill-tribes, name: Hill tribes, kind: people }
   - { id: iron-bank-of-braavos, name: Iron Bank of Braavos, kind: institution }
+  - { id: ironborn, name: Ironborn, kind: people }
   - { id: kingsguard, name: Kingsguard, kind: institution }
+  - { id: lorath, name: Lorath, kind: people }
   - { id: lord-of-light, name: Lord of Light, kind: faction }
+  - { id: lys, name: Lys, kind: people }
+  - { id: meereen, name: Meereen, kind: people }
+  - { id: men-of-the-reach, name: Men of the Reach, kind: people }
   - { id: mutineers, name: Mutineers, kind: faction }
+  - { id: myr, name: Myr, kind: people }
+  - { id: naath, name: Naath, kind: people }
   - { id: night-s-watch, name: Night's Watch, kind: faction }
+  - { id: northmen, name: Northmen, kind: people }
+  - { id: norvos, name: Norvos, kind: people }
   - { id: order-of-maesters, name: Order of Maesters, kind: institution }
   - { id: queensguard, name: Queensguard, kind: institution }
+  - { id: rivermen, name: Rivermen, kind: people }
   - { id: second-sons, name: Second Sons, kind: faction }
   - { id: small-council, name: Small Council, kind: institution }
   - { id: sparrows, name: Sparrows, kind: faction }
+  - { id: stormlanders, name: Stormlanders, kind: people }
+  - { id: summer-isles, name: Summer Isles, kind: people }
+  - { id: tyrosh, name: Tyrosh, kind: people }
   - { id: unsullied, name: Unsullied, kind: faction }
+  - { id: valemen, name: Valemen, kind: people }
+  - { id: valyrians, name: Valyrians, kind: people }
+  - { id: westermen, name: Westermen, kind: people }
   - { id: white-walkers, name: White Walkers, kind: faction }
+  - { id: yi-ti, name: Yi Ti, kind: people }

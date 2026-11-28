@@ -10,3 +10,6 @@ names:
   - value: Marei
     since: s02e01
 gender: f
+memberships:
+  - group: crownlands-men
+    since: s02e01

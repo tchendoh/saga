@@ -13,6 +13,8 @@ names:
     since: s02e02
 gender: m
 memberships:
+  - group: ironborn
+    since: s02e02
   - group: greyjoy
     how: birth
     since: s02e02

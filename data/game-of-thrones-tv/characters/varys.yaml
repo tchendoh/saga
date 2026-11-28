@@ -22,6 +22,8 @@ memberships:
     how: office
     since: s01e03
     until: s04e10
+  - group: lys
+    since: s04e06
   - group: targaryen
     how: sworn
     since: s05e01

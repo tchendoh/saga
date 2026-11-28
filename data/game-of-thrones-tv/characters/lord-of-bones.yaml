@@ -13,6 +13,8 @@ names:
     since: s02e08
 gender: m
 memberships:
+  - group: free-folk
+    since: s02e08
   - group: white-walkers
     since: s02e08
     until: unknown

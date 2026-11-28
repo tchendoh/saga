@@ -46,6 +46,7 @@ Deux autres notions restent à part, pour des raisons pratiques :
 | `faction` | un ordre, une faction, une religion, un camp | Allégeance | Night's Watch, Ordre du Phénix, Sons of Ares |
 | `institution` | une institution où l'on exerce une fonction | Fonction | Small Council, Kingsguard, Ministère |
 | `caste` | un rang social | Caste | (réservé ; voir Couleur ci-dessus) |
+| `people` | un peuple, une culture, une origine | Peuple | Dothraki, Northmen, Free Folk ; les Moldus |
 
 Une série peut renommer une ligne avec `groupLabels` dans `series.yaml`, dans les deux langues de l'interface. Game of Thrones et Red Rising appellent leurs familles des maisons :
 
@@ -86,7 +87,7 @@ memberships:
 ```
 
 - Pour chaque ligne de la fiche (Famille, Allégeance…), l'app affiche l'appartenance **la plus récente qui n'est pas terminée**. À dates égales, la dernière écrite l'emporte : on écrit donc le nom de mariage après le nom de naissance.
-- La famille n'est pas affichée si le nom du personnage la contient déjà (« Arya Stark », « Sevro au Barca »).
+- La famille est toujours affichée, même si le nom la contient (« Arya Stark ») ; dans le titre de la fiche, le nom de famille mène aussi à la page de la famille.
 - Les appartenances terminées et les titres terminés sont regroupés sous **Anciennement**.
 
 ### Une fiche de groupe

@@ -12,6 +12,8 @@ names:
     since: s02e02
 gender: m
 memberships:
+  - group: westermen
+    since: s02e02
   - group: payne
     how: birth
     since: s02e02

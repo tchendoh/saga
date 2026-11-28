@@ -12,3 +12,6 @@ names:
   - value: { en: Gilly, fr: Vère }
     since: s02e01
 gender: f
+memberships:
+  - group: free-folk
+    since: s02e01

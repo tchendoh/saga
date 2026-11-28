@@ -13,6 +13,8 @@ names:
     since: s02e02
 gender: m
 memberships:
+  - group: summer-isles
+    since: s02e02
   - group: baratheon
     how: sworn
     since: s02e02

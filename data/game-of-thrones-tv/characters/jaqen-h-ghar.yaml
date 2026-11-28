@@ -11,6 +11,8 @@ names:
     since: s01e10
 gender: m
 memberships:
+  - group: lorath
+    since: s01e10
   - group: faceless-men
     since: s01e10
     until: unknown

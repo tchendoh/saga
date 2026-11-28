@@ -12,5 +12,7 @@ names:
     since: s01e10
 gender: m
 memberships:
+  - group: crownlands-men
+    since: s01e10
   - group: night-s-watch
     since: s01e10

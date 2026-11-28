@@ -14,6 +14,8 @@ names:
     since: s03e02
 gender: m
 memberships:
+  - group: myr
+    since: s03e02
   - group: lord-of-light
     since: s03e02
   - group: baratheon

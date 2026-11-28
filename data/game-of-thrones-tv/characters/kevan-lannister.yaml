@@ -13,6 +13,8 @@ names:
     since: s01e08
 gender: m
 memberships:
+  - group: westermen
+    since: s01e08
   - group: lannister
     how: birth
     since: s01e08

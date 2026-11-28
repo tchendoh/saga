@@ -23,6 +23,8 @@ memberships:
     how: office
     since: s01e03
     until: s01e07
+  - group: stormlanders
+    since: s01e06
   - group: baratheon
     how: birth
     since: s01e06

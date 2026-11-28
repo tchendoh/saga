@@ -17,6 +17,8 @@ memberships:
   - group: arryn
     how: marriage
     since: s01e05
+  - group: rivermen
+    since: s03e10
   - group: tully
     how: birth
     since: s03e10

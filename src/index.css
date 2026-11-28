@@ -282,3 +282,6 @@ main section, main { display: block; }
 }
 .edit-page textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .edit-page .row2 { margin: 12px 0; }
+
+/* Nom de famille cliquable dans le titre d'une fiche : garde la typographie du titre. */
+.name-link { font-weight: inherit; text-decoration-color: color-mix(in srgb, var(--c, var(--muted)) 70%, transparent); }

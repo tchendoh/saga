@@ -12,6 +12,8 @@ names:
     since: s04e01
 gender: f
 memberships:
+  - group: dornishmen
+    since: s04e01
   - group: martell
     how: sworn
     since: s04e01

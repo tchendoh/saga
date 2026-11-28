@@ -17,11 +17,15 @@ names:
     since: s01e03
 gender: m
 memberships:
+  - group: crownlands-men
+    since: s01e03
   - group: order-of-maesters
     how: office
     since: s01e03
   - group: night-s-watch
     since: s01e03
+  - group: valyrians
+    since: s01e09
   - group: targaryen
     how: birth
     since: s01e09

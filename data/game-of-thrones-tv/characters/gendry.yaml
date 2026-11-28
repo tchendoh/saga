@@ -18,6 +18,8 @@ names:
     since: s08e04
 gender: m
 memberships:
+  - group: crownlands-men
+    since: s01e04
   - group: baratheon
     how: birth
     since: s08e04

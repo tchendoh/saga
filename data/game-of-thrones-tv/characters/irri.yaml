@@ -12,6 +12,8 @@ names:
     since: s01e02
 gender: f
 memberships:
+  - group: dothraki
+    since: s01e02
   - group: targaryen
     how: sworn
     since: s01e02

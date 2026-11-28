@@ -13,6 +13,8 @@ names:
     since: s04e08
 gender: m
 memberships:
+  - group: valemen
+    since: s04e08
   - group: royce
     how: birth
     since: s04e08

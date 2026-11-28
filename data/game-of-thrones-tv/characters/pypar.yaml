@@ -12,6 +12,8 @@ names:
     since: s01e03
 gender: m
 memberships:
+  - group: rivermen
+    since: s01e03
   - group: smallwood
     how: sworn
     since: s01e03

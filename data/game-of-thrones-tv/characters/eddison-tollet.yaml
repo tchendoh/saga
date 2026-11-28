@@ -13,6 +13,8 @@ names:
     since: s02e01
 gender: m
 memberships:
+  - group: valemen
+    since: s02e01
   - group: tollett
     how: birth
     since: s02e01

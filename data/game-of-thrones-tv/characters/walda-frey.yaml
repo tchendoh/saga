@@ -12,6 +12,8 @@ names:
     since: s04e02
 gender: f
 memberships:
+  - group: rivermen
+    since: s04e02
   - group: frey
     how: birth
     since: s04e02

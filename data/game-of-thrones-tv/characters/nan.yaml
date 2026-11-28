@@ -13,6 +13,8 @@ names:
     since: s01e03
 gender: f
 memberships:
+  - group: northmen
+    since: s01e03
   - group: stark
     how: sworn
     since: s01e03

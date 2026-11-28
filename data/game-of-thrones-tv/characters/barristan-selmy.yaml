@@ -28,3 +28,5 @@ memberships:
   - group: queensguard
     how: office
     since: s03e01
+  - group: stormlanders
+    since: s01e03

@@ -13,3 +13,6 @@ names:
   - value: { en: Ygritte, fr: Ygrid }
     since: s02e06
 gender: f
+memberships:
+  - group: free-folk
+    since: s02e06

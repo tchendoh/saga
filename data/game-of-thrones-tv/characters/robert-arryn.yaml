@@ -16,6 +16,8 @@ names:
     since: s01e05
 gender: m
 memberships:
+  - group: valemen
+    since: s01e05
   - group: arryn
     how: birth
     since: s01e05

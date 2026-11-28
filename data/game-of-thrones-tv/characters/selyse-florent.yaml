@@ -21,3 +21,5 @@ memberships:
   - group: baratheon
     how: marriage
     since: s02e01
+  - group: men-of-the-reach
+    since: s04e02

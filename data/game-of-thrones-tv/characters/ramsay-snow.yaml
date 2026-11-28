@@ -19,6 +19,8 @@ names:
     since: s04e08
 gender: m
 memberships:
+  - group: northmen
+    since: s04e02
   - group: bolton
     how: birth
     since: s04e08

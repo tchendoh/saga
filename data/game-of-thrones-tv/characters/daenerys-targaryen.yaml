@@ -15,6 +15,10 @@ names:
     since: s01e01
 gender: f
 memberships:
+  - group: valyrians
+    since: s01e01
   - group: targaryen
     how: birth
     since: s01e01
+  - group: dothraki
+    since: s01e03

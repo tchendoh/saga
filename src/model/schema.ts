@@ -40,9 +40,10 @@ const Hex = z.string().regex(/^#[0-9a-f]{6}$/i);
  * What a group is. The same notions recur across series:
  * family (Stark, Weasley, Augustus), school-house (Gryffindor, House Mars at the Institute),
  * faction (Night's Watch, Order of the Phoenix, Sons of Ares), institution (Small Council, Ministry),
- * caste (a social rank; Red Rising's Colors stay in `colors` for now).
+ * caste (a social rank; Red Rising's Colors stay in `colors` for now),
+ * people (a people or culture: Dothraki, Northmen, Free Folk).
  */
-export const GROUP_KINDS = ["family", "school-house", "faction", "institution", "caste"] as const;
+export const GROUP_KINDS = ["family", "school-house", "faction", "institution", "caste", "people"] as const;
 export const GroupKind = z.enum(GROUP_KINDS);
 export type GroupKind = z.infer<typeof GroupKind>;
 
@@ -82,7 +83,7 @@ export const Series = z.object({
    * (Famille, Maison, Allégeance, Fonction, Caste). E.g. family: { fr: Maison, en: House }.
    */
   groupLabels: z
-    .object({ family: LocalizedText, schoolHouse: LocalizedText, allegiance: LocalizedText, office: LocalizedText, caste: LocalizedText })
+    .object({ family: LocalizedText, schoolHouse: LocalizedText, allegiance: LocalizedText, office: LocalizedText, caste: LocalizedText, people: LocalizedText })
     .partial()
     .default({}),
   /**

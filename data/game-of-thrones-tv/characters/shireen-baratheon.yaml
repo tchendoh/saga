@@ -12,6 +12,8 @@ names:
     since: s03e05
 gender: f
 memberships:
+  - group: crownlands-men
+    since: s03e05
   - group: baratheon
     how: birth
     since: s03e05

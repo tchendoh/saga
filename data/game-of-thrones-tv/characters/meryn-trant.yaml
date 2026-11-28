@@ -11,6 +11,8 @@ names:
     since: s01e08
 gender: m
 memberships:
+  - group: stormlanders
+    since: s01e08
   - group: trant
     how: birth
     since: s01e08

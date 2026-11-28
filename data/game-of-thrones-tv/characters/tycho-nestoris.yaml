@@ -12,6 +12,8 @@ names:
     since: s04e06
 gender: m
 memberships:
+  - group: braavos
+    since: s04e06
   - group: iron-bank-of-braavos
     how: office
     since: s04e06

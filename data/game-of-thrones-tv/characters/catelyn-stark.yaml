@@ -23,3 +23,5 @@ memberships:
   - group: stark
     how: marriage
     since: s01e01
+  - group: rivermen
+    since: s01e04

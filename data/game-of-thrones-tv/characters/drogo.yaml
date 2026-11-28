@@ -15,3 +15,6 @@ names:
   - value: Drogo
     since: s01e01
 gender: m
+memberships:
+  - group: dothraki
+    since: s01e01

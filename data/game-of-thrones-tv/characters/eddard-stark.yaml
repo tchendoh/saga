@@ -16,6 +16,8 @@ names:
     since: s01e01
 gender: m
 memberships:
+  - group: northmen
+    since: s01e01
   - group: stark
     how: birth
     since: s01e01

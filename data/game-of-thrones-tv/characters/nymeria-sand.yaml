@@ -13,6 +13,10 @@ names:
     since: s05e04
 gender: f
 memberships:
+  - group: yi-ti
+    since: s05e04
+  - group: dornishmen
+    since: s05e04
   - group: martell
     how: sworn
     since: s05e04

@@ -15,3 +15,5 @@ gender: f
 memberships:
   - group: lord-of-light
     since: s02e01
+  - group: asshai
+    since: s03e07

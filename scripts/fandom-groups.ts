@@ -214,11 +214,21 @@ const other = (name: string) => {
   return id;
 };
 
+// Un peuple ou une culture (champ Culture) : Dothraki, Northmen, Free Folk.
+const people = (name: string) => {
+  const id = slug(name);
+  if (!shortGroups.has(id)) {
+    shortGroups.set(id, { id, name, kind: "people" });
+    review.push(`new people: ${id}`);
+  }
+  return id;
+};
+
 for (let i = 0; i < sheets.length; i += 50) {
   const batch = sheets.slice(i, i + 50);
   const texts = await wikitext(batch.map((s) => s.name));
   for (const sheet of batch) {
-    if (MANUAL.has(sheet.file)) continue;
+    const manual = MANUAL.has(sheet.file);
     const text = texts.get(sheet.name);
     if (!text) {
       review.push(`${sheet.file}: no wiki page`);
@@ -241,7 +251,24 @@ for (let i = 0; i < sheets.length; i += 50) {
         : {}),
     });
 
-    const list: Membership[] = [];
+    // Peuple : visible dès qu'on voit le personnage, même sans référence d'épisode.
+    // « Westerosi » n'est pas un peuple au sens de la série : on l'ignore.
+    const peopleList: Membership[] = entries(text, "Culture")
+      .filter((e) => !/^Westeros/i.test(e.name))
+      .map((e) => ({ group: people(e.name), since: since(e.ref), ...(untilOf(slug(e.name)) ? { until: untilOf(slug(e.name))! } : {}) }));
+    if (manual) {
+      // Fiche corrigée à la main : on n'ajoute que le peuple manquant, sans réécrire le reste (ni ses commentaires).
+      const doc = parseDocument(sheet.source);
+      const missing = peopleList.filter((m) => !previous.some((p) => p.group === m.group));
+      if (missing.length > 0) {
+        if (!doc.has("memberships")) doc.set("memberships", []);
+        for (const m of missing) doc.addIn(["memberships"], doc.createNode(m));
+        if (!dryRun) writeFileSync(join(dir, sheet.file), doc.toString());
+      }
+      continue;
+    }
+
+    const list: Membership[] = [...peopleList];
     for (const e of entries(text, "House")) list.push(make(family(e.name.replace(/^House (of )?/, "")), e.marriage ? "marriage" : "birth", e));
     for (const e of entries(text, "Affiliation")) {
       if (e.name.startsWith("House ")) list.push(make(family(e.name.replace(/^House (of )?/, "")), "sworn", e));

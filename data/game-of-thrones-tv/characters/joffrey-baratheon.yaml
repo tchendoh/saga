@@ -18,3 +18,5 @@ memberships:
   - group: baratheon
     how: birth
     since: s01e01
+  - group: crownlands-men
+    since: s01e01

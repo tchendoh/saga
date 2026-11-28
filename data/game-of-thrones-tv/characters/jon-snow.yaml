@@ -24,3 +24,7 @@ memberships:
   - group: targaryen
     how: birth
     since: s07e07
+  - group: northmen
+    since: s01e01
+  - group: free-folk
+    since: s08e06

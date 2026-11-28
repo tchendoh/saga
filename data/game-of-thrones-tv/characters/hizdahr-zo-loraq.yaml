@@ -13,6 +13,8 @@ names:
     since: s04e03
 gender: m
 memberships:
+  - group: meereen
+    since: s04e03
   - group: loraq
     how: birth
     since: s04e03

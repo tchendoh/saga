@@ -16,5 +16,7 @@ names:
     since: s01e08
 gender: m
 memberships:
+  - group: hill-tribes
+    since: s01e08
   - group: burned-men
     since: s01e08

@@ -31,3 +31,5 @@ memberships:
   - group: stark
     how: sworn
     since: s01e02
+  - group: northmen
+    since: s08e02

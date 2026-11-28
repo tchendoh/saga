@@ -11,6 +11,8 @@ names:
     since: s01e06
 gender: f
 memberships:
+  - group: free-folk
+    since: s01e06
   - group: stark
     how: sworn
     since: s01e06
