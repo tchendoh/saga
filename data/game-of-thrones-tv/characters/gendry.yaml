@@ -20,8 +20,3 @@ gender: m
 houses:
   - value: baratheon
     since: s08e04
-allegiances:
-  - value: tobho-mott
-    since: s01e04
-  - value: house-targaryen
-    since: s08e04

@@ -17,9 +17,5 @@ houses:
   - value: seaworth
     since: s02e01
 allegiances:
-  - value: house-baratheon-of-dragonstone
-    since: s02e01
-  - value: house-stark
-    since: s06e05
   - value: small-council
     since: s08e06

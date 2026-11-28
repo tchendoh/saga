@@ -18,8 +18,6 @@ houses:
   - value: lannister
     since: s01e07
 allegiances:
-  - value: house-targaryen
-    since: s01e07
   - value: house-baratheon-of-king-s-landing
     since: s01e10
   - value: small-council

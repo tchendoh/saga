@@ -58,9 +58,11 @@ function entries(text: string, field: string): Entry[] {
       const target = link && /[#/]/.test(link[1]) && link[2] ? link[2] : link?.[1];
       const name = (target ?? part.replace(/\{\{.*?\}\}/g, "")).trim();
       const ref = part.match(/\{\{Ref\|GOT(\d)(\d\d)\}\}/);
-      return { name, ref: ref ? `s0${ref[1]}e${ref[2]}` : undefined, marriage: /by marriage/i.test(part) };
+      return { name, ref: ref ? `s0${ref[1]}e${ref[2]}` : undefined, marriage: /by marriage/i.test(part), former: /formerly/i.test(part) };
     })
-    .filter((e) => e.name && !/unknown|'s house$/i.test(e.name));
+    // Un lien passé ({{C|formerly}}) n'a pas de date de fin dans le wiki : l'afficher comme actuel serait faux
+    // (Balon Greyjoy fidèle aux Baratheon). On l'écarte.
+    .filter((e) => e.name && !e.former && !/unknown|'s house$/i.test(e.name));
 }
 
 const sheets = readdirSync(dir)

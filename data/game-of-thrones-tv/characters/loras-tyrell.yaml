@@ -17,8 +17,6 @@ houses:
   - value: tyrell
     since: s01e05
 allegiances:
-  - value: house-baratheon
-    since: s02e03
   - value: kingsguard
     since: s02e03
   - value: faith-militant

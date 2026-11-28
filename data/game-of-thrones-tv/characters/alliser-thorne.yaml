@@ -15,7 +15,5 @@ houses:
   - value: thorne
     since: s01e03
 allegiances:
-  - value: house-targaryen
-    since: s01e03
   - value: night-s-watch
     since: s01e03
