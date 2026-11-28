@@ -5,6 +5,7 @@
 id: game-of-thrones-tv
 title: Game of Thrones
 author: HBO
+medium: tv
 books:
   - id: s1
     title: { en: Season 1, fr: Saison 1 }

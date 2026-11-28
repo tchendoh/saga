@@ -6,6 +6,7 @@ const series: Series = {
   id: "test",
   title: "Test",
   author: "Someone",
+  medium: "books",
   books: [
     { id: "one", title: "One" },
     { id: "two", title: "Two" },

@@ -3,7 +3,7 @@ import { CharacterRow } from "./components/CharacterRow";
 import { HelpPage } from "./components/HelpPage";
 import { Hint } from "./components/Hint";
 import { SettingsPage } from "./components/SettingsPage";
-import { STRINGS } from "./i18n";
+import { stringsFor } from "./i18n";
 import { allSeries } from "./model/data";
 import { effectivePosition } from "./model/position";
 import { bookNumber, inEdition } from "./model/text";
@@ -40,7 +40,7 @@ export default function App() {
   const bookIndexOf = (id: string) => series.books.findIndex((b) => b.id === id);
 
   const { language, edition } = settings;
-  const t = STRINGS[language];
+  const t = stringsFor(language, series.medium);
   const progress = seriesProgress(settings, series.id, series.books[0].id);
   const { book, level, favorites, known } = progress;
   const position = effectivePosition(series, book, level);
@@ -167,7 +167,8 @@ export default function App() {
             <select value={book} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
               {series.books.map((b) => (
                 <option key={b.id} value={b.id}>
-                  {bookNumber(series, b.id)}. {inEdition(b.title, edition)}
+                  {/* Une saison porte déjà son numéro dans son titre. */}
+                  {series.medium === "tv" ? inEdition(b.title, edition) : `${bookNumber(series, b.id)}. ${inEdition(b.title, edition)}`}
                 </option>
               ))}
             </select>

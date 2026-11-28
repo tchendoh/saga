@@ -174,3 +174,69 @@ const en: Strings = {
 };
 
 export const STRINGS: Record<Language, Strings> = { fr, en };
+
+// Libellés d'une série télé : une saison remplace le tome, le doublage remplace l'édition.
+const frTv: Partial<Strings> = {
+  tagline: (_season, title) => `${title} : seulement ce que vous avez déjà vu.`,
+  currentBook: "Saison en cours",
+  spoilerHelp: "Ce que Saga vous montre de la saison choisie. Ce réglage vaut pour cette série seulement.",
+  spoilers: { none: "Rien", finished: "Saison finie", all: "Tout" },
+  newInBook: "Nouveau dans cette saison",
+  welcome: "Choisissez la saison que vous regardez : Saga ne vous montrera que ce que vous savez déjà.",
+  edition: "Version",
+  editionHelp: "Noms, surnoms, titres et termes de l'univers, tels qu'on les entend dans la version que vous regardez.",
+  editions: { en: "Originale (anglaise)", fr: "Doublée en français" },
+  helpSections: [
+    {
+      title: "Sans divulgâcheur",
+      body: "Choisissez la saison que vous regardez. Saga n'affiche que ce que vous savez au début de cette saison : ce qu'une saison révèle n'apparait qu'à partir de la saison suivante. Les personnages pas encore introduits n'apparaissent nulle part, même dans la recherche.",
+    },
+    {
+      title: "Divulgâcheurs",
+      body: "« Rien » montre ce que vous savez au début de la saison. « Saison finie » ajoute ce que la saison actuelle révèle, pour vous rafraichir la mémoire. « Tout » dévoile la série entière : un bandeau le rappelle tant qu'il est actif. Ce réglage se trouve dans les réglages.",
+    },
+    {
+      title: "Épingler et « Je sais qui c'est »",
+      body: "L'étoile garde un personnage en haut de la liste. Le crochet envoie en fin de liste un personnage que vous connaissez déjà, pour laisser la place à ceux que vous cherchez. Si une nouvelle saison révèle quelque chose sur lui, une pastille « Nouveau » vous le signale. Sur un écran tactile, glissez le personnage vers la gauche pour accéder à ces deux actions, ou jusqu'au bout pour le marquer comme connu.",
+    },
+    {
+      title: "Langue et version",
+      body: "La langue de l'application concerne les menus et les descriptions. La version concerne les noms, surnoms et termes de l'univers : vous pouvez regarder en version originale avec des descriptions en français. La recherche fouille toutes les versions.",
+    },
+  ],
+};
+
+const enTv: Partial<Strings> = {
+  tagline: (_season, title) => `${title}: only what you have already seen.`,
+  currentBook: "Current season",
+  spoilerHelp: "What Saga shows you of the chosen season. This setting applies to this series only.",
+  spoilers: { none: "None", finished: "Season done", all: "All" },
+  newInBook: "New in this season",
+  welcome: "Pick the season you are watching: Saga will only show what you already know.",
+  edition: "Version",
+  editionHelp: "Names, nicknames, titles and world terms, as you hear them in the version you watch.",
+  editions: { en: "Original (English)", fr: "French dub" },
+  helpSections: [
+    {
+      title: "Spoiler-free",
+      body: "Pick the season you are watching. Saga only shows what you know at the start of that season: whatever a season reveals appears from the next season on. Characters not introduced yet appear nowhere, not even in search.",
+    },
+    {
+      title: "Spoiler levels",
+      body: "“None” shows what you know at the start of the season. “Season done” adds what the current season reveals, to refresh your memory. “All” reveals the whole series: a banner reminds you while it is on. You will find this in the settings.",
+    },
+    {
+      title: "Pin and “I know who this is”",
+      body: "The star keeps a character at the top of the list. The check mark sends a character you already know to the end of the list, leaving room for the ones you are looking for. If a new season reveals something about them, a “New” badge tells you. On a touch screen, swipe the character to the left for both actions, or all the way to mark them as known.",
+    },
+    {
+      title: "Language and version",
+      body: "The app language covers menus and descriptions. The version covers names, nicknames and world terms: you can watch the original with descriptions in French. Search looks through every version.",
+    },
+  ],
+};
+
+/** Interface strings, worded for novels or for a TV show. */
+export function stringsFor(language: Language, medium: "books" | "tv"): Strings {
+  return medium === "tv" ? { ...STRINGS[language], ...(language === "fr" ? frTv : enTv) } : STRINGS[language];
+}

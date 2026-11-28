@@ -36,7 +36,9 @@ export const Series = z.object({
   id: z.string(),
   title: EditionText,
   author: z.string(),
-  /** In reading order. */
+  /** Novels or a TV show: only changes the wording ("book" or "season"). */
+  medium: z.enum(["books", "tv"]).default("books"),
+  /** In reading order (seasons, for a TV show). */
   books: z.array(Book).min(1),
   colors: z.array(
     z.object({
