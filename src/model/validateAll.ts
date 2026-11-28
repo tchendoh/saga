@@ -13,7 +13,10 @@ export function validateAll(files: Record<string, string>): LoadedSeries[] {
   const problems: string[] = [];
   const result: LoadedSeries[] = [];
 
-  const seriesFiles = Object.keys(files).filter((path) => path.endsWith("/series.yaml"));
+  // Triés pour obtenir le même ordre dans Node et dans Vite.
+  const seriesFiles = Object.keys(files)
+    .filter((path) => path.endsWith("/series.yaml"))
+    .sort();
   for (const seriesPath of seriesFiles) {
     const folder = seriesPath.slice(0, -"series.yaml".length);
     const parsedSeries = Series.safeParse(parse(files[seriesPath]));

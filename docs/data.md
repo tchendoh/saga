@@ -18,7 +18,7 @@ data/
 
 ## Les tomes et le marqueur `since`
 
-Les tomes sont déclarés dans `series.yaml`, dans l'ordre de lecture, avec un identifiant court (`rr`, `gs`, `ms`, `ig`, `da`, `lb`).
+Les tomes sont déclarés dans `series.yaml`, dans l'ordre de lecture, avec un identifiant court (`rr`, `gs`, `ms`, `ig`, `da`, `lb`) : lettres minuscules et chiffres, en commençant par une lettre. Pour une série télé, chaque saison joue le rôle d’un tome (`s1`, `s2`…).
 
 Presque chaque information d'une fiche est **datée** : elle porte un `since` qui indique à partir de quel tome le lecteur la connait.
 

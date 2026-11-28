@@ -24,7 +24,7 @@ export const EditionText = z.union([
 ]);
 export type EditionText = z.infer<typeof EditionText>;
 
-const BookId = z.string().regex(/^[a-z]+$/, "book id: lowercase letters only");
+const BookId = z.string().regex(/^[a-z][a-z0-9]*$/, "book id: lowercase letters and digits, starting with a letter");
 
 export const Book = z.object({
   id: BookId,
