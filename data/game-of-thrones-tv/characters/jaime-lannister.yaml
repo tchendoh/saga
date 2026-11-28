@@ -20,7 +20,7 @@ houses:
 allegiances:
   - value: kingsguard
     since: s01e01
-    until: unknown
+    until: s06e06
   - value: small-council
     since: s06e03
-    until: unknown
+    until: s07e07

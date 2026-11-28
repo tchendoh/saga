@@ -18,4 +18,4 @@ houses:
 allegiances:
   - value: house-stark
     since: s03e03
-    until: unknown
+    until: s03e09

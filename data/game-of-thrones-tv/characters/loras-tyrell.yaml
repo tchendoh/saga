@@ -19,7 +19,7 @@ houses:
 allegiances:
   - value: house-baratheon
     since: s02e03
-    until: unknown
+    until: s02e05
   - value: kingsguard
     since: s02e03
   - value: faith-militant

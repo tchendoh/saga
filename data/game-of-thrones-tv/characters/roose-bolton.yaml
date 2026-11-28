@@ -20,6 +20,6 @@ houses:
 allegiances:
   - value: house-stark
     since: s02e04
-    until: unknown
+    until: s03e09
   - value: house-baratheon-of-king-s-landing
     since: s03e10

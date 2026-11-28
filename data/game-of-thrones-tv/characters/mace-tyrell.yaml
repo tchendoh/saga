@@ -18,9 +18,9 @@ houses:
 allegiances:
   - value: house-targaryen
     since: s04e02
-    until: unknown
+    until: s04e02
   - value: house-baratheon-of-king-s-landing
     since: s04e02
   - value: house-baratheon
     since: s04e02
-    until: unknown
+    until: s04e02

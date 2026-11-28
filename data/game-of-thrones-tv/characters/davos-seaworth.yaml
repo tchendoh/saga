@@ -19,9 +19,9 @@ houses:
 allegiances:
   - value: house-baratheon-of-dragonstone
     since: s02e01
-    until: unknown
+    until: s05e10
   - value: house-stark
     since: s06e05
-    until: unknown
+    until: s08e06
   - value: small-council
     since: s08e06

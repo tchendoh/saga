@@ -23,4 +23,4 @@ houses:
 allegiances:
   - value: house-targaryen
     since: s08e01
-    until: unknown
+    until: s08e05

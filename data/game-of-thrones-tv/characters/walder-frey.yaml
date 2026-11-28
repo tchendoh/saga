@@ -20,6 +20,6 @@ houses:
 allegiances:
   - value: house-tully
     since: s01e09
-    until: unknown
+    until: s03e09
   - value: house-baratheon-of-king-s-landing
     since: s03e10

@@ -18,4 +18,4 @@ houses:
 allegiances:
   - value: house-baratheon-of-king-s-landing
     since: s02e02
-    until: unknown
+    until: s02e02

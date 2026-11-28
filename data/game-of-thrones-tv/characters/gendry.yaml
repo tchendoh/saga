@@ -23,7 +23,7 @@ houses:
 allegiances:
   - value: tobho-mott
     since: s01e04
-    until: unknown
+    until: s01e10
   - value: house-targaryen
     since: s08e04
-    until: unknown
+    until: s08e05

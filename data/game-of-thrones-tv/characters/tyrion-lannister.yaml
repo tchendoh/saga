@@ -18,9 +18,9 @@ houses:
 allegiances:
   - value: house-baratheon-of-king-s-landing
     since: s02e01
-    until: unknown
+    until: s04e10
   - value: small-council
     since: s02e01
   - value: house-targaryen
     since: s05e08
-    until: unknown
+    until: s08e05

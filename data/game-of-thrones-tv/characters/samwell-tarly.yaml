@@ -18,7 +18,7 @@ houses:
 allegiances:
   - value: night-s-watch
     since: s01e04
-    until: unknown
+    until: s08e06
   - value: order-of-maesters
     since: s08e06
   - value: small-council
