@@ -73,9 +73,10 @@ const sheets = readdirSync(dir)
 const PAGE_TITLES: Record<string, string> = { "walda-frey.yaml": "Walda Bolton" };
 for (const sheet of sheets) sheet.name = PAGE_TITLES[sheet.file] ?? sheet.name;
 
-// Fiches dont les maisons ont été corrigées à la main : le script n'y touche plus.
+// Fiches dont les maisons et allégeances ont été corrigées à la main : le script n'y touche plus.
 // Joffrey : sa vraie filiation (Lannister) serait un spoiler. Catelyn, Selyse : le nom de mariage doit rester affiché.
-const MANUAL_HOUSES = new Set(["joffrey-baratheon.yaml", "catelyn-stark.yaml", "selyse-florent.yaml"]);
+// Jon, Barristan : le wiki cite un épisode bien postérieur (s08e06).
+const MANUAL = new Set(["joffrey-baratheon.yaml", "catelyn-stark.yaml", "selyse-florent.yaml", "jon-snow.yaml", "barristan-selmy.yaml"]);
 
 const houses = new Map<string, string>();
 const allegiances = new Map<string, string>();
@@ -109,13 +110,13 @@ for (let i = 0; i < sheets.length; i += 50) {
     if (houseList.length > 1) review.push(`${sheet.file}: houses ${houseList.map((h) => `${h.value}@${h.since}`).join(", ")}`);
 
     const doc = parseDocument(sheet.source);
-    // Les maisons des fiches corrigées à la main viennent aussi du wiki : elles sont déjà dans la liste de la série.
-    if (!MANUAL_HOUSES.has(sheet.file)) {
+    // Les valeurs des fiches corrigées à la main viennent aussi du wiki : elles sont déjà dans les listes de la série.
+    if (!MANUAL.has(sheet.file)) {
       if (houseList.length > 0) doc.set("houses", houseList);
       else doc.delete("houses");
+      if (allegianceList.length > 0) doc.set("allegiances", allegianceList);
+      else doc.delete("allegiances");
     }
-    if (allegianceList.length > 0) doc.set("allegiances", allegianceList);
-    else doc.delete("allegiances");
     if (!dryRun) writeFileSync(join(dir, sheet.file), doc.toString());
   }
   await sleep(1000);

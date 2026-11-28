@@ -15,8 +15,9 @@ names:
     since: s01e03
 gender: m
 houses:
+  # Le wiki cite s08e06 ; le nom « Selmy » est connu dès l'introduction.
   - value: selmy
-    since: s08e06
+    since: s01e03
 allegiances:
   - value: kingsguard
     since: s01e03

@@ -20,5 +20,6 @@ houses:
 allegiances:
   - value: house-stark
     since: s01e01
+  # Le wiki cite s08e06 ; Jon arrive à Castle Black en s01e03.
   - value: night-s-watch
-    since: s08e06
+    since: s01e03
