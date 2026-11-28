@@ -16,3 +16,4 @@ gender: m
 memberships:
   - group: night-s-watch
     since: s03e01
+    until: unknown

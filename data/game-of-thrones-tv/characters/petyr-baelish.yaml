@@ -20,9 +20,11 @@ memberships:
   - group: tully
     how: sworn
     since: s01e03
+    until: unknown
   - group: arryn
     how: sworn
     since: s01e03
+    until: unknown
   - group: baratheon
     how: sworn
     since: s01e03

@@ -20,12 +20,14 @@ memberships:
     since: s01e01
   - group: golden-company
     since: s01e01
+    until: unknown
   - group: targaryen
     how: sworn
     since: s01e01
   - group: queensguard
     how: office
     since: s01e01
+    until: unknown
   - group: stark
     how: sworn
     since: s01e02

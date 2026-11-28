@@ -19,6 +19,8 @@ memberships:
   - group: targaryen
     how: sworn
     since: s05e02
+    until: unknown
   - group: baratheon
     how: sworn
     since: s05e02
+    until: unknown

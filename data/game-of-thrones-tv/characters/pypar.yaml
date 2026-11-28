@@ -15,5 +15,6 @@ memberships:
   - group: smallwood
     how: sworn
     since: s01e03
+    until: unknown
   - group: night-s-watch
     since: s01e03

@@ -16,12 +16,16 @@ memberships:
   - group: order-of-maesters
     how: office
     since: s03e01
+    until: unknown
   - group: bolton
     how: sworn
     since: s03e01
+    until: unknown
   - group: baratheon
     how: sworn
     since: s03e01
+    until: unknown
   - group: lannister
     how: sworn
     since: s03e01
+    until: unknown

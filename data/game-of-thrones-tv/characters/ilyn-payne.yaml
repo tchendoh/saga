@@ -18,6 +18,7 @@ memberships:
   - group: lannister
     how: sworn
     since: s01e02
+    until: unknown
   - group: baratheon
     how: sworn
     since: s01e02

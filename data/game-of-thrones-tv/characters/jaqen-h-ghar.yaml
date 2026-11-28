@@ -13,3 +13,4 @@ gender: m
 memberships:
   - group: faceless-men
     since: s01e10
+    until: unknown

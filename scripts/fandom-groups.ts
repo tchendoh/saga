@@ -90,6 +90,90 @@ for (const sheet of sheets) sheet.name = PAGE_TITLES[sheet.file] ?? sheet.name;
 // Brynden Rivers (la Corneille à trois yeux) : la série ne révèle jamais sa lignée Targaryen.
 const MANUAL = new Set(["joffrey-baratheon.yaml", "catelyn-stark.yaml", "selyse-florent.yaml", "jon-snow.yaml", "barristan-selmy.yaml", "brynden-rivers.yaml"]);
 
+// Liens sans référence d'épisode sur le wiki, vérifiés : connus dès la première apparition du personnage
+// (familles de naissance et de mariage, Night's Watch des recrues, serviteurs de Daenerys…).
+// Les autres restent masqués : Rast chez les Mutineers, Jaqen chez les Faceless Men, Luwin chez les Greyjoy…
+// Format "fiche.yaml:groupe".
+const KNOWN_AT_INTRO = new Set<string>([
+  "alliser-thorne.yaml:night-s-watch",
+  "alliser-thorne.yaml:thorne",
+  "areo-hotah.yaml:martell",
+  "asha-greyjoy.yaml:greyjoy",
+  "balon-greyjoy.yaml:greyjoy",
+  "benjen-stark.yaml:night-s-watch",
+  "benjen-stark.yaml:stark",
+  "beric-dondarrion.yaml:baratheon",
+  "beric-dondarrion.yaml:dondarrion",
+  "daario-naharis.yaml:second-sons",
+  "davos-seaworth.yaml:seaworth",
+  "dontos-hollard.yaml:baratheon",
+  "dontos-hollard.yaml:hollard",
+  "doran-martell.yaml:martell",
+  "doreah.yaml:targaryen",
+  "eddison-tollet.yaml:night-s-watch",
+  "eddison-tollet.yaml:tollett",
+  "ellaria-sand.yaml:martell",
+  "grenn.yaml:night-s-watch",
+  "high-septon.yaml:sparrows",
+  "hizdahr-zo-loraq.yaml:great-masters",
+  "hizdahr-zo-loraq.yaml:loraq",
+  "ilyn-payne.yaml:baratheon",
+  "ilyn-payne.yaml:payne",
+  "irri.yaml:targaryen",
+  "janos-slynt.yaml:slynt",
+  "jeor-mormont.yaml:mormont",
+  "jeor-mormont.yaml:night-s-watch",
+  "jeor-mormont.yaml:stark",
+  "jojen-reed.yaml:reed",
+  "jojen-reed.yaml:stark",
+  "joyeuse-erenford.yaml:erenford",
+  "joyeuse-erenford.yaml:frey",
+  "kevan-lannister.yaml:lannister",
+  "lancel-lannister.yaml:lannister",
+  "lommy.yaml:night-s-watch",
+  "luwin.yaml:order-of-maesters",
+  "luwin.yaml:stark",
+  "mace-tyrell.yaml:tyrell",
+  "mandon-moore.yaml:kingsguard",
+  "mandon-moore.yaml:moore",
+  "meera-reed.yaml:reed",
+  "meera-reed.yaml:stark",
+  "meryn-trant.yaml:kingsguard",
+  "meryn-trant.yaml:trant",
+  "nan.yaml:stark",
+  "nymeria-sand.yaml:martell",
+  "obara-sand.yaml:martell",
+  "olenna-redwyne.yaml:redwyne",
+  "petyr-baelish.yaml:baelish",
+  "podrick-payne.yaml:lannister",
+  "podrick-payne.yaml:payne",
+  "polliver.yaml:lannister",
+  "pycelle.yaml:baratheon",
+  "pycelle.yaml:order-of-maesters",
+  "pypar.yaml:night-s-watch",
+  "rakharo.yaml:targaryen",
+  "rast.yaml:night-s-watch",
+  "rickard-karstark.yaml:karstark",
+  "rickard-karstark.yaml:stark",
+  "rickon-stark.yaml:stark",
+  "rodrik-cassel.yaml:cassel",
+  "rodrik-cassel.yaml:stark",
+  "rorge.yaml:night-s-watch",
+  "salladhor-saan.yaml:baratheon",
+  "thoros-of-myr.yaml:brotherhood-without-banners",
+  "thoros-of-myr.yaml:lord-of-light",
+  "timett-son-of-timett.yaml:burned-men",
+  "trystane-martell.yaml:martell",
+  "tycho-nestoris.yaml:iron-bank-of-braavos",
+  "tyene-sand.yaml:martell",
+  "unella.yaml:faith-of-the-seven",
+  "walda-frey.yaml:bolton",
+  "walda-frey.yaml:frey",
+  "yohn-royce.yaml:arryn",
+  "yohn-royce.yaml:royce",
+  "yoren.yaml:night-s-watch",
+]);
+
 // Branches qu'on affiche comme une seule famille.
 const FAMILY_MERGE: Record<string, string> = { "Baratheon of King's Landing": "Baratheon", "Baratheon of Dragonstone": "Baratheon" };
 // Affiliations qui sont des institutions (une fonction, how: office) plutôt que des factions.
@@ -149,7 +233,12 @@ for (let i = 0; i < sheets.length; i += 50) {
       group,
       ...(how ? { how } : {}),
       since: since(e.ref),
-      ...((untilOf(group, how) ?? (e.former ? "unknown" : undefined)) ? { until: untilOf(group, how) ?? "unknown" } : {}),
+      // Masqué (until: unknown) quand le lien est passé, ou quand le wiki ne cite aucun épisode : sans date,
+      // on ne peut pas savoir quand il est révélé (Rast chez les Mutineers dès sa première apparition).
+      // Exception : les liens vérifiés à la main, connus dès la première apparition (KNOWN_AT_INTRO).
+      ...((untilOf(group, how) ?? (e.former || (!e.ref && !KNOWN_AT_INTRO.has(`${sheet.file}:${group}`)) ? "unknown" : undefined))
+        ? { until: untilOf(group, how) ?? "unknown" }
+        : {}),
     });
 
     const list: Membership[] = [];

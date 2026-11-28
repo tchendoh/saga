@@ -20,9 +20,11 @@ memberships:
   - group: targaryen
     how: sworn
     since: s01e03
+    until: unknown
   - group: lannister
     how: sworn
     since: s01e03
+    until: unknown
   - group: baratheon
     how: sworn
     since: s01e03

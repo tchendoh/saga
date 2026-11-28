@@ -22,3 +22,4 @@ memberships:
     until: s02e03
   - group: night-s-watch
     since: s01e04
+    until: unknown
