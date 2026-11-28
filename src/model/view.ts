@@ -38,7 +38,7 @@ export type CharacterView = {
   facts: string[];
   death?: string;
   /** Photo, with the object-position that centers the face in a square frame. */
-  portrait?: { src: string; position: string };
+  portrait?: { src: string; position: string; ratio: number };
   /** Every visible name and alias, in every edition, normalized for search. */
   searchKeys: string[];
 };
@@ -135,7 +135,7 @@ export function viewCharacter(
     roles: [...new Set(visible(character.roles).map((r) => r.value))],
     facts: visibleFacts(visible(character.facts)).map((fact) => resolveTerms(fact.value[language] ?? fact.value.fr ?? fact.value.en ?? "", series, edition)),
     death,
-    ...(character.portrait ? { portrait: { src: `/portraits/${series.id}/${character.portrait.file}`, position: facePosition(character.portrait) } } : {}),
+    ...(character.portrait ? { portrait: { src: `/portraits/${series.id}/${character.portrait.file}`, position: facePosition(character.portrait), ratio: character.portrait.ratio } } : {}),
     searchKeys: [...names, ...aliases].flatMap((entry) => allEditions(entry.value)).map(normalize),
   };
 }
