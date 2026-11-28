@@ -285,3 +285,9 @@ main section, main { display: block; }
 
 /* Nom de famille cliquable dans le titre d'une fiche : garde la typographie du titre. */
 .name-link { font-weight: inherit; text-decoration-color: color-mix(in srgb, var(--c, var(--muted)) 70%, transparent); }
+
+/* Portrait : carré arrondi, bordé de la couleur de la fiche, recadré sur le visage. */
+.portrait {
+  flex: none; width: 52px; height: 52px; border-radius: 10px; object-fit: cover;
+  border: 2px solid var(--c, var(--line)); background: var(--panel);
+}

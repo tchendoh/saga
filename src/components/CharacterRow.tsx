@@ -65,6 +65,8 @@ export function CharacterRow(props: Props) {
       <article id={`char-${view.id}`} className={`card${favorite ? " pinned" : ""}${props.highlighted ? " highlight" : ""}`}>
         {/* Header: identity on the left; color (and, with a mouse, actions) in the top-right corner */}
         <header className="card-head">
+          {/* Portrait carré, recadré sur le visage (voir facePosition). */}
+          {view.portrait && <img className="portrait" src={view.portrait.src} alt="" loading="lazy" style={{ objectPosition: view.portrait.position }} />}
           <div className="card-id">
             {name}
             {view.aliases.length > 0 && (

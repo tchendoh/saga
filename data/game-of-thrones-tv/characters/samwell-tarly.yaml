@@ -27,3 +27,5 @@ memberships:
   - group: small-council
     how: office
     since: s08e06
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: samwell-tarly.jpg, x: 0.766, y: 0.502, ratio: 1.905 }

@@ -27,3 +27,5 @@ memberships:
   - group: baratheon
     how: sworn
     since: s03e10
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: roose-bolton.jpg, x: 0.549, y: 0.417, ratio: 1.778 }

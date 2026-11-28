@@ -18,3 +18,5 @@ gender: m
 memberships:
   - group: dothraki
     since: s01e01
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: drogo.jpg, x: 0.478, y: 0.4, ratio: 2.0 }

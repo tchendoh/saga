@@ -19,3 +19,5 @@ memberships:
     how: sworn
     since: s03e08
     until: unknown
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: daario-naharis.jpg, x: 0.398, y: 0.294, ratio: 1.505 }

@@ -27,3 +27,5 @@ memberships:
     how: sworn
     since: s08e04
     until: s08e05
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: gendry.jpg, x: 0.478, y: 0.452, ratio: 2.0 }

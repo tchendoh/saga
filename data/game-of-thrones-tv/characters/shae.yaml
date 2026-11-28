@@ -17,3 +17,5 @@ memberships:
     since: s01e09
   - group: lorath
     since: s02e09
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: shae.jpg, x: 0.518, y: 0.422, ratio: 2.0 }

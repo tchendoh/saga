@@ -18,3 +18,5 @@ memberships:
   - group: baratheon
     how: birth
     since: s01e01
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: tommen-baratheon.jpg, x: 0.55, y: 0.266, ratio: 1.505 }

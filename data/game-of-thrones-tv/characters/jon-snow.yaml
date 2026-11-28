@@ -28,3 +28,5 @@ memberships:
     since: s01e01
   - group: free-folk
     since: s08e06
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: jon-snow.jpg, x: 0.541, y: 0.243, ratio: 1.778 }

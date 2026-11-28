@@ -22,3 +22,5 @@ memberships:
   - group: small-council
     how: office
     since: s08e06
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: bronn.jpg, x: 0.343, y: 0.274, ratio: 1.778 }

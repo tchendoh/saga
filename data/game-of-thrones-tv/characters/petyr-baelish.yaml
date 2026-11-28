@@ -33,3 +33,5 @@ memberships:
   - group: stark
     how: sworn
     since: s06e09
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: petyr-baelish.jpg, x: 0.548, y: 0.314, ratio: 1.778 }

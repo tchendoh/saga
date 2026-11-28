@@ -17,3 +17,5 @@ memberships:
   - group: faith-militant
     since: s05e03
     until: unknown
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: high-septon.jpg, x: 0.512, y: 0.241, ratio: 2.0 }

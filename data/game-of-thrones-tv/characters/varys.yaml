@@ -27,3 +27,5 @@ memberships:
   - group: targaryen
     how: sworn
     since: s05e01
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: varys.jpg, x: 0.509, y: 0.421, ratio: 1.778 }

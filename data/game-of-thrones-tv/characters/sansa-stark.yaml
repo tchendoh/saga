@@ -29,3 +29,5 @@ memberships:
     how: sworn
     since: s08e01
     until: s08e05
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: sansa-stark.jpg, x: 0.612, y: 0.442, ratio: 1.778 }

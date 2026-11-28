@@ -25,3 +25,5 @@ memberships:
     how: sworn
     since: s02e02
     until: unknown
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: asha-greyjoy.jpg, x: 0.517, y: 0.321, ratio: 1.333 }

@@ -17,3 +17,5 @@ memberships:
     since: s03e05
   - group: summer-isles
     since: s04e03
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: grey-worm.jpg, x: 0.402, y: 0.267, ratio: 1.505 }

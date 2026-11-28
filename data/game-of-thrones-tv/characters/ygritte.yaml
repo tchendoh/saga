@@ -16,3 +16,5 @@ gender: f
 memberships:
   - group: free-folk
     since: s02e06
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: ygritte.jpg, x: 0.576, y: 0.441, ratio: 2.0 }

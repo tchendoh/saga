@@ -26,3 +26,5 @@ memberships:
   - group: small-council
     how: office
     since: s02e01
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: cersei-lannister.jpg, x: 0.584, y: 0.206, ratio: 1.6 }

@@ -25,3 +25,5 @@ memberships:
     since: s01e03
   - group: night-s-watch
     since: s01e03
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: jeor-mormont.jpg, x: 0.362, y: 0.284, ratio: 1.778 }

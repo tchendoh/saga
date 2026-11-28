@@ -29,3 +29,5 @@ memberships:
     how: sworn
     since: s03e01
     until: unknown
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: qyburn.jpg, x: 0.533, y: 0.361, ratio: 1.5 }

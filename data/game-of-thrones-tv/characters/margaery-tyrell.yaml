@@ -22,3 +22,5 @@ memberships:
   - group: baratheon
     how: marriage
     since: s02e03
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: margaery-tyrell.jpg, x: 0.67, y: 0.221, ratio: 0.992 }

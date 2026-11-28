@@ -17,3 +17,5 @@ memberships:
     since: s02e01
   - group: asshai
     since: s03e07
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: melisandre.jpg, x: 0.529, y: 0.176, ratio: 1.778 }

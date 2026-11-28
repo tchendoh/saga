@@ -25,3 +25,5 @@ memberships:
     since: s01e01
   - group: rivermen
     since: s01e04
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: catelyn-stark.jpg, x: 0.566, y: 0.363, ratio: 1.778 }

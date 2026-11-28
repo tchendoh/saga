@@ -29,3 +29,5 @@ memberships:
   - group: small-council
     how: office
     since: s08e06
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: brienne-of-tarth.jpg, x: 0.551, y: 0.178, ratio: 2.0 }

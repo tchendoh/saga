@@ -159,6 +159,11 @@ export const Character = z.object({
   relations: z.array(dated(z.object({ type: RelationType, target: z.string() }))).default([]),
   facts: z.array(Fact).default([]),
   death: dated(LocalizedText).optional(),
+  /**
+   * Photo in public/portraits/<series>/<file>. x and y place the center of the face (0 to 1, from the
+   * top left), ratio is the image's width / height: the card crops around the face.
+   */
+  portrait: z.object({ file: z.string(), x: z.number().min(0).max(1), y: z.number().min(0).max(1), ratio: z.number().positive() }).optional(),
 });
 export type Character = z.infer<typeof Character>;
 

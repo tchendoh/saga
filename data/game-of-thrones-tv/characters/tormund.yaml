@@ -15,3 +15,5 @@ gender: m
 memberships:
   - group: free-folk
     since: s03e01
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: tormund.jpg, x: 0.632, y: 0.422, ratio: 1.6 }

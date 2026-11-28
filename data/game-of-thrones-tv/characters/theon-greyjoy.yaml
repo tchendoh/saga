@@ -29,3 +29,5 @@ memberships:
   - group: targaryen
     how: sworn
     since: s06e10
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: theon-greyjoy.jpg, x: 0.537, y: 0.259, ratio: 1.5 }

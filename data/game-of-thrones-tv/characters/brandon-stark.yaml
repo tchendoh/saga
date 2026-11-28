@@ -21,3 +21,5 @@ memberships:
     since: s01e01
   - group: children-of-the-forest
     since: s06e02
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: brandon-stark.jpg, x: 0.448, y: 0.431, ratio: 1.778 }

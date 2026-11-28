@@ -20,3 +20,5 @@ memberships:
   - group: stark
     how: birth
     since: s01e01
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: robb-stark.jpg, x: 0.376, y: 0.432, ratio: 1.333 }

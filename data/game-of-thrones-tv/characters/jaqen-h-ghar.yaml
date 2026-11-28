@@ -16,3 +16,5 @@ memberships:
   - group: faceless-men
     since: s01e10
     until: unknown
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: jaqen-h-ghar.jpg, x: 0.551, y: 0.399, ratio: 1.778 }

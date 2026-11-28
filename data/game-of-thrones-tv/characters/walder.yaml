@@ -16,3 +16,5 @@ memberships:
     since: s01e01
   - group: northmen
     since: s06e02
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: walder.jpg, x: 0.483, y: 0.284, ratio: 1.778 }

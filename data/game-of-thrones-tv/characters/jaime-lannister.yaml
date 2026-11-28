@@ -28,3 +28,5 @@ memberships:
     how: office
     since: s06e03
     until: s07e07
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: jaime-lannister.jpg, x: 0.374, y: 0.426, ratio: 2.0 }

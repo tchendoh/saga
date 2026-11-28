@@ -26,3 +26,5 @@ memberships:
     how: office
     since: s02e01
     until: s02e01
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: stannis-baratheon.jpg, x: 0.706, y: 0.509, ratio: 1.0 }

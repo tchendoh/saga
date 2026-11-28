@@ -22,3 +22,5 @@ memberships:
   - group: faceless-men
     since: s05e02
     until: s06e08
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: arya-stark.jpg, x: 0.527, y: 0.319, ratio: 1.6 }

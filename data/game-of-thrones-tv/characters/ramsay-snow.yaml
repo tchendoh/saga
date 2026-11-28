@@ -24,3 +24,5 @@ memberships:
   - group: bolton
     how: birth
     since: s04e08
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: ramsay-snow.jpg, x: 0.425, y: 0.479, ratio: 1.778 }

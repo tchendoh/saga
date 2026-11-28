@@ -20,3 +20,5 @@ memberships:
     since: s03e03
   - group: naath
     since: s04e04
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: missandei.jpg, x: 0.631, y: 0.26, ratio: 1.778 }

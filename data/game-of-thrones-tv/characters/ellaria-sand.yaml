@@ -21,3 +21,5 @@ memberships:
     how: sworn
     since: s04e01
     until: unknown
+# Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
+portrait: { file: ellaria-sand.jpg, x: 0.386, y: 0.277, ratio: 1.505 }

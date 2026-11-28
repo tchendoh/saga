@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Character, type Series } from "../schema";
-import { compareViews, hasNewInfo, nameParts, normalize, search, viewCharacter } from "../view";
+import { compareViews, facePosition, hasNewInfo, nameParts, normalize, search, viewCharacter } from "../view";
 
 const series: Series = {
   id: "test",
@@ -215,5 +215,16 @@ describe("memberships that end", () => {
     expect(view.groups.allegiance?.name).toBe("Town");
     expect(view.groups.family?.name).toBeUndefined();
     expect(view.familyHex).toBeUndefined();
+  });
+});
+
+describe("facePosition", () => {
+  it("centers the face of a wide photo horizontally", () => {
+    expect(facePosition({ x: 0.5, y: 0.3, ratio: 16 / 9 })).toBe("50% 50%");
+    expect(facePosition({ x: 0.25, y: 0.5, ratio: 2 })).toBe("0% 50%");
+    expect(facePosition({ x: 0.6, y: 0.5, ratio: 2 })).toBe("70% 50%");
+  });
+  it("centers the face of a tall photo vertically", () => {
+    expect(facePosition({ x: 0.5, y: 0.3, ratio: 0.5 })).toBe("50% 10%");
   });
 });
