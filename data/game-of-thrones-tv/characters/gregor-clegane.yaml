@@ -19,7 +19,8 @@ houses:
 allegiances:
   - value: house-lannister
     since: s01e06
-  - value: kingsguard
+titles:
+  - value: Kingsguard
     since: s05e10
-  - value: queensguard
+  - value: Queensguard
     since: s07e01

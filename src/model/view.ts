@@ -16,7 +16,7 @@ export type CharacterView = {
   /** Color of the house, used to tint the card when the series has no colors. */
   houseHex?: string;
   allegiance?: string;
-  /** Allegiances that have ended, oldest first. */
+  /** Allegiances and titles that have ended, oldest first. */
   formerAllegiances: string[];
   title?: string;
   relations: { type: RelationType; targetId: string; targetName: string; targetGender?: Gender }[];
@@ -28,7 +28,6 @@ export type CharacterView = {
   searchKeys: string[];
 };
 
-type Dated<T> = { value: T; since: string };
 
 /**
  * Rewritten facts accumulate; draft facts are snapshots of the character at each book,
@@ -67,23 +66,28 @@ export function viewCharacter(
   const color = series.colors.find((c) => c.id === colorId);
   const death = character.death && isVisible(series, character.death.since, position) ? resolveTerms(character.death.value[language], series, edition) : undefined;
 
-  const latest = <T>(entries: Dated<T>[]) => visible(entries).at(-1)?.value;
   const nameOf = (id: string, list: { id: string; name: EditionText }[]) => {
     const item = list.find((x) => x.id === id);
     return item && inEdition(item.name, edition);
   };
   // Un lien à date de fin inconnue reste masqué ; un lien terminé n'est plus actuel.
-  type Ranged = { value: string; since: string; until?: string };
-  const known = (entries: Ranged[]) => visible(entries).filter((e) => e.until !== "unknown");
-  const ended = (e: Ranged) => e.until !== undefined && isVisible(series, e.until, position);
-  const current = (entries: Ranged[]) => known(entries).filter((e) => !ended(e)).at(-1)?.value;
+  type Ranged<T> = { value: T; since: string; until?: string };
+  const known = <T>(entries: Ranged<T>[]) => visible(entries).filter((e) => e.until !== "unknown");
+  const ended = <T>(e: Ranged<T>) => e.until !== undefined && isVisible(series, e.until, position);
+  const current = <T>(entries: Ranged<T>[]) => known(entries).filter((e) => !ended(e)).at(-1)?.value;
   const houseId = current(character.houses);
   const allegianceId = current(character.allegiances);
-  const formerAllegiances = known(character.allegiances)
-    .filter(ended)
-    .map((e) => nameOf(e.value, series.allegiances))
-    .filter((name): name is string => name !== undefined);
-  const title = latest(character.titles);
+  // Anciennes allégeances et anciens titres, dans une seule liste « Anciennement ».
+  const formerAllegiances = [
+    ...known(character.allegiances)
+      .filter(ended)
+      .map((e) => nameOf(e.value, series.allegiances))
+      .filter((name): name is string => name !== undefined),
+    ...known(character.titles)
+      .filter(ended)
+      .map((e) => inEdition(e.value, edition)),
+  ];
+  const title = current(character.titles);
 
   const relations = visible(character.relations).flatMap(({ value }) => {
     const target = all.find((c) => c.id === value.target);
@@ -149,7 +153,7 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
     ...character.facts,
     ...(character.death ? [character.death] : []),
     // La fin d'un lien est aussi une nouvelle information.
-    ...[...character.houses, ...character.allegiances].flatMap((e) => (e.until && e.until !== "unknown" ? [{ since: e.until }] : [])),
+    ...[...character.houses, ...character.allegiances, ...character.titles].flatMap((e) => (e.until && e.until !== "unknown" ? [{ since: e.until }] : [])),
   ];
   return entries.some((entry) => {
     const index = labelIndex(series, entry.since);

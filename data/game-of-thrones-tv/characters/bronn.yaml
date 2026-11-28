@@ -15,7 +15,8 @@ gender: m
 allegiances:
   - value: house-lannister
     since: s01e09
-  - value: city-watch-of-king-s-landing
+titles:
+  - value: City Watch of King's Landing
     since: s02e02
-  - value: small-council
+  - value: Small Council
     since: s08e06

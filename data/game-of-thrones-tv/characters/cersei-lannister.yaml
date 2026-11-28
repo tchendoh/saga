@@ -19,6 +19,6 @@ houses:
     since: s01e01
   - value: baratheon-of-king-s-landing
     since: s01e01
-allegiances:
-  - value: small-council
+titles:
+  - value: Small Council
     since: s02e01

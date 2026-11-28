@@ -15,6 +15,6 @@ gender: m
 houses:
   - value: moore
     since: s01e07
-allegiances:
-  - value: kingsguard
+titles:
+  - value: Kingsguard
     since: s01e07

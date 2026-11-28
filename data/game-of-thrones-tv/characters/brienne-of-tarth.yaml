@@ -17,11 +17,12 @@ houses:
 allegiances:
   - value: house-baratheon
     since: s02e03
-  - value: kingsguard
-    since: s02e03
   - value: sansa-stark
     since: s06e01
   - value: bran-stark
     since: s08e06
-  - value: small-council
+titles:
+  - value: Kingsguard
+    since: s02e03
+  - value: Small Council
     since: s08e06

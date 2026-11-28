@@ -21,5 +21,6 @@ allegiances:
     until: s08e06
   - value: order-of-maesters
     since: s08e06
-  - value: small-council
+titles:
+  - value: Small Council
     since: s08e06

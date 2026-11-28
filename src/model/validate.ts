@@ -94,7 +94,7 @@ export function checkCharacter(series: Series, character: Character, all: Charac
   }
 
   // Un lien qui prend fin : la fin vient après le début (au plus tôt dans la même unité, pour la télé).
-  for (const field of ["houses", "allegiances"] as const) {
+  for (const field of ["houses", "allegiances", "titles"] as const) {
     character[field].forEach((entry, i) => {
       if (!entry.until || entry.until === "unknown") return;
       const start = index(entry.since, `${field}[${i}].since`);

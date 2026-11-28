@@ -13,6 +13,6 @@ gender: m
 houses:
   - value: trant
     since: s01e08
-allegiances:
-  - value: kingsguard
+titles:
+  - value: Kingsguard
     since: s01e08

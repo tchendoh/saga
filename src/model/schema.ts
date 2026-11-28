@@ -81,7 +81,7 @@ export type Gender = z.infer<typeof Gender>;
 const dated = <T extends z.ZodType>(value: T) => z.object({ value, since: BookId });
 
 /**
- * A dated link that may end (a house, an allegiance). `until` is the unit where it ends;
+ * A dated link that may end (a house, an allegiance, a title). `until` is the unit where it ends;
  * "unknown" means it ended at a date not filled in yet: the link stays hidden until then.
  */
 const ranged = <T extends z.ZodType>(value: T) => dated(value).extend({ until: BookId.optional() });
@@ -112,7 +112,7 @@ export const Character = z.object({
   houses: z.array(ranged(z.string())).default([]),
   allegiances: z.array(ranged(z.string())).default([]),
   /** Rank, function or title as written in the books (e.g. Lancer). */
-  titles: z.array(dated(EditionText)).default([]),
+  titles: z.array(ranged(EditionText)).default([]),
   relations: z.array(dated(z.object({ type: RelationType, target: z.string() }))).default([]),
   facts: z.array(Fact).default([]),
   death: dated(LocalizedText).optional(),

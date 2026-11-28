@@ -81,6 +81,9 @@ for (const sheet of sheets) sheet.name = PAGE_TITLES[sheet.file] ?? sheet.name;
 // Brynden Rivers (la Corneille à trois yeux) : la série ne révèle jamais sa lignée Targaryen.
 const MANUAL = new Set(["joffrey-baratheon.yaml", "catelyn-stark.yaml", "selyse-florent.yaml", "jon-snow.yaml", "barristan-selmy.yaml", "brynden-rivers.yaml"]);
 
+// Fonctions et institutions que le wiki range dans Affiliation : ce sont des titres, pas des allégeances.
+const OFFICES = new Set(["Small Council", "City Watch of King's Landing", "Kingsguard", "Queensguard"]);
+
 const houses = new Map<string, string>();
 const allegiances = new Map<string, string>();
 const review: string[] = [];
@@ -114,8 +117,17 @@ for (let i = 0; i < sheets.length; i += 50) {
         .sort((a, b) => a.since.localeCompare(b.since) || Number(a.marriage) - Number(b.marriage))
         .map(({ value, since, until }) => (until ? { value, since, until } : { value, since }));
 
-    const houseList = dated(entries(text, "House"), houses, /^House /, "houses");
-    const allegianceList = dated(entries(text, "Affiliation"), allegiances, /^$/, "allegiances");
+    // « House of Loraq » : on retire aussi le « of ».
+    const houseList = dated(entries(text, "House"), houses, /^House (of )?/, "houses");
+    // Le champ Affiliation mélange allégeances (maisons, ordres, factions) et fonctions (Small Council…) :
+    // les fonctions vont dans les titres, qui portent leur nom tel quel.
+    const affiliation = entries(text, "Affiliation");
+    const allegianceList = dated(affiliation.filter((e) => !OFFICES.has(e.name)), allegiances, /^$/, "allegiances");
+    const titleList = affiliation
+      .filter((e) => OFFICES.has(e.name))
+      .map((e) => ({ value: e.name, since: since(e.ref), until: untilOf("titles", e.name) ?? (e.former ? "unknown" : undefined) }))
+      .sort((a, b) => a.since.localeCompare(b.since))
+      .map(({ value, since, until }) => (until ? { value, since, until } : { value, since }));
     if (houseList.length > 1) review.push(`${sheet.file}: houses ${houseList.map((h) => `${h.value}@${h.since}`).join(", ")}`);
 
     const doc = parseDocument(sheet.source);
@@ -125,6 +137,8 @@ for (let i = 0; i < sheets.length; i += 50) {
       else doc.delete("houses");
       if (allegianceList.length > 0) doc.set("allegiances", allegianceList);
       else doc.delete("allegiances");
+      if (titleList.length > 0) doc.set("titles", titleList);
+      else doc.delete("titles");
     }
     if (!dryRun) writeFileSync(join(dir, sheet.file), doc.toString());
   }

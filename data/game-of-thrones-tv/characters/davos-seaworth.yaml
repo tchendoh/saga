@@ -23,5 +23,6 @@ allegiances:
   - value: house-stark
     since: s06e05
     until: s08e06
-  - value: small-council
+titles:
+  - value: Small Council
     since: s08e06

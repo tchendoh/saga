@@ -19,9 +19,10 @@ houses:
   - value: selmy
     since: s01e03
 allegiances:
-  - value: kingsguard
-    since: s01e03
   - value: house-targaryen
     since: s03e01
-  - value: queensguard
+titles:
+  - value: Kingsguard
+    since: s01e03
+  - value: Queensguard
     since: s03e01
