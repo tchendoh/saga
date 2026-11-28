@@ -1,0 +1,13 @@
+# API 1768, seasons: s5, s6
+# played by: Keisha Castle-Hughes
+# culture: Dornish
+# born: In 271 AC or 272 AC, at Oldtown
+id: obara-sand
+introduced: s5
+names:
+  - value: Obara Sand
+    since: s5
+gender: f
+houses:
+  - value: nymeros-martell-of-sunspear
+    since: s5

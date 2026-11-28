@@ -1,0 +1,14 @@
+# API 346, seasons: s3, s6
+# played by: Tobias Menzies
+# titles: Ser | Lord of Riverrun (lost to Emmon Frey)
+# culture: Rivermen
+# born: In or between 267 AC and 274 AC
+id: edmure-tully
+introduced: s3
+names:
+  - value: Edmure Tully
+    since: s3
+gender: m
+houses:
+  - value: tully-of-riverrun
+    since: s3

@@ -1,0 +1,9 @@
+# API 1222, seasons: s1, s2, s4
+# played by: Unknown extra | Gerard Jordan
+# died: In 300 AC, at the inn at the crossroads
+id: biter
+introduced: s1
+names:
+  - value: Biter
+    since: s1
+gender: m

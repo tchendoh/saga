@@ -1,0 +1,10 @@
+# API 1132, seasons: s1, s2
+# played by: Francis Magee
+# culture: Westeros
+# died: In 299 AC, at Gods Eye
+id: yoren
+introduced: s1
+names:
+  - value: Yoren
+    since: s1
+gender: m

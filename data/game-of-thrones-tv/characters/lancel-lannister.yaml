@@ -1,0 +1,15 @@
+# API 613, seasons: s1, s2, s5
+# played by: Eugene Simon
+# titles: Ser | Lord of Darry
+# born: In 282 AC
+id: lancel-lannister
+introduced: s1
+names:
+  - value: Lancel Lannister
+    since: s1
+gender: m
+houses:
+  - value: lannister-of-casterly-rock
+    since: s1
+  - value: lannister-of-darry
+    since: s1

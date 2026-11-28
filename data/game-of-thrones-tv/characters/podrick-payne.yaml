@@ -1,0 +1,13 @@
+# API 827, seasons: s2, s3, s4, s5, s6
+# played by: Daniel Portman
+# aliases: Pod
+# born: In 286 AC or 287 AC
+id: podrick-payne
+introduced: s2
+names:
+  - value: Podrick Payne
+    since: s2
+gender: m
+houses:
+  - value: payne
+    since: s2

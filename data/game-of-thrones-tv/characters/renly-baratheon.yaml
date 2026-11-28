@@ -1,0 +1,16 @@
+# API 862, seasons: s1, s2
+# played by: Gethin Anthony
+# aliases: The King in Highgarden | The King in the South
+# titles: Lord Paramount of the Stormlands | Lord of Storm's End | Master of laws | Lord of the Seven Kingdoms (claimant)
+# culture: Stormlands
+# born: In 277 AC
+# died: In 299 AC, at Storm's End
+id: renly-baratheon
+introduced: s1
+names:
+  - value: Renly Baratheon
+    since: s1
+gender: m
+houses:
+  - value: baratheon-of-storm-s-end
+    since: s1

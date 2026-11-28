@@ -1,0 +1,14 @@
+# API 605, seasons: s1, s2, s5, s6
+# played by: Ian Gelder
+# titles: Ser | Master of laws | Lord Regent | Protector of the Realm
+# born: In 244 AC
+# died: In 300 AC, at King's Landing
+id: kevan-lannister
+introduced: s1
+names:
+  - value: Kevan Lannister
+    since: s1
+gender: m
+houses:
+  - value: lannister-of-casterly-rock
+    since: s1

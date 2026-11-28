@@ -1,0 +1,14 @@
+# API 1814, seasons: s2, s4
+# played by: Andy Kellegher
+# aliases: Polly
+# titles: Castellan of Harrenhal
+# died: In 300 AC, at Inn at the Crossroads
+id: polliver
+introduced: s2
+names:
+  - value: Polliver
+    since: s2
+gender: m
+houses:
+  - value: clegane
+    since: s2

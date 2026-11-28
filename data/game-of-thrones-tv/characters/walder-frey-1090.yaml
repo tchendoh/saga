@@ -1,0 +1,14 @@
+# API 1090, seasons: s3, s6
+# played by: Tim Plester
+# aliases: Black Walder
+# culture: Rivermen
+# born: In or between 260 AC and 280 AC
+id: walder-frey-1090
+introduced: s3
+names:
+  - value: Walder Frey
+    since: s3
+gender: m
+houses:
+  - value: frey-of-the-crossing
+    since: s3

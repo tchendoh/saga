@@ -1,0 +1,11 @@
+# API 2024, seasons: s3, s4, s5, s6
+# played by: Kristofer Hivju
+# aliases: Tormund Giantsbane | Mead-King of Ruddy Hall | Tormund Thunderfist | Tormund Horn-Blower | Tormund Tall-Talker | Breaker of Ice | Husband to Bears | Speaker to Gods | Father of Hosts
+# titles: Tall-talker | Horn-blower and Breaker of Ice | Husband to Bears | the Mead-king of Ruddy Hall | Speaker to Gods and Father of Hosts
+# culture: Free Folk
+id: tormund
+introduced: s3
+names:
+  - value: Tormund
+    since: s3
+gender: m

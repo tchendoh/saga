@@ -1,0 +1,19 @@
+# API 688, seasons: s1, s4
+# played by: Kate Dickie
+# aliases: Lysa Tully
+# titles: Lady of the Vale
+# born: In 266 AC or 267 AC, at Riverrun
+# died: In 300 AC, at the Eyrie
+id: lysa-arryn
+introduced: s1
+names:
+  - value: Lysa Arryn
+    since: s1
+gender: f
+houses:
+  - value: arryn-of-the-eyrie
+    since: s1
+  - value: baelish-of-the-fingers
+    since: s1
+  - value: tully-of-riverrun
+    since: s1

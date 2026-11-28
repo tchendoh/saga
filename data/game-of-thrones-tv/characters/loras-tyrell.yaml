@@ -1,0 +1,15 @@
+# API 640, seasons: s1, s2, s3, s4, s5, s6
+# played by: Finn Jones
+# aliases: The Knight of Flowers | Knight o' Pansies | Ser Daisy
+# titles: Ser | Lord Commander of the Rainbow Guard
+# culture: Reach
+# born: In 282 AC, at Highgarden
+id: loras-tyrell
+introduced: s1
+names:
+  - value: Loras Tyrell
+    since: s1
+gender: m
+houses:
+  - value: tyrell-of-highgarden
+    since: s1

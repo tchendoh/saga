@@ -1,0 +1,14 @@
+# API 1166, seasons: s5, s6
+# played by: DeObia Oparei
+# titles: Captain of the Guard at Sunspear
+# culture: Norvoshi
+# born: In 257 AC or before, at Norvos
+id: areo-hotah
+introduced: s5
+names:
+  - value: Areo Hotah
+    since: s5
+gender: m
+houses:
+  - value: nymeros-martell-of-sunspear
+    since: s5

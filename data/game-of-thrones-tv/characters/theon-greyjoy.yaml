@@ -1,0 +1,15 @@
+# API 1022, seasons: s1, s2, s3, s4, s5, s6
+# played by: Alfie Allen
+# aliases: Prince of Fools | Theon Turncloak | Reek | Theon Kinslayer
+# titles: Prince of Winterfell | Captain of Sea Bitch | Lord of the Iron Islands (by law of the green lands)
+# culture: Ironborn
+# born: In 278 AC or 279 AC, at Pyke
+id: theon-greyjoy
+introduced: s1
+names:
+  - value: Theon Greyjoy
+    since: s1
+gender: m
+houses:
+  - value: greyjoy-of-pyke
+    since: s1

@@ -1,0 +1,13 @@
+# API 1649, seasons: s1, s2
+# played by: Donald Sumpter
+# culture: Westeros
+# died: In 299 AC, at Winterfell
+id: luwin
+introduced: s1
+names:
+  - value: Luwin
+    since: s1
+gender: m
+houses:
+  - value: stark-of-winterfell
+    since: s1

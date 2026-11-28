@@ -1,0 +1,16 @@
+# API 784, seasons: s3, s4, s6
+# played by: Diana Rigg
+# aliases: The Queen of Thorns
+# titles: Dowager Lady of Highgarden
+# born: In 228 AC, at Arbor
+id: olenna-redwyne
+introduced: s3
+names:
+  - value: Olenna Redwyne
+    since: s3
+gender: f
+houses:
+  - value: redwyne-of-the-arbor
+    since: s3
+  - value: tyrell-of-highgarden
+    since: s3

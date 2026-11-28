@@ -1,0 +1,17 @@
+# API 912, seasons: s1, s2
+# played by: Ron Donachie
+# aliases: Old Ser Rodrik
+# titles: Ser | Master-at-arms of Winterfell | Castellan of Winterfell
+# culture: Northmen
+# died: In 299 AC, at Winterfell
+id: rodrik-cassel
+introduced: s1
+names:
+  - value: Rodrik Cassel
+    since: s1
+gender: m
+houses:
+  - value: cassel
+    since: s1
+  - value: stark-of-winterfell
+    since: s1

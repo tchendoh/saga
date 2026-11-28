@@ -1,0 +1,14 @@
+# API 954, seasons: s1, s2, s3, s4, s5, s6
+# played by: John Bradley-West
+# aliases: Sam | Ser Piggy | Prince Pork-chop | Lady Piggy | Sam the Slayer | Black Sam | Lord of Ham
+# culture: Andal
+# born: In 283 AC, at Horn Hill
+id: samwell-tarly
+introduced: s1
+names:
+  - value: Samwell Tarly
+    since: s1
+gender: m
+houses:
+  - value: tarly-of-horn-hill
+    since: s1

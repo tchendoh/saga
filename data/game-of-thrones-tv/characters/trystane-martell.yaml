@@ -1,0 +1,14 @@
+# API 1043, seasons: s5, s6
+# played by: Toby Sebastian
+# titles: Prince
+# culture: Dornish
+# born: In 287 AC
+id: trystane-martell
+introduced: s5
+names:
+  - value: Trystane Martell
+    since: s5
+gender: m
+houses:
+  - value: nymeros-martell-of-sunspear
+    since: s5

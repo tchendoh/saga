@@ -1,0 +1,15 @@
+# API 884, seasons: s1, s2, s3
+# played by: Steven Blount | John Stahl
+# titles: Lord of Karhold
+# culture: Northmen
+# born: At Karhold
+# died: In 299 AC, at Riverrun (executed)
+id: rickard-karstark
+introduced: s1
+names:
+  - value: Rickard Karstark
+    since: s1
+gender: m
+houses:
+  - value: karstark-of-karhold
+    since: s1

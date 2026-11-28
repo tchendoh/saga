@@ -1,0 +1,13 @@
+# API 1346, seasons: s1, s2
+# played by: Jason Momoa
+# aliases: Great Rider | Great Khal
+# titles: Khal
+# culture: Dothraki
+# born: In or around 267 AC
+# died: In 298 AC, at Dothraki sea
+id: drogo
+introduced: s1
+names:
+  - value: Drogo
+    since: s1
+gender: m

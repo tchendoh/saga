@@ -1,0 +1,12 @@
+# API 752, seasons: s1, s2, s3, s4, s5
+# played by: Ian Beattie
+# titles: Ser
+id: meryn-trant
+introduced: s1
+names:
+  - value: Meryn Trant
+    since: s1
+gender: m
+houses:
+  - value: trant-of-gallowsgrey
+    since: s1

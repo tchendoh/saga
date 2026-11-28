@@ -1,0 +1,17 @@
+# API 957, seasons: s1, s2, s3, s4, s5, s6
+# played by: Sophie Turner
+# aliases: Little bird | Alayne Stone | Jonquil
+# titles: Princess
+# culture: Northmen
+# born: In 286 AC, at Winterfell
+id: sansa-stark
+introduced: s1
+names:
+  - value: Sansa Stark
+    since: s1
+gender: f
+houses:
+  - value: baelish-of-harrenhal
+    since: s1
+  - value: stark-of-winterfell
+    since: s1

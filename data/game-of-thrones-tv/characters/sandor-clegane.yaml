@@ -1,0 +1,16 @@
+# API 955, seasons: s1, s2, s3, s4, s6
+# played by: Rory McCann
+# aliases: The Hound | Dog
+# born: In 270 AC or 271 AC
+# died: In 300 AC (supposedly)
+id: sandor-clegane
+introduced: s1
+names:
+  - value: Sandor Clegane
+    since: s1
+gender: m
+houses:
+  - value: clegane
+    since: s1
+  - value: lannister-of-casterly-rock
+    since: s1

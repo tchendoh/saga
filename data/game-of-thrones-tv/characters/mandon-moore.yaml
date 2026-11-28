@@ -1,0 +1,14 @@
+# API 701, seasons: s1, s2
+# played by: James Doran
+# titles: Ser
+# culture: Valemen
+# died: In 299 AC, at the Blackwater Rush
+id: mandon-moore
+introduced: s1
+names:
+  - value: Mandon Moore
+    since: s1
+gender: m
+houses:
+  - value: moore
+    since: s1

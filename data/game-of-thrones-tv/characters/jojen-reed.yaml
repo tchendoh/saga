@@ -1,0 +1,14 @@
+# API 571, seasons: s3, s4
+# played by: Thomas Brodie-Sangster
+# aliases: Little Grandfather
+# culture: Crannogmen
+# born: In 286 AC, at Greywater Watch
+id: jojen-reed
+introduced: s3
+names:
+  - value: Jojen Reed
+    since: s3
+gender: m
+houses:
+  - value: reed-of-greywater-watch
+    since: s3

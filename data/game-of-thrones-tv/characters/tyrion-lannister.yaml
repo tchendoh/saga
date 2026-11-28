@@ -1,0 +1,14 @@
+# API 1052, seasons: s1, s2, s3, s4, s5, s6
+# played by: Peter Dinklage
+# aliases: The Imp | Halfman | The boyman | Giant of Lannister | Lord Tywin's Doom | Lord Tywin's Bane | Yollo | Hugor Hill | No-Nose | Freak | Dwarf
+# titles: Acting Hand of the King (former) | Master of Coin (former)
+# born: In 273 AC, at Casterly Rock
+id: tyrion-lannister
+introduced: s1
+names:
+  - value: Tyrion Lannister
+    since: s1
+gender: m
+houses:
+  - value: lannister-of-casterly-rock
+    since: s1

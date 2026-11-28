@@ -1,0 +1,13 @@
+# API 1709, seasons: s3, s4, s5, s6
+# played by: Nathalie Emmanuel
+# culture: Naathi
+# born: In 288 AC or 289 AC, at Naath
+id: missandei
+introduced: s3
+names:
+  - value: Missandei
+    since: s3
+gender: f
+houses:
+  - value: targaryen-of-king-s-landing
+    since: s3

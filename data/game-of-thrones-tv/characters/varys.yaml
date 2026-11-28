@@ -1,0 +1,11 @@
+# API 2069, seasons: s1, s2, s3, s4, s5, s6
+# played by: Conleth Hill
+# aliases: The Spider | The Eunuch | Rugen | Varys of Lys
+# titles: Master of Whisperers
+# born: At Lys
+id: varys
+introduced: s1
+names:
+  - value: Varys
+    since: s1
+gender: m

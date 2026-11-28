@@ -1,0 +1,17 @@
+# API 168, seasons: s1, s3, s4, s5
+# played by: Ian McElhinney
+# aliases: Barristan the Bold | Arstan Whitebeard | Ser Grandfather | Barristan the Old | Old Ser
+# titles: Ser | Hand of the Queen
+# culture: Westeros
+# born: In 237 AC
+id: barristan-selmy
+introduced: s1
+names:
+  - value: Barristan Selmy
+    since: s1
+gender: m
+houses:
+  - value: selmy-of-harvest-hall
+    since: s1
+  - value: targaryen-of-king-s-landing
+    since: s1

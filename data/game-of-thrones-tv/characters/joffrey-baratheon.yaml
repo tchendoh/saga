@@ -1,0 +1,12 @@
+# API 565, seasons: s1, s2, s3, s4
+# played by: Jack Gleeson
+# aliases: Joffrey the Illborn | The Young Usurper | Aerys the Third | Joffrey-called-Baratheon
+# titles: King of the Andals, the Rhoynar and the First Men | Lord of the Seven Kingdoms | Protector of the Realm
+# born: 286 AC, at King's Landing
+# died: 300 AC, at Red Keep, King's Landing
+id: joffrey-baratheon
+introduced: s1
+names:
+  - value: Joffrey Baratheon
+    since: s1
+gender: m

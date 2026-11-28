@@ -1,0 +1,11 @@
+# API 1418, seasons: s1, s2, s3
+# played by: Joe Dempsie
+# aliases: The Bull | Ser Gendry of the hollow hill
+# titles: Ser
+# born: In 284 AC, at King's Landing
+id: gendry
+introduced: s1
+names:
+  - value: Gendry
+    since: s1
+gender: m

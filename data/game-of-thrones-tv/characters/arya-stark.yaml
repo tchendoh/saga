@@ -1,0 +1,15 @@
+# API 148, seasons: s1, s2, s3, s4, s5, s6
+# played by: Maisie Williams
+# aliases: Arya Horseface | Arya Underfoot | Arry | Lumpyface | Lumpyhead | Stickboy | Weasel | Nymeria | Squan | Saltb | Cat of the Canaly | Bets | The Blind Girh | The Ugly Little Girl | Mercedenl | Mercye
+# titles: Princess
+# culture: Northmen
+# born: In 289 AC, at Winterfell
+id: arya-stark
+introduced: s1
+names:
+  - value: Arya Stark
+    since: s1
+gender: f
+houses:
+  - value: stark-of-winterfell
+    since: s1

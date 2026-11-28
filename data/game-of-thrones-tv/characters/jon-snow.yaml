@@ -1,0 +1,15 @@
+# API 583, seasons: s1, s2, s3, s4, s5, s6
+# played by: Kit Harington
+# aliases: Lord Snow | Ned Stark's Bastard | The Snow of Winterfell | The Crow-Come-Over | The 998th Lord Commander of the Night's Watch | The Bastard of Winterfell | The Black Bastard of the Wall | Lord Crow
+# titles: Lord Commander of the Night's Watch
+# culture: Northmen
+# born: In 283 AC
+id: jon-snow
+introduced: s1
+names:
+  - value: Jon Snow
+    since: s1
+gender: m
+houses:
+  - value: stark-of-winterfell
+    since: s1

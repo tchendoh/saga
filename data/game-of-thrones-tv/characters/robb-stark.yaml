@@ -1,0 +1,12 @@
+# API 1880, seasons: s1, s2, s3
+# played by: Richard Madden
+# aliases: The Young Wolf | The King Who Lost the North | Robb the Lord | The Boy Wolf
+# titles: King in the North | King of the Trident | Lord of Winterfell
+# born: 283 AC, at Riverrun
+# died: 299 AC, at the Twins
+id: robb-stark
+introduced: s1
+names:
+  - value: Robb Stark
+    since: s1
+gender: m

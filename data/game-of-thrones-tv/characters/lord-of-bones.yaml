@@ -1,0 +1,11 @@
+# API 1630, seasons: s2, s3
+# played by: Edward Dogliani
+# aliases: Rattleshirt | Lord o' Bones | Bag o' Bones
+# culture: Free Folk
+# died: In 300 AC, at Castle Black
+id: lord-of-bones
+introduced: s2
+names:
+  - value: Lord of Bones
+    since: s2
+gender: m

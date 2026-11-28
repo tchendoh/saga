@@ -1,0 +1,15 @@
+# API 238, seasons: s1, s2, s3, s4, s5, s6
+# played by: Lena Headey
+# aliases: Brotherfucker | The bitch queen
+# titles: Light of the West | Queen Dowager | Protector of the Realm | Lady of Casterly Rock | Queen Regent
+# culture: Westerman
+# born: In 266 AC, at Casterly Rock
+id: cersei-lannister
+introduced: s1
+names:
+  - value: Cersei Lannister
+    since: s1
+gender: f
+houses:
+  - value: lannister-of-casterly-rock
+    since: s1

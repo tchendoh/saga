@@ -1,0 +1,10 @@
+# API 1861, seasons: s1, s3, s4
+# played by: Luke McEwan
+# aliases: Rat
+# died: In +/- 299 AC, at Castle Black
+id: rast
+introduced: s1
+names:
+  - value: Rast
+    since: s1
+gender: m

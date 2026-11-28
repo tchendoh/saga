@@ -1,0 +1,17 @@
+# API 216, seasons: s2, s3, s4, s5, s6
+# played by: Gwendoline Christie
+# aliases: The Maid of Tarth | Brienne the Beauty | Brienne the Blue
+# born: In 280 AC
+id: brienne-of-tarth
+introduced: s2
+names:
+  - value: Brienne of Tarth
+    since: s2
+gender: f
+houses:
+  - value: baratheon-of-storm-s-end
+    since: s2
+  - value: stark-of-winterfell
+    since: s2
+  - value: tarth-of-evenfall-hall
+    since: s2

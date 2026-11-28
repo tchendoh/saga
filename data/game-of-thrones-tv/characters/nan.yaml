@@ -1,0 +1,12 @@
+# API 1749, seasons: s1, s6
+# played by: Margaret John | Annette Tierney
+# aliases: Old Nan
+id: nan
+introduced: s1
+names:
+  - value: Nan
+    since: s1
+gender: f
+houses:
+  - value: stark-of-winterfell
+    since: s1

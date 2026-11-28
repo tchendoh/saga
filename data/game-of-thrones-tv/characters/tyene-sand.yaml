@@ -1,0 +1,13 @@
+# API 2041, seasons: s5, s6
+# played by: Rosabell Laurenti Sellers
+# culture: Dornish
+# born: In 276 AC or 277 AC
+id: tyene-sand
+introduced: s5
+names:
+  - value: Tyene Sand
+    since: s5
+gender: f
+houses:
+  - value: nymeros-martell-of-sunspear
+    since: s5

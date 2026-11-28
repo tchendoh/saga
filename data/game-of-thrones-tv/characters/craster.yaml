@@ -1,0 +1,10 @@
+# API 1293, seasons: s2, s3
+# played by: Robert Pugh
+# culture: Free Folk
+# died: In 299 AC, at Craster's Keep
+id: craster
+introduced: s2
+names:
+  - value: Craster
+    since: s2
+gender: m

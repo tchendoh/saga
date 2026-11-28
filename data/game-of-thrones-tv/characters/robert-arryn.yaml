@@ -1,0 +1,15 @@
+# API 894, seasons: s1, s4, s5
+# played by: Lino Facioli
+# aliases: Sweetrobin | True Warden of the East
+# titles: Lord of the Eyrie | Defender of the Vale | Warden of the East
+# culture: Valemen
+# born: In 292 AC
+id: robert-arryn
+introduced: s1
+names:
+  - value: Robert Arryn
+    since: s1
+gender: m
+houses:
+  - value: arryn-of-the-eyrie
+    since: s1

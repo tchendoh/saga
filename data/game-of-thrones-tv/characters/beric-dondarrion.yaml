@@ -1,0 +1,15 @@
+# API 190, seasons: s1, s3, s4, s6
+# played by: David Michael Scott | Richard Dormer
+# aliases: The lightning lord | The Lord of Corpses | Lord Derik
+# titles: Lord of Blackhaven
+# born: In 276 AC or 277 AC, at Blackhaven
+# died: In 300 AC (his seventh and final death), at the riverlands
+id: beric-dondarrion
+introduced: s1
+names:
+  - value: Beric Dondarrion
+    since: s1
+gender: m
+houses:
+  - value: dondarrion-of-blackhaven
+    since: s1

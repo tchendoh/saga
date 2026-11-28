@@ -1,0 +1,14 @@
+# API 1131, seasons: s4, s6
+# played by: Rupert Vansittart
+# aliases: Bronze Yohn
+# titles: Lord of Runestone
+# culture: Valemen
+id: yohn-royce
+introduced: s4
+names:
+  - value: Yohn Royce
+    since: s4
+gender: m
+houses:
+  - value: royce-of-runestone
+    since: s4

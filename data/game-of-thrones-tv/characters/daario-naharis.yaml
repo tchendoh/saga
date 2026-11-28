@@ -1,0 +1,9 @@
+# API 1298, seasons: s3, s4, s5, s6
+# played by: Ed Skrein | Michiel Huisman
+# culture: Tyroshi
+id: daario-naharis
+introduced: s3
+names:
+  - value: Daario Naharis
+    since: s3
+gender: m

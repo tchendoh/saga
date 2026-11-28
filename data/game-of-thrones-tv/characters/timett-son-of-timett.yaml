@@ -1,0 +1,12 @@
+# API 2009, seasons: s1, s2
+# played by: Tobias Winter
+# aliases: Timett One-Eye
+# titles: Red Hand
+# culture: Mountain clans
+# born: In or between 278 AC and 282 AC
+id: timett-son-of-timett
+introduced: s1
+names:
+  - value: Timett son of Timett
+    since: s1
+gender: m

@@ -1,0 +1,13 @@
+# API 975, seasons: s3, s4, s5
+# played by: Kerry Ingram
+# titles: Princess
+# born: In 289 AC, at Dragonstone
+id: shireen-baratheon
+introduced: s3
+names:
+  - value: Shireen Baratheon
+    since: s3
+gender: f
+houses:
+  - value: baratheon-of-dragonstone
+    since: s3

@@ -1,0 +1,14 @@
+# API 691, seasons: s4, s5, s6
+# played by: Roger Ashton-Griffiths
+# aliases: Lord Oaf | The Fat Flower | Lord Puff Fish
+# titles: Lord of Highgarden | Defender of the Marches | High Marshal of the Reach | Warden of the South | Hand of the King | Master of ships (formerly)
+# born: In After 256 AC
+id: mace-tyrell
+introduced: s4
+names:
+  - value: Mace Tyrell
+    since: s4
+gender: m
+houses:
+  - value: tyrell-of-highgarden
+    since: s4

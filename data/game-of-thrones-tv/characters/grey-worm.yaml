@@ -1,0 +1,11 @@
+# API 1445, seasons: s3, s4, s5, s6
+# played by: Jacob Anderson
+id: grey-worm
+introduced: s3
+names:
+  - value: Grey Worm
+    since: s3
+gender: m
+houses:
+  - value: targaryen-of-king-s-landing
+    since: s3

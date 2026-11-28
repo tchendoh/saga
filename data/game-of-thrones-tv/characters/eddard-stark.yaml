@@ -1,0 +1,16 @@
+# API 339, seasons: s1, s6
+# played by: Sean Bean | Sebastian Croft | Robert Aramayo
+# aliases: Ned | The Ned | The Quiet Wolf
+# titles: Lord of Winterfell | Warden of the North | Hand of the King | Protector of the Realm | Regent
+# culture: Northmen
+# born: In 263 AC, at Winterfell
+# died: In 299 AC, at Great Sept of Baelor in King's Landing
+id: eddard-stark
+introduced: s1
+names:
+  - value: Eddard Stark
+    since: s1
+gender: m
+houses:
+  - value: stark-of-winterfell
+    since: s1

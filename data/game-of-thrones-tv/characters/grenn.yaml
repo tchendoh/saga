@@ -1,0 +1,11 @@
+# API 439, seasons: s1, s2, s3, s4
+# played by: Mark Stanley
+# aliases: Aurochs
+# culture: Westeros
+# born: In 281 AC or 282 AC
+id: grenn
+introduced: s1
+names:
+  - value: Grenn
+    since: s1
+gender: m

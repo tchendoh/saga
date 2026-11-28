@@ -1,0 +1,15 @@
+# API 933, seasons: s2, s3, s4, s5, s6
+# played by: Michael McElhatton
+# aliases: The Leech Lord
+# titles: Lord of the Dreadfort | Warden of the North
+# culture: Northmen
+# born: In 260 AC or before, at the Dreadfort
+id: roose-bolton
+introduced: s2
+names:
+  - value: Roose Bolton
+    since: s2
+gender: m
+houses:
+  - value: bolton-of-the-dreadfort
+    since: s2

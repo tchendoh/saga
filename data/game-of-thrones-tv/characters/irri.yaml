@@ -1,0 +1,13 @@
+# API 1523, seasons: s1, s2
+# played by: Amrita Acharia
+# culture: Dothraki
+# born: In 283 AC or 284 AC
+id: irri
+introduced: s1
+names:
+  - value: Irri
+    since: s1
+gender: f
+houses:
+  - value: targaryen-of-king-s-landing
+    since: s1

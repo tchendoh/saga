@@ -1,0 +1,16 @@
+# API 1242, seasons: s4, s6
+# played by: Struan Rodger | Max Von Sydow
+# aliases: Lord Bloodraven | The three-eyed crow
+# titles: Ser | Hand of the King | Lord Commander of the Night's Watch
+# culture: Valyrian
+# born: In 175 AC, at King's Landing
+# died: In 252 AC(presumed), at beyond the Wall
+id: brynden-rivers
+introduced: s4
+names:
+  - value: Brynden Rivers
+    since: s4
+gender: m
+houses:
+  - value: targaryen-of-king-s-landing
+    since: s4

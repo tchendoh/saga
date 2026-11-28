@@ -1,0 +1,15 @@
+# API 181, seasons: s1, s6
+# played by: Joseph Mawle | Matteo Elezi
+# aliases: The Wolf Pup | Ben Stark
+# titles: First Ranger
+# culture: Northmen
+# born: In 267 AC or later, at Winterfell
+id: benjen-stark
+introduced: s1
+names:
+  - value: Benjen Stark
+    since: s1
+gender: m
+houses:
+  - value: stark-of-winterfell
+    since: s1

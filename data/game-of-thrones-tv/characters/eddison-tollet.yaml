@@ -1,0 +1,13 @@
+# API 341, seasons: s2, s3, s4, s5, s6
+# played by: Ben Crompton
+# aliases: Dolorous Edd
+# culture: Valemen
+id: eddison-tollet
+introduced: s2
+names:
+  - value: Eddison Tollet
+    since: s2
+gender: m
+houses:
+  - value: tollett-of-the-grey-glen
+    since: s2

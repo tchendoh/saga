@@ -1,0 +1,13 @@
+# API 54, seasons: s1, s3, s4, s5
+# played by: Peter Vaughan
+# aliases: Aemon Targaryen | Maester Aemon | Uncle Maester
+# titles: Maester
+# culture: Valyrian
+# born: In 198 AC, at King's Landing
+# died: In 300 AC, at the Cinnamon Wind, off the coast of Dorne, at the Summer Sea
+id: aemon-targaryen
+introduced: s1
+names:
+  - value: Aemon Targaryen
+    since: s1
+gender: m

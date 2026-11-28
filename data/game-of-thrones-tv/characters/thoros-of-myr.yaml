@@ -1,0 +1,10 @@
+# API 2002, seasons: s3, s6
+# played by: Paul Kaye
+# aliases: The red wizard | The Ember
+# culture: Myrish
+id: thoros-of-myr
+introduced: s3
+names:
+  - value: Thoros of Myr
+    since: s3
+gender: m
