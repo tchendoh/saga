@@ -106,6 +106,14 @@ seats:
     since: s01e01
 ```
 
+## Page d'édition
+
+Avec `npm run dev`, la page <http://localhost:5173/edit> présente une file de textes à écrire dans nos propres mots : brouillons à réécrire, morts dont l'épisode est connu, descriptions manquantes (les personnages les plus présents d'abord), devises sans français. Chaque élément montre les indices tirés des commentaires de la fiche.
+
+- « Enregistrer » écrit le texte dans la fiche YAML, après la même validation qu'au build : une erreur est affichée et rien n'est écrit.
+- La page et son API (`scripts/editor.ts`) n'existent qu'en développement ; le site publié ne les contient pas.
+- Relisez les fiches modifiées avec git avant de commiter.
+
 ## Les tomes et le marqueur `since`
 
 Les tomes sont déclarés dans `series.yaml`, dans l'ordre de lecture, avec un identifiant court (`rr`, `gs`, `ms`, `ig`, `da`, `lb`) : lettres minuscules et chiffres, en commençant par une lettre. Pour une série télé, chaque saison joue le rôle d’un tome (`s01`, `s02`…) et déclare son nombre d’épisodes (`episodes: 10`). Les `since` et `introduced` d’une série télé désignent l’épisode où l’information apparait (`s03e09`) ; une saison seule (`s03`) vaut son dernier épisode. Voir `rules.md`.

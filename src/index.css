@@ -271,3 +271,14 @@ main section, main { display: block; }
 .group-page .eyebrow { margin: 8px 0 0; }
 .members { list-style: none; padding: 0; margin: 8px 0 0; columns: 2; column-gap: 16px; }
 .members li { padding: 4px 0; break-inside: avoid; }
+
+/* Page d'édition (développement seulement). */
+.edit-page .hints { margin: 8px 0; padding-left: 18px; font: 12px var(--mono); color: var(--muted); }
+.edit-page .field { display: block; margin: 12px 0; }
+.edit-page .field span { display: block; font: 12px var(--mono); color: var(--muted); margin-bottom: 4px; }
+.edit-page textarea {
+  width: 100%; box-sizing: border-box; font: 15px/1.4 var(--sans); color: var(--fg);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical;
+}
+.edit-page textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.edit-page .row2 { margin: 12px 0; }
