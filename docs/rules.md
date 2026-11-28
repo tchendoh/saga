@@ -41,11 +41,11 @@ Proposition, conforme à `vision.md` :
 
 - une position s'écrit `s3:9` (saison 3, épisode 9) ; `s3` seul reste synonyme de « début de la saison 3 » : les données existantes restent valides ;
 - le spectateur choisit sa saison puis, s'il le veut, son épisode ;
-- la règle 4 s'applique à l'épisode : ce qui arrive dans `s3:9` est daté `s3:10`. Une révélation dans le dernier épisode d'une saison est datée du début de la saison suivante (`s4`).
+- **la position `s3:9` veut dire « au début de l'épisode 9 »** : on a vu les épisodes 1 à 8, pas encore le 9 (décidé). C'est la même logique que `s3`, « au début de la saison 3 » ;
+- la règle 4 s'applique donc à l'épisode : ce qui arrive dans `s3:9` est daté `s3:10`. Une révélation dans le dernier épisode d'une saison est datée du début de la saison suivante (`s4`).
 
 Questions ouvertes :
 
-- **Que veut dire « au début de l'épisode 9 » ?** On a vu les épisodes 1 à 8, ou les épisodes 1 à 9 ?
 - **Le nombre d'épisodes de chaque saison** doit-il être déclaré dans `series.yaml` (10, 10, 10, 10, 10, 10, 7, 6 pour Game of Thrones), pour construire le menu des épisodes ?
 - **L'épisode est-il facultatif dans les données ?** Une fiche datée seulement par saison resterait valide, mais moins précise.
 - **Le chapitre pour les livres** : le même mécanisme servirait (`gs:12`). Le fait-on en même temps, ou plus tard ?
