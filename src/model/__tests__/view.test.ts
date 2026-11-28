@@ -174,3 +174,32 @@ describe("term markers in descriptions", () => {
     expect(viewCharacter(withTerms, howler, 0, "fr", "fr")!.facts).toEqual(["Membre des Hurleurs."]);
   });
 });
+
+describe("allegiances that end", () => {
+  const withGuards: Series = { ...series, allegiances: [{ id: "guard", name: "Guard" }, { id: "rebels", name: "Rebels" }] };
+  const knight = Character.parse({
+    id: "knight",
+    introduced: "one",
+    names: [{ value: "Knight", since: "one" }],
+    colors: [{ value: "red", since: "one" }],
+    allegiances: [
+      { value: "guard", since: "one", until: "two" },
+      { value: "rebels", since: "one", until: "unknown" },
+    ],
+  });
+
+  it("shows a link as current until it ends", () => {
+    const view = viewCharacter(withGuards, knight, 0, "en", "fr")!;
+    expect(view.allegiance).toBe("Guard");
+    expect(view.formerAllegiances).toEqual([]);
+  });
+  it("moves it to former allegiances once it has ended", () => {
+    const view = viewCharacter(withGuards, knight, 1, "en", "fr")!;
+    expect(view.allegiance).toBeUndefined();
+    expect(view.formerAllegiances).toEqual(["Guard"]);
+  });
+  it("hides a link whose end date is unknown", () => {
+    const views = [0, 1].map((p) => viewCharacter(withGuards, knight, p, "en", "fr")!);
+    expect(views.flatMap((v) => [v.allegiance, ...v.formerAllegiances])).not.toContain("Rebels");
+  });
+});

@@ -17,3 +17,10 @@ gender: m
 houses:
   - value: lannister
     since: s01e01
+allegiances:
+  - value: kingsguard
+    since: s01e01
+    until: unknown
+  - value: small-council
+    since: s06e03
+    until: unknown

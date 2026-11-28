@@ -16,5 +16,8 @@ gender: m
 allegiances:
   - value: lord-of-light
     since: s03e02
+  - value: house-baratheon-of-king-s-landing
+    since: s03e02
+    until: unknown
   - value: brotherhood-without-banners
     since: s03e02

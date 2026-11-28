@@ -17,5 +17,8 @@ houses:
   - value: frey
     since: s01e09
 allegiances:
+  - value: house-tully
+    since: s01e09
+    until: unknown
   - value: house-baratheon-of-king-s-landing
     since: s03e10

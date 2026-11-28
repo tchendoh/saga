@@ -16,6 +16,8 @@ export type CharacterView = {
   /** Color of the house, used to tint the card when the series has no colors. */
   houseHex?: string;
   allegiance?: string;
+  /** Allegiances that have ended, oldest first. */
+  formerAllegiances: string[];
   title?: string;
   relations: { type: RelationType; targetId: string; targetName: string; targetGender?: Gender }[];
   /** Index of the book where the character first appears. */
@@ -70,8 +72,17 @@ export function viewCharacter(
     const item = list.find((x) => x.id === id);
     return item && inEdition(item.name, edition);
   };
-  const houseId = latest(character.houses);
-  const allegianceId = latest(character.allegiances);
+  // Un lien à date de fin inconnue reste masqué ; un lien terminé n'est plus actuel.
+  type Ranged = { value: string; since: string; until?: string };
+  const known = (entries: Ranged[]) => visible(entries).filter((e) => e.until !== "unknown");
+  const ended = (e: Ranged) => e.until !== undefined && isVisible(series, e.until, position);
+  const current = (entries: Ranged[]) => known(entries).filter((e) => !ended(e)).at(-1)?.value;
+  const houseId = current(character.houses);
+  const allegianceId = current(character.allegiances);
+  const formerAllegiances = known(character.allegiances)
+    .filter(ended)
+    .map((e) => nameOf(e.value, series.allegiances))
+    .filter((name): name is string => name !== undefined);
   const title = latest(character.titles);
 
   const relations = visible(character.relations).flatMap(({ value }) => {
@@ -86,6 +97,7 @@ export function viewCharacter(
     house: houseId && nameOf(houseId, series.houses),
     houseHex: houseId ? series.houses.find((h) => h.id === houseId)?.hex : undefined,
     allegiance: allegianceId && nameOf(allegianceId, series.allegiances),
+    formerAllegiances,
     title: title && inEdition(title, edition),
     relations,
     introducedIndex: labelIndex(series, character.introduced),
@@ -136,6 +148,8 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
     ...character.relations,
     ...character.facts,
     ...(character.death ? [character.death] : []),
+    // La fin d'un lien est aussi une nouvelle information.
+    ...[...character.houses, ...character.allegiances].flatMap((e) => (e.until && e.until !== "unknown" ? [{ since: e.until }] : [])),
   ];
   return entries.some((entry) => {
     const index = labelIndex(series, entry.since);

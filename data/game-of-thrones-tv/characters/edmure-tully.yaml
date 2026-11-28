@@ -15,3 +15,7 @@ gender: m
 houses:
   - value: tully
     since: s03e03
+allegiances:
+  - value: house-stark
+    since: s03e03
+    until: unknown

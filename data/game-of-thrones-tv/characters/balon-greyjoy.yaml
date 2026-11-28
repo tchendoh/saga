@@ -15,3 +15,7 @@ gender: m
 houses:
   - value: greyjoy
     since: s02e02
+allegiances:
+  - value: house-baratheon-of-king-s-landing
+    since: s02e02
+    until: unknown

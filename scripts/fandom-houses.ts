@@ -39,7 +39,7 @@ async function wikitext(titles: string[]): Promise<Map<string, string | undefine
   return new Map(titles.map((t) => [t, pages.get(follow(query.redirects, follow(query.normalized, t)))]));
 }
 
-type Entry = { name: string; ref?: string; marriage: boolean };
+type Entry = { name: string; ref?: string; marriage: boolean; former: boolean };
 
 /**
  * Valeurs d'un champ de l'infobox, séparées par <br> :
@@ -60,9 +60,7 @@ function entries(text: string, field: string): Entry[] {
       const ref = part.match(/\{\{Ref\|GOT(\d)(\d\d)\}\}/);
       return { name, ref: ref ? `s0${ref[1]}e${ref[2]}` : undefined, marriage: /by marriage/i.test(part), former: /formerly/i.test(part) };
     })
-    // Un lien passé ({{C|formerly}}) n'a pas de date de fin dans le wiki : l'afficher comme actuel serait faux
-    // (Balon Greyjoy fidèle aux Baratheon). On l'écarte.
-    .filter((e) => e.name && !e.former && !/unknown|'s house$/i.test(e.name));
+    .filter((e) => e.name && !/unknown|'s house$/i.test(e.name));
 }
 
 const sheets = readdirSync(dir)
@@ -98,20 +96,26 @@ for (let i = 0; i < sheets.length; i += 50) {
     }
     // Au plus tôt à l'introduction (les codes s01e01 se comparent comme du texte).
     const since = (ref?: string) => (ref && ref > sheet.introduced ? ref : sheet.introduced);
-    const dated = (list: Entry[], into: Map<string, string>, strip: RegExp) =>
+    // Dates de fin déjà présentes dans la fiche (remplies à la main) : on les garde.
+    const previous = parse(sheet.source) as Record<string, { value: string; until?: string }[] | undefined>;
+    const untilOf = (field: string, id: string) => previous[field]?.find((e) => e.value === id)?.until;
+    const dated = (list: Entry[], into: Map<string, string>, strip: RegExp, field: string) =>
       list
         .map((e) => {
           const label = e.name.replace(strip, "");
           const id = slug(label);
           into.set(id, label);
-          return { value: id, since: since(e.ref), marriage: e.marriage };
+          // Un lien passé ({{C|formerly}}) n'a pas de date de fin dans le wiki : "unknown" le masque
+          // jusqu'à ce qu'on la remplisse à la main (l'afficher comme actuel serait faux : Balon fidèle aux Baratheon).
+          const until = untilOf(field, id) ?? (e.former ? "unknown" : undefined);
+          return { value: id, since: since(e.ref), marriage: e.marriage, until };
         })
         // Ordre chronologique ; à égalité, le nom de mariage en dernier : c'est lui qui s'affiche.
         .sort((a, b) => a.since.localeCompare(b.since) || Number(a.marriage) - Number(b.marriage))
-        .map(({ value, since }) => ({ value, since }));
+        .map(({ value, since, until }) => (until ? { value, since, until } : { value, since }));
 
-    const houseList = dated(entries(text, "House"), houses, /^House /);
-    const allegianceList = dated(entries(text, "Affiliation"), allegiances, /^$/);
+    const houseList = dated(entries(text, "House"), houses, /^House /, "houses");
+    const allegianceList = dated(entries(text, "Affiliation"), allegiances, /^$/, "allegiances");
     if (houseList.length > 1) review.push(`${sheet.file}: houses ${houseList.map((h) => `${h.value}@${h.since}`).join(", ")}`);
 
     const doc = parseDocument(sheet.source);

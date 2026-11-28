@@ -16,5 +16,8 @@ houses:
   - value: slynt
     since: s01e04
 allegiances:
+  - value: city-watch-of-king-s-landing
+    since: s01e04
+    until: unknown
   - value: night-s-watch
     since: s01e04

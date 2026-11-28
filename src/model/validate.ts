@@ -93,6 +93,17 @@ export function checkCharacter(series: Series, character: Character, all: Charac
     }
   }
 
+  // Un lien qui prend fin : la fin vient après le début (au plus tôt dans la même unité, pour la télé).
+  for (const field of ["houses", "allegiances"] as const) {
+    character[field].forEach((entry, i) => {
+      if (!entry.until || entry.until === "unknown") return;
+      const start = index(entry.since, `${field}[${i}].since`);
+      const end = index(entry.until, `${field}[${i}].until`);
+      if (start === undefined || end === undefined) return;
+      if (series.medium === "books" ? end <= start : end < start) problems.push(`${where}: ${field}[${i}] ends before it starts`);
+    });
+  }
+
   if (character.death) {
     const since = index(character.death.since, "death.since");
     // Livres : ce qui arrive dans un tome n'est montré qu'à partir du tome suivant.

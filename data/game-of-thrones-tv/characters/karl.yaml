@@ -14,5 +14,8 @@ names:
     since: s03e03
 gender: m
 allegiances:
+  - value: night-s-watch
+    since: s03e03
+    until: unknown
   - value: mutineers
     since: s03e03

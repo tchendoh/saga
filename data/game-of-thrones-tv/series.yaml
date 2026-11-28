@@ -110,6 +110,7 @@ allegiances:
   - { id: second-sons, name: Second Sons }
   - { id: small-council, name: Small Council }
   - { id: sparrows, name: Sparrows }
+  - { id: tobho-mott, name: Tobho Mott }
   - { id: unsullied, name: Unsullied }
   - { id: white-walkers, name: White Walkers }
   - { id: xaro-xhoan-daxos, name: Xaro Xhoan Daxos }

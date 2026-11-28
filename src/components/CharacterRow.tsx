@@ -85,7 +85,7 @@ export function CharacterRow(props: Props) {
         )}
 
         {/* Details: fixed fields, each shown only when it has a value */}
-        {(view.title || showHouse || view.allegiance || view.relations.length > 0) && (
+        {(view.title || showHouse || view.allegiance || view.formerAllegiances.length > 0 || view.relations.length > 0) && (
         <dl className="card-details">
           {showHouse && (
             <div>
@@ -103,6 +103,12 @@ export function CharacterRow(props: Props) {
             <div>
               <dt>{t.allegiance}</dt>
               <dd>{view.allegiance}</dd>
+            </div>
+          )}
+          {view.formerAllegiances.length > 0 && (
+            <div>
+              <dt>{t.formerAllegiances}</dt>
+              <dd>{view.formerAllegiances.join(", ")}</dd>
             </div>
           )}
           {view.relations.map((relation) => (
