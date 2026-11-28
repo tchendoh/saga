@@ -78,7 +78,8 @@ export function CharacterRow(props: Props) {
           {zoomed &&
             view.portrait &&
             createPortal(
-              <div className="portrait-zoom" role="dialog" aria-label={view.name} onClick={() => setZoomed(false)}>
+              // La couleur de la fiche (--c) est reprise ici, puisque le portail sort de la fiche.
+              <div className="portrait-zoom" style={color} role="dialog" aria-label={view.name} onClick={() => setZoomed(false)}>
                 <img src={view.portrait.src} alt={view.name} />
               </div>,
               document.body,
