@@ -29,6 +29,8 @@ const BookId = z.string().regex(/^[a-z][a-z0-9]*$/, "book id: lowercase letters 
 export const Book = z.object({
   id: BookId,
   title: EditionText,
+  /** Number of episodes, for a TV season. */
+  episodes: z.number().int().positive().optional(),
 });
 export type Book = z.infer<typeof Book>;
 
