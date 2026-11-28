@@ -2,3 +2,11 @@ id: tyrell
 name: Tyrell
 hex: "#4d8c40"
 kind: family
+introduced: s01e05
+words:
+  - value: Growing Strong
+    since: s01e05
+region: Reach
+seats:
+  - value: Highgarden
+    since: s01e05

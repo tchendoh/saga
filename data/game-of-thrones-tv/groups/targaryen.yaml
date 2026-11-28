@@ -2,3 +2,7 @@ id: targaryen
 name: Targaryen
 hex: "#8c1a1a"
 kind: family
+introduced: s01e01
+words:
+  - value: Fire and Blood
+    since: s01e01

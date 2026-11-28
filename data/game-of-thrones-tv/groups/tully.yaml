@@ -2,3 +2,11 @@ id: tully
 name: Tully
 hex: "#26598c"
 kind: family
+introduced: s01e01
+words:
+  - value: Family, Duty, Honor
+    since: s01e01
+region: Riverlands
+seats:
+  - value: Riverrun
+    since: s01e01

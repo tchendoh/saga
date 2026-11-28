@@ -1,3 +1,11 @@
 id: karstark
 name: Karstark
 kind: family
+introduced: s01e10
+words:
+  - value: The Sun of Winter
+    since: s01e10
+region: North
+seats:
+  - value: Karhold
+    since: s01e10

@@ -1,3 +1,8 @@
 id: redwyne
 name: Redwyne
 kind: family
+introduced: s03e02
+region: Reach
+seats:
+  - value: Arbor
+    since: s03e02

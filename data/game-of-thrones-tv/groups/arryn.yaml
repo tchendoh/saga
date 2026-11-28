@@ -2,3 +2,11 @@ id: arryn
 name: Arryn
 hex: "#598ccc"
 kind: family
+introduced: s01e03
+words:
+  - value: As High as Honor
+    since: s01e03
+region: Vale of Arryn
+seats:
+  - value: Eyrie
+    since: s01e03

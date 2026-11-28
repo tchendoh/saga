@@ -1,3 +1,8 @@
 id: reed
 name: Reed
 kind: family
+introduced: s03e02
+region: North
+seats:
+  - value: Greywater Watch
+    since: s03e02

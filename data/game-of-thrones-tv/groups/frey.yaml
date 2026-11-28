@@ -1,3 +1,11 @@
 id: frey
 name: Frey
 kind: family
+introduced: s01e09
+words:
+  - value: We Stand Together
+    since: s01e09
+region: Riverlands
+seats:
+  - value: Twins
+    since: s01e09

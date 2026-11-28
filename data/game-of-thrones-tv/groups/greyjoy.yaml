@@ -2,3 +2,11 @@ id: greyjoy
 name: Greyjoy
 hex: "#5f7a94"
 kind: family
+introduced: s01e01
+words:
+  - value: We Do Not Sow
+    since: s01e01
+region: Iron Islands
+seats:
+  - value: Pyke
+    since: s01e01

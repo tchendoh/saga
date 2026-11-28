@@ -2,3 +2,11 @@ id: lannister
 name: Lannister
 hex: "#c72929"
 kind: family
+introduced: s01e01
+words:
+  - value: Hear Me Roar!
+    since: s01e01
+region: Westerlands
+seats:
+  - value: Casterly Rock
+    since: s01e01

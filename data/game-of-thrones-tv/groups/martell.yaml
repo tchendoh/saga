@@ -2,3 +2,11 @@ id: martell
 name: Martell
 hex: "#e6731a"
 kind: family
+introduced: s02e06
+words:
+  - value: Unbowed, Unbent, Unbroken
+    since: s02e06
+region: Dorne
+seats:
+  - value: Sunspear
+    since: s02e06

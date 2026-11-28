@@ -2,3 +2,11 @@ id: stark
 name: Stark
 hex: "#949ea8"
 kind: family
+introduced: s01e01
+words:
+  - value: Winter Is Coming
+    since: s01e01
+region: North
+seats:
+  - value: Winterfell
+    since: s01e01

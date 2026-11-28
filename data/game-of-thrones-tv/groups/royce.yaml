@@ -1,3 +1,11 @@
 id: royce
 name: Royce
 kind: family
+introduced: s04e08
+words:
+  - value: We Remember
+    since: s04e08
+region: Vale of Arryn
+seats:
+  - value: Runestone
+    since: s04e08

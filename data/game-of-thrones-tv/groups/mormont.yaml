@@ -1,3 +1,11 @@
 id: mormont
 name: Mormont
 kind: family
+introduced: s01e01
+words:
+  - value: Here We Stand
+    since: s01e01
+region: North
+seats:
+  - value: Mormont Keep
+    since: s01e01

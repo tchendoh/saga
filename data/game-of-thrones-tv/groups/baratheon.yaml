@@ -2,3 +2,11 @@ id: baratheon
 name: Baratheon
 hex: "#d9a621"
 kind: family
+introduced: s01e01
+words:
+  - value: Ours is the Fury
+    since: s01e01
+region: Stormlands
+seats:
+  - value: Storm's End
+    since: s01e01

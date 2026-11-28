@@ -1,3 +1,8 @@
 id: baelish
 name: Baelish
 kind: family
+introduced: s01e03
+region: Vale of Arryn
+seats:
+  - value: Baelish keep
+    since: s01e03

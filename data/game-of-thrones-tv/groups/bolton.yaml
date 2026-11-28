@@ -1,3 +1,11 @@
 id: bolton
 name: Bolton
 kind: family
+introduced: s02e04
+words:
+  - value: Our Blades Are Sharp
+    since: s02e04
+region: North
+seats:
+  - value: Dreadfort
+    since: s02e04
