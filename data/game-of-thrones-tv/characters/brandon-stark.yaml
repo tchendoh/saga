@@ -1,3 +1,6 @@
+# first seen: s01e01 Winter Is Coming
+# wiki seasons: s01, s02, s03, s04, s06, s07, s08
+
 # API 208, seasons: s01, s02, s03, s04, s06
 # played by: Isaac Hempstead-Wright
 # aliases: Bran | Bran the Broken | The Winged Wolf
@@ -7,7 +10,7 @@
 id: brandon-stark
 introduced: s01
 names:
-  - value: Brandon Stark
+  - value: Bran Stark
     since: s01
 gender: m
 houses:

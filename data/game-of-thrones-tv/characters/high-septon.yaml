@@ -1,3 +1,6 @@
+# first seen: s05e03 High Sparrow
+# wiki seasons: s05, s06
+
 # API 15, seasons: s05, s06
 # played by: Jonathan Pryce
 # aliases: The High Sparrow
@@ -5,6 +8,6 @@
 id: high-septon
 introduced: s05
 names:
-  - value: { en: High Septon, fr: Grand Septon }
+  - value: { en: High Sparrow, fr: Grand Moineau }
     since: s05
 gender: m
