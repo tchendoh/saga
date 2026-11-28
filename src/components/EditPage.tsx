@@ -36,7 +36,7 @@ export function EditPage() {
     const result = (await response.json()) as SaveResponse;
     setSaving(false);
     if (result.ok) {
-      setMessage({ error: false, text: `Enregistré dans ${item.file}.` });
+      setMessage({ error: false, text: `${result.note ?? "Enregistré."} (${item.file})` });
       await load();
     } else setMessage({ error: true, text: result.error });
   };
@@ -81,7 +81,6 @@ export function EditPage() {
         <span className="count">{remaining} à faire</span>
       </div>
 
-      {message && <p className={message.error ? "banner" : "help"}>{message.text}</p>}
 
       {!item ? (
         <p className="help">Rien à faire ici. {skipped.length > 0 && <button className="link" onClick={() => setSkipped([])}>Revoir les éléments passés</button>}</p>
@@ -89,6 +88,8 @@ export function EditPage() {
         // La clé recrée l'éditeur à chaque élément : ses champs repartent du texte actuel.
         <ItemEditor key={item.id} item={item} saving={saving} onSave={(fr, en) => void save(item, fr, en)} onSkip={() => setSkipped([...skipped, item.id])} />
       )}
+      {/* Le message suit l'éditeur, là où l'on vient de cliquer. */}
+      {message && <p className={message.error ? "banner" : "help"}>{message.text}</p>}
     </div>
   );
 }
@@ -124,7 +125,8 @@ function ItemEditor({ item, saving, onSave, onSkip }: EditorProps) {
         <textarea value={en} onChange={(e) => setEn(e.target.value)} rows={3} lang="en" />
       </label>
       <div className="row2">
-        <button className="chip" onClick={() => onSave(fr, en)} disabled={saving || !fr.trim() || !en.trim()}>
+        {/* Jamais désactivé en silence : le serveur explique ce qui manque. */}
+        <button className="chip" onClick={() => onSave(fr, en)} disabled={saving}>
           {saving ? "Enregistrement…" : "Enregistrer"}
         </button>
         <button className="chip" onClick={onSkip}>

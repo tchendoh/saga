@@ -90,18 +90,20 @@ export function buildQueue(files: Record<string, string>): QueueItem[] {
 /** Applique un texte à la fiche ; renvoie le nouveau contenu du fichier. */
 export function applyText(source: string, item: QueueItem, fr: string, en: string): string {
   const doc = parseDocument(source);
-  const value = { fr, en };
+  // Seulement les langues écrites ; il en manque une, le fait reste (ou devient) un brouillon.
+  const value = { ...(fr ? { fr } : {}), ...(en ? { en } : {}) };
+  const complete = Boolean(fr && en);
   switch (item.kind) {
     case "draft":
       doc.setIn(["facts", item.index!, "value"], value);
-      doc.deleteIn(["facts", item.index!, "draft"]);
+      if (complete) doc.deleteIn(["facts", item.index!, "draft"]);
       break;
     case "death":
       doc.set("death", { since: item.since, value });
       break;
     case "description": {
       const facts = (doc.toJS() as { facts?: unknown[] }).facts ?? [];
-      doc.set("facts", [...facts, { since: item.since, value }]);
+      doc.set("facts", [...facts, { since: item.since, ...(complete ? {} : { draft: true }), value }]);
       break;
     }
     case "words":
@@ -114,10 +116,14 @@ export function applyText(source: string, item: QueueItem, fr: string, en: strin
 function save(request: SaveRequest): SaveResponse {
   const fr = request.fr.trim();
   const en = request.en.trim();
-  if (!fr || !en) return { ok: false, error: "Il faut un texte en français et en anglais." };
   const files = readData();
   const item = buildQueue(files).find((i) => i.id === request.id);
   if (!item) return { ok: false, error: "Cet élément n'est plus dans la file (déjà enregistré ?)." };
+  if (!fr && !en) return { ok: false, error: "Écrivez au moins un texte, en français ou en anglais." };
+  // Une description ou un brouillon peut n'avoir qu'une langue : il reste alors un brouillon, dans la file.
+  // Une mort ou une devise demande les deux langues (le format n'a pas de brouillon pour elles).
+  if ((!fr || !en) && (item.kind === "death" || item.kind === "words"))
+    return { ok: false, error: `Il manque le texte ${fr ? "anglais" : "français"} : une ${item.kind === "death" ? "mort" : "devise"} demande les deux langues.` };
   const key = `/${item.file}`;
   const updated = { ...files, [key]: applyText(files[key], item, fr, en) };
   let all;
@@ -128,6 +134,7 @@ function save(request: SaveRequest): SaveResponse {
     return { ok: false, error: error instanceof Error ? error.message : String(error) };
   }
   writeFileSync(join(root, item.file), updated[key]);
+  if (!fr || !en) return { ok: true, note: `Enregistré comme brouillon : il manque le texte ${fr ? "anglais" : "français"}.` };
   mkdirSync(join(root, "src/generated"), { recursive: true });
   writeFileSync(join(root, "src/generated/data.json"), `${JSON.stringify(all)}\n`);
   return { ok: true };

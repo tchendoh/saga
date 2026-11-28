@@ -23,4 +23,12 @@ describe("editor queue", () => {
     const words = applyText(files["/data/test/groups/stark.yaml"], queue.find((i) => i.kind === "words")!, "L'hiver vient", "Winter Is Coming");
     expect(words).toContain("fr: L'hiver vient");
   });
+  it("keeps a description written in one language as a draft", () => {
+    const sheet = files["/data/test/characters/ned.yaml"].replace(/facts:[\s\S]*$/, "");
+    const item = { ...queue.find((i) => i.kind === "draft")!, kind: "description" as const, since: "s01e01" };
+    const text = applyText(sheet, item, "Petite tomboy.", "");
+    expect(text).toContain("draft: true");
+    expect(text).toContain("fr: Petite tomboy.");
+    expect(text).not.toContain("en:");
+  });
 });

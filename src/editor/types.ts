@@ -23,4 +23,4 @@ export type QueueItem = {
 };
 
 export type SaveRequest = { id: string; fr: string; en: string };
-export type SaveResponse = { ok: true } | { ok: false; error: string };
+export type SaveResponse = { ok: true; note?: string } | { ok: false; error: string };
