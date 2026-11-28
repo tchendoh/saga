@@ -109,9 +109,22 @@ export default function App() {
     <div className="wrap">
       <header className="top">
         <div className="topline">
-          <div className="eyebrow">
-            {inEdition(series.title, edition)} · {series.author}
-          </div>
+          {allSeries.length > 1 ? (
+            <label className="eyebrow series">
+              <span className="visually-hidden">{t.series}</span>
+              <select value={series.id} onChange={(e) => setSettings({ ...settings, activeSeries: e.target.value })}>
+                {allSeries.map(({ series: s }) => (
+                  <option key={s.id} value={s.id}>
+                    {inEdition(s.title, edition)} · {s.author}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <div className="eyebrow">
+              {inEdition(series.title, edition)} · {series.author}
+            </div>
+          )}
           <button className="iconbtn" onClick={() => setPage("settings")} aria-label={t.settings} title={t.settings}>
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               <path
