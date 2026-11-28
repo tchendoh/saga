@@ -1,6 +1,7 @@
 # Game of Thrones, the HBO series (2011-2019), adapted from George R. R. Martin.
 # Each season plays the role of a book: `since: s03` means known from season 3 on.
 # Houses and allegiances from the Game of Thrones Wiki (Fandom), via scripts/fandom-houses.ts.
+# House colors come from the Cekidon project (HouseColors.swift).
 # TODO: add French dub names for houses.
 id: game-of-thrones-tv
 title: Game of Thrones
@@ -33,11 +34,11 @@ books:
     episodes: 6
 colors: []
 houses:
-  - { id: arryn, name: Arryn }
+  - { id: arryn, name: Arryn, hex: "#598ccc" }
   - { id: baelish, name: Baelish }
-  - { id: baratheon, name: Baratheon }
-  - { id: baratheon-of-dragonstone, name: Baratheon of Dragonstone }
-  - { id: baratheon-of-king-s-landing, name: Baratheon of King's Landing }
+  - { id: baratheon, name: Baratheon, hex: "#d9a621" }
+  - { id: baratheon-of-dragonstone, name: Baratheon of Dragonstone, hex: "#d9a621" }
+  - { id: baratheon-of-king-s-landing, name: Baratheon of King's Landing, hex: "#d9a621" }
   - { id: bolton, name: Bolton }
   - { id: cassel, name: Cassel }
   - { id: clegane, name: Clegane }
@@ -45,11 +46,11 @@ houses:
   - { id: erenford, name: Erenford }
   - { id: florent, name: Florent }
   - { id: frey, name: Frey }
-  - { id: greyjoy, name: Greyjoy }
+  - { id: greyjoy, name: Greyjoy, hex: "#29384d" }
   - { id: hollard, name: Hollard }
   - { id: karstark, name: Karstark }
-  - { id: lannister, name: Lannister }
-  - { id: martell, name: Martell }
+  - { id: lannister, name: Lannister, hex: "#c72929" }
+  - { id: martell, name: Martell, hex: "#e6731a" }
   - { id: moore, name: Moore }
   - { id: mormont, name: Mormont }
   - { id: of-loraq, name: of Loraq }
@@ -60,19 +61,15 @@ houses:
   - { id: seaworth, name: Seaworth }
   - { id: selmy, name: Selmy }
   - { id: slynt, name: Slynt }
-  - { id: stark, name: Stark }
-  - { id: targaryen, name: Targaryen }
-  - {
-      id: targaryen-a-knight-of-the-seven-kingdoms,
-      name: Targaryen/A Knight of the Seven Kingdoms
-    }
+  - { id: stark, name: Stark, hex: "#949ea8" }
+  - { id: targaryen, name: Targaryen, hex: "#8c1a1a" }
   - { id: tarly, name: Tarly }
   - { id: tarth, name: Tarth }
   - { id: thorne, name: Thorne }
   - { id: tollett, name: Tollett }
   - { id: trant, name: Trant }
-  - { id: tully, name: Tully }
-  - { id: tyrell, name: Tyrell }
+  - { id: tully, name: Tully, hex: "#26598c" }
+  - { id: tyrell, name: Tyrell, hex: "#4d8c40" }
 allegiances:
   - { id: bran-stark, name: Bran Stark }
   - { id: brotherhood-without-banners, name: Brotherhood Without Banners }
@@ -89,10 +86,7 @@ allegiances:
   - { id: house-arryn, name: House Arryn }
   - { id: house-baratheon, name: House Baratheon }
   - { id: house-baratheon-of-dragonstone, name: House Baratheon of Dragonstone }
-  - {
-      id: house-baratheon-of-king-s-landing,
-      name: House Baratheon of King's Landing
-    }
+  - { id: house-baratheon-of-king-s-landing, name: House Baratheon of King's Landing }
   - { id: house-bolton, name: House Bolton }
   - { id: house-greyjoy, name: House Greyjoy }
   - { id: house-lannister, name: House Lannister }
@@ -107,10 +101,6 @@ allegiances:
   - { id: iron-bank-of-braavos, name: Iron Bank of Braavos }
   - { id: jon-snow, name: Jon Snow }
   - { id: kingsguard, name: Kingsguard }
-  - {
-      id: kingsguard-daenerys-targaryen-s-queensguard,
-      name: Kingsguard#Daenerys Targaryen's Queensguard
-    }
   - { id: lord-of-light, name: Lord of Light }
   - { id: mutineers, name: Mutineers }
   - { id: night-s-watch, name: Night's Watch }

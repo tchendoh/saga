@@ -12,16 +12,11 @@
 id: brynden-rivers
 introduced: s01e04
 names:
-  - value: Brynden Rivers
+  # La série ne le nomme jamais Brynden Rivers, et ne révèle pas sa lignée Targaryen.
+  - value: { en: Three-Eyed Raven, fr: Corneille à trois yeux }
     since: s01e04
 gender: m
-houses:
-  - value: targaryen-a-knight-of-the-seven-kingdoms
-    since: s01e04
 allegiances:
+  # Bran le rejoint, avec les Enfants de la forêt, en s04e10. Le reste vient de son passé dans les livres.
   - value: children-of-the-forest
-    since: s01e04
-  - value: small-council
-    since: s01e04
-  - value: night-s-watch
-    since: s01e04
+    since: s04e10

@@ -52,7 +52,7 @@ export const Series = z.object({
     }),
   ),
   /** Noble or family houses, e.g. Augustus. */
-  houses: z.array(z.object({ id: z.string(), name: EditionText })).default([]),
+  houses: z.array(z.object({ id: z.string(), name: EditionText, hex: z.string().regex(/^#[0-9a-f]{6}$/i).optional() })).default([]),
   /** Factions and allegiances, e.g. Sons of Ares. */
   allegiances: z.array(z.object({ id: z.string(), name: EditionText })).default([]),
   /**

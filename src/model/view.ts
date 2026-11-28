@@ -13,6 +13,8 @@ export type CharacterView = {
   color?: { id: string; name: string; hex: string; particle?: string };
   roles: Role[];
   house?: string;
+  /** Color of the house, used to tint the card when the series has no colors. */
+  houseHex?: string;
   allegiance?: string;
   title?: string;
   relations: { type: RelationType; targetId: string; targetName: string; targetGender?: Gender }[];
@@ -82,6 +84,7 @@ export function viewCharacter(
   return {
     id: character.id,
     house: houseId && nameOf(houseId, series.houses),
+    houseHex: houseId ? series.houses.find((h) => h.id === houseId)?.hex : undefined,
     allegiance: allegianceId && nameOf(allegianceId, series.allegiances),
     title: title && inEdition(title, edition),
     relations,

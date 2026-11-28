@@ -54,7 +54,9 @@ function entries(text: string, field: string): Entry[] {
     .filter((part) => part && !part.startsWith("{["))
     .map((part) => {
       const link = part.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
-      const name = (link ? link[1] : part.replace(/\{\{.*?\}\}/g, "")).trim();
+      // Un lien vers une sous-page ou une section ("Kingsguard#Queensguard") : on prend le texte affiché.
+      const target = link && /[#/]/.test(link[1]) && link[2] ? link[2] : link?.[1];
+      const name = (target ?? part.replace(/\{\{.*?\}\}/g, "")).trim();
       const ref = part.match(/\{\{Ref\|GOT(\d)(\d\d)\}\}/);
       return { name, ref: ref ? `s0${ref[1]}e${ref[2]}` : undefined, marriage: /by marriage/i.test(part) };
     })
@@ -76,7 +78,8 @@ for (const sheet of sheets) sheet.name = PAGE_TITLES[sheet.file] ?? sheet.name;
 // Fiches dont les maisons et allégeances ont été corrigées à la main : le script n'y touche plus.
 // Joffrey : sa vraie filiation (Lannister) serait un spoiler. Catelyn, Selyse : le nom de mariage doit rester affiché.
 // Jon, Barristan : le wiki cite un épisode bien postérieur (s08e06).
-const MANUAL = new Set(["joffrey-baratheon.yaml", "catelyn-stark.yaml", "selyse-florent.yaml", "jon-snow.yaml", "barristan-selmy.yaml"]);
+// Brynden Rivers (la Corneille à trois yeux) : la série ne révèle jamais sa lignée Targaryen.
+const MANUAL = new Set(["joffrey-baratheon.yaml", "catelyn-stark.yaml", "selyse-florent.yaml", "jon-snow.yaml", "barristan-selmy.yaml", "brynden-rivers.yaml"]);
 
 const houses = new Map<string, string>();
 const allegiances = new Map<string, string>();
@@ -125,10 +128,15 @@ for (let i = 0; i < sheets.length; i += 50) {
 // Les listes de la série : seulement ce que les fiches utilisent, triées par nom.
 const seriesPath = join(seriesDir, "series.yaml");
 const seriesDoc = parseDocument(readFileSync(seriesPath, "utf8"));
-const asList = (map: Map<string, string>) => [...map].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => seriesDoc.createNode({ id, name }, { flow: true }));
-seriesDoc.set("houses", asList(houses));
-seriesDoc.set("allegiances", asList(allegiances));
-if (!dryRun) writeFileSync(seriesPath, seriesDoc.toString());
+// Les champs ajoutés à la main (la couleur hex, par exemple) sont conservés.
+const existing = (key: string) => new Map(((seriesDoc.toJS() as Record<string, { id: string }[] | undefined>)[key] ?? []).map((item) => [item.id, item]));
+const asList = (map: Map<string, string>, key: string) => {
+  const previous = existing(key);
+  return [...map].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => seriesDoc.createNode({ ...previous.get(id), id, name }, { flow: true }));
+};
+seriesDoc.set("houses", asList(houses, "houses"));
+seriesDoc.set("allegiances", asList(allegiances, "allegiances"));
+if (!dryRun) writeFileSync(seriesPath, seriesDoc.toString({ lineWidth: 0 }));
 
 console.log(`${dryRun ? "[dry run] " : ""}${houses.size} houses, ${allegiances.size} allegiances`);
 if (review.length > 0) console.log(`\nTo review:\n- ${review.join("\n- ")}`);

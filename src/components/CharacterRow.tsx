@@ -24,7 +24,9 @@ export function CharacterRow(props: Props) {
   // On compare le nom de famille seul, sans « of Winterfell ».
   const houseWord = view.house?.split(/ of | de /)[0].toLowerCase();
   const showHouse = houseWord !== undefined && !view.name.toLowerCase().includes(houseWord);
-  const color = (view.color ? { "--c": view.color.hex } : {}) as CSSProperties;
+  // Couleur de la fiche : la caste (Red Rising), sinon la maison (Game of Thrones), sinon neutre.
+  const tint = view.color?.hex ?? view.houseHex;
+  const color = (tint ? { "--c": tint } : {}) as CSSProperties;
 
   const name = (
     <h2 className="name">
