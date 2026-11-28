@@ -37,8 +37,6 @@ houses:
   - { id: arryn, name: Arryn, hex: "#598ccc" }
   - { id: baelish, name: Baelish }
   - { id: baratheon, name: Baratheon, hex: "#d9a621" }
-  - { id: baratheon-of-dragonstone, name: Baratheon of Dragonstone, hex: "#d9a621" }
-  - { id: baratheon-of-king-s-landing, name: Baratheon of King's Landing, hex: "#d9a621" }
   - { id: bolton, name: Bolton }
   - { id: cassel, name: Cassel }
   - { id: clegane, name: Clegane }

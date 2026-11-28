@@ -17,7 +17,7 @@ gender: f
 houses:
   - value: lannister
     since: s01e01
-  - value: baratheon-of-king-s-landing
+  - value: baratheon
     since: s01e01
 titles:
   - value: Small Council

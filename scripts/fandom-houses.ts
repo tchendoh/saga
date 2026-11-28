@@ -84,6 +84,9 @@ const MANUAL = new Set(["joffrey-baratheon.yaml", "catelyn-stark.yaml", "selyse-
 // Fonctions et institutions que le wiki range dans Affiliation : ce sont des titres, pas des allégeances.
 const OFFICES = new Set(["Small Council", "City Watch of King's Landing", "Kingsguard", "Queensguard"]);
 
+// Branches qu'on affiche comme une seule maison.
+const HOUSE_MERGE: Record<string, string> = { "Baratheon of King's Landing": "Baratheon", "Baratheon of Dragonstone": "Baratheon" };
+
 const houses = new Map<string, string>();
 const allegiances = new Map<string, string>();
 const review: string[] = [];
@@ -105,7 +108,9 @@ for (let i = 0; i < sheets.length; i += 50) {
     const dated = (list: Entry[], into: Map<string, string>, strip: RegExp, field: string) =>
       list
         .map((e) => {
-          const label = e.name.replace(strip, "");
+          const branch = e.name.replace(strip, "");
+          // Les branches d'une même maison sont fusionnées (Baratheon of King's Landing -> Baratheon).
+          const label = field === "houses" ? (HOUSE_MERGE[branch] ?? branch) : branch;
           const id = slug(label);
           into.set(id, label);
           // Un lien passé ({{C|formerly}}) n'a pas de date de fin dans le wiki : "unknown" le masque
@@ -115,6 +120,8 @@ for (let i = 0; i < sheets.length; i += 50) {
         })
         // Ordre chronologique ; à égalité, le nom de mariage en dernier : c'est lui qui s'affiche.
         .sort((a, b) => a.since.localeCompare(b.since) || Number(a.marriage) - Number(b.marriage))
+        // Après fusion des branches (Baratheon), une maison peut revenir deux fois : on garde la première.
+        .filter((e, i, list) => list.findIndex((x) => x.value === e.value) === i)
         .map(({ value, since, until }) => (until ? { value, since, until } : { value, since }));
 
     // « House of Loraq » : on retire aussi le « of ».

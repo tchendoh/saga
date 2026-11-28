@@ -17,5 +17,5 @@ houses:
   # Florent de naissance, Baratheon par mariage : le nom de mariage reste affiché.
   - value: florent
     since: s02e01
-  - value: baratheon-of-dragonstone
+  - value: baratheon
     since: s02e01
