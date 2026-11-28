@@ -1,7 +1,7 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { STRINGS } from "../i18n";
-import { GROUP_ROLES, nameParts, type CharacterView } from "../model/view";
+import { facePosition, GROUP_ROLES, nameParts, type CharacterView } from "../model/view";
 import { SwipeRow } from "./SwipeRow";
 
 type Props = {
@@ -24,6 +24,15 @@ export function CharacterRow(props: Props) {
   const [showPrevious, setShowPrevious] = useState(false);
   // Photo agrandie par-dessus la page ; un clic n'importe où la referme.
   const [zoomed, setZoomed] = useState(false);
+  // Rapport largeur / hauteur de l'écran, suivi pendant l'agrandissement (on peut tourner le téléphone).
+  const [screenRatio, setScreenRatio] = useState(1);
+  useEffect(() => {
+    if (!zoomed) return;
+    const update = () => setScreenRatio(innerWidth / innerHeight);
+    update();
+    addEventListener("resize", update);
+    return () => removeEventListener("resize", update);
+  }, [zoomed]);
   // Une ligne par groupe actuel, famille comprise, même si le nom la contient déjà.
   const lines = GROUP_ROLES.filter((role) => view.groups[role]);
   // Dans le titre, le nom de famille (« Stark » dans « Arya Stark ») mène aussi à la page de la famille.
@@ -80,7 +89,12 @@ export function CharacterRow(props: Props) {
             createPortal(
               // La couleur de la fiche (--c) est reprise ici, puisque le portail sort de la fiche.
               <div className="portrait-zoom" style={color} role="dialog" aria-label={view.name} onClick={() => setZoomed(false)}>
-                <img src={view.portrait.src} alt={view.name} style={{ "--ratio": view.portrait.ratio } as CSSProperties} />
+                {/* --face : le cadrage plein écran (téléphone à l'horizontale), centré sur le visage. */}
+                <img
+                  src={view.portrait.src}
+                  alt={view.name}
+                  style={{ "--ratio": view.portrait.ratio, "--face": facePosition(view.portrait, screenRatio) } as CSSProperties}
+                />
               </div>,
               document.body,
             )}

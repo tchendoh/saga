@@ -305,3 +305,8 @@ main section, main { display: block; }
   border: 3px solid var(--c, var(--line));
 }
 @keyframes zoom-in { from { opacity: 0; transform: scale(0.96); } }
+
+/* Téléphone à l'horizontale : la photo remplit tout l'écran, recadrée autour du visage (--face). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .portrait-zoom img { width: 100vw; height: 100vh; object-fit: cover; object-position: var(--face, center); border: 0; border-radius: 0; }
+}

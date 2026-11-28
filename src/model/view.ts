@@ -38,7 +38,7 @@ export type CharacterView = {
   facts: string[];
   death?: string;
   /** Photo, with the object-position that centers the face in a square frame. */
-  portrait?: { src: string; position: string; ratio: number };
+  portrait?: { src: string; position: string; ratio: number; x: number; y: number };
   /** Every visible name and alias, in every edition, normalized for search. */
   searchKeys: string[];
 };
@@ -135,20 +135,21 @@ export function viewCharacter(
     roles: [...new Set(visible(character.roles).map((r) => r.value))],
     facts: visibleFacts(visible(character.facts)).map((fact) => resolveTerms(fact.value[language] ?? fact.value.fr ?? fact.value.en ?? "", series, edition)),
     death,
-    ...(character.portrait ? { portrait: { src: `/portraits/${series.id}/${character.portrait.file}`, position: facePosition(character.portrait), ratio: character.portrait.ratio } } : {}),
+    ...(character.portrait ? { portrait: { src: `/portraits/${series.id}/${character.portrait.file}`, position: facePosition(character.portrait), ratio: character.portrait.ratio, x: character.portrait.x, y: character.portrait.y } } : {}),
     searchKeys: [...names, ...aliases].flatMap((entry) => allEditions(entry.value)).map(normalize),
   };
 }
 
 /**
- * CSS object-position that puts the face at the center of a square frame (object-fit: cover).
+ * CSS object-position that puts the face at the center of a frame (object-fit: cover); the frame is
+ * square by default, or `frameRatio` wide / high (a phone held sideways).
  * With cover, a position p aligns the image's p point with the frame's p point; we look for the p
  * that brings the face (fx) to the middle, then clamp it so the image still fills the frame.
  */
-export function facePosition({ x, y, ratio }: { x: number; y: number; ratio: number }): string {
+export function facePosition({ x, y, ratio }: { x: number; y: number; ratio: number }, frameRatio = 1): string {
   const along = (face: number, overflow: number) => (overflow <= 1 ? 0.5 : Math.min(1, Math.max(0, (face * overflow - 0.5) / (overflow - 1))));
-  const px = along(x, ratio);
-  const py = along(y, 1 / ratio);
+  const px = along(x, ratio / frameRatio);
+  const py = along(y, frameRatio / ratio);
   return `${Math.round(px * 100)}% ${Math.round(py * 100)}%`;
 }
 
