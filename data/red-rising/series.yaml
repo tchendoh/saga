@@ -3,6 +3,9 @@
 id: red-rising
 title: Red Rising
 author: Pierce Brown
+# Les familles de cette série sont des maisons.
+groupLabels:
+  family: { fr: Maison, en: House }
 books:
   - id: rr
     title: Red Rising

@@ -16,6 +16,7 @@ const series: Series = {
     { id: "gold", name: { en: "Gold", fr: "Or" }, hex: "#d4a72c" },
   ],
   groups: [],
+  groupLabels: {},
   terms: [],
 };
 

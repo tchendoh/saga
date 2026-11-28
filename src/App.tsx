@@ -40,7 +40,7 @@ export default function App() {
   const byId = new Map(characters.map((c) => [c.id, c]));
 
   const { language, edition } = settings;
-  const t = stringsFor(language, series.medium);
+  const t = stringsFor(language, series);
   const saved = seriesProgress(settings, series.id, firstUnit(series));
   // Une position inconnue (données modifiées depuis) ramène au point de départ.
   const progress = units(series).includes(saved.book) ? saved : { ...saved, book: firstUnit(series) };

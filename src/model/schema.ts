@@ -78,6 +78,14 @@ export const Series = z.object({
    */
   groups: z.array(GroupRef).default([]),
   /**
+   * How this series names each line of the card, when it differs from the default
+   * (Famille, Maison, Allégeance, Fonction, Caste). E.g. family: { fr: Maison, en: House }.
+   */
+  groupLabels: z
+    .object({ family: LocalizedText, schoolHouse: LocalizedText, allegiance: LocalizedText, office: LocalizedText, caste: LocalizedText })
+    .partial()
+    .default({}),
+  /**
    * Universe vocabulary that differs between editions (e.g. Howlers), referenced
    * from descriptions with a {term:id} marker and replaced for the reader's edition.
    */

@@ -8,6 +8,9 @@ id: game-of-thrones-tv
 title: Game of Thrones
 author: HBO
 medium: tv
+# Les familles de cette série sont des maisons.
+groupLabels:
+  family: { fr: Maison, en: House }
 books:
   - id: s01
     title: { en: Season 1, fr: Saison 1 }

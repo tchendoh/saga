@@ -47,6 +47,15 @@ Deux autres notions restent à part, pour des raisons pratiques :
 | `institution` | une institution où l'on exerce une fonction | Fonction | Small Council, Kingsguard, Ministère |
 | `caste` | un rang social | Caste | (réservé ; voir Couleur ci-dessus) |
 
+Une série peut renommer une ligne avec `groupLabels` dans `series.yaml`, dans les deux langues de l'interface. Game of Thrones et Red Rising appellent leurs familles des maisons :
+
+```yaml
+groupLabels:
+  family: { fr: Maison, en: House }
+```
+
+La fiche affiche alors « Maison : Lannister », et le menu « Par maison ».
+
 ### La manière d'appartenir (`how`, facultatif)
 
 | `how` | Sens | Exemple |

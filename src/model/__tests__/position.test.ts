@@ -14,6 +14,7 @@ const series: Series = {
   ],
   colors: [],
   groups: [],
+  groupLabels: {},
   terms: [],
 };
 

@@ -13,6 +13,7 @@ const series: Series = {
   ],
   colors: [{ id: "red", name: "Red", hex: "#e5534b" }],
   groups: [],
+  groupLabels: {},
   terms: [{ id: "howlers", name: "Howlers" }],
 };
 

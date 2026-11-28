@@ -1,5 +1,5 @@
 import type { SpoilerLevel } from "./model/position";
-import type { Edition, Gender, Language, RelationType, Role } from "./model/schema";
+import type { Edition, Gender, Language, RelationType, Role, Series } from "./model/schema";
 import type { GroupBy, GroupRole } from "./model/view";
 
 type Gendered = { f: string; m: string; any: string };
@@ -40,6 +40,7 @@ const fr = {
   newInBook: "Nouveau dans ce tome",
   groupBy: "Regrouper",
   groups: { name: "Par nom", family: "Par famille", allegiance: "Par allégeance" } as Record<GroupBy, string>,
+  groupByLabel: (label: string) => `Par ${label.toLowerCase()}`,
   otherGroup: "Autres",
   relation: (type: RelationType, gender?: Gender) =>
     pick(
@@ -127,6 +128,7 @@ const en: Strings = {
   newInBook: "New in this book",
   groupBy: "Group",
   groups: { name: "By name", family: "By family", allegiance: "By allegiance" },
+  groupByLabel: (label) => `By ${label.toLowerCase()}`,
   otherGroup: "Others",
   relation: (type, gender) =>
     pick(
@@ -241,7 +243,17 @@ const enTv: Partial<Strings> = {
   ],
 };
 
-/** Interface strings, worded for novels or for a TV show. */
-export function stringsFor(language: Language, medium: "books" | "tv"): Strings {
-  return medium === "tv" ? { ...STRINGS[language], ...(language === "fr" ? frTv : enTv) } : STRINGS[language];
+/**
+ * Interface strings, worded for novels or for a TV show, with the series' own names
+ * for the lines of the card (a family called a house, for instance).
+ */
+export function stringsFor(language: Language, series: Pick<Series, "medium" | "groupLabels">): Strings {
+  const base = series.medium === "tv" ? { ...STRINGS[language], ...(language === "fr" ? frTv : enTv) } : STRINGS[language];
+  const own = Object.fromEntries(Object.entries(series.groupLabels).map(([role, label]) => [role, label[language]]));
+  const groupRoles = { ...base.groupRoles, ...own };
+  return {
+    ...base,
+    groupRoles,
+    groups: { ...base.groups, family: base.groupByLabel(groupRoles.family), allegiance: base.groupByLabel(groupRoles.allegiance) },
+  };
 }

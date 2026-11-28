@@ -13,6 +13,7 @@ const series: Series = {
   ],
   colors: [],
   groups: [],
+  groupLabels: {},
   terms: [
     { id: "howlers", name: { en: "Howlers", fr: "Hurleurs" } },
     { id: "institute", name: "Institute" },
