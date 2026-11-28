@@ -7,11 +7,11 @@
 # aliases: Dolorous Edd
 # culture: Valemen
 id: eddison-tollet
-introduced: s02
+introduced: s02e01
 names:
   - value: Eddison Tollett
-    since: s02
+    since: s02e01
 gender: m
 houses:
   - value: tollett-of-the-grey-glen
-    since: s02
+    since: s02e01

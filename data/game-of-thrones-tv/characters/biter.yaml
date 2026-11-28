@@ -5,8 +5,8 @@
 # played by: Unknown extra | Gerard Jordan
 # died: In 300 AC, at the inn at the crossroads
 id: biter
-introduced: s01
+introduced: s01e10
 names:
   - value: { en: Biter, fr: Mordeur }
-    since: s01
+    since: s01e10
 gender: m

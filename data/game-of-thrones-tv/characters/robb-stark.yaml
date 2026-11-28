@@ -9,8 +9,8 @@
 # born: 283 AC, at Riverrun
 # died: 299 AC, at the Twins
 id: robb-stark
-introduced: s01
+introduced: s01e01
 names:
   - value: Robb Stark
-    since: s01
+    since: s01e01
 gender: m

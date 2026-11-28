@@ -7,11 +7,11 @@
 # titles: Ser | Lord Protector of Stokeworth
 # born: In or between 264 AC and 268 AC
 id: bronn
-introduced: s01
+introduced: s01e04
 names:
   - value: Bronn
-    since: s01
+    since: s01e04
 gender: m
 houses:
   - value: stokeworth-of-stokeworth
-    since: s01
+    since: s01e04

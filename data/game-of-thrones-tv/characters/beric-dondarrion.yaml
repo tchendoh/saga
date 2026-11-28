@@ -9,11 +9,11 @@
 # born: In 276 AC or 277 AC, at Blackhaven
 # died: In 300 AC (his seventh and final death), at the riverlands
 id: beric-dondarrion
-introduced: s01
+introduced: s01e06
 names:
   - value: Beric Dondarrion
-    since: s01
+    since: s01e06
 gender: m
 houses:
   - value: dondarrion-of-blackhaven
-    since: s01
+    since: s01e06

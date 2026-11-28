@@ -6,11 +6,11 @@
 # titles: Ser King's Justice
 # culture: Westeros
 id: ilyn-payne
-introduced: s01
+introduced: s01e02
 names:
   - value: Ilyn Payne
-    since: s01
+    since: s01e02
 gender: m
 houses:
   - value: payne
-    since: s01
+    since: s01e02

@@ -8,13 +8,13 @@
 # aliases: Light of the North
 # titles: Lady | Queen
 id: selyse-florent
-introduced: s02
+introduced: s02e01
 names:
   - value: Selyse Baratheon
-    since: s02
+    since: s02e01
 gender: f
 houses:
   - value: baratheon-of-dragonstone
-    since: s02
+    since: s02e01
   - value: florent-of-brightwater-keep
-    since: s02
+    since: s02e01

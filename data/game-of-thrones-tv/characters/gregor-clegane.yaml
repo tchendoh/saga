@@ -8,13 +8,13 @@
 # born: In 265 AC or 266 AC
 # died: In 300 AC
 id: gregor-clegane
-introduced: s01
+introduced: s01e04
 names:
   - value: Gregor Clegane
-    since: s01
+    since: s01e04
 gender: m
 houses:
   - value: clegane
-    since: s01
+    since: s01e04
   - value: lannister-of-casterly-rock
-    since: s01
+    since: s01e04

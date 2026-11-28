@@ -9,11 +9,11 @@
 # culture: Ironborn
 # born: In 278 AC or 279 AC, at Pyke
 id: theon-greyjoy
-introduced: s01
+introduced: s01e01
 names:
   - value: Theon Greyjoy
-    since: s01
+    since: s01e01
 gender: m
 houses:
   - value: greyjoy-of-pyke
-    since: s01
+    since: s01e01

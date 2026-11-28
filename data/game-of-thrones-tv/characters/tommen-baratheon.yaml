@@ -7,8 +7,8 @@
 # titles: King of the Andals, the Rhoynar and the First Men | Lord of the Seven Kingdoms
 # born: 291 AC
 id: tommen-baratheon
-introduced: s01
+introduced: s01e01
 names:
   - value: Tommen Baratheon
-    since: s01
+    since: s01e01
 gender: m

@@ -8,13 +8,13 @@
 # culture: Northmen
 # born: In 286 AC, at Winterfell
 id: sansa-stark
-introduced: s01
+introduced: s01e01
 names:
   - value: Sansa Stark
-    since: s01
+    since: s01e01
 gender: f
 houses:
   - value: baelish-of-harrenhal
-    since: s01
+    since: s01e01
   - value: stark-of-winterfell
-    since: s01
+    since: s01e01

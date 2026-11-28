@@ -6,13 +6,13 @@
 # aliases: The serpent's whore
 # culture: Dornish
 id: ellaria-sand
-introduced: s04
+introduced: s04e01
 names:
   - value: Ellaria Sand
-    since: s04
+    since: s04e01
 gender: f
 houses:
   - value: nymeros-martell-of-sunspear
-    since: s04
+    since: s04e01
   - value: uller-of-hellholt
-    since: s04
+    since: s04e01

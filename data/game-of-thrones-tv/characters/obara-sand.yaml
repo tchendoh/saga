@@ -6,11 +6,11 @@
 # culture: Dornish
 # born: In 271 AC or 272 AC, at Oldtown
 id: obara-sand
-introduced: s05
+introduced: s05e04
 names:
   - value: Obara Sand
-    since: s05
+    since: s05e04
 gender: f
 houses:
   - value: nymeros-martell-of-sunspear
-    since: s05
+    since: s05e04

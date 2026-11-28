@@ -8,8 +8,8 @@
 # born: In 280 AC
 # died: In 299 AC, at Castle Black
 id: ygritte
-introduced: s02
+introduced: s02e06
 names:
   - value: { en: Ygritte, fr: Ygrid }
-    since: s02
+    since: s02e06
 gender: f

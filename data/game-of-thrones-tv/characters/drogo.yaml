@@ -10,8 +10,8 @@
 # born: In or around 267 AC
 # died: In 298 AC, at Dothraki sea
 id: drogo
-introduced: s01
+introduced: s01e01
 names:
   - value: Drogo
-    since: s01
+    since: s01e01
 gender: m

@@ -6,11 +6,11 @@
 # culture: Crannogmen
 # born: In 283 AC, at Greywater Watch
 id: meera-reed
-introduced: s03
+introduced: s03e02
 names:
   - value: Meera Reed
-    since: s03
+    since: s03e02
 gender: f
 houses:
   - value: reed-of-greywater-watch
-    since: s03
+    since: s03e02

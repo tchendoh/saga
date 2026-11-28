@@ -8,13 +8,13 @@
 # culture: Rivermen
 # born: In or between 242 AC and 245 AC
 id: brynden-tully
-introduced: s03
+introduced: s03e03
 names:
   - value: Brynden Tully
-    since: s03
+    since: s03e03
 gender: m
 houses:
   - value: arryn-of-the-eyrie
-    since: s03
+    since: s03e03
   - value: tully-of-riverrun
-    since: s03
+    since: s03e03

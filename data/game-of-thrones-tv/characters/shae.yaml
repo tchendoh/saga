@@ -6,8 +6,8 @@
 # born: In 280 AC or 281 AC
 # died: In 300 AC, at King's Landing
 id: shae
-introduced: s01
+introduced: s01e09
 names:
   - value: Shae
-    since: s01
+    since: s01e09
 gender: f

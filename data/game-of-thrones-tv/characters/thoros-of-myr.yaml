@@ -8,8 +8,8 @@
 # aliases: The red wizard | The Ember
 # culture: Myrish
 id: thoros-of-myr
-introduced: s03
+introduced: s03e02
 names:
   - value: Thoros
-    since: s03
+    since: s03e02
 gender: m

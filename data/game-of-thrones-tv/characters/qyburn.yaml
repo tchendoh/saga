@@ -7,11 +7,11 @@
 # titles: Master of whisperers
 # born: In 217AC or after
 id: qyburn
-introduced: s03
+introduced: s03e01
 names:
   - value: Qyburn
-    since: s03
+    since: s03e01
 gender: m
 houses:
   - value: lannister-of-casterly-rock
-    since: s03
+    since: s03e01

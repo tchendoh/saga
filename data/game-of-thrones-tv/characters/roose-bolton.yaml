@@ -9,11 +9,11 @@
 # culture: Northmen
 # born: In 260 AC or before, at the Dreadfort
 id: roose-bolton
-introduced: s02
+introduced: s02e04
 names:
   - value: Roose Bolton
-    since: s02
+    since: s02e04
 gender: m
 houses:
   - value: bolton-of-the-dreadfort
-    since: s02
+    since: s02e04

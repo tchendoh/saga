@@ -6,11 +6,11 @@
 # culture: Westeros
 # died: In 299 AC, at Winterfell
 id: luwin
-introduced: s01
+introduced: s01e01
 names:
   - value: Luwin
-    since: s01
+    since: s01e01
 gender: m
 houses:
   - value: stark-of-winterfell
-    since: s01
+    since: s01e01

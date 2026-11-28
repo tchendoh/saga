@@ -7,11 +7,11 @@
 # played by: Margaret John | Annette Tierney
 # aliases: Old Nan
 id: nan
-introduced: s01
+introduced: s01e03
 names:
   - value: { en: Old Nan, fr: Vieille Nan }
-    since: s01
+    since: s01e03
 gender: f
 houses:
   - value: stark-of-winterfell
-    since: s01
+    since: s01e03

@@ -6,13 +6,13 @@
 # aliases: Fat Walda | Walda Bolton
 # born: In 283 AC or 284 AC
 id: walda-frey
-introduced: s04
+introduced: s04e02
 names:
   - value: Walda Frey
-    since: s04
+    since: s04e02
 gender: f
 houses:
   - value: bolton-of-the-dreadfort
-    since: s04
+    since: s04e02
   - value: frey-of-the-crossing
-    since: s04
+    since: s04e02

@@ -9,13 +9,13 @@
 # titles: Lady of the Crossing
 # born: In 282 AC or 283 AC
 id: joyeuse-erenford
-introduced: s01
+introduced: s01e09
 names:
   - value: Joyeuse Frey
-    since: s01
+    since: s01e09
 gender: f
 houses:
   - value: erenford
-    since: s01
+    since: s01e09
   - value: frey-of-the-crossing
-    since: s01
+    since: s01e09

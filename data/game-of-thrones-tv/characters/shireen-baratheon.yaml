@@ -6,11 +6,11 @@
 # titles: Princess
 # born: In 289 AC, at Dragonstone
 id: shireen-baratheon
-introduced: s03
+introduced: s03e05
 names:
   - value: Shireen Baratheon
-    since: s03
+    since: s03e05
 gender: f
 houses:
   - value: baratheon-of-dragonstone
-    since: s03
+    since: s03e05

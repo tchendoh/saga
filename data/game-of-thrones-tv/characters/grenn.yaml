@@ -8,8 +8,8 @@
 # culture: Westeros
 # born: In 281 AC or 282 AC
 id: grenn
-introduced: s01
+introduced: s01e03
 names:
   - value: Grenn
-    since: s01
+    since: s01e03
 gender: m

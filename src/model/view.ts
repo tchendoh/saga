@@ -1,4 +1,4 @@
-import { bookIndex, isVisible, type Position } from "./position.ts";
+import { isVisible, labelIndex, type Position } from "./position.ts";
 import type { Character, Edition, EditionText, Gender, Language, RelationType, Role, Series } from "./schema.ts";
 import { inEdition, resolveTerms } from "./text.ts";
 
@@ -85,7 +85,7 @@ export function viewCharacter(
     allegiance: allegianceId && nameOf(allegianceId, series.allegiances),
     title: title && inEdition(title, edition),
     relations,
-    introducedIndex: bookIndex(series, character.introduced),
+    introducedIndex: labelIndex(series, character.introduced),
     // The latest revealed name is the one the reader knows best.
     name: inEdition(names.at(-1)!.value, edition),
     previousNames: names.slice(0, -1).reverse().map((n) => inEdition(n.value, edition)),
@@ -135,7 +135,7 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
     ...(character.death ? [character.death] : []),
   ];
   return entries.some((entry) => {
-    const index = bookIndex(series, entry.since);
+    const index = labelIndex(series, entry.since);
     return index > knownAt && index <= position;
   });
 }

@@ -7,11 +7,11 @@
 # culture: Naathi
 # born: In 288 AC or 289 AC, at Naath
 id: missandei
-introduced: s03
+introduced: s03e01
 names:
   - value: Missandei
-    since: s03
+    since: s03e01
 gender: f
 houses:
   - value: targaryen-of-king-s-landing
-    since: s03
+    since: s03e01

@@ -8,11 +8,11 @@
 # culture: Rivermen
 # born: In or between 260 AC and 280 AC
 id: walder-frey-1090
-introduced: s03
+introduced: s01e09
 names:
   - value: Walder Frey
-    since: s03
+    since: s01e09
 gender: m
 houses:
   - value: frey-of-the-crossing
-    since: s03
+    since: s01e09

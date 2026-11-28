@@ -7,11 +7,11 @@
 # culture: Rivermen
 # born: In or between 267 AC and 274 AC
 id: edmure-tully
-introduced: s03
+introduced: s03e03
 names:
   - value: Edmure Tully
-    since: s03
+    since: s03e03
 gender: m
 houses:
   - value: tully-of-riverrun
-    since: s03
+    since: s03e03

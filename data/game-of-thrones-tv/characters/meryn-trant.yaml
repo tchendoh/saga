@@ -5,11 +5,11 @@
 # played by: Ian Beattie
 # titles: Ser
 id: meryn-trant
-introduced: s01
+introduced: s01e08
 names:
   - value: Meryn Trant
-    since: s01
+    since: s01e08
 gender: m
 houses:
   - value: trant-of-gallowsgrey
-    since: s01
+    since: s01e08

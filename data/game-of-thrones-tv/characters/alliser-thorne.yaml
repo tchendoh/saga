@@ -6,11 +6,11 @@
 # titles: Ser
 # born: In 248 AC (roughly)
 id: alliser-thorne
-introduced: s01
+introduced: s01e03
 names:
   - value: Alliser Thorne
-    since: s01
+    since: s01e03
 gender: m
 houses:
   - value: thorne
-    since: s01
+    since: s01e03

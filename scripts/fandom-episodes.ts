@@ -31,7 +31,7 @@ type Answer = { query: { redirects?: { from: string; to: string }[]; normalized?
 /** Texte wiki de chaque page demandée (50 titres au plus), en suivant les redirections. */
 async function wikitext(titles: string[]): Promise<Map<string, string | undefined>> {
   const params = new URLSearchParams({ action: "query", format: "json", redirects: "1", prop: "revisions", rvprop: "content", rvslots: "main", titles: titles.join("|") });
-  const response = await fetch(`${WIKI}?${params}`, { headers: { "User-Agent": USER_AGENT } });
+  const response = await fetch(`${WIKI}?${params.toString()}`, { headers: { "User-Agent": USER_AGENT } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const { query } = (await response.json()) as Answer;
   const follow = (list: { from: string; to: string }[] | undefined, title: string) => list?.find((r) => r.from === title)?.to ?? title;

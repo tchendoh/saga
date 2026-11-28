@@ -25,7 +25,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** Interroge l'API pour un lot de titres (50 au plus) et renvoie, pour chaque titre, la page trouvée. */
 async function lookup(titles: string[]): Promise<Map<string, Page | undefined>> {
   const params = new URLSearchParams({ action: "query", format: "json", redirects: "1", prop: "langlinks", lllang: "fr", lllimit: "max", titles: titles.join("|") });
-  const response = await fetch(`${API}?${params}`, { headers: { "User-Agent": USER_AGENT } });
+  const response = await fetch(`${API}?${params.toString()}`, { headers: { "User-Agent": USER_AGENT } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const { query } = (await response.json()) as Answer;
   const follow = (list: { from: string; to: string }[] | undefined, title: string) => list?.find((r) => r.from === title)?.to ?? title;

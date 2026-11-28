@@ -7,8 +7,8 @@
 # titles: Master of ships (formerly) | Lord of Dragonstone | Lord of Storm's End | Lord Paramount of the Stormlands | King of Westeros
 # born: 264 AC
 id: stannis-baratheon
-introduced: s02
+introduced: s02e01
 names:
   - value: Stannis Baratheon
-    since: s02
+    since: s02e01
 gender: m

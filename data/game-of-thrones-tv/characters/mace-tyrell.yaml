@@ -7,11 +7,11 @@
 # titles: Lord of Highgarden | Defender of the Marches | High Marshal of the Reach | Warden of the South | Hand of the King | Master of ships (formerly)
 # born: In After 256 AC
 id: mace-tyrell
-introduced: s04
+introduced: s04e02
 names:
   - value: Mace Tyrell
-    since: s04
+    since: s04e02
 gender: m
 houses:
   - value: tyrell-of-highgarden
-    since: s04
+    since: s04e02

@@ -7,8 +7,8 @@
 # culture: Free Folk
 # died: In 300 AC, at Castle Black
 id: lord-of-bones
-introduced: s02
+introduced: s02e08
 names:
   - value: { en: Lord of Bones, fr: Seigneur des Os }
-    since: s02
+    since: s02e08
 gender: m

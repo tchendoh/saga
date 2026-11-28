@@ -10,14 +10,14 @@
 # culture: Northmen
 # born: In 282 AC or before
 id: ramsay-snow
-introduced: s03
+introduced: s03e02
 names:
   - value: Ramsay Snow
-    since: s03
-  # Légitimé par Roose à la fin de la saison 4.
+    since: s03e02
+  # Légitimé par Roose en s04e08 (référence GOT408 du wiki).
   - value: Ramsay Bolton
-    since: s05
+    since: s04e08
 gender: m
 houses:
   - value: bolton-of-the-dreadfort
-    since: s03
+    since: s03e02

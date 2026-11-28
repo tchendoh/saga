@@ -6,11 +6,11 @@
 # aliases: Pod
 # born: In 286 AC or 287 AC
 id: podrick-payne
-introduced: s02
+introduced: s02e02
 names:
   - value: Podrick Payne
-    since: s02
+    since: s02e02
 gender: m
 houses:
   - value: payne
-    since: s02
+    since: s02e02

@@ -10,13 +10,13 @@
 # born: In 264 AC, at Riverrun
 # died: In 299 AC, at the Twins
 id: catelyn-stark
-introduced: s01
+introduced: s01e01
 names:
   - value: Catelyn Stark
-    since: s01
+    since: s01e01
 gender: f
 houses:
   - value: stark-of-winterfell
-    since: s01
+    since: s01e01
   - value: tully-of-riverrun
-    since: s01
+    since: s01e01

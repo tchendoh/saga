@@ -9,11 +9,11 @@
 # titles: Ser
 # born: In 284 AC, at King's Landing
 id: gendry
-introduced: s01
+introduced: s01e04
 names:
   - value: Gendry
-    since: s01
-  # Légitimé par Daenerys en saison 8.
+    since: s01e04
+  # Légitimé par Daenerys en s08e04 (référence GOT804 du wiki).
   - value: Gendry Baratheon
-    since: s08
+    since: s08e04
 gender: m

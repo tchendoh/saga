@@ -7,11 +7,11 @@
 # titles: Lord of Runestone
 # culture: Valemen
 id: yohn-royce
-introduced: s04
+introduced: s04e08
 names:
   - value: Yohn Royce
-    since: s04
+    since: s04e08
 gender: m
 houses:
   - value: royce-of-runestone
-    since: s04
+    since: s04e08

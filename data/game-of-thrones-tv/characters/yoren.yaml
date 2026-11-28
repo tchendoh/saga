@@ -7,8 +7,8 @@
 # culture: Westeros
 # died: In 299 AC, at Gods Eye
 id: yoren
-introduced: s01
+introduced: s01e03
 names:
   - value: Yoren
-    since: s01
+    since: s01e03
 gender: m

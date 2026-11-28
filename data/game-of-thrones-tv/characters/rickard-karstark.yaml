@@ -8,11 +8,11 @@
 # born: At Karhold
 # died: In 299 AC, at Riverrun (executed)
 id: rickard-karstark
-introduced: s01
+introduced: s01e10
 names:
   - value: Rickard Karstark
-    since: s01
+    since: s01e10
 gender: m
 houses:
   - value: karstark-of-karhold
-    since: s01
+    since: s01e10

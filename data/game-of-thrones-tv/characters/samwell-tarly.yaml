@@ -7,11 +7,11 @@
 # culture: Andal
 # born: In 283 AC, at Horn Hill
 id: samwell-tarly
-introduced: s01
+introduced: s01e04
 names:
   - value: Samwell Tarly
-    since: s01
+    since: s01e04
 gender: m
 houses:
   - value: tarly-of-horn-hill
-    since: s01
+    since: s01e04

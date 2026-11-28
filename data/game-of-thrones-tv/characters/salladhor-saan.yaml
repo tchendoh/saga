@@ -7,11 +7,11 @@
 # titles: Prince of the Narrow Sea | Lord of Blackwater Bay
 # culture: Lysene
 id: salladhor-saan
-introduced: s02
+introduced: s02e02
 names:
   - value: { en: Salladhor Saan, fr: Sladhor Saan }
-    since: s02
+    since: s02e02
 gender: m
 houses:
   - value: baratheon-of-dragonstone
-    since: s02
+    since: s02e02

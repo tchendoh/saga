@@ -8,15 +8,15 @@
 # born: In 266 AC or 267 AC, at Riverrun
 # died: In 300 AC, at the Eyrie
 id: lysa-arryn
-introduced: s01
+introduced: s01e05
 names:
   - value: Lysa Arryn
-    since: s01
+    since: s01e05
 gender: f
 houses:
   - value: arryn-of-the-eyrie
-    since: s01
+    since: s01e05
   - value: baelish-of-the-fingers
-    since: s01
+    since: s01e05
   - value: tully-of-riverrun
-    since: s01
+    since: s01e05

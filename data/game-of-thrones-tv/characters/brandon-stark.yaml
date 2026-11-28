@@ -8,11 +8,11 @@
 # culture: Northmen
 # born: In 290 AC, at Winterfell
 id: brandon-stark
-introduced: s01
+introduced: s01e01
 names:
   - value: Bran Stark
-    since: s01
+    since: s01e01
 gender: m
 houses:
   - value: stark-of-winterfell
-    since: s01
+    since: s01e01

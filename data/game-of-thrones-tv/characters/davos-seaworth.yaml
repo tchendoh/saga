@@ -8,13 +8,13 @@
 # culture: Westeros
 # born: In 260 AC or before, at King's Landing
 id: davos-seaworth
-introduced: s02
+introduced: s02e01
 names:
   - value: { en: Davos Seaworth, fr: Davos Mervault }
-    since: s02
+    since: s02e01
 gender: m
 houses:
   - value: baratheon-of-dragonstone
-    since: s02
+    since: s02e01
   - value: seaworth-of-cape-wrath
-    since: s02
+    since: s02e01

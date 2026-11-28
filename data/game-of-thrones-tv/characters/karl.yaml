@@ -8,8 +8,8 @@
 # aliases: Clubfoot Karl
 # died: In 300 AC, at the haunted forest
 id: karl
-introduced: s03
+introduced: s03e03
 names:
   - value: Karl Tanner
-    since: s03
+    since: s03e03
 gender: m

@@ -7,11 +7,11 @@
 # born: In 278 or 279 AC
 # died: In 299 AC, at Red waste
 id: doreah
-introduced: s01
+introduced: s01e02
 names:
   - value: Doreah
-    since: s01
+    since: s01e02
 gender: f
 houses:
   - value: targaryen-of-king-s-landing
-    since: s01
+    since: s01e02

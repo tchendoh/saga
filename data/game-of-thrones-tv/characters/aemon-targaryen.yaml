@@ -11,8 +11,8 @@
 # born: In 198 AC, at King's Landing
 # died: In 300 AC, at the Cinnamon Wind, off the coast of Dorne, at the Summer Sea
 id: aemon-targaryen
-introduced: s01
+introduced: s01e03
 names:
   - value: Aemon
-    since: s01
+    since: s01e03
 gender: m

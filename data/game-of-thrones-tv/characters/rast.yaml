@@ -6,8 +6,8 @@
 # aliases: Rat
 # died: In +/- 299 AC, at Castle Black
 id: rast
-introduced: s01
+introduced: s01e02
 names:
   - value: Rast
-    since: s01
+    since: s01e02
 gender: m

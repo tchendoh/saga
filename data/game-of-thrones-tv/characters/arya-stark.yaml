@@ -8,11 +8,11 @@
 # culture: Northmen
 # born: In 289 AC, at Winterfell
 id: arya-stark
-introduced: s01
+introduced: s01e01
 names:
   - value: Arya Stark
-    since: s01
+    since: s01e01
 gender: f
 houses:
   - value: stark-of-winterfell
-    since: s01
+    since: s01e01

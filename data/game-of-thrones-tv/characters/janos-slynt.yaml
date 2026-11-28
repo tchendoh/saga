@@ -7,11 +7,11 @@
 # born: In or between 278 AC and 260 AC, at King's Landing
 # died: In 300 AC, at Castle Black
 id: janos-slynt
-introduced: s01
+introduced: s01e04
 names:
   - value: Janos Slynt
-    since: s01
+    since: s01e04
 gender: m
 houses:
   - value: slynt-of-harrenhal
-    since: s01
+    since: s01e04

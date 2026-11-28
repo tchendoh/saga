@@ -9,11 +9,11 @@
 # culture: Northmen
 # born: In 267 AC or later, at Winterfell
 id: benjen-stark
-introduced: s01
+introduced: s01e01
 names:
   - value: Benjen Stark
-    since: s01
+    since: s01e01
 gender: m
 houses:
   - value: stark-of-winterfell
-    since: s01
+    since: s01e01

@@ -7,13 +7,13 @@
 # born: In 270 AC or 271 AC
 # died: In 300 AC (supposedly)
 id: sandor-clegane
-introduced: s01
+introduced: s01e01
 names:
   - value: Sandor Clegane
-    since: s01
+    since: s01e01
 gender: m
 houses:
   - value: clegane
-    since: s01
+    since: s01e01
   - value: lannister-of-casterly-rock
-    since: s01
+    since: s01e01

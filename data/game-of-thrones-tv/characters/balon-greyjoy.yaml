@@ -7,8 +7,8 @@
 # titles: Iron King | King of the Isles and the North | King of Salt and Rock | Son of the Sea Wind | Lord Reaper of Pyke | The Greyjoy | Captain of the Great Kraken
 # died: 299 AC, at Pyke
 id: balon-greyjoy
-introduced: s02
+introduced: s02e02
 names:
   - value: Balon Greyjoy
-    since: s02
+    since: s02e02
 gender: m

@@ -6,8 +6,8 @@
 # aliases: The High Sparrow
 # titles: High Septon | His High Holiness | Father of the Faithful | Voice of the Seven on Earth
 id: high-septon
-introduced: s05
+introduced: s05e03
 names:
   - value: { en: High Sparrow, fr: Grand Moineau }
-    since: s05
+    since: s05e03
 gender: m

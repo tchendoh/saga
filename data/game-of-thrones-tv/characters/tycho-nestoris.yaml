@@ -6,8 +6,8 @@
 # aliases: The Braavosi
 # culture: Braavosi
 id: tycho-nestoris
-introduced: s04
+introduced: s04e06
 names:
   - value: Tycho Nestoris
-    since: s04
+    since: s04e06
 gender: m

@@ -5,11 +5,11 @@
 # played by: Natalia Tena
 # culture: Free Folk
 id: osha
-introduced: s01
+introduced: s01e06
 names:
   - value: Osha
-    since: s01
+    since: s01e06
 gender: f
 houses:
   - value: stark-of-winterfell
-    since: s01
+    since: s01e06

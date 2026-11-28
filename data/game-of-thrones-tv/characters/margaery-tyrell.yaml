@@ -8,11 +8,11 @@
 # culture: Westeros
 # born: In 283 AC, at Highgarden
 id: margaery-tyrell
-introduced: s02
+introduced: s02e03
 names:
   - value: Margaery Tyrell
-    since: s02
+    since: s02e03
 gender: f
 houses:
   - value: tyrell-of-highgarden
-    since: s02
+    since: s02e03

@@ -7,11 +7,11 @@
 # culture: Valemen
 # died: In 299 AC, at the Blackwater Rush
 id: mandon-moore
-introduced: s01
+introduced: s01e07
 names:
   - value: Mandon Moore
-    since: s01
+    since: s01e07
 gender: m
 houses:
   - value: moore
-    since: s01
+    since: s01e07

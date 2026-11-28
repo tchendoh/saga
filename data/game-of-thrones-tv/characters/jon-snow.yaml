@@ -9,11 +9,11 @@
 # culture: Northmen
 # born: In 283 AC
 id: jon-snow
-introduced: s01
+introduced: s01e01
 names:
   - value: Jon Snow
-    since: s01
+    since: s01e01
 gender: m
 houses:
   - value: stark-of-winterfell
-    since: s01
+    since: s01e01

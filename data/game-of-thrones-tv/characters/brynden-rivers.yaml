@@ -10,11 +10,11 @@
 # born: In 175 AC, at King's Landing
 # died: In 252 AC(presumed), at beyond the Wall
 id: brynden-rivers
-introduced: s04
+introduced: s01e04
 names:
   - value: Brynden Rivers
-    since: s04
+    since: s01e04
 gender: m
 houses:
   - value: targaryen-of-king-s-landing
-    since: s04
+    since: s01e04

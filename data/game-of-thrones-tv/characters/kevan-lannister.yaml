@@ -7,11 +7,11 @@
 # born: In 244 AC
 # died: In 300 AC, at King's Landing
 id: kevan-lannister
-introduced: s01
+introduced: s01e08
 names:
   - value: Kevan Lannister
-    since: s01
+    since: s01e08
 gender: m
 houses:
   - value: lannister-of-casterly-rock
-    since: s01
+    since: s01e08

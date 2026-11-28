@@ -7,11 +7,11 @@
 # culture: Crannogmen
 # born: In 286 AC, at Greywater Watch
 id: jojen-reed
-introduced: s03
+introduced: s03e02
 names:
   - value: Jojen Reed
-    since: s03
+    since: s03e02
 gender: m
 houses:
   - value: reed-of-greywater-watch
-    since: s03
+    since: s03e02

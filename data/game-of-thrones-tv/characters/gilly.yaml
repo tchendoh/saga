@@ -7,8 +7,8 @@
 # culture: Free Folk
 # born: In either 282 AC, 283 AC or 284 AC, at Craster's Keep
 id: gilly
-introduced: s02
+introduced: s02e01
 names:
   - value: { en: Gilly, fr: Vère }
-    since: s02
+    since: s02e01
 gender: f

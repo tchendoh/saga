@@ -10,13 +10,13 @@
 # culture: Ironborn
 # born: In 275 AC or 276 AC, at Pyke
 id: asha-greyjoy
-introduced: s02
+introduced: s02e02
 names:
   - value: Yara Greyjoy
-    since: s02
+    since: s02e02
 gender: f
 houses:
   - value: greyjoy-of-pyke
-    since: s02
+    since: s02e02
   - value: ironmaker
-    since: s02
+    since: s02e02

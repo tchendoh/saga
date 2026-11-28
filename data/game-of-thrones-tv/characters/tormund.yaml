@@ -7,8 +7,8 @@
 # titles: Tall-talker | Horn-blower and Breaker of Ice | Husband to Bears | the Mead-king of Ruddy Hall | Speaker to Gods and Father of Hosts
 # culture: Free Folk
 id: tormund
-introduced: s03
+introduced: s03e01
 names:
   - value: Tormund
-    since: s03
+    since: s03e01
 gender: m

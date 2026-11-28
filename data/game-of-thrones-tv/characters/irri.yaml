@@ -6,11 +6,11 @@
 # culture: Dothraki
 # born: In 283 AC or 284 AC
 id: irri
-introduced: s01
+introduced: s01e02
 names:
   - value: Irri
-    since: s01
+    since: s01e02
 gender: f
 houses:
   - value: targaryen-of-king-s-landing
-    since: s01
+    since: s01e02

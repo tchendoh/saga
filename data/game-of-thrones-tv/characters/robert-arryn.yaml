@@ -10,11 +10,11 @@
 # culture: Valemen
 # born: In 292 AC
 id: robert-arryn
-introduced: s01
+introduced: s01e05
 names:
   - value: Robin Arryn
-    since: s01
+    since: s01e05
 gender: m
 houses:
   - value: arryn-of-the-eyrie
-    since: s01
+    since: s01e05

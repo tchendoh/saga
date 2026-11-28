@@ -9,13 +9,13 @@
 # culture: Westeros
 # born: In 237 AC
 id: barristan-selmy
-introduced: s01
+introduced: s01e03
 names:
   - value: Barristan Selmy
-    since: s01
+    since: s01e03
 gender: m
 houses:
   - value: selmy-of-harvest-hall
-    since: s01
+    since: s01e03
   - value: targaryen-of-king-s-landing
-    since: s01
+    since: s01e03

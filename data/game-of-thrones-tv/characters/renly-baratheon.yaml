@@ -9,11 +9,11 @@
 # born: In 277 AC
 # died: In 299 AC, at Storm's End
 id: renly-baratheon
-introduced: s01
+introduced: s01e03
 names:
   - value: Renly Baratheon
-    since: s01
+    since: s01e03
 gender: m
 houses:
   - value: baratheon-of-storm-s-end
-    since: s01
+    since: s01e03

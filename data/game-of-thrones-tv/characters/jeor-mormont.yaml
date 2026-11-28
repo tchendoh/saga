@@ -9,11 +9,11 @@
 # born: In 230 AC
 # died: In 299 AC, at Craster's Keep
 id: jeor-mormont
-introduced: s01
+introduced: s01e03
 names:
   - value: Jeor Mormont
-    since: s01
+    since: s01e03
 gender: m
 houses:
   - value: mormont-of-bear-island
-    since: s01
+    since: s01e03

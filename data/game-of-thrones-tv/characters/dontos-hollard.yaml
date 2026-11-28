@@ -8,11 +8,11 @@
 # born: In or between 261 AC and 263 AC, at near Duskendale
 # died: In 300 AC, at Blackwater Bay
 id: dontos-hollard
-introduced: s02
+introduced: s02e01
 names:
   - value: Dontos Hollard
-    since: s02
+    since: s02e01
 gender: m
 houses:
   - value: hollard
-    since: s02
+    since: s02e01

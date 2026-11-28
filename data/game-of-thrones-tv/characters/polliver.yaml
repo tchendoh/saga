@@ -7,11 +7,11 @@
 # titles: Castellan of Harrenhal
 # died: In 300 AC, at Inn at the Crossroads
 id: polliver
-introduced: s02
+introduced: s02e03
 names:
   - value: Polliver
-    since: s02
+    since: s02e03
 gender: m
 houses:
   - value: clegane
-    since: s02
+    since: s02e03

@@ -6,13 +6,13 @@
 # titles: Ser | Lord of Darry
 # born: In 282 AC
 id: lancel-lannister
-introduced: s01
+introduced: s01e03
 names:
   - value: Lancel Lannister
-    since: s01
+    since: s01e03
 gender: m
 houses:
   - value: lannister-of-casterly-rock
-    since: s01
+    since: s01e03
   - value: lannister-of-darry
-    since: s01
+    since: s01e03

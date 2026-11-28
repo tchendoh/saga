@@ -4,8 +4,8 @@
 # API 1508, seasons: s01, s02, s03, s04
 # played by: Ben Hawkey
 id: hot-pie
-introduced: s01
+introduced: s01e10
 names:
   - value: { en: Hot Pie, fr: Tourte-Chaude }
-    since: s01
+    since: s01e10
 gender: m

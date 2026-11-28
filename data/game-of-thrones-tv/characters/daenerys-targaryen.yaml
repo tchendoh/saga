@@ -9,11 +9,11 @@
 # culture: Valyrian
 # born: In 284 AC, at Dragonstone
 id: daenerys-targaryen
-introduced: s01
+introduced: s01e01
 names:
   - value: Daenerys Targaryen
-    since: s01
+    since: s01e01
 gender: f
 houses:
   - value: targaryen-of-king-s-landing
-    since: s01
+    since: s01e01

@@ -9,13 +9,13 @@
 # titles: Dowager Lady of Highgarden
 # born: In 228 AC, at Arbor
 id: olenna-redwyne
-introduced: s03
+introduced: s03e02
 names:
   - value: Olenna Tyrell
-    since: s03
+    since: s03e02
 gender: f
 houses:
   - value: redwyne-of-the-arbor
-    since: s03
+    since: s03e02
   - value: tyrell-of-highgarden
-    since: s03
+    since: s03e02

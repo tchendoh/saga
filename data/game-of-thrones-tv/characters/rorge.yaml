@@ -6,8 +6,8 @@
 # aliases: Broken Nose | The Mad Dog of Saltpans | The Hound (II)
 # died: In 300 AC, at the inn at the crossroads
 id: rorge
-introduced: s01
+introduced: s01e10
 names:
   - value: Rorge
-    since: s01
+    since: s01e10
 gender: m

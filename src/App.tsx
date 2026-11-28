@@ -5,7 +5,7 @@ import { Hint } from "./components/Hint";
 import { SettingsPage } from "./components/SettingsPage";
 import { stringsFor } from "./i18n";
 import { allSeries } from "./model/data";
-import { effectivePosition } from "./model/position";
+import { effectivePosition, episodeId, firstUnit, labelIndex, seasonOf, units } from "./model/position";
 import { bookNumber, inEdition } from "./model/text";
 import { compareViews, groupViews, hasNewInfo, search, viewCharacter, type CharacterView, type GroupBy } from "./model/view";
 import { markHintSeen, markKnown, seriesProgress, toggleFavorite, unmarkKnown, type SeriesSettings } from "./settings/settings";
@@ -34,14 +34,17 @@ export default function App() {
     requestAnimationFrame(() => document.getElementById(`char-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
   };
 
-  // Série active : celle des réglages, sinon la première chargée.
-  const { series, characters } = allSeries.find((s) => s.series.id === settings.activeSeries) ?? allSeries[0];
+  // Série active : celle des réglages, sinon la première où la personne a une progression, sinon la première chargée.
+  const { series, characters } =
+    allSeries.find((s) => s.series.id === settings.activeSeries) ?? allSeries.find((s) => s.series.id in settings.series) ?? allSeries[0];
   const byId = new Map(characters.map((c) => [c.id, c]));
-  const bookIndexOf = (id: string) => series.books.findIndex((b) => b.id === id);
 
   const { language, edition } = settings;
   const t = stringsFor(language, series.medium);
-  const progress = seriesProgress(settings, series.id, series.books[0].id);
+  const saved = seriesProgress(settings, series.id, firstUnit(series));
+  // Une position inconnue (données modifiées depuis) ramène au point de départ.
+  const progress = units(series).includes(saved.book) ? saved : { ...saved, book: firstUnit(series) };
+  // Livres : le tome en cours. Télé : le dernier épisode vu (s03e08).
   const { book, level, favorites, known } = progress;
   const position = effectivePosition(series, book, level);
   const saveProgress = (next: SeriesSettings) => setSettings({ ...settings, series: { ...settings.series, [series.id]: next } });
@@ -98,12 +101,13 @@ export default function App() {
       onToggleFavorite={() => saveProgress(toggleFavorite(progress, view.id))}
       onToggleKnown={() => saveProgress(isKnown(view) ? unmarkKnown(progress, view.id) : markKnown(progress, view.id, position))}
       onAcknowledge={() => saveProgress(markKnown(progress, view.id, position))}
-      newInBook={view.introducedIndex === bookIndexOf(book) && view.introducedIndex > 0}
+      newInBook={view.introducedIndex === labelIndex(series, book) && view.introducedIndex > 0}
       highlighted={highlighted === view.id}
       onGoTo={goTo}
     />
   );
-  const currentTitle = inEdition(series.books.find((b) => b.id === book)!.title, edition);
+  const currentTitle = series.medium === "tv" ? book.toUpperCase() : inEdition(series.books.find((b) => b.id === book)!.title, edition);
+  const season = series.books.find((b) => b.id === seasonOf(book))!;
 
   return (
     <div className="wrap">
@@ -135,7 +139,7 @@ export default function App() {
           </button>
         </div>
         <h1>Saga</h1>
-        <p className="sub">{t.tagline(bookNumber(series, book), currentTitle)}</p>
+        <p className="sub">{t.tagline(series.medium === "tv" ? 0 : bookNumber(series, book), currentTitle)}</p>
       </header>
 
       <div className="bar">
@@ -162,17 +166,42 @@ export default function App() {
         </label>
 
         <div className="row2">
-          <label className="book">
-            <span className="visually-hidden">{t.currentBook}</span>
-            <select value={book} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
-              {series.books.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {/* Une saison porte déjà son numéro dans son titre. */}
-                  {series.medium === "tv" ? inEdition(b.title, edition) : `${bookNumber(series, b.id)}. ${inEdition(b.title, edition)}`}
-                </option>
-              ))}
-            </select>
-          </label>
+          {series.medium === "tv" ? (
+            <>
+              <label className="book">
+                <span className="visually-hidden">{t.currentBook}</span>
+                {/* Changer de saison ramène au premier épisode de cette saison. */}
+                <select value={season.id} onChange={(e) => saveProgress({ ...progress, book: episodeId(e.target.value, 1) })}>
+                  {series.books.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {inEdition(b.title, edition)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="book">
+                <span className="visually-hidden">{t.lastWatched}</span>
+                <select value={book} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
+                  {Array.from({ length: season.episodes ?? 0 }, (_, i) => (
+                    <option key={i} value={episodeId(season.id, i + 1)}>
+                      {t.episode(i + 1)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </>
+          ) : (
+            <label className="book">
+              <span className="visually-hidden">{t.currentBook}</span>
+              <select value={book} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
+                {series.books.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {bookNumber(series, b.id)}. {inEdition(b.title, edition)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="book">
             <span className="visually-hidden">{t.groupBy}</span>
             <select value={settings.groupBy} onChange={(e) => setSettings({ ...settings, groupBy: e.target.value as GroupBy })}>

@@ -9,13 +9,13 @@
 # culture: Northmen
 # born: In 254 AC (roughly)
 id: jorah-mormont
-introduced: s01
+introduced: s01e01
 names:
   - value: Jorah Mormont
-    since: s01
+    since: s01e01
 gender: m
 houses:
   - value: mormont-of-bear-island
-    since: s01
+    since: s01e01
   - value: targaryen-of-king-s-landing
-    since: s01
+    since: s01e01

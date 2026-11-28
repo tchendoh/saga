@@ -8,13 +8,13 @@
 # culture: Valemen
 # born: In 268 AC, at the Fingers
 id: petyr-baelish
-introduced: s01
+introduced: s01e03
 names:
   - value: Petyr Baelish
-    since: s01
+    since: s01e03
 gender: m
 houses:
   - value: baelish-of-harrenhal
-    since: s01
+    since: s01e03
   - value: baelish-of-the-fingers
-    since: s01
+    since: s01e03

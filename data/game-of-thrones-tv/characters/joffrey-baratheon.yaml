@@ -9,8 +9,8 @@
 # born: 286 AC, at King's Landing
 # died: 300 AC, at Red Keep, King's Landing
 id: joffrey-baratheon
-introduced: s01
+introduced: s01e01
 names:
   - value: Joffrey Baratheon
-    since: s01
+    since: s01e01
 gender: m

@@ -7,11 +7,11 @@
 # titles: Princess
 # born: In 290 AC, at King's Landing
 id: myrcella-baratheon
-introduced: s01
+introduced: s01e01
 names:
   - value: Myrcella Baratheon
-    since: s01
+    since: s01e01
 gender: f
 houses:
   - value: baratheon-of-king-s-landing
-    since: s01
+    since: s01e01

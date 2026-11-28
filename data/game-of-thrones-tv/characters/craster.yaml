@@ -6,8 +6,8 @@
 # culture: Free Folk
 # died: In 299 AC, at Craster's Keep
 id: craster
-introduced: s02
+introduced: s02e01
 names:
   - value: Craster
-    since: s02
+    since: s02e01
 gender: m

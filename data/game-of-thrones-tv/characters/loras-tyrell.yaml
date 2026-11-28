@@ -8,11 +8,11 @@
 # culture: Reach
 # born: In 282 AC, at Highgarden
 id: loras-tyrell
-introduced: s01
+introduced: s01e05
 names:
   - value: Loras Tyrell
-    since: s01
+    since: s01e05
 gender: m
 houses:
   - value: tyrell-of-highgarden
-    since: s01
+    since: s01e05

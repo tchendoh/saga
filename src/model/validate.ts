@@ -1,4 +1,4 @@
-import { bookIndex } from "./position.ts";
+import { labelIndex } from "./position.ts";
 import type { Character, Language, Series } from "./schema.ts";
 import { termIds } from "./text.ts";
 
@@ -11,7 +11,7 @@ export function checkCharacter(series: Series, character: Character, all: Charac
   const where = `character "${character.id}"`;
   const index = (bookId: string, field: string): number | undefined => {
     try {
-      return bookIndex(series, bookId);
+      return labelIndex(series, bookId);
     } catch {
       problems.push(`${where}: ${field} refers to unknown book "${bookId}"`);
       return undefined;
@@ -95,9 +95,11 @@ export function checkCharacter(series: Series, character: Character, all: Charac
 
   if (character.death) {
     const since = index(character.death.since, "death.since");
-    // What happens in a book is only shown from the next book on.
-    if (since !== undefined && since <= introduced) {
-      problems.push(`${where}: death must be revealed after the book where the character is introduced`);
+    // Livres : ce qui arrive dans un tome n'est montré qu'à partir du tome suivant.
+    // Télé : on note l'épisode où ça arrive, qui peut être celui de l'introduction.
+    const tooEarly = series.medium === "books" ? since !== undefined && since <= introduced : since !== undefined && since < introduced;
+    if (tooEarly) {
+      problems.push(`${where}: death must be revealed after the ${series.medium === "books" ? "book" : "episode"} where the character is introduced`);
     }
   }
 

@@ -8,15 +8,15 @@
 # born: In 216 AC
 # died: In 300 AC, at the Red Keep, King's Landing
 id: pycelle
-introduced: s01
+introduced: s01e03
 names:
   - value: Pycelle
-    since: s01
+    since: s01e03
 gender: m
 houses:
   - value: baratheon-of-king-s-landing
-    since: s01
+    since: s01e03
   - value: lannister-of-casterly-rock
-    since: s01
+    since: s01e03
   - value: targaryen-of-king-s-landing
-    since: s01
+    since: s01e03

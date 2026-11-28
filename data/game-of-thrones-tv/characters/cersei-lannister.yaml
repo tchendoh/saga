@@ -9,11 +9,11 @@
 # culture: Westerman
 # born: In 266 AC, at Casterly Rock
 id: cersei-lannister
-introduced: s01
+introduced: s01e01
 names:
   - value: Cersei Lannister
-    since: s01
+    since: s01e01
 gender: f
 houses:
   - value: lannister-of-casterly-rock
-    since: s01
+    since: s01e01
