@@ -17,6 +17,7 @@
 
 ## Interface
 
+- **Photos qui changent avec la saison** : `portrait` deviendrait une liste datée (`since`), comme les noms, pour qu'une photo de saison avancée ne révèle pas l'apparence future d'un personnage (blessure, tenue, âge). La photo affichée serait la plus récente visible.
 - **Mode clair** (le site est en mode sombre seulement), avec une variante lisible pour les couleurs White et Silver.
 - **Onglet Lexique** : lieux, groupes (familles, factions, institutions), grades et couleurs.
   - Allégeances : afficher leurs membres connus au tome choisi, à partir des fiches.
