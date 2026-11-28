@@ -1,3 +1,6 @@
+
+# book name: Ramsay Snow
+
 # API 849, seasons: s3, s4, s5, s6
 # played by: Iwan Rheon
 # aliases: Ramsay Bolton | The Bastard of Bolton | The Bastard of the Dreadfort | Reek | Red Helm | Monster
@@ -9,6 +12,9 @@ introduced: s3
 names:
   - value: Ramsay Snow
     since: s3
+  # Légitimé par Roose à la fin de la saison 4.
+  - value: Ramsay Bolton
+    since: s5
 gender: m
 houses:
   - value: bolton-of-the-dreadfort

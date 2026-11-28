@@ -6,6 +6,6 @@
 id: melisandre
 introduced: s2
 names:
-  - value: Melisandre
+  - value: { en: Melisandre, fr: Mélisandre }
     since: s2
 gender: f

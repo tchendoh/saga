@@ -4,6 +4,6 @@
 id: biter
 introduced: s1
 names:
-  - value: Biter
+  - value: { en: Biter, fr: Mordeur }
     since: s1
 gender: m

@@ -5,6 +5,6 @@
 id: high-septon
 introduced: s5
 names:
-  - value: High Septon
+  - value: { en: High Septon, fr: Grand Septon }
     since: s5
 gender: m

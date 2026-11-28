@@ -6,6 +6,6 @@
 id: gilly
 introduced: s2
 names:
-  - value: Gilly
+  - value: { en: Gilly, fr: Vère }
     since: s2
 gender: f

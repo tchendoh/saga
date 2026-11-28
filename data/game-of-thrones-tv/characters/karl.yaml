@@ -1,3 +1,6 @@
+
+# book name: Karl
+
 # API 1577, seasons: s3, s4
 # played by: Burn Gorman
 # aliases: Clubfoot Karl
@@ -5,6 +8,6 @@
 id: karl
 introduced: s3
 names:
-  - value: Karl
+  - value: Karl Tanner
     since: s3
 gender: m

@@ -5,7 +5,7 @@
 id: tyene-sand
 introduced: s5
 names:
-  - value: Tyene Sand
+  - value: { en: Tyene Sand, fr: Tyerne Sand }
     since: s5
 gender: f
 houses:

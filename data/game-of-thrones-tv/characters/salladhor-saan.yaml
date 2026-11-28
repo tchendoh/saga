@@ -6,7 +6,7 @@
 id: salladhor-saan
 introduced: s2
 names:
-  - value: Salladhor Saan
+  - value: { en: Salladhor Saan, fr: Sladhor Saan }
     since: s2
 gender: m
 houses:

@@ -1,3 +1,6 @@
+
+# book name: Gendry
+
 # API 1418, seasons: s1, s2, s3
 # played by: Joe Dempsie
 # aliases: The Bull | Ser Gendry of the hollow hill
@@ -8,4 +11,7 @@ introduced: s1
 names:
   - value: Gendry
     since: s1
+  # Légitimé par Daenerys en saison 8.
+  - value: Gendry Baratheon
+    since: s8
 gender: m

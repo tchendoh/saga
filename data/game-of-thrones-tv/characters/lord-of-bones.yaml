@@ -6,6 +6,6 @@
 id: lord-of-bones
 introduced: s2
 names:
-  - value: Lord of Bones
+  - value: { en: Lord of Bones, fr: Seigneur des Os }
     since: s2
 gender: m

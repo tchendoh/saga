@@ -1,3 +1,6 @@
+
+# book name: Joyeuse Erenford
+
 # API 600, seasons: s1, s3
 # played by: Kelly Long
 # titles: Lady of the Crossing
@@ -5,7 +8,7 @@
 id: joyeuse-erenford
 introduced: s1
 names:
-  - value: Joyeuse Erenford
+  - value: Joyeuse Frey
     since: s1
 gender: f
 houses:

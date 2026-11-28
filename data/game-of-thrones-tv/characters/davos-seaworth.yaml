@@ -7,7 +7,7 @@
 id: davos-seaworth
 introduced: s2
 names:
-  - value: Davos Seaworth
+  - value: { en: Davos Seaworth, fr: Davos Mervault }
     since: s2
 gender: m
 houses:

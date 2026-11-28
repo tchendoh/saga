@@ -1,3 +1,6 @@
+
+# book name: Olenna Redwyne
+
 # API 784, seasons: s3, s4, s6
 # played by: Diana Rigg
 # aliases: The Queen of Thorns
@@ -6,7 +9,7 @@
 id: olenna-redwyne
 introduced: s3
 names:
-  - value: Olenna Redwyne
+  - value: Olenna Tyrell
     since: s3
 gender: f
 houses:

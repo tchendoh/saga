@@ -3,7 +3,7 @@
 id: grey-worm
 introduced: s3
 names:
-  - value: Grey Worm
+  - value: { en: Grey Worm, fr: Ver Gris }
     since: s3
 gender: m
 houses:

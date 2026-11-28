@@ -6,7 +6,7 @@
 id: trystane-martell
 introduced: s5
 names:
-  - value: Trystane Martell
+  - value: { en: Trystane Martell, fr: Trystan Martell }
     since: s5
 gender: m
 houses:

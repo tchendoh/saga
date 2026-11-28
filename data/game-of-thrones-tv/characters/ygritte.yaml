@@ -6,6 +6,6 @@
 id: ygritte
 introduced: s2
 names:
-  - value: Ygritte
+  - value: { en: Ygritte, fr: Ygrid }
     since: s2
 gender: f

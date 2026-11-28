@@ -1,3 +1,6 @@
+
+# book name: Aemon Targaryen
+
 # API 54, seasons: s1, s3, s4, s5
 # played by: Peter Vaughan
 # aliases: Aemon Targaryen | Maester Aemon | Uncle Maester
@@ -8,6 +11,6 @@
 id: aemon-targaryen
 introduced: s1
 names:
-  - value: Aemon Targaryen
+  - value: Aemon
     since: s1
 gender: m

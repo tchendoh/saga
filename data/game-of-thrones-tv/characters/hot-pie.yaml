@@ -3,6 +3,6 @@
 id: hot-pie
 introduced: s1
 names:
-  - value: Hot Pie
+  - value: { en: Hot Pie, fr: Tourte-Chaude }
     since: s1
 gender: m
