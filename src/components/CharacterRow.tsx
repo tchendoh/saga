@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import type { STRINGS } from "../i18n";
 import { GROUP_ROLES, nameParts, type CharacterView } from "../model/view";
 import { SwipeRow } from "./SwipeRow";
@@ -21,6 +22,8 @@ type Props = {
 export function CharacterRow(props: Props) {
   const { view, t, favorite, known, isNew, onToggleFavorite, onToggleKnown, onAcknowledge } = props;
   const [showPrevious, setShowPrevious] = useState(false);
+  // Photo agrandie par-dessus la page ; un clic n'importe où la referme.
+  const [zoomed, setZoomed] = useState(false);
   // Une ligne par groupe actuel, famille comprise, même si le nom la contient déjà.
   const lines = GROUP_ROLES.filter((role) => view.groups[role]);
   // Dans le titre, le nom de famille (« Stark » dans « Arya Stark ») mène aussi à la page de la famille.
@@ -66,7 +69,20 @@ export function CharacterRow(props: Props) {
         {/* Header: identity on the left; color (and, with a mouse, actions) in the top-right corner */}
         <header className="card-head">
           {/* Portrait carré, recadré sur le visage (voir facePosition). */}
-          {view.portrait && <img className="portrait" src={view.portrait.src} alt="" loading="lazy" style={{ objectPosition: view.portrait.position }} />}
+          {view.portrait && (
+            <button className="portrait-btn" onClick={(e) => (e.stopPropagation(), setZoomed(true))} aria-label={view.name}>
+              <img className="portrait" src={view.portrait.src} alt="" loading="lazy" style={{ objectPosition: view.portrait.position }} />
+            </button>
+          )}
+          {/* Rendu dans <body> : la fiche glissante est transformée, ce qui piégerait un position: fixed. */}
+          {zoomed &&
+            view.portrait &&
+            createPortal(
+              <div className="portrait-zoom" role="dialog" aria-label={view.name} onClick={() => setZoomed(false)}>
+                <img src={view.portrait.src} alt={view.name} />
+              </div>,
+              document.body,
+            )}
           <div className="card-id">
             {name}
             {view.aliases.length > 0 && (
