@@ -11,3 +11,6 @@ names:
   - value: Lommy
     since: s01e10
 gender: m
+allegiances:
+  - value: night-s-watch
+    since: s01e10

@@ -14,5 +14,8 @@ names:
     since: s01e01
 gender: m
 houses:
-  - value: stark-of-winterfell
+  - value: stark
     since: s01e01
+allegiances:
+  - value: children-of-the-forest
+    since: s06e02

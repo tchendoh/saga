@@ -14,3 +14,8 @@ gender: m
 houses:
   - value: payne
     since: s01e02
+allegiances:
+  - value: house-lannister
+    since: s01e02
+  - value: house-baratheon-of-king-s-landing
+    since: s01e02

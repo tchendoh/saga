@@ -14,3 +14,6 @@ names:
   - value: Robb Stark
     since: s01e01
 gender: m
+houses:
+  - value: stark
+    since: s01e01

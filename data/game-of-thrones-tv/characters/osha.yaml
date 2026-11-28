@@ -10,6 +10,6 @@ names:
   - value: Osha
     since: s01e06
 gender: f
-houses:
-  - value: stark-of-winterfell
+allegiances:
+  - value: house-stark
     since: s01e06

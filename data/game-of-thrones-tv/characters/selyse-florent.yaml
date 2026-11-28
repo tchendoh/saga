@@ -14,7 +14,8 @@ names:
     since: s02e01
 gender: f
 houses:
-  - value: baratheon-of-dragonstone
+  # Florent de naissance, Baratheon par mariage : le nom de mariage reste affiché.
+  - value: florent
     since: s02e01
-  - value: florent-of-brightwater-keep
+  - value: baratheon-of-dragonstone
     since: s02e01

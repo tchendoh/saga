@@ -14,3 +14,6 @@ names:
   - value: Joffrey Baratheon
     since: s01e01
 gender: m
+houses:
+  - value: baratheon-of-king-s-landing
+    since: s01e01

@@ -12,6 +12,8 @@ names:
   - value: Missandei
     since: s03e01
 gender: f
-houses:
-  - value: targaryen-of-king-s-landing
+allegiances:
+  - value: good-masters
     since: s03e01
+  - value: house-targaryen
+    since: s03e03

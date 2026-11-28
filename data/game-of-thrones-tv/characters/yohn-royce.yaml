@@ -13,5 +13,10 @@ names:
     since: s04e08
 gender: m
 houses:
-  - value: royce-of-runestone
+  - value: royce
+    since: s04e08
+allegiances:
+  - value: house-arryn
+    since: s04e08
+  - value: house-stark
     since: s04e08

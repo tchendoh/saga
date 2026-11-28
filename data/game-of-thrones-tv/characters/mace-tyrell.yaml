@@ -13,5 +13,12 @@ names:
     since: s04e02
 gender: m
 houses:
-  - value: tyrell-of-highgarden
+  - value: tyrell
+    since: s04e02
+allegiances:
+  - value: house-targaryen
+    since: s04e02
+  - value: house-baratheon-of-king-s-landing
+    since: s04e02
+  - value: house-baratheon
     since: s04e02

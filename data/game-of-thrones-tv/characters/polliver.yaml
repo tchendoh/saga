@@ -12,6 +12,8 @@ names:
   - value: Polliver
     since: s02e03
 gender: m
-houses:
-  - value: clegane
+allegiances:
+  - value: house-lorch
+    since: s02e03
+  - value: house-lannister
     since: s02e03

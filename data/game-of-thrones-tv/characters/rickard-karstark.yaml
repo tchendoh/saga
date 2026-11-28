@@ -14,5 +14,8 @@ names:
     since: s01e10
 gender: m
 houses:
-  - value: karstark-of-karhold
+  - value: karstark
+    since: s01e10
+allegiances:
+  - value: house-stark
     since: s01e10

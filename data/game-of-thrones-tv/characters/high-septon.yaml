@@ -11,3 +11,8 @@ names:
   - value: { en: High Sparrow, fr: Grand Moineau }
     since: s05e03
 gender: m
+allegiances:
+  - value: sparrows
+    since: s05e03
+  - value: faith-militant
+    since: s05e03

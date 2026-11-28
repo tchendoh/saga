@@ -14,5 +14,9 @@ names:
     since: s02e03
 gender: f
 houses:
-  - value: tyrell-of-highgarden
+  - value: tyrell
     since: s02e03
+  - value: baratheon
+    since: s02e03
+  - value: baratheon-of-king-s-landing
+    since: s04e02

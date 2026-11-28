@@ -17,5 +17,6 @@ gender: m
 houses:
   - value: cassel
     since: s01e01
-  - value: stark-of-winterfell
+allegiances:
+  - value: house-stark
     since: s01e01

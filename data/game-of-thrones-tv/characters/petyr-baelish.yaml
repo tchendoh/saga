@@ -14,7 +14,14 @@ names:
     since: s01e03
 gender: m
 houses:
-  - value: baelish-of-harrenhal
+  - value: baelish
     since: s01e03
-  - value: baelish-of-the-fingers
+allegiances:
+  - value: house-tully
     since: s01e03
+  - value: house-arryn
+    since: s01e03
+  - value: house-baratheon-of-king-s-landing
+    since: s01e03
+  - value: house-stark
+    since: s06e09

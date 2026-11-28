@@ -12,3 +12,6 @@ names:
   - value: { en: Lord of Bones, fr: Seigneur des Os }
     since: s02e08
 gender: m
+allegiances:
+  - value: white-walkers
+    since: s02e08

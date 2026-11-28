@@ -9,6 +9,8 @@ names:
   - value: { en: Grey Worm, fr: Ver Gris }
     since: s03e05
 gender: m
-houses:
-  - value: targaryen-of-king-s-landing
+allegiances:
+  - value: unsullied
+    since: s03e05
+  - value: house-targaryen
     since: s03e05

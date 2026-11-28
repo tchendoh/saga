@@ -11,3 +11,8 @@ names:
   - value: Rorge
     since: s01e10
 gender: m
+allegiances:
+  - value: night-s-watch
+    since: s01e10
+  - value: house-lannister
+    since: s01e10

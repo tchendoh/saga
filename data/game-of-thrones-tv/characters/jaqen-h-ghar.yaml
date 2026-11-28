@@ -10,3 +10,6 @@ names:
   - value: Jaqen H'ghar
     since: s01e10
 gender: m
+allegiances:
+  - value: faceless-men
+    since: s01e10

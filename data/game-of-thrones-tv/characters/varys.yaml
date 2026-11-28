@@ -13,3 +13,10 @@ names:
   - value: Varys
     since: s01e03
 gender: m
+allegiances:
+  - value: house-baratheon-of-king-s-landing
+    since: s01e03
+  - value: small-council
+    since: s01e03
+  - value: house-targaryen
+    since: s05e01

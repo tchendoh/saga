@@ -16,5 +16,10 @@ gender: m
 houses:
   - value: clegane
     since: s01e04
-  - value: lannister-of-casterly-rock
-    since: s01e04
+allegiances:
+  - value: house-lannister
+    since: s01e06
+  - value: kingsguard
+    since: s05e10
+  - value: queensguard
+    since: s07e01

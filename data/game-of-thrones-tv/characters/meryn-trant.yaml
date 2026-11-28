@@ -11,5 +11,8 @@ names:
     since: s01e08
 gender: m
 houses:
-  - value: trant-of-gallowsgrey
+  - value: trant
+    since: s01e08
+allegiances:
+  - value: kingsguard
     since: s01e08

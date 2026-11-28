@@ -16,7 +16,8 @@ names:
     since: s02e02
 gender: f
 houses:
-  - value: greyjoy-of-pyke
+  - value: greyjoy
     since: s02e02
-  - value: ironmaker
+allegiances:
+  - value: house-targaryen
     since: s02e02

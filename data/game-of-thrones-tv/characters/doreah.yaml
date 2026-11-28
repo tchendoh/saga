@@ -12,6 +12,10 @@ names:
   - value: Doreah
     since: s01e02
 gender: f
-houses:
-  - value: targaryen-of-king-s-landing
+allegiances:
+  - value: illyrio-mopatis
+    since: s01e02
+  - value: house-targaryen
+    since: s01e02
+  - value: xaro-xhoan-daxos
     since: s01e02

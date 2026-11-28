@@ -16,5 +16,8 @@ names:
     since: s01e05
 gender: m
 houses:
-  - value: arryn-of-the-eyrie
+  - value: arryn
     since: s01e05
+allegiances:
+  - value: house-royce
+    since: s05e01

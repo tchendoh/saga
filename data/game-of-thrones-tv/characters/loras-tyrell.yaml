@@ -14,5 +14,12 @@ names:
     since: s01e05
 gender: m
 houses:
-  - value: tyrell-of-highgarden
+  - value: tyrell
     since: s01e05
+allegiances:
+  - value: house-baratheon
+    since: s02e03
+  - value: kingsguard
+    since: s02e03
+  - value: faith-militant
+    since: s06e10

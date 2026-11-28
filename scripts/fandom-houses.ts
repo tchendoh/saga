@@ -1,0 +1,133 @@
+// Refait les maisons et les allégeances des fiches Game of Thrones (série télé)
+// d'après l'infobox du Game of Thrones Wiki (Fandom) : champs House et Affiliation.
+//
+// Usage : node scripts/fandom-houses.ts [--dry-run]
+//
+// Chaque valeur du wiki porte une référence d'épisode ({{Ref|GOT408}} = s04e08). C'est l'épisode
+// cité comme source, pas toujours celui de la révélation : on date donc au plus tôt à l'introduction
+// du personnage, au plus tard à la référence. Dater trop tard ne divulgue rien ; trop tôt, oui.
+// Les listes de maisons et d'allégeances de series.yaml sont remplacées par celles qu'utilisent les fiches.
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse, parseDocument } from "yaml";
+
+const WIKI = "https://gameofthrones.fandom.com/api.php";
+const USER_AGENT = "saga-character-names/0.1 (personal project)";
+const seriesDir = join(import.meta.dirname, "../data/game-of-thrones-tv");
+const dir = join(seriesDir, "characters");
+const dryRun = process.argv.includes("--dry-run");
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const slug = (text: string) =>
+  text
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+type Page = { title: string; revisions?: { slots: { main: { "*": string } } }[] };
+type Answer = { query: { redirects?: { from: string; to: string }[]; normalized?: { from: string; to: string }[]; pages: Record<string, Page> } };
+
+async function wikitext(titles: string[]): Promise<Map<string, string | undefined>> {
+  const params = new URLSearchParams({ action: "query", format: "json", redirects: "1", prop: "revisions", rvprop: "content", rvslots: "main", titles: titles.join("|") });
+  const response = await fetch(`${WIKI}?${params.toString()}`, { headers: { "User-Agent": USER_AGENT } });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const { query } = (await response.json()) as Answer;
+  const follow = (list: { from: string; to: string }[] | undefined, title: string) => list?.find((r) => r.from === title)?.to ?? title;
+  const pages = new Map(Object.values(query.pages).map((p) => [p.title, p.revisions?.[0]?.slots.main["*"]]));
+  return new Map(titles.map((t) => [t, pages.get(follow(query.redirects, follow(query.normalized, t)))]));
+}
+
+type Entry = { name: string; ref?: string; marriage: boolean };
+
+/**
+ * Valeurs d'un champ de l'infobox, séparées par <br> :
+ * "[[House Tully|Tully]]{{Ref|GOT104}}<br>[[House Stark|Stark]]{{Ref|GOT101}} {{C|by marriage}}".
+ */
+function entries(text: string, field: string): Entry[] {
+  const raw = text.match(new RegExp(`^\\|\\s*${field}\\s*=(.*)$`, "m"))?.[1].trim() ?? "";
+  return raw
+    .split(/<br\s*\/?>/i)
+    .map((part) => part.trim())
+    // Une valeur entre accolades désigne une personne ou un ancien lien flou : on l'ignore.
+    .filter((part) => part && !part.startsWith("{["))
+    .map((part) => {
+      const link = part.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
+      const name = (link ? link[1] : part.replace(/\{\{.*?\}\}/g, "")).trim();
+      const ref = part.match(/\{\{Ref\|GOT(\d)(\d\d)\}\}/);
+      return { name, ref: ref ? `s0${ref[1]}e${ref[2]}` : undefined, marriage: /by marriage/i.test(part) };
+    })
+    .filter((e) => e.name && !/unknown|'s house$/i.test(e.name));
+}
+
+const sheets = readdirSync(dir)
+  .filter((f) => f.endsWith(".yaml"))
+  .map((file) => {
+    const source = readFileSync(join(dir, file), "utf8");
+    const data = parse(source) as { introduced: string; names: { value: string | { en: string } }[] };
+    const last = data.names.at(-1)!.value;
+    return { file, source, introduced: data.introduced, name: typeof last === "string" ? last : last.en };
+  });
+// Mêmes exceptions que fandom-episodes.ts : page du wiki sous un autre nom.
+const PAGE_TITLES: Record<string, string> = { "walda-frey.yaml": "Walda Bolton" };
+for (const sheet of sheets) sheet.name = PAGE_TITLES[sheet.file] ?? sheet.name;
+
+// Fiches dont les maisons ont été corrigées à la main : le script n'y touche plus.
+// Joffrey : sa vraie filiation (Lannister) serait un spoiler. Catelyn, Selyse : le nom de mariage doit rester affiché.
+const MANUAL_HOUSES = new Set(["joffrey-baratheon.yaml", "catelyn-stark.yaml", "selyse-florent.yaml"]);
+
+const houses = new Map<string, string>();
+const allegiances = new Map<string, string>();
+const review: string[] = [];
+
+for (let i = 0; i < sheets.length; i += 50) {
+  const batch = sheets.slice(i, i + 50);
+  const texts = await wikitext(batch.map((s) => s.name));
+  for (const sheet of batch) {
+    const text = texts.get(sheet.name);
+    if (!text) {
+      review.push(`${sheet.file}: no wiki page`);
+      continue;
+    }
+    // Au plus tôt à l'introduction (les codes s01e01 se comparent comme du texte).
+    const since = (ref?: string) => (ref && ref > sheet.introduced ? ref : sheet.introduced);
+    const dated = (list: Entry[], into: Map<string, string>, strip: RegExp) =>
+      list
+        .map((e) => {
+          const label = e.name.replace(strip, "");
+          const id = slug(label);
+          into.set(id, label);
+          return { value: id, since: since(e.ref), marriage: e.marriage };
+        })
+        // Ordre chronologique ; à égalité, le nom de mariage en dernier : c'est lui qui s'affiche.
+        .sort((a, b) => a.since.localeCompare(b.since) || Number(a.marriage) - Number(b.marriage))
+        .map(({ value, since }) => ({ value, since }));
+
+    const houseList = dated(entries(text, "House"), houses, /^House /);
+    const allegianceList = dated(entries(text, "Affiliation"), allegiances, /^$/);
+    if (houseList.length > 1) review.push(`${sheet.file}: houses ${houseList.map((h) => `${h.value}@${h.since}`).join(", ")}`);
+
+    const doc = parseDocument(sheet.source);
+    // Les maisons des fiches corrigées à la main viennent aussi du wiki : elles sont déjà dans la liste de la série.
+    if (!MANUAL_HOUSES.has(sheet.file)) {
+      if (houseList.length > 0) doc.set("houses", houseList);
+      else doc.delete("houses");
+    }
+    if (allegianceList.length > 0) doc.set("allegiances", allegianceList);
+    else doc.delete("allegiances");
+    if (!dryRun) writeFileSync(join(dir, sheet.file), doc.toString());
+  }
+  await sleep(1000);
+}
+
+// Les listes de la série : seulement ce que les fiches utilisent, triées par nom.
+const seriesPath = join(seriesDir, "series.yaml");
+const seriesDoc = parseDocument(readFileSync(seriesPath, "utf8"));
+const asList = (map: Map<string, string>) => [...map].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => seriesDoc.createNode({ id, name }, { flow: true }));
+seriesDoc.set("houses", asList(houses));
+seriesDoc.set("allegiances", asList(allegiances));
+if (!dryRun) writeFileSync(seriesPath, seriesDoc.toString());
+
+console.log(`${dryRun ? "[dry run] " : ""}${houses.size} houses, ${allegiances.size} allegiances`);
+if (review.length > 0) console.log(`\nTo review:\n- ${review.join("\n- ")}`);

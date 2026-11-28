@@ -13,5 +13,10 @@ names:
     since: s02e01
 gender: m
 houses:
-  - value: tollett-of-the-grey-glen
+  - value: tollett
+    since: s02e01
+allegiances:
+  - value: night-s-watch
+    since: s02e01
+  - value: white-walkers
     since: s02e01

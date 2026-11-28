@@ -16,5 +16,12 @@ names:
     since: s01e01
 gender: m
 houses:
-  - value: stark-of-winterfell
+  - value: stark
     since: s01e01
+allegiances:
+  - value: house-baratheon-of-king-s-landing
+    since: s01e01
+  - value: small-council
+    since: s01e01
+  - value: house-arryn
+    since: s06e02

@@ -13,3 +13,6 @@ names:
   - value: Mance Rayder
     since: s03e01
 gender: m
+allegiances:
+  - value: night-s-watch
+    since: s03e01

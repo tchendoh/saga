@@ -13,3 +13,6 @@ names:
   - value: Grenn
     since: s01e03
 gender: m
+allegiances:
+  - value: night-s-watch
+    since: s01e03

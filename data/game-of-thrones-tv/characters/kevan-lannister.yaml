@@ -13,5 +13,8 @@ names:
     since: s01e08
 gender: m
 houses:
-  - value: lannister-of-casterly-rock
+  - value: lannister
+    since: s01e08
+allegiances:
+  - value: house-baratheon-of-king-s-landing
     since: s01e08

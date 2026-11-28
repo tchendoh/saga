@@ -11,6 +11,6 @@ names:
   - value: Irri
     since: s01e02
 gender: f
-houses:
-  - value: targaryen-of-king-s-landing
+allegiances:
+  - value: house-targaryen
     since: s01e02

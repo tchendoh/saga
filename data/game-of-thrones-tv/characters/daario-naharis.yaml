@@ -10,3 +10,8 @@ names:
   - value: Daario Naharis
     since: s03e08
 gender: m
+allegiances:
+  - value: second-sons
+    since: s03e08
+  - value: house-targaryen
+    since: s03e08

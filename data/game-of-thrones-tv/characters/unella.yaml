@@ -10,3 +10,6 @@ names:
   - value: Unella
     since: s05e07
 gender: f
+allegiances:
+  - value: faith-of-the-seven
+    since: s05e07

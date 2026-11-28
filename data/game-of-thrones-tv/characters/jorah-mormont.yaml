@@ -15,7 +15,14 @@ names:
     since: s01e01
 gender: m
 houses:
-  - value: mormont-of-bear-island
+  - value: mormont
     since: s01e01
-  - value: targaryen-of-king-s-landing
+allegiances:
+  - value: golden-company
     since: s01e01
+  - value: house-targaryen
+    since: s01e01
+  - value: kingsguard-daenerys-targaryen-s-queensguard
+    since: s01e01
+  - value: house-stark
+    since: s01e02

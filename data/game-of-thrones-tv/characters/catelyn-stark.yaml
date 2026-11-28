@@ -16,7 +16,8 @@ names:
     since: s01e01
 gender: f
 houses:
-  - value: stark-of-winterfell
+  # Tully de naissance, Stark par mariage : le nom de mariage reste affiché.
+  - value: tully
     since: s01e01
-  - value: tully-of-riverrun
+  - value: stark
     since: s01e01

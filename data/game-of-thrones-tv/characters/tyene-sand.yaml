@@ -11,6 +11,6 @@ names:
   - value: { en: Tyene Sand, fr: Tyerne Sand }
     since: s05e04
 gender: f
-houses:
-  - value: nymeros-martell-of-sunspear
+allegiances:
+  - value: house-martell
     since: s05e04

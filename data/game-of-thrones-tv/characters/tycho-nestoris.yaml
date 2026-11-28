@@ -11,3 +11,6 @@ names:
   - value: Tycho Nestoris
     since: s04e06
 gender: m
+allegiances:
+  - value: iron-bank-of-braavos
+    since: s04e06

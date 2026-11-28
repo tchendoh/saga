@@ -15,7 +15,12 @@ names:
     since: s01e03
 gender: m
 houses:
-  - value: selmy-of-harvest-hall
+  - value: selmy
+    since: s08e06
+allegiances:
+  - value: kingsguard
     since: s01e03
-  - value: targaryen-of-king-s-landing
-    since: s01e03
+  - value: house-targaryen
+    since: s03e01
+  - value: queensguard
+    since: s03e01

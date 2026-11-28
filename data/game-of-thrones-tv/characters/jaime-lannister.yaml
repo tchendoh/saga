@@ -15,5 +15,10 @@ names:
     since: s01e01
 gender: m
 houses:
-  - value: lannister-of-casterly-rock
+  - value: lannister
     since: s01e01
+allegiances:
+  - value: kingsguard
+    since: s01e01
+  - value: small-council
+    since: s06e03

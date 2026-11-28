@@ -12,6 +12,10 @@ names:
   - value: Bronn
     since: s01e04
 gender: m
-houses:
-  - value: stokeworth-of-stokeworth
-    since: s01e04
+allegiances:
+  - value: house-lannister
+    since: s01e09
+  - value: city-watch-of-king-s-landing
+    since: s02e02
+  - value: small-council
+    since: s08e06

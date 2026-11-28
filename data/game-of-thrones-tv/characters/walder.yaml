@@ -10,6 +10,6 @@ names:
   - value: Hodor
     since: s01e01
 gender: m
-houses:
-  - value: stark-of-winterfell
+allegiances:
+  - value: house-stark
     since: s01e01

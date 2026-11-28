@@ -11,8 +11,8 @@ names:
   - value: Ellaria Sand
     since: s04e01
 gender: f
-houses:
-  - value: nymeros-martell-of-sunspear
+allegiances:
+  - value: house-martell
     since: s04e01
-  - value: uller-of-hellholt
+  - value: house-targaryen
     since: s04e01

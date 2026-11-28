@@ -11,6 +11,6 @@ names:
   - value: Rakharo
     since: s01e03
 gender: m
-houses:
-  - value: targaryen-of-king-s-landing
+allegiances:
+  - value: house-targaryen
     since: s01e03

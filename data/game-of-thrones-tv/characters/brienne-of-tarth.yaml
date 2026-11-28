@@ -12,9 +12,16 @@ names:
     since: s02e03
 gender: f
 houses:
-  - value: baratheon-of-storm-s-end
+  - value: tarth
+    since: s02e08
+allegiances:
+  - value: house-baratheon
     since: s02e03
-  - value: stark-of-winterfell
+  - value: kingsguard
     since: s02e03
-  - value: tarth-of-evenfall-hall
-    since: s02e03
+  - value: sansa-stark
+    since: s06e01
+  - value: bran-stark
+    since: s08e06
+  - value: small-council
+    since: s08e06

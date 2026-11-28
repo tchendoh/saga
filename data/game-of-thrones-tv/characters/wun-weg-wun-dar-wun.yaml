@@ -11,3 +11,6 @@ names:
   - value: Wun Weg Wun Dar Wun
     since: s05e08
 gender: m
+allegiances:
+  - value: jon-snow
+    since: s05e08

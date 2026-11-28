@@ -13,5 +13,8 @@ names:
     since: s03e03
 gender: m
 houses:
-  - value: tully-of-riverrun
+  - value: tully
+    since: s03e03
+allegiances:
+  - value: house-stark
     since: s03e03

@@ -14,7 +14,12 @@ names:
     since: s01e01
 gender: f
 houses:
-  - value: baelish-of-harrenhal
+  - value: stark
     since: s01e01
-  - value: stark-of-winterfell
-    since: s01e01
+  - value: lannister
+    since: s03e08
+  - value: bolton
+    since: s05e06
+allegiances:
+  - value: house-targaryen
+    since: s08e01

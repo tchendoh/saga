@@ -11,6 +11,10 @@ names:
   - value: Luwin
     since: s01e01
 gender: m
-houses:
-  - value: stark-of-winterfell
+allegiances:
+  - value: order-of-maesters
+    since: s01e01
+  - value: house-stark
+    since: s01e01
+  - value: house-greyjoy
     since: s01e01

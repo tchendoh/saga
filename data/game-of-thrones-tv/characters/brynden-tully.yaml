@@ -14,7 +14,5 @@ names:
     since: s03e03
 gender: m
 houses:
-  - value: arryn-of-the-eyrie
-    since: s03e03
-  - value: tully-of-riverrun
+  - value: tully
     since: s03e03

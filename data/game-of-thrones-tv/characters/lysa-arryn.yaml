@@ -14,9 +14,9 @@ names:
     since: s01e05
 gender: f
 houses:
-  - value: arryn-of-the-eyrie
+  - value: arryn
     since: s01e05
-  - value: baelish-of-the-fingers
-    since: s01e05
-  - value: tully-of-riverrun
-    since: s01e05
+  - value: tully
+    since: s03e10
+  - value: baelish
+    since: s04e05

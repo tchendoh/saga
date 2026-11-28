@@ -15,5 +15,10 @@ names:
     since: s01e06
 gender: m
 houses:
-  - value: dondarrion-of-blackhaven
+  - value: dondarrion
+    since: s01e06
+allegiances:
+  - value: house-baratheon
+    since: s01e06
+  - value: brotherhood-without-banners
     since: s01e06

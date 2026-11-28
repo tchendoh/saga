@@ -15,7 +15,10 @@ names:
     since: s03e02
 gender: f
 houses:
-  - value: redwyne-of-the-arbor
+  - value: redwyne
     since: s03e02
-  - value: tyrell-of-highgarden
+  - value: tyrell
     since: s03e02
+allegiances:
+  - value: house-targaryen
+    since: s06e10

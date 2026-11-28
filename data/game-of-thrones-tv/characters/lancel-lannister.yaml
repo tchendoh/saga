@@ -12,7 +12,10 @@ names:
     since: s01e03
 gender: m
 houses:
-  - value: lannister-of-casterly-rock
+  - value: lannister
     since: s01e03
-  - value: lannister-of-darry
+allegiances:
+  - value: sparrows
+    since: s01e03
+  - value: faith-militant
     since: s01e03

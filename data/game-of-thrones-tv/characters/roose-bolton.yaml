@@ -15,5 +15,10 @@ names:
     since: s02e04
 gender: m
 houses:
-  - value: bolton-of-the-dreadfort
+  - value: bolton
     since: s02e04
+allegiances:
+  - value: house-stark
+    since: s02e04
+  - value: house-baratheon-of-king-s-landing
+    since: s03e10

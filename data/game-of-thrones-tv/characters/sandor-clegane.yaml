@@ -14,6 +14,13 @@ names:
 gender: m
 houses:
   - value: clegane
+    since: s01e04
+allegiances:
+  - value: house-baratheon-of-king-s-landing
     since: s01e01
-  - value: lannister-of-casterly-rock
-    since: s01e01
+  - value: kingsguard
+    since: s01e08
+  - value: faith-of-the-seven
+    since: s06e07
+  - value: brotherhood-without-banners
+    since: s06e08

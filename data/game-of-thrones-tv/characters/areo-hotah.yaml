@@ -12,6 +12,6 @@ names:
   - value: Areo Hotah
     since: s05e02
 gender: m
-houses:
-  - value: nymeros-martell-of-sunspear
+allegiances:
+  - value: house-martell
     since: s05e02

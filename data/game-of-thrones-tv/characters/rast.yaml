@@ -11,3 +11,8 @@ names:
   - value: Rast
     since: s01e02
 gender: m
+allegiances:
+  - value: night-s-watch
+    since: s01e02
+  - value: mutineers
+    since: s01e02
