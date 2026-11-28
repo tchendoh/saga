@@ -10,7 +10,14 @@ data/
     series.yaml          # tomes, couleurs, maisons, allégeances, termes
     characters/
       darrow.yaml        # une fiche par personnage
+  game-of-thrones-tv/
+    series.yaml          # saisons, allégeances
+    houses/
+      stark.yaml         # une fiche par maison (facultatif)
+    characters/
 ```
+
+- **Une maison** se déclare soit dans la liste courte de `series.yaml` (`id`, `name`, `hex`), soit dans sa propre fiche `houses/<id>.yaml`, qui peut aussi dire : `introduced`, `region`, `words` (devise), `sigil` (blason, dans nos mots), `seats` (sièges, qui peuvent prendre fin avec `until`), `overlords` (suzerains) et `facts`. Mêmes règles de datation que les personnages.
 
 - Le nom du fichier n'a pas d'importance, mais on le fait correspondre à l'`id`.
 - L'`id` est en minuscules, chiffres et tirets (`pax-telemanus`). Deux personnages qui portent le même nom ont deux `id` distincts (`pax` pour le fils de Darrow, `pax-telemanus` pour l'élève de l'Institut).

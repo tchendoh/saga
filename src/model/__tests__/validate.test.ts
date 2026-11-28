@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Character, type Series } from "../schema";
-import { checkCharacter } from "../validate";
+import { Character, House, type Series } from "../schema";
+import { checkCharacter, checkHouse } from "../validate";
 
 const series: Series = {
   id: "test",
@@ -87,5 +87,20 @@ describe("checkCharacter", () => {
   it("accepts a character without colors when the series has none", () => {
     const { colors: _colors, ...noColors } = valid;
     expect(checkCharacter({ ...series, colors: [] }, Character.parse(noColors))).toEqual([]);
+  });
+});
+
+describe("checkHouse", () => {
+  const withHouses: Series = { ...series, houses: [{ id: "stark", name: "Stark" }, { id: "tully", name: "Tully" }] };
+  const house = (overrides: object) => checkHouse(withHouses, House.parse({ id: "stark", name: "Stark", ...overrides }));
+
+  it("accepts a house sheet with dated words, seats and overlords", () => {
+    expect(house({ words: [{ value: "Winter", since: "one" }], seats: [{ value: "Home", since: "one", until: "two" }], overlords: [{ value: "tully", since: "two" }] })).toEqual([]);
+  });
+  it("rejects information revealed before the house is introduced", () => {
+    expect(house({ introduced: "two", words: [{ value: "Winter", since: "one" }] })).toEqual([expect.stringMatching(/before the house is introduced/)]);
+  });
+  it("rejects an unknown overlord", () => {
+    expect(house({ overlords: [{ value: "nobody", since: "one" }] })).toEqual([expect.stringMatching(/not a known house/)]);
   });
 });

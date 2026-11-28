@@ -118,3 +118,28 @@ export const Character = z.object({
   death: dated(LocalizedText).optional(),
 });
 export type Character = z.infer<typeof Character>;
+
+/**
+ * A house (or family) with its own sheet, in data/<series>/houses/<id>.yaml.
+ * Same dating rules as a character; texts written in our own words.
+ */
+export const House = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: EditionText,
+  /** Color used to tint its members' cards when the series has no colors. */
+  hex: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
+  /** Unit where the house is first mentioned; absent = known from the very start. */
+  introduced: BookId.optional(),
+  /** Region, as written in the work (e.g. the North). */
+  region: EditionText.optional(),
+  /** Motto, e.g. Winter Is Coming. */
+  words: z.array(dated(EditionText)).default([]),
+  /** Description of the coat of arms, in our own words. */
+  sigil: z.array(dated(LocalizedText)).default([]),
+  /** Seats; a seat can be lost (Winterfell, taken by the Boltons). */
+  seats: z.array(ranged(EditionText)).default([]),
+  /** Liege houses, by id. */
+  overlords: z.array(ranged(z.string())).default([]),
+  facts: z.array(Fact).default([]),
+});
+export type House = z.infer<typeof House>;

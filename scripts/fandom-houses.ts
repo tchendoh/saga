@@ -6,10 +6,11 @@
 // Chaque valeur du wiki porte une référence d'épisode ({{Ref|GOT408}} = s04e08). C'est l'épisode
 // cité comme source, pas toujours celui de la révélation : on date donc au plus tôt à l'introduction
 // du personnage, au plus tard à la référence. Dater trop tard ne divulgue rien ; trop tôt, oui.
-// Les listes de maisons et d'allégeances de series.yaml sont remplacées par celles qu'utilisent les fiches.
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+// La liste des allégeances de series.yaml est remplacée par celle qu'utilisent les fiches ; une fiche de maison
+// (houses/<id>.yaml) est créée pour chaque nouvelle maison, sans jamais toucher aux fiches existantes.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parse, parseDocument } from "yaml";
+import { parse, parseDocument, stringify } from "yaml";
 
 const WIKI = "https://gameofthrones.fandom.com/api.php";
 const USER_AGENT = "saga-character-names/0.1 (personal project)";
@@ -152,7 +153,7 @@ for (let i = 0; i < sheets.length; i += 50) {
   await sleep(1000);
 }
 
-// Les listes de la série : seulement ce que les fiches utilisent, triées par nom.
+// La liste des allégeances : seulement ce que les fiches utilisent, triée par nom.
 const seriesPath = join(seriesDir, "series.yaml");
 const seriesDoc = parseDocument(readFileSync(seriesPath, "utf8"));
 // Les champs ajoutés à la main (la couleur hex, par exemple) sont conservés.
@@ -161,8 +162,14 @@ const asList = (map: Map<string, string>, key: string) => {
   const previous = existing(key);
   return [...map].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => seriesDoc.createNode({ ...previous.get(id), id, name }, { flow: true }));
 };
-seriesDoc.set("houses", asList(houses, "houses"));
 seriesDoc.set("allegiances", asList(allegiances, "allegiances"));
+// Une fiche par maison : on ne crée que celles qui manquent (les existantes ont pu être complétées à la main).
+const housesDir = join(seriesDir, "houses");
+if (!dryRun) mkdirSync(housesDir, { recursive: true });
+for (const [id, name] of houses) {
+  const file = join(housesDir, `${id}.yaml`);
+  if (!existsSync(file) && !dryRun) writeFileSync(file, stringify({ id, name }));
+}
 if (!dryRun) writeFileSync(seriesPath, seriesDoc.toString({ lineWidth: 0 }));
 
 console.log(`${dryRun ? "[dry run] " : ""}${houses.size} houses, ${allegiances.size} allegiances`);

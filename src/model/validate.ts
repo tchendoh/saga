@@ -1,5 +1,5 @@
 import { labelIndex } from "./position.ts";
-import type { Character, Language, Series } from "./schema.ts";
+import type { Character, House, Language, Series } from "./schema.ts";
 import { termIds } from "./text.ts";
 
 /**
@@ -114,5 +114,42 @@ export function checkCharacter(series: Series, character: Character, all: Charac
     }
   }
 
+  return problems;
+}
+
+/** Same spoiler-safety rules for a house sheet: known units, nothing before `introduced`, known overlords. */
+export function checkHouse(series: Series, house: House): string[] {
+  const problems: string[] = [];
+  const where = `house "${house.id}"`;
+  const index = (label: string, field: string): number | undefined => {
+    try {
+      return labelIndex(series, label);
+    } catch {
+      problems.push(`${where}: ${field} refers to unknown book "${label}"`);
+      return undefined;
+    }
+  };
+  const introduced = house.introduced === undefined ? 0 : index(house.introduced, "introduced");
+  if (introduced === undefined) return problems;
+
+  const datedFields = { words: house.words, sigil: house.sigil, seats: house.seats, overlords: house.overlords, facts: house.facts };
+  for (const [field, entries] of Object.entries(datedFields)) {
+    entries.forEach((entry, i) => {
+      const since = index(entry.since, `${field}[${i}].since`);
+      if (since !== undefined && since < introduced) problems.push(`${where}: ${field}[${i}] is revealed before the house is introduced`);
+    });
+  }
+  for (const field of ["seats", "overlords"] as const) {
+    house[field].forEach((entry, i) => {
+      if (!entry.until || entry.until === "unknown") return;
+      const start = index(entry.since, `${field}[${i}].since`);
+      const end = index(entry.until, `${field}[${i}].until`);
+      if (start !== undefined && end !== undefined && (series.medium === "books" ? end <= start : end < start)) problems.push(`${where}: ${field}[${i}] ends before it starts`);
+    });
+  }
+  const ids = new Set(series.houses.map((h) => h.id));
+  house.overlords.forEach((entry, i) => {
+    if (!ids.has(entry.value)) problems.push(`${where}: overlords[${i}] "${entry.value}" is not a known house`);
+  });
   return problems;
 }

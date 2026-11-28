@@ -1,7 +1,8 @@
 # Game of Thrones, the HBO series (2011-2019), adapted from George R. R. Martin.
 # Each season plays the role of a book: `since: s03` means known from season 3 on.
-# Houses and allegiances from the Game of Thrones Wiki (Fandom), via scripts/fandom-houses.ts.
-# House colors come from the Cekidon project (HouseColors.swift); Greyjoy is lightened for the dark background.
+# Allegiances from the Game of Thrones Wiki (Fandom), via scripts/fandom-houses.ts.
+# Houses have their own sheets in houses/; their colors come from the Cekidon project (HouseColors.swift),
+# with Greyjoy lightened for the dark background.
 # TODO: add French dub names for houses.
 id: game-of-thrones-tv
 title: Game of Thrones
@@ -33,41 +34,6 @@ books:
     title: { en: Season 8, fr: Saison 8 }
     episodes: 6
 colors: []
-houses:
-  - { id: arryn, name: Arryn, hex: "#598ccc" }
-  - { id: baelish, name: Baelish }
-  - { id: baratheon, name: Baratheon, hex: "#d9a621" }
-  - { id: bolton, name: Bolton }
-  - { id: cassel, name: Cassel }
-  - { id: clegane, name: Clegane }
-  - { id: dondarrion, name: Dondarrion }
-  - { id: erenford, name: Erenford }
-  - { id: florent, name: Florent }
-  - { id: frey, name: Frey }
-  - { id: greyjoy, name: Greyjoy, hex: "#5f7a94" }
-  - { id: hollard, name: Hollard }
-  - { id: karstark, name: Karstark }
-  - { id: lannister, name: Lannister, hex: "#c72929" }
-  - { id: loraq, name: Loraq }
-  - { id: martell, name: Martell, hex: "#e6731a" }
-  - { id: moore, name: Moore }
-  - { id: mormont, name: Mormont }
-  - { id: payne, name: Payne }
-  - { id: redwyne, name: Redwyne }
-  - { id: reed, name: Reed }
-  - { id: royce, name: Royce }
-  - { id: seaworth, name: Seaworth }
-  - { id: selmy, name: Selmy }
-  - { id: slynt, name: Slynt }
-  - { id: stark, name: Stark, hex: "#949ea8" }
-  - { id: targaryen, name: Targaryen, hex: "#8c1a1a" }
-  - { id: tarly, name: Tarly }
-  - { id: tarth, name: Tarth }
-  - { id: thorne, name: Thorne }
-  - { id: tollett, name: Tollett }
-  - { id: trant, name: Trant }
-  - { id: tully, name: Tully, hex: "#26598c" }
-  - { id: tyrell, name: Tyrell, hex: "#4d8c40" }
 allegiances:
   - { id: bran-stark, name: Bran Stark }
   - { id: brotherhood-without-banners, name: Brotherhood Without Banners }
