@@ -20,6 +20,10 @@ type Props = {
 export function CharacterRow(props: Props) {
   const { view, t, favorite, known, isNew, onToggleFavorite, onToggleKnown, onAcknowledge } = props;
   const [showPrevious, setShowPrevious] = useState(false);
+  // La maison n'est affichée que si le nom ne la contient pas déjà : « Sevro au Barca » non, « Jon Snow » (Stark) oui.
+  // On compare le nom de famille seul, sans « of Winterfell ».
+  const houseWord = view.house?.split(/ of | de /)[0].toLowerCase();
+  const showHouse = houseWord !== undefined && !view.name.toLowerCase().includes(houseWord);
   const color = (view.color ? { "--c": view.color.hex } : {}) as CSSProperties;
 
   const name = (
@@ -78,9 +82,15 @@ export function CharacterRow(props: Props) {
           </div>
         )}
 
-        {/* Details: fixed fields, each shown only when it has a value (the house is already in the name) */}
-        {(view.title || view.allegiance || view.relations.length > 0) && (
+        {/* Details: fixed fields, each shown only when it has a value */}
+        {(view.title || showHouse || view.allegiance || view.relations.length > 0) && (
         <dl className="card-details">
+          {showHouse && (
+            <div>
+              <dt>{t.house}</dt>
+              <dd>{view.house}</dd>
+            </div>
+          )}
           {view.title && (
             <div>
               <dt>{t.title}</dt>
