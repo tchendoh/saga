@@ -16,6 +16,8 @@ export type SeriesSettings = z.infer<typeof SeriesSettings>;
 export const Settings = z.object({
   language: Language,
   edition: Edition,
+  /** Series shown in the list; the first loaded series when absent or unknown. */
+  activeSeries: z.string().optional(),
   /** Reading progress, per series id. */
   series: z.record(z.string(), SeriesSettings).default({}),
   /** How the character list is grouped. */

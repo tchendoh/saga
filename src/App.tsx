@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { CharacterRow } from "./components/CharacterRow";
 import { HelpPage } from "./components/HelpPage";
 import { Hint } from "./components/Hint";
@@ -11,9 +11,6 @@ import { compareViews, groupViews, hasNewInfo, search, viewCharacter, type Chara
 import { markHintSeen, markKnown, seriesProgress, toggleFavorite, unmarkKnown, type SeriesSettings } from "./settings/settings";
 import { useSettings } from "./settings/useSettings";
 
-const [{ series, characters }] = allSeries;
-const byId = new Map(characters.map((c) => [c.id, c]));
-const bookIndexOf = (id: string) => series.books.findIndex((b) => b.id === id);
 const isTouch = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 
 export default function App() {
@@ -37,6 +34,11 @@ export default function App() {
     requestAnimationFrame(() => document.getElementById(`char-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
   };
 
+  // Série active : celle des réglages, sinon la première chargée.
+  const { series, characters } = allSeries.find((s) => s.series.id === settings.activeSeries) ?? allSeries[0];
+  const byId = new Map(characters.map((c) => [c.id, c]));
+  const bookIndexOf = (id: string) => series.books.findIndex((b) => b.id === id);
+
   const { language, edition } = settings;
   const t = STRINGS[language];
   const progress = seriesProgress(settings, series.id, series.books[0].id);
@@ -46,12 +48,10 @@ export default function App() {
   const dismiss = (hint: string) => setSettings(markHintSeen(settings, hint));
   const showHint = (hint: string) => !settings.seenHints.includes(hint);
 
-  const views = useMemo(() => {
-    return characters
-      .map((character) => viewCharacter(series, character, position, edition, language, characters))
-      .filter((view): view is CharacterView => view !== null)
-      .sort(compareViews(language));
-  }, [position, edition, language]);
+  const views = characters
+    .map((character) => viewCharacter(series, character, position, edition, language, characters))
+    .filter((view): view is CharacterView => view !== null)
+    .sort(compareViews(language));
 
   if (page === "help") {
     return (
