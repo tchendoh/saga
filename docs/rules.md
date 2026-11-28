@@ -46,8 +46,9 @@ Décidé :
 
 Attention : pour les séries télé, cette convention remplace les règles communes 3 et 4 (« visible à partir du début de l'unité », « daté de l'unité suivante »).
 
+**Deux conventions, une par type de série** (décidé). Les livres gardent « visible à partir de » ; la télé utilise « arrive dans ». Un tome est long et se lit sur des semaines : le lecteur doit voir ses personnages dès le début, d'où le décalage des révélations au tome suivant. Un épisode est court : on note où ça arrive et on montre ce qui a été vu. Quand les livres auront des chapitres, le chapitre jouera le rôle de l'épisode, et on pourra convertir Red Rising pour n'avoir qu'une seule règle.
+
 Questions ouvertes :
 
 - **Une étiquette sans épisode** (`s03`) voudrait dire « arrive quelque part pendant la saison 3 », donc visible seulement une fois la saison 3 entièrement vue. Les 116 fiches actuelles sont datées par saison seulement : il faudra leur ajouter l'épisode d'introduction (le wiki Fandom indique « First seen »).
-- **Red Rising suit la convention inverse** (une révélation est datée du tome suivant). Garde-t-on deux conventions, ou convertit-on Red Rising ?
 - **Le chapitre pour les livres** : le même mécanisme servirait. Le fait-on en même temps, ou plus tard ?
