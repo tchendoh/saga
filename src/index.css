@@ -265,3 +265,9 @@ main section, main { display: block; }
   0%, 30% { background: var(--accent-soft); }
   100% { background: transparent; }
 }
+
+/* Page d'un groupe : la couleur de la maison borde le titre, les membres vont en colonnes. */
+.group-page .group-name { border-left: 4px solid var(--c, var(--line)); padding-left: 10px; margin: 4px 0 16px; }
+.group-page .eyebrow { margin: 8px 0 0; }
+.members { list-style: none; padding: 0; margin: 8px 0 0; columns: 2; column-gap: 16px; }
+.members li { padding: 4px 0; break-inside: avoid; }

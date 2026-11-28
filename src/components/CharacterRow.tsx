@@ -15,6 +15,7 @@ type Props = {
   newInBook: boolean;
   highlighted: boolean;
   onGoTo: (id: string) => void;
+  onOpenGroup: (id: string) => void;
 };
 
 export function CharacterRow(props: Props) {
@@ -22,7 +23,7 @@ export function CharacterRow(props: Props) {
   const [showPrevious, setShowPrevious] = useState(false);
   // La famille n'est affichée que si le nom ne la contient pas déjà : « Sevro au Barca » non, « Jon Snow » (Stark) oui.
   // On compare le nom de famille seul, sans « of Winterfell ».
-  const familyWord = view.groups.family?.split(/ of | de /)[0].toLowerCase();
+  const familyWord = view.groups.family?.name.split(/ of | de /)[0].toLowerCase();
   const lines = GROUP_ROLES.filter((role) => view.groups[role] && (role !== "family" || (familyWord !== undefined && !view.name.toLowerCase().includes(familyWord))));
   // Couleur de la fiche : la caste (Red Rising), sinon la famille (Game of Thrones), sinon neutre.
   const tint = view.color?.hex ?? view.familyHex;
@@ -91,7 +92,12 @@ export function CharacterRow(props: Props) {
           {lines.map((role) => (
             <div key={role}>
               <dt>{t.groupRoles[role]}</dt>
-              <dd>{view.groups[role]}</dd>
+              <dd>
+                {/* Le nom du groupe mène à sa page (membres, devise, siège…). */}
+                <button className="link" onClick={() => props.onOpenGroup(view.groups[role]!.id)}>
+                  {view.groups[role]!.name}
+                </button>
+              </dd>
             </div>
           ))}
           {view.title && (

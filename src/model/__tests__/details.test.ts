@@ -45,8 +45,8 @@ const all = [hero, wife, brother];
 describe("character details", () => {
   it("shows the family, but not yet the allegiance, title or a later relation", () => {
     const view = viewCharacter(series, hero, 0, "en", "fr", all)!;
-    expect(view.groups.family).toBe("Mars");
-    expect(view.groups.allegiance).toBeUndefined();
+    expect(view.groups.family?.name).toBe("Mars");
+    expect(view.groups.allegiance?.name).toBeUndefined();
     expect(view.title).toBeUndefined();
     expect(view.relations).toEqual([{ type: "spouse", targetId: "wife", targetName: "Wife", targetGender: "f" }]);
     expect(view.introducedIndex).toBe(0);
@@ -54,7 +54,7 @@ describe("character details", () => {
 
   it("reveals the rest in the next book, in the reader's edition", () => {
     const view = viewCharacter(series, hero, 1, "fr", "fr", all)!;
-    expect(view.groups.allegiance).toBe("Rebelles");
+    expect(view.groups.allegiance?.name).toBe("Rebelles");
     expect(view.title).toBe("Lancier");
     expect(view.relations.map((r) => r.targetId)).toEqual(["wife", "brother"]);
   });

@@ -25,8 +25,8 @@ export type CharacterView = {
   /** Absent when the series has no colors. */
   color?: { id: string; name: string; hex: string; particle?: string };
   roles: Role[];
-  /** Current group for each line of the card (family, allegiance…), by name. */
-  groups: Partial<Record<GroupRole, string>>;
+  /** Current group for each line of the card (family, allegiance…). */
+  groups: Partial<Record<GroupRole, { id: string; name: string }>>;
   /** Color of the family, used to tint the card when the series has no colors. */
   familyHex?: string;
   /** Groups and titles that have ended, oldest first. `sworn` marks a former allegiance to a family. */
@@ -88,13 +88,13 @@ export function viewCharacter(
   // Appartenances : la plus récente de chaque ligne (famille, allégeance…), parmi celles qui ne sont pas terminées.
   const memberships = known(character.memberships);
   const groupOf = (id: string) => series.groups.find((g) => g.id === id);
-  const groups: Partial<Record<GroupRole, string>> = {};
+  const groups: Partial<Record<GroupRole, { id: string; name: string }>> = {};
   let familyHex: string | undefined;
   for (const m of memberships.filter((m) => !ended(m))) {
     const group = groupOf(m.group);
     if (!group) continue;
     const role = roleOf(group.kind, m.how);
-    groups[role] = inEdition(group.name, edition);
+    groups[role] = { id: group.id, name: inEdition(group.name, edition) };
     if (role === "family") familyHex = group.hex;
   }
   // Anciennes appartenances et anciens titres, dans une seule liste « Anciennement ».
@@ -187,7 +187,7 @@ export function groupViews(views: CharacterView[], by: GroupBy, otherLabel: stri
   if (by === "name") return [{ views }];
   const groups = new Map<string, CharacterView[]>();
   for (const view of views) {
-    const key = view.groups[by] ?? "";
+    const key = view.groups[by]?.name ?? "";
     groups.set(key, [...(groups.get(key) ?? []), view]);
   }
   return [...groups.entries()]

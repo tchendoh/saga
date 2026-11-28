@@ -198,22 +198,22 @@ describe("memberships that end", () => {
 
   it("shows a membership on its line until it ends", () => {
     const view = viewCharacter(withGuards, knight, 0, "en", "fr")!;
-    expect(view.groups.office).toBe("Guard");
+    expect(view.groups.office?.name).toBe("Guard");
     expect(view.formerGroups).toEqual([]);
   });
   it("moves it to former groups once it has ended", () => {
     const view = viewCharacter(withGuards, knight, 1, "en", "fr")!;
-    expect(view.groups.office).toBeUndefined();
+    expect(view.groups.office?.name).toBeUndefined();
     expect(view.formerGroups).toEqual([{ name: "Guard" }]);
   });
   it("hides a membership whose end date is unknown", () => {
     const views = [0, 1].map((p) => viewCharacter(withGuards, knight, p, "en", "fr")!);
-    expect(views.flatMap((v) => [...Object.values(v.groups), ...v.formerGroups.map((g) => g.name)])).not.toContain("Rebels");
+    expect(views.flatMap((v) => [...Object.values(v.groups).map((g) => g.name), ...v.formerGroups.map((g) => g.name)])).not.toContain("Rebels");
   });
   it("shows a sworn membership as an allegiance, even to a family", () => {
     const view = viewCharacter(withGuards, knight, 0, "en", "fr")!;
-    expect(view.groups.allegiance).toBe("Town");
-    expect(view.groups.family).toBeUndefined();
+    expect(view.groups.allegiance?.name).toBe("Town");
+    expect(view.groups.family?.name).toBeUndefined();
     expect(view.familyHex).toBeUndefined();
   });
 });

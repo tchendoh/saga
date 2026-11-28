@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { CharacterRow } from "./components/CharacterRow";
+import { GroupPage } from "./components/GroupPage";
 import { HelpPage } from "./components/HelpPage";
 import { Hint } from "./components/Hint";
 import { SettingsPage } from "./components/SettingsPage";
 import { stringsFor } from "./i18n";
 import { allSeries } from "./model/data";
+import { viewGroup } from "./model/group";
 import { effectivePosition, episodeId, firstUnit, labelIndex, seasonOf, units } from "./model/position";
 import { bookNumber, inEdition } from "./model/text";
 import { compareViews, groupViews, hasNewInfo, search, viewCharacter, type CharacterView, type GroupBy } from "./model/view";
@@ -19,6 +21,8 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [hideKnown, setHideKnown] = useState(false);
   const [highlighted, setHighlighted] = useState<string | null>(null);
+  // Groupe ouvert depuis une fiche (page de maison, de faction…), ou null pour la liste.
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   useEffect(() => {
     if (!highlighted) return;
@@ -35,7 +39,7 @@ export default function App() {
   };
 
   // Série active : celle des réglages, sinon la première où la personne a une progression, sinon la première chargée.
-  const { series, characters } =
+  const { series, characters, groups } =
     allSeries.find((s) => s.series.id === settings.activeSeries) ?? allSeries.find((s) => s.series.id in settings.series) ?? allSeries[0];
   const byId = new Map(characters.map((c) => [c.id, c]));
 
@@ -55,6 +59,23 @@ export default function App() {
     .map((character) => viewCharacter(series, character, position, edition, language, characters))
     .filter((view): view is CharacterView => view !== null)
     .sort(compareViews(language));
+
+  const group = openGroup ? viewGroup(series, openGroup, groups.find((g) => g.id === openGroup), characters, position, edition, language) : null;
+  if (group) {
+    return (
+      <div className="wrap">
+        <GroupPage
+          group={group}
+          t={t}
+          onBack={() => setOpenGroup(null)}
+          onGoTo={(id) => {
+            setOpenGroup(null);
+            goTo(id);
+          }}
+        />
+      </div>
+    );
+  }
 
   if (page === "help") {
     return (
@@ -104,6 +125,10 @@ export default function App() {
       newInBook={view.introducedIndex === labelIndex(series, book) && view.introducedIndex > 0}
       highlighted={highlighted === view.id}
       onGoTo={goTo}
+      onOpenGroup={(id) => {
+        setOpenGroup(id);
+        window.scrollTo(0, 0);
+      }}
     />
   );
   const currentTitle = series.medium === "tv" ? book.toUpperCase() : inEdition(series.books.find((b) => b.id === book)!.title, edition);
