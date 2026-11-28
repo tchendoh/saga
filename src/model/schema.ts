@@ -95,7 +95,8 @@ export const Character = z.object({
   introduced: BookId,
   names: z.array(dated(EditionText)).min(1),
   aliases: z.array(dated(EditionText)).default([]),
-  colors: z.array(dated(z.string())).min(1),
+  /** Required only when the series declares colors (castes in Red Rising). */
+  colors: z.array(dated(z.string())).default([]),
   gender: Gender.optional(),
   roles: z.array(dated(Role)).default([]),
   houses: z.array(dated(z.string())).default([]),

@@ -9,7 +9,8 @@ export type CharacterView = {
   /** Names the character had before the current one, most recent first. */
   previousNames: string[];
   aliases: string[];
-  color: { id: string; name: string; hex: string; particle?: string };
+  /** Absent when the series has no colors. */
+  color?: { id: string; name: string; hex: string; particle?: string };
   roles: Role[];
   house?: string;
   allegiance?: string;
@@ -58,8 +59,8 @@ export function viewCharacter(
 
   const names = visible(character.names);
   const aliases = visible(character.aliases);
-  const colorId = visible(character.colors).at(-1)!.value;
-  const color = series.colors.find((c) => c.id === colorId)!;
+  const colorId = visible(character.colors).at(-1)?.value;
+  const color = series.colors.find((c) => c.id === colorId);
   const death = character.death && isVisible(series, character.death.since, position) ? resolveTerms(character.death.value[language], series, edition) : undefined;
 
   const latest = <T>(entries: Dated<T>[]) => visible(entries).at(-1)?.value;
@@ -89,7 +90,7 @@ export function viewCharacter(
     name: inEdition(names.at(-1)!.value, edition),
     previousNames: names.slice(0, -1).reverse().map((n) => inEdition(n.value, edition)),
     aliases: aliases.map((alias) => inEdition(alias.value, edition)),
-    color: { id: color.id, name: inEdition(color.name, edition), hex: color.hex, particle: color.particle && inEdition(color.particle, edition) },
+    color: color && { id: color.id, name: inEdition(color.name, edition), hex: color.hex, particle: color.particle && inEdition(color.particle, edition) },
     roles: [...new Set(visible(character.roles).map((r) => r.value))],
     facts: visibleFacts(visible(character.facts)).map((fact) => resolveTerms(fact.value[language] ?? fact.value.fr ?? fact.value.en ?? "", series, edition)),
     death,

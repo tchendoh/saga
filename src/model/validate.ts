@@ -41,7 +41,9 @@ export function checkCharacter(series: Series, character: Character, all: Charac
     });
   }
 
-  for (const field of ["names", "colors"] as const) {
+  // Les couleurs ne sont exigées que si la série en déclare.
+  const required = series.colors.length > 0 ? (["names", "colors"] as const) : (["names"] as const);
+  for (const field of required) {
     if (!character[field].some((entry) => entry.since === character.introduced)) {
       problems.push(`${where}: needs at least one ${field} entry visible from "${character.introduced}"`);
     }

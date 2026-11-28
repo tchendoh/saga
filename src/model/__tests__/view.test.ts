@@ -63,7 +63,7 @@ describe("viewCharacter", () => {
     expect(view.name).toBe("Hero au Gold");
     expect(view.previousNames).toEqual(["Hero of Town"]);
     expect(view.aliases).toEqual(["le Faucheur"]);
-    expect(view.color.name).toBe("Or");
+    expect(view.color?.name).toBe("Or");
     expect(view.facts).toEqual(["A miner."]);
   });
 });
@@ -88,8 +88,8 @@ describe("search", () => {
 
 describe("particle by edition", () => {
   it("uses the particle of the reader's edition", () => {
-    expect(viewCharacter(series, hero, 0, "en", "fr")!.color.particle).toBe("of");
-    expect(viewCharacter(series, hero, 0, "fr", "fr")!.color.particle).toBe("de");
+    expect(viewCharacter(series, hero, 0, "en", "fr")!.color?.particle).toBe("of");
+    expect(viewCharacter(series, hero, 0, "fr", "fr")!.color?.particle).toBe("de");
   });
 });
 

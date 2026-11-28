@@ -43,7 +43,7 @@ names:
 Vérifications automatiques (`validate.ts`) :
 
 - rien n'est révélé avant `introduced` ;
-- au moins un nom et une couleur sont visibles dès `introduced` ;
+- au moins un nom est visible dès `introduced`, et une couleur aussi si la série en déclare (Red Rising) ;
 - couleurs, maisons, allégeances et termes existent dans `series.yaml` ;
 - une relation n'est pas révélée avant que son personnage cible soit introduit ;
 - une mort est révélée après le tome d'introduction.

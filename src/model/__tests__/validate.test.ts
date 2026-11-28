@@ -78,4 +78,13 @@ describe("checkCharacter", () => {
   it("rejects a description missing a language (Zod)", () => {
     expect(() => Character.parse({ ...valid, facts: [{ since: "one", value: { fr: "x" } }] })).toThrow();
   });
+
+  it("requires a color when the series declares colors", () => {
+    expect(check({ colors: [] })).toEqual([expect.stringMatching(/needs at least one colors entry/)]);
+  });
+
+  it("accepts a character without colors when the series has none", () => {
+    const { colors: _colors, ...noColors } = valid;
+    expect(checkCharacter({ ...series, colors: [] }, Character.parse(noColors))).toEqual([]);
+  });
 });

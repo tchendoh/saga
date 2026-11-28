@@ -20,11 +20,11 @@ type Props = {
 export function CharacterRow(props: Props) {
   const { view, t, favorite, known, isNew, onToggleFavorite, onToggleKnown, onAcknowledge } = props;
   const [showPrevious, setShowPrevious] = useState(false);
-  const color = { "--c": view.color.hex } as CSSProperties;
+  const color = (view.color ? { "--c": view.color.hex } : {}) as CSSProperties;
 
   const name = (
     <h2 className="name">
-      {nameParts(view.name, view.color.particle).map((part, i) =>
+      {nameParts(view.name, view.color?.particle).map((part, i) =>
           part.isParticle ? (
             <span key={i} className="particle">
               {part.text}
@@ -56,7 +56,7 @@ export function CharacterRow(props: Props) {
               <div className="aliases">{view.aliases.map((a) => `« ${a} »`).join("  ")}</div>
             )}
           </div>
-          <span className="tag caste">{view.color.name}</span>
+          {view.color && <span className="tag caste">{view.color.name}</span>}
           <span className="actions">
             <button className={`act${favorite ? " on" : ""}`} onClick={onToggleFavorite} aria-pressed={favorite} aria-label={favorite ? t.unfavorite : t.favorite} title={favorite ? t.unfavorite : t.favorite}>
               {favorite ? "★" : "☆"}
