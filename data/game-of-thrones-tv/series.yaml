@@ -1,7 +1,7 @@
 # Game of Thrones, the HBO series (2011-2019), adapted from George R. R. Martin.
 # Each season plays the role of a book: `since: s03` means known from season 3 on.
 # Houses and allegiances from the Game of Thrones Wiki (Fandom), via scripts/fandom-houses.ts.
-# House colors come from the Cekidon project (HouseColors.swift).
+# House colors come from the Cekidon project (HouseColors.swift); Greyjoy is lightened for the dark background.
 # TODO: add French dub names for houses.
 id: game-of-thrones-tv
 title: Game of Thrones
@@ -46,7 +46,7 @@ houses:
   - { id: erenford, name: Erenford }
   - { id: florent, name: Florent }
   - { id: frey, name: Frey }
-  - { id: greyjoy, name: Greyjoy, hex: "#29384d" }
+  - { id: greyjoy, name: Greyjoy, hex: "#5f7a94" }
   - { id: hollard, name: Hollard }
   - { id: karstark, name: Karstark }
   - { id: lannister, name: Lannister, hex: "#c72929" }
