@@ -1,0 +1,459 @@
+# A Song of Ice and Fire by George R. R. Martin.
+# Houses imported from An API of Ice and Fire (anapioficeandfire.com), via the Cekidon project.
+# TODO: French edition titles follow the Pygmalion omnibus volumes; verify them, and add French house names.
+id: game-of-thrones
+title: { en: A Song of Ice and Fire, fr: Le Trône de fer }
+author: George R. R. Martin
+books:
+  - id: agot
+    title: { en: A Game of Thrones, fr: Le Trône de fer }
+  - id: acok
+    title: { en: A Clash of Kings, fr: Le Choc des rois }
+  - id: asos
+    title: { en: A Storm of Swords, fr: La Tempête des épées }
+  - id: affc
+    title: { en: A Feast for Crows, fr: Un festin pour les corbeaux }
+  - id: adwd
+    title: { en: A Dance with Dragons, fr: Une danse avec les dragons }
+colors: []
+houses:
+  - { id: algood, name: "Algood" }
+  - { id: allyrion-of-godsgrace, name: "Allyrion of Godsgrace" }
+  - { id: amber, name: "Amber" }
+  - { id: ambrose, name: "Ambrose" }
+  - { id: appleton-of-appleton, name: "Appleton of Appleton" }
+  - { id: arryn-of-gulltown, name: "Arryn of Gulltown" }
+  - { id: arryn-of-the-eyrie, name: "Arryn of the Eyrie" }
+  - { id: ashford-of-ashford, name: "Ashford of Ashford" }
+  - { id: ashwood, name: "Ashwood" }
+  - { id: baelish-of-harrenhal, name: "Baelish of Harrenhal" }
+  - { id: baelish-of-the-fingers, name: "Baelish of the Fingers" }
+  - { id: ball, name: "Ball" }
+  - { id: banefort-of-banefort, name: "Banefort of Banefort" }
+  - { id: bar-emmon-of-sharp-point, name: "Bar Emmon of Sharp Point" }
+  - { id: baratheon-of-dragonstone, name: "Baratheon of Dragonstone" }
+  - { id: baratheon-of-king-s-landing, name: "Baratheon of King's Landing" }
+  - { id: baratheon-of-storm-s-end, name: "Baratheon of Storm's End" }
+  - { id: beesbury-of-honeyholt, name: "Beesbury of Honeyholt" }
+  - { id: belmore-of-strongsong, name: "Belmore of Strongsong" }
+  - { id: bettley, name: "Bettley" }
+  - { id: bigglestone, name: "Bigglestone" }
+  - { id: blackbar-of-bandallon, name: "Blackbar of Bandallon" }
+  - { id: blackfyre-of-king-s-landing, name: "Blackfyre of King's Landing" }
+  - { id: blackmont-of-blackmont, name: "Blackmont of Blackmont" }
+  - { id: blackmyre, name: "Blackmyre" }
+  - { id: blacktyde-of-blacktyde, name: "Blacktyde of Blacktyde" }
+  - { id: blackwood-of-raventree-hall, name: "Blackwood of Raventree Hall" }
+  - { id: blanetree, name: "Blanetree" }
+  - { id: blount, name: "Blount" }
+  - { id: boggs, name: "Boggs" }
+  - { id: boggs-of-crackclaw-point, name: "Boggs of Crackclaw Point" }
+  - { id: bole, name: "Bole" }
+  - { id: bolling, name: "Bolling" }
+  - { id: bolton-of-the-dreadfort, name: "Bolton of the Dreadfort" }
+  - { id: borrell-of-sweetsister, name: "Borrell of Sweetsister" }
+  - { id: botley-of-lordsport, name: "Botley of Lordsport" }
+  - { id: bracken-of-stone-hedge, name: "Bracken of Stone Hedge" }
+  - { id: branch, name: "Branch" }
+  - { id: branfield, name: "Branfield" }
+  - { id: brax-of-hornvale, name: "Brax of Hornvale" }
+  - { id: breakstone, name: "Breakstone" }
+  - { id: briar, name: "Briar" }
+  - { id: bridges, name: "Bridges" }
+  - { id: brightstone, name: "Brightstone" }
+  - { id: brook, name: "Brook" }
+  - { id: broom, name: "Broom" }
+  - { id: brownhill, name: "Brownhill" }
+  - { id: brune-of-brownhollow, name: "Brune of Brownhollow" }
+  - { id: brune-of-the-dyre-den, name: "Brune of the Dyre Den" }
+  - { id: buckler-of-bronzegate, name: "Buckler of Bronzegate" }
+  - { id: buckwell-of-the-antlers, name: "Buckwell of the Antlers" }
+  - { id: bulwer-of-blackcrown, name: "Bulwer of Blackcrown" }
+  - { id: burley, name: "Burley" }
+  - { id: bushy, name: "Bushy" }
+  - { id: butterwell, name: "Butterwell" }
+  - { id: byrch, name: "Byrch" }
+  - { id: bywater, name: "Bywater" }
+  - { id: cafferen-of-fawnton, name: "Cafferen of Fawnton" }
+  - { id: cargyll, name: "Cargyll" }
+  - { id: caron-of-nightsong, name: "Caron of Nightsong" }
+  - { id: cassel, name: "Cassel" }
+  - { id: casterly-of-casterly-rock, name: "Casterly of Casterly Rock" }
+  - { id: caswell-of-bitterbridge, name: "Caswell of Bitterbridge" }
+  - { id: cave, name: "Cave" }
+  - { id: celtigar-of-claw-isle, name: "Celtigar of Claw Isle" }
+  - { id: cerwyn-of-cerwyn, name: "Cerwyn of Cerwyn" }
+  - { id: chambers, name: "Chambers" }
+  - { id: charlton, name: "Charlton" }
+  - { id: chelsted, name: "Chelsted" }
+  - { id: chester-of-greenshield, name: "Chester of Greenshield" }
+  - { id: chyttering, name: "Chyttering" }
+  - { id: clegane, name: "Clegane" }
+  - { id: clifton, name: "Clifton" }
+  - { id: cockshaw, name: "Cockshaw" }
+  - { id: codd, name: "Codd" }
+  - { id: coldwater-of-coldwater-burn, name: "Coldwater of Coldwater Burn" }
+  - { id: cole, name: "Cole" }
+  - { id: condon, name: "Condon" }
+  - { id: conklyn, name: "Conklyn" }
+  - { id: connington-of-griffin-s-roost, name: "Connington of Griffin's Roost" }
+  - { id: corbray-of-heart-s-home, name: "Corbray of Heart's Home" }
+  - { id: cordwayner-of-hammerhal, name: "Cordwayner of Hammerhal" }
+  - { id: costayne-of-three-towers, name: "Costayne of Three Towers" }
+  - { id: cox-of-saltpans, name: "Cox of Saltpans" }
+  - { id: crabb, name: "Crabb" }
+  - { id: crakehall-of-crakehall, name: "Crakehall of Crakehall" }
+  - { id: crane-of-red-lake, name: "Crane of Red Lake" }
+  - { id: cray, name: "Cray" }
+  - { id: cressey, name: "Cressey" }
+  - { id: crowl-of-deepdown, name: "Crowl of Deepdown" }
+  - { id: cuy-of-sunhouse, name: "Cuy of Sunhouse" }
+  - { id: dalt-of-lemonwood, name: "Dalt of Lemonwood" }
+  - { id: dargood, name: "Dargood" }
+  - { id: darke, name: "Darke" }
+  - { id: darklyn-of-duskendale, name: "Darklyn of Duskendale" }
+  - { id: darkwood, name: "Darkwood" }
+  - { id: darry-of-darry, name: "Darry of Darry" }
+  - { id: dayne-of-high-hermitage, name: "Dayne of High Hermitage" }
+  - { id: dayne-of-starfall, name: "Dayne of Starfall" }
+  - { id: deddings, name: "Deddings" }
+  - { id: doggett, name: "Doggett" }
+  - { id: dondarrion-of-blackhaven, name: "Dondarrion of Blackhaven" }
+  - { id: donniger, name: "Donniger" }
+  - { id: drinkwater, name: "Drinkwater" }
+  - { id: drox, name: "Drox" }
+  - { id: drumm-of-old-wyk, name: "Drumm of Old Wyk" }
+  - { id: dryland, name: "Dryland" }
+  - { id: dunn, name: "Dunn" }
+  - { id: durrandon, name: "Durrandon" }
+  - { id: durwell, name: "Durwell" }
+  - { id: dustin-of-barrowton, name: "Dustin of Barrowton" }
+  - { id: edgerton, name: "Edgerton" }
+  - { id: egen, name: "Egen" }
+  - { id: elesham-of-the-paps, name: "Elesham of the Paps" }
+  - { id: erenford, name: "Erenford" }
+  - { id: errol-of-haystack-hall, name: "Errol of Haystack Hall" }
+  - { id: estermont-of-greenstone, name: "Estermont of Greenstone" }
+  - { id: estren-of-wyndhall, name: "Estren of Wyndhall" }
+  - { id: falwell, name: "Falwell" }
+  - { id: farman-of-faircastle, name: "Farman of Faircastle" }
+  - { id: farring, name: "Farring" }
+  - { id: farwynd-of-sealskin-point, name: "Farwynd of Sealskin Point" }
+  - { id: farwynd-of-the-lonely-light, name: "Farwynd of the Lonely Light" }
+  - { id: fell-of-felwood, name: "Fell of Felwood" }
+  - { id: fenn, name: "Fenn" }
+  - { id: ferren, name: "Ferren" }
+  - { id: fisher, name: "Fisher" }
+  - { id: fisher-of-the-stony-shore, name: "Fisher of the Stony Shore" }
+  - { id: flint-of-the-mountains, name: "Flint  of the mountains" }
+  - { id: flint-of-breakstone-hill, name: "Flint of Breakstone Hill" }
+  - { id: flint-of-flint-s-finger, name: "Flint of Flint's Finger" }
+  - { id: flint-of-widow-s-watch, name: "Flint of Widow's Watch" }
+  - { id: florent-of-brightwater-keep, name: "Florent of Brightwater Keep" }
+  - { id: follard, name: "Follard" }
+  - { id: foote, name: "Foote" }
+  - { id: foote-of-nightsong, name: "Foote of Nightsong" }
+  - { id: footly-of-tumbleton, name: "Footly of Tumbleton" }
+  - { id: forrester, name: "Forrester" }
+  - { id: fossoway-of-cider-hall, name: "Fossoway of Cider Hall" }
+  - { id: fossoway-of-new-barrel, name: "Fossoway of New Barrel" }
+  - { id: fowler-of-skyreach, name: "Fowler of Skyreach" }
+  - { id: frey-of-riverrun, name: "Frey of Riverrun" }
+  - { id: frey-of-the-crossing, name: "Frey of the Crossing" }
+  - { id: frost, name: "Frost" }
+  - { id: gardener-of-highgarden, name: "Gardener of Highgarden" }
+  - { id: gargalen-of-salt-shore, name: "Gargalen of Salt Shore" }
+  - { id: garner, name: "Garner" }
+  - { id: gaunt, name: "Gaunt" }
+  - { id: glenmore, name: "Glenmore" }
+  - { id: glover-of-deepwood-motte, name: "Glover of Deepwood Motte" }
+  - { id: goodbrook, name: "Goodbrook" }
+  - { id: goodbrother-of-corpse-lake, name: "Goodbrother of Corpse Lake" }
+  - { id: goodbrother-of-crow-spike-keep, name: "Goodbrother of Crow Spike Keep" }
+  - { id: goodbrother-of-downdelving, name: "Goodbrother of Downdelving" }
+  - { id: goodbrother-of-hammerhorn, name: "Goodbrother of Hammerhorn" }
+  - { id: goodbrother-of-orkmont, name: "Goodbrother of Orkmont" }
+  - { id: goodbrother-of-shatterstone, name: "Goodbrother of Shatterstone" }
+  - { id: gower, name: "Gower" }
+  - { id: graceford-of-holyhall, name: "Graceford of Holyhall" }
+  - { id: grafton-of-gulltown, name: "Grafton of Gulltown" }
+  - { id: grandison-of-grandview, name: "Grandison of Grandview" }
+  - { id: graves, name: "Graves" }
+  - { id: greenfield-of-greenfield, name: "Greenfield of Greenfield" }
+  - { id: greengood, name: "Greengood" }
+  - { id: greenwood, name: "Greenwood" }
+  - { id: grell, name: "Grell" }
+  - { id: grey, name: "Grey" }
+  - { id: greyiron-of-orkmont, name: "Greyiron of Orkmont" }
+  - { id: greyjoy-of-pyke, name: "Greyjoy of Pyke" }
+  - { id: greystark-of-wolf-s-den, name: "Greystark of Wolf's Den" }
+  - { id: grimm-of-greyshield, name: "Grimm of Greyshield" }
+  - { id: haigh, name: "Haigh" }
+  - { id: hamell, name: "Hamell" }
+  - { id: harclay, name: "Harclay" }
+  - { id: hardy, name: "Hardy" }
+  - { id: hardyng, name: "Hardyng" }
+  - { id: harlaw-of-grey-garden, name: "Harlaw of Grey Garden" }
+  - { id: harlaw-of-harlaw, name: "Harlaw of Harlaw" }
+  - { id: harlaw-of-harlaw-hall, name: "Harlaw of Harlaw Hall" }
+  - { id: harlaw-of-harridan-hill, name: "Harlaw of Harridan Hill" }
+  - { id: harlaw-of-the-tower-of-glimmering, name: "Harlaw of the Tower of Glimmering" }
+  - { id: harlton, name: "Harlton" }
+  - { id: harroway-of-harrenhal, name: "Harroway of Harrenhal" }
+  - { id: harte, name: "Harte" }
+  - { id: hastwyck, name: "Hastwyck" }
+  - { id: hasty, name: "Hasty" }
+  - { id: hawick-of-saltpans, name: "Hawick of Saltpans" }
+  - { id: hawthorne, name: "Hawthorne" }
+  - { id: hayford-of-hayford, name: "Hayford of Hayford" }
+  - { id: heddle, name: "Heddle" }
+  - { id: herston, name: "Herston" }
+  - { id: hersy-of-newkeep, name: "Hersy of Newkeep" }
+  - { id: hetherspoon, name: "Hetherspoon" }
+  - { id: hewett-of-oakenshield, name: "Hewett of Oakenshield" }
+  - { id: hightower-of-the-hightower, name: "Hightower of the Hightower" }
+  - { id: hoare-of-orkmont, name: "Hoare of Orkmont" }
+  - { id: hogg-of-sow-s-horn, name: "Hogg of Sow's Horn" }
+  - { id: hollard, name: "Hollard" }
+  - { id: holt, name: "Holt" }
+  - { id: hook, name: "Hook" }
+  - { id: hornwood-of-hornwood, name: "Hornwood of Hornwood" }
+  - { id: horpe, name: "Horpe" }
+  - { id: hull, name: "Hull" }
+  - { id: humble, name: "Humble" }
+  - { id: hunt, name: "Hunt" }
+  - { id: hunter-of-longbow-hall, name: "Hunter of Longbow Hall" }
+  - { id: hutcheson, name: "Hutcheson" }
+  - { id: inchfield, name: "Inchfield" }
+  - { id: ironmaker, name: "Ironmaker" }
+  - { id: ironsmith, name: "Ironsmith" }
+  - { id: jast, name: "Jast" }
+  - { id: jordayne-of-the-tor, name: "Jordayne of the Tor" }
+  - { id: justman, name: "Justman" }
+  - { id: karstark-of-karhold, name: "Karstark of Karhold" }
+  - { id: keath, name: "Keath" }
+  - { id: kellington, name: "Kellington" }
+  - { id: kenning-of-harlaw, name: "Kenning of Harlaw" }
+  - { id: kenning-of-kayce, name: "Kenning of Kayce" }
+  - { id: kettleblack, name: "Kettleblack" }
+  - { id: kidwell-of-ivy-hall, name: "Kidwell of Ivy Hall" }
+  - { id: knott, name: "Knott" }
+  - { id: kyndall, name: "Kyndall" }
+  - { id: ladybright, name: "Ladybright" }
+  - { id: lake, name: "Lake" }
+  - { id: langward, name: "Langward" }
+  - { id: lannett, name: "Lannett" }
+  - { id: lannister-of-casterly-rock, name: "Lannister of Casterly Rock" }
+  - { id: lannister-of-darry, name: "Lannister of Darry" }
+  - { id: lannister-of-lannisport, name: "Lannister of Lannisport" }
+  - { id: lanny, name: "Lanny" }
+  - { id: lantell, name: "Lantell" }
+  - { id: lefford-of-the-golden-tooth, name: "Lefford of the Golden Tooth" }
+  - { id: leygood, name: "Leygood" }
+  - { id: liddle, name: "Liddle" }
+  - { id: lightfoot, name: "Lightfoot" }
+  - { id: lipps, name: "Lipps" }
+  - { id: locke-of-oldcastle, name: "Locke of Oldcastle" }
+  - { id: lolliston, name: "Lolliston" }
+  - { id: long, name: "Long" }
+  - { id: longthorpe-of-longsister, name: "Longthorpe of Longsister" }
+  - { id: longwaters, name: "Longwaters" }
+  - { id: lonmouth, name: "Lonmouth" }
+  - { id: lorch, name: "Lorch" }
+  - { id: lothston-of-harrenhal, name: "Lothston of Harrenhal" }
+  - { id: lowther, name: "Lowther" }
+  - { id: lyberr, name: "Lyberr" }
+  - { id: lychester, name: "Lychester" }
+  - { id: lydden-of-deep-den, name: "Lydden of Deep Den" }
+  - { id: lynderly-of-the-snakewood, name: "Lynderly of the Snakewood" }
+  - { id: magnar-of-kingshouse, name: "Magnar of Kingshouse" }
+  - { id: mallery, name: "Mallery" }
+  - { id: mallister-of-seagard, name: "Mallister of Seagard" }
+  - { id: manderly-of-white-harbor, name: "Manderly of White Harbor" }
+  - { id: manning, name: "Manning" }
+  - { id: manwoody-of-kingsgrave, name: "Manwoody of Kingsgrave" }
+  - { id: marbrand-of-ashemark, name: "Marbrand of Ashemark" }
+  - { id: marsh, name: "Marsh" }
+  - { id: massey-of-stonedance, name: "Massey of Stonedance" }
+  - { id: meadows-of-grassy-vale, name: "Meadows of Grassy Vale" }
+  - { id: melcolm-of-old-anchor, name: "Melcolm of Old Anchor" }
+  - { id: merlyn-of-pebbleton, name: "Merlyn of Pebbleton" }
+  - { id: merryweather-of-longtable, name: "Merryweather of Longtable" }
+  - { id: mertyns-of-mistwood, name: "Mertyns of Mistwood" }
+  - { id: middlebury, name: "Middlebury" }
+  - { id: mollen, name: "Mollen" }
+  - { id: moore, name: "Moore" }
+  - { id: mooton-of-maidenpool, name: "Mooton of Maidenpool" }
+  - { id: moreland, name: "Moreland" }
+  - { id: mormont-of-bear-island, name: "Mormont of Bear Island" }
+  - { id: morrigen-of-crow-s-nest, name: "Morrigen of Crow's Nest" }
+  - { id: moss, name: "Moss" }
+  - { id: mudd-of-oldstones, name: "Mudd of Oldstones" }
+  - { id: mullendore-of-uplands, name: "Mullendore of Uplands" }
+  - { id: musgood, name: "Musgood" }
+  - { id: myatt, name: "Myatt" }
+  - { id: myre-of-harlaw, name: "Myre of Harlaw" }
+  - { id: nayland-of-hag-s-mire, name: "Nayland of Hag's Mire" }
+  - { id: netley, name: "Netley" }
+  - { id: norcross, name: "Norcross" }
+  - { id: norrey, name: "Norrey" }
+  - { id: norridge, name: "Norridge" }
+  - { id: nutt, name: "Nutt" }
+  - { id: nymeros-martell-of-sunspear, name: "Nymeros Martell of Sunspear" }
+  - { id: oakheart-of-old-oak, name: "Oakheart of Old Oak" }
+  - { id: oldflowers, name: "Oldflowers" }
+  - { id: orkwood-of-orkmont, name: "Orkwood of Orkmont" }
+  - { id: orme, name: "Orme" }
+  - { id: osgrey-of-leafy-lake, name: "Osgrey of Leafy Lake" }
+  - { id: osgrey-of-standfast, name: "Osgrey of Standfast" }
+  - { id: overton, name: "Overton" }
+  - { id: paege, name: "Paege" }
+  - { id: parren, name: "Parren" }
+  - { id: payne, name: "Payne" }
+  - { id: peake-of-starpike, name: "Peake of Starpike" }
+  - { id: peasebury-of-poddingfield, name: "Peasebury of Poddingfield" }
+  - { id: peat, name: "Peat" }
+  - { id: peckledon, name: "Peckledon" }
+  - { id: penrose-of-parchments, name: "Penrose of Parchments" }
+  - { id: perryn, name: "Perryn" }
+  - { id: piper-of-pinkmaiden, name: "Piper of Pinkmaiden" }
+  - { id: plumm, name: "Plumm" }
+  - { id: pommingham, name: "Pommingham" }
+  - { id: poole, name: "Poole" }
+  - { id: prester-of-feastfires, name: "Prester of Feastfires" }
+  - { id: pryor-of-pebble, name: "Pryor of Pebble" }
+  - { id: pyle, name: "Pyle" }
+  - { id: pyne, name: "Pyne" }
+  - { id: qoherys-of-harrenhal, name: "Qoherys of Harrenhal" }
+  - { id: qorgyle-of-sandstone, name: "Qorgyle of Sandstone" }
+  - { id: quagg, name: "Quagg" }
+  - { id: rambton, name: "Rambton" }
+  - { id: redbeard, name: "Redbeard" }
+  - { id: redding, name: "Redding" }
+  - { id: redfort-of-redfort, name: "Redfort of Redfort" }
+  - { id: redwyne-of-the-arbor, name: "Redwyne of the Arbor" }
+  - { id: reed-of-greywater-watch, name: "Reed of Greywater Watch" }
+  - { id: reyne-of-castamere, name: "Reyne of Castamere" }
+  - { id: rhysling, name: "Rhysling" }
+  - { id: risley, name: "Risley" }
+  - { id: rogers-of-amberly, name: "Rogers of Amberly" }
+  - { id: rollingford, name: "Rollingford" }
+  - { id: roote-of-lord-harroway-s-town, name: "Roote of Lord Harroway's Town" }
+  - { id: rosby-of-rosby, name: "Rosby of Rosby" }
+  - { id: rowan-of-goldengrove, name: "Rowan of Goldengrove" }
+  - { id: roxton-of-the-ring, name: "Roxton of the Ring" }
+  - { id: royce-of-runestone, name: "Royce of Runestone" }
+  - { id: royce-of-the-gates-of-the-moon, name: "Royce of the Gates of the Moon" }
+  - { id: ruthermont, name: "Ruthermont" }
+  - { id: ruttiger, name: "Ruttiger" }
+  - { id: ryder-of-the-rills, name: "Ryder of the Rills" }
+  - { id: ryger-of-willow-wood, name: "Ryger of Willow Wood" }
+  - { id: rykker-of-duskendale, name: "Rykker of Duskendale" }
+  - { id: ryswell-of-the-rills, name: "Ryswell of the Rills" }
+  - { id: saltcliffe-of-saltcliffe, name: "Saltcliffe of Saltcliffe" }
+  - { id: santagar-of-spottswood, name: "Santagar of Spottswood" }
+  - { id: sarsfield-of-sarsfield, name: "Sarsfield of Sarsfield" }
+  - { id: sarwyck, name: "Sarwyck" }
+  - { id: seaworth-of-cape-wrath, name: "Seaworth of Cape Wrath" }
+  - { id: selmy-of-harvest-hall, name: "Selmy of Harvest Hall" }
+  - { id: serrett-of-silverhill, name: "Serrett of Silverhill" }
+  - { id: serry-of-southshield, name: "Serry of Southshield" }
+  - { id: sharp, name: "Sharp" }
+  - { id: shawney, name: "Shawney" }
+  - { id: shell, name: "Shell" }
+  - { id: shepherd, name: "Shepherd" }
+  - { id: shermer-of-smithyton, name: "Shermer of Smithyton" }
+  - { id: shett-of-gull-tower, name: "Shett of Gull Tower" }
+  - { id: shett-of-gulltown, name: "Shett of Gulltown" }
+  - { id: slate-of-blackpool, name: "Slate of Blackpool" }
+  - { id: sloane, name: "Sloane" }
+  - { id: slynt-of-harrenhal, name: "Slynt of Harrenhal" }
+  - { id: smallwood-of-acorn-hall, name: "Smallwood of Acorn Hall" }
+  - { id: sparr-of-great-wyk, name: "Sparr of Great Wyk" }
+  - { id: spicer-of-castamere, name: "Spicer of Castamere" }
+  - { id: stackhouse, name: "Stackhouse" }
+  - { id: stackspear, name: "Stackspear" }
+  - { id: staedmon-of-broad-arch, name: "Staedmon of Broad Arch" }
+  - { id: stane-of-driftwood-hall, name: "Stane of Driftwood Hall" }
+  - { id: stark-of-winterfell, name: "Stark of Winterfell" }
+  - { id: staunton-of-rook-s-rest, name: "Staunton of Rook's Rest" }
+  - { id: stokeworth-of-stokeworth, name: "Stokeworth of Stokeworth" }
+  - { id: stonehouse-of-old-wyk, name: "Stonehouse of Old Wyk" }
+  - { id: stonetree-of-harlaw, name: "Stonetree of Harlaw" }
+  - { id: stout-of-goldgrass, name: "Stout of Goldgrass" }
+  - { id: strickland, name: "Strickland" }
+  - { id: strong-of-harrenhal, name: "Strong of Harrenhal" }
+  - { id: sunderland-of-the-three-sisters, name: "Sunderland of the Three Sisters" }
+  - { id: sunderly-of-saltcliffe, name: "Sunderly of Saltcliffe" }
+  - { id: sunglass-of-sweetport-sound, name: "Sunglass of Sweetport Sound" }
+  - { id: swann-of-stonehelm, name: "Swann of Stonehelm" }
+  - { id: swyft-of-cornfield, name: "Swyft of Cornfield" }
+  - { id: swygert, name: "Swygert" }
+  - { id: tallhart-of-torrhen-s-square, name: "Tallhart of Torrhen's Square" }
+  - { id: tarbeck-of-tarbeck-hall, name: "Tarbeck of Tarbeck Hall" }
+  - { id: targaryen-of-king-s-landing, name: "Targaryen of King's Landing" }
+  - { id: tarly-of-horn-hill, name: "Tarly of Horn Hill" }
+  - { id: tarth-of-evenfall-hall, name: "Tarth of Evenfall Hall" }
+  - { id: tawney-of-orkmont, name: "Tawney of Orkmont" }
+  - { id: teague, name: "Teague" }
+  - { id: templeton, name: "Templeton" }
+  - { id: terrick, name: "Terrick" }
+  - { id: thenn, name: "Thenn" }
+  - { id: thorne, name: "Thorne" }
+  - { id: toland-of-ghost-hill, name: "Toland of Ghost Hill" }
+  - { id: tollett-of-the-grey-glen, name: "Tollett of the Grey Glen" }
+  - { id: torrent-of-littlesister, name: "Torrent of Littlesister" }
+  - { id: towers, name: "Towers" }
+  - { id: towers-of-harrenhal, name: "Towers of Harrenhal" }
+  - { id: toyne, name: "Toyne" }
+  - { id: trant-of-gallowsgrey, name: "Trant of Gallowsgrey" }
+  - { id: tudbury, name: "Tudbury" }
+  - { id: tully-of-riverrun, name: "Tully of Riverrun" }
+  - { id: turnberry, name: "Turnberry" }
+  - { id: tyrell-of-brightwater-keep, name: "Tyrell of Brightwater Keep" }
+  - { id: tyrell-of-highgarden, name: "Tyrell of Highgarden" }
+  - { id: uffering, name: "Uffering" }
+  - { id: uller-of-hellholt, name: "Uller of Hellholt" }
+  - { id: umber-of-the-last-hearth, name: "Umber of the Last Hearth" }
+  - { id: upcliff, name: "Upcliff" }
+  - { id: vaith-of-the-red-dunes, name: "Vaith of the Red Dunes" }
+  - { id: vance-of-atranta, name: "Vance of Atranta" }
+  - { id: vance-of-wayfarer-s-rest, name: "Vance of Wayfarer's Rest" }
+  - { id: varner, name: "Varner" }
+  - { id: velaryon-of-driftmark, name: "Velaryon of Driftmark" }
+  - { id: vikary, name: "Vikary" }
+  - { id: volmark, name: "Volmark" }
+  - { id: vypren, name: "Vypren" }
+  - { id: vyrwel-of-darkdell, name: "Vyrwel of Darkdell" }
+  - { id: wade, name: "Wade" }
+  - { id: wagstaff, name: "Wagstaff" }
+  - { id: waterman, name: "Waterman" }
+  - { id: waxley-of-wickenden, name: "Waxley of Wickenden" }
+  - { id: wayn, name: "Wayn" }
+  - { id: waynwood-of-ironoaks, name: "Waynwood of Ironoaks" }
+  - { id: weaver, name: "Weaver" }
+  - { id: webber-of-coldmoat, name: "Webber of Coldmoat" }
+  - { id: wells, name: "Wells" }
+  - { id: wendwater, name: "Wendwater" }
+  - { id: wensington, name: "Wensington" }
+  - { id: westbrook, name: "Westbrook" }
+  - { id: westerling-of-the-crag, name: "Westerling of the Crag" }
+  - { id: westford, name: "Westford" }
+  - { id: whent-of-harrenhal, name: "Whent of Harrenhal" }
+  - { id: whitehill, name: "Whitehill" }
+  - { id: willum, name: "Willum" }
+  - { id: wode, name: "Wode" }
+  - { id: woodfoot-of-bear-island, name: "Woodfoot of Bear Island" }
+  - { id: woods, name: "Woods" }
+  - { id: woodwright, name: "Woodwright" }
+  - { id: woolfield, name: "Woolfield" }
+  - { id: wull, name: "Wull" }
+  - { id: wydman, name: "Wydman" }
+  - { id: wyl-of-the-boneway, name: "Wyl of the Boneway" }
+  - { id: wylde-of-rain-house, name: "Wylde of Rain House" }
+  - { id: wynch-of-iron-holt, name: "Wynch of Iron Holt" }
+  - { id: wythers, name: "Wythers" }
+  - { id: yarwyck, name: "Yarwyck" }
+  - { id: yelshire, name: "Yelshire" }
+  - { id: yew, name: "Yew" }
+  - { id: yronwood-of-yronwood, name: "Yronwood of Yronwood" }
