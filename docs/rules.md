@@ -39,7 +39,7 @@ Avec la saison seule, un spectateur au milieu de la saison 3 ne verrait rien de 
 
 Décidé :
 
-- **Code télé usuel** : une saison s'écrit `s03`, un épisode `s03e09`.
+- **Code télé usuel** : une saison s'écrit `s03`, un épisode `s03e09` dans les données (minuscules, comme tous les identifiants). L'interface l'affiche `S03E09`, le même format que tvQ (`String(format: "S%02dE%02d", …)` dans `Episode.swift`).
 - **Chaque saison déclare son nombre d'épisodes** dans `series.yaml` (`episodes: 10`), pour construire le menu des épisodes.
 - **Les données disent quand ça arrive** : une mort dans l'épisode 9 de la saison 3 est étiquetée `s03e09`. On ne calcule pas « l'épisode suivant » : c'est l'interface qui décide quoi montrer.
 - **Le spectateur indique le dernier épisode vu** (« J'ai vu jusqu'à S03E08 »). L'app montre tout ce qui arrive dans les épisodes vus, et rien de la suite.
