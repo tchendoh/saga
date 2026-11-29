@@ -6,19 +6,34 @@ author: Pierce Brown
 # Les familles de cette série sont des maisons.
 groupLabels:
   family: { fr: Maison, en: House }
+# Sections d'après chapter-summaries.com (tables des matières de l'édition anglaise).
+# TODO: vérifier dans les livres, et dans l'édition française si sa numérotation diffère.
 books:
   - id: rr
     title: Red Rising
+    prologue: true
+    chapters: 44
   - id: gs
     title: Golden Son
+    prologue: true
+    chapters: 51
   - id: ms
     title: Morning Star
+    prologue: true
+    chapters: 65
+    epilogue: true
   - id: ig
     title: Iron Gold
+    opening: [mercury] # « The Fall of Mercury »
+    chapters: 65
   - id: da
     title: Dark Age
+    opening: [sovereign] # « The Sovereign »
+    prologue: true
+    chapters: 92
   - id: lb
     title: Light Bringer
+    chapters: 89
 colors:
   - { id: gold, hex: "#d4a72c", particle: au, name: { en: Gold, fr: Or } }
   - { id: red, hex: "#e5534b", particle: { en: of, fr: de }, name: { en: Red, fr: Rouge } }
