@@ -35,3 +35,30 @@ describe("validateAll", () => {
     expect(characters.every((c) => Array.isArray(c.facts) && Array.isArray(c.relations))).toBe(true);
   });
 });
+
+describe("appearances", () => {
+  const series = "id: t\ntitle: T\nauthor: A\nbooks:\n  - { id: one, title: One, prologue: true, chapters: 3 }\n  - { id: two, title: Two }\ncolors: []\n";
+  const hero = (extra = "") => `id: hero\n${extra}names:\n  - { value: Hero, since: one }\n`;
+  const load = (files: Record<string, string>) => validateAll({ "/data/t/series.yaml": series, ...files });
+
+  it("deduces introduced from the first appearance, and lists appearances in reading order", () => {
+    const [loaded] = load({ "/data/t/characters/hero.yaml": hero(), "/data/t/appearances/one.yaml": "c3: [hero]\np: [hero]\n" });
+    expect(loaded.characters[0].introduced).toBe("one:p");
+    expect(loaded.appearances.hero).toEqual(["one:p", "one:c3"]);
+  });
+  it("keeps a written introduced that is not after the first appearance", () => {
+    const [loaded] = load({ "/data/t/characters/hero.yaml": hero("introduced: one\n"), "/data/t/appearances/one.yaml": "c2: [hero]\n" });
+    expect(loaded.characters[0].introduced).toBe("one");
+  });
+  it("rejects an appearance before the written introduced", () => {
+    expect(() => load({ "/data/t/characters/hero.yaml": hero("introduced: one:c3\n"), "/data/t/appearances/one.yaml": "c1: [hero]\n" })).toThrow(/before "introduced"/);
+  });
+  it("needs introduced or appearances", () => {
+    expect(() => load({ "/data/t/characters/hero.yaml": hero() })).toThrow(/needs "introduced"/);
+  });
+  it("rejects an unknown section, book or character", () => {
+    expect(() => load({ "/data/t/characters/hero.yaml": hero(), "/data/t/appearances/one.yaml": "c9: [hero]\n" })).toThrow(/unknown section "c9"/);
+    expect(() => load({ "/data/t/characters/hero.yaml": hero("introduced: one\n"), "/data/t/appearances/nine.yaml": "c1: [hero]\n" })).toThrow(/named after its id/);
+    expect(() => load({ "/data/t/characters/hero.yaml": hero(), "/data/t/appearances/one.yaml": "c1: [hero, ghost]\n" })).toThrow(/unknown character "ghost"/);
+  });
+});

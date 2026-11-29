@@ -189,6 +189,19 @@ export const Character = z.object({
 export type Character = z.infer<typeof Character>;
 
 /**
+ * A character file as written: `introduced` may be left out when the character has appearances
+ * (data/<series>/appearances/<book>.yaml), from which it is then deduced.
+ */
+export const CharacterFile = Character.extend({ introduced: Label.optional() });
+
+/**
+ * Characters present in each section of a book, in data/<series>/appearances/<book>.yaml:
+ * section ("p", "c12", "e", "sovereign") -> character ids. Filled from what happens in the chapter,
+ * under the identity the reader perceives (a disguised character is noted under the disguise).
+ */
+export const Appearances = z.record(z.string(), z.array(z.string().regex(/^[a-z0-9-]+$/)));
+
+/**
  * A group with its own sheet, in data/<series>/groups/<id>.yaml: everything a short GroupRef says,
  * plus dated information. Same dating rules as a character; texts written in our own words.
  */
