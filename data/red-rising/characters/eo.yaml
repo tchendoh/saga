@@ -2,6 +2,10 @@ id: eo
 names:
   - value: { en: Eo of Lykos, fr: Eo de Lykos }
     since: rr
+# Surnom donné après la diffusion de son exécution (TODO : vérifier le nom dans l'édition française).
+aliases:
+  - value: { en: Persephone, fr: Perséphone }
+    since: rr:c8
 colors:
   - value: red
     since: rr

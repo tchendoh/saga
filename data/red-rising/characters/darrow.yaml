@@ -3,7 +3,7 @@ names:
   - value: { en: Darrow of Lykos, fr: Darrow de Lykos }
     since: rr
   - value: Darrow au Andromedus
-    since: gs
+    since: rr:c14
 colors:
   - value: red
     since: rr
@@ -11,7 +11,7 @@ colors:
     since: gs
 aliases:
   - value: { en: The Reaper, fr: le Faucheur }
-    since: gs
+    since: rr:c21
 gender: m
 relations:
   - value: { type: spouse, target: eo }
@@ -46,7 +46,7 @@ facts:
         the Senate. Husband of Virginia."
 memberships:
   - group: andromedus
-    since: gs
+    since: rr:c14
   - group: sons-of-ares
     since: gs
 

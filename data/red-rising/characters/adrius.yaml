@@ -3,7 +3,11 @@ names:
   - value: { en: The Jackal, fr: le Chacal }
     since: rr
   - value: "Adrius au Augustus"
-    since: gs
+    since: rr:c34
+# Faux nom sous lequel il livre le château de Jupiter, démasqué au chapitre 41.
+aliases:
+  - value: Lucian
+    since: rr:c41
 colors:
   - value: gold
     since: rr
@@ -31,7 +35,7 @@ facts:
       fr: "ArchGovernor de Mars, frère jumeau de Virginia."
 memberships:
   - group: augustus
-    since: gs
+    since: rr:c34
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de Virginia.
