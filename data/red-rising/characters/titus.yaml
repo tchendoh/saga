@@ -2,6 +2,10 @@ id: titus
 names:
   - value: "Titus au Ladros"
     since: rr
+# Son nom de Rouge, avant sa sculpture (révélé par Harmony).
+aliases:
+  - value: Arlus
+    since: gs:c9
 colors:
   - value: gold
     since: rr

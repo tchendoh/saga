@@ -4,7 +4,7 @@ names:
     since: gs
 aliases:
   - value: "The Protean Knight"
-    since: ms
+    since: gs:c14
 colors:
   - value: gold
     since: gs

@@ -4,7 +4,7 @@ names:
     since: rr
 aliases:
   - value: "The Morning Knight"
-    since: ms
+    since: gs:c11
 colors:
   - value: gold
     since: rr
