@@ -21,6 +21,12 @@
   5. Surnoms et vrais noms, avec leur tome de révélation.
   6. Changements d'allégeance et de titre.
   7. Faits marquants pour se rappeler d'un personnage.
+- **Présences par chapitre** : un fichier par tome, organisé par chapitre (`data/red-rising/appearances/gs.yaml` : `c1: [darrow, sevro]`), que le build inverse pour chaque fiche. Pré-rempli à partir des résumés de chapitres, puis vérifié.
+  - Affichage : « Première apparition » et « Vu pour la dernière fois : Golden Son, chapitre 12 ». Plus tard, une vue « Dans ce chapitre ».
+  - Recherche : les personnages présents au chapitre en cours passent en tête, puis ceux vus récemment.
+  - Une présence au chapitre 42 est visible dès le chapitre 42. Rien d'après la position du lecteur n'est utilisé, ni pour l'affichage ni pour le classement, et le nombre total d'apparitions n'est jamais montré, pour ne pas laisser deviner une mort.
+  - Un personnage déguisé ou à l'identité cachée est noté sous l'identité que le lecteur perçoit, sinon sa présence révèlerait le secret.
+  - `introduced` pourrait être déduit de la première présence au lieu d'être écrit à la main.
 - **Apparence des personnages** : description sommaire (« petit », « grande et belle ») tirée des wikis, pas des résumés, et datée par tome avec `since` (cicatrices, changements de couleur).
 - **Vérifier les termes de l'édition française** (titres, couleurs, allégeances, particules), marqués `TODO` dans `series.yaml`, ainsi que « of » / « O' » dans l'édition anglaise.
 
