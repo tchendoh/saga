@@ -75,3 +75,6 @@ dist-ssr
 ### Saga ###
 # Données générées par npm run data
 src/generated
+
+# Sources tierces téléchargées pour vérification, jamais commitées ni publiées
+sources
