@@ -164,7 +164,7 @@ books:
 
 ## Présences par chapitre
 
-Un fichier par tome, `data/<série>/appearances/<tome>.yaml`, liste les personnages présents dans chaque section :
+Un fichier par tome, `data/<série>/appearances/<tome>.yaml`, liste les personnages nommés ou présents dans chaque section :
 
 ```yaml
 # data/red-rising/appearances/rr.yaml
@@ -176,7 +176,7 @@ c26: [darrow, cassius, virginia, sevro]
 - Les clés sont les sections déclarées dans `series.yaml` (`p`, `c1`…, `e`, sections d'ouverture). Les identifiants sont ceux des fiches.
 - **`introduced` est déduit de la première présence** quand la fiche ne le donne pas. S'il est écrit, aucune présence ne peut le précéder ; on le retire alors pour le laisser déduire.
 - Un personnage est noté sous l'identité que le lecteur perçoit : déguisé, il est noté sous son déguisement, sinon sa présence révèlerait le secret.
-- Une présence compte dès que le personnage agit ou est nommé dans le chapitre ; on peut compléter au fil des lectures.
+- **On note tout personnage nommé dans le chapitre**, présent ou non : s'il est mentionné pour la première fois au chapitre 12, c'est là que le lecteur le découvre et veut pouvoir le chercher. Le fichier ne dit donc pas qui est physiquement là.
 
 ## Règles anti-spoiler
 

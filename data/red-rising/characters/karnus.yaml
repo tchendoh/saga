@@ -1,12 +1,10 @@
 id: karnus
-# TODO: present in Red Rising (book 1)? If so, set introduced to rr and move the first entries to rr.
-introduced: gs
 names:
   - value: "Karnus au Bellona"
-    since: gs
+    since: rr:c44
 colors:
   - value: gold
-    since: gs
+    since: rr:c44
 
 facts:
   - since: gs

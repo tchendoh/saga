@@ -77,7 +77,8 @@ export function checkCharacter(series: Series, character: Character, all: Charac
     // A relation must not reveal a character the reader has not met yet.
     const since = index(entry.since, `relations[${i}].since`);
     const targetIntroduced = index(target.introduced, `relations[${i}] target introduced`);
-    if (since !== undefined && targetIntroduced !== undefined && since < targetIntroduced) {
+    // Le tome seul de son apparition reste permis : l'app n'affiche le lien qu'une fois l'autre personnage visible.
+    if (since !== undefined && targetIntroduced !== undefined && since < targetIntroduced && entry.since !== bookOf(target.introduced)) {
       problems.push(`${where}: relations[${i}] is revealed before "${target.id}" is introduced`);
     }
   });

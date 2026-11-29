@@ -1,12 +1,10 @@
 id: clown
-# TODO: present in Red Rising (book 1)? If so, set introduced to rr and move the first entries to rr.
-introduced: ig
 names:
   - value: "Clown"
-    since: ig
+    since: rr:c18
 colors:
   - value: gold
-    since: ig
+    since: rr:c18
 
 facts:
   - since: ig

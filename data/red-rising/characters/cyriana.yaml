@@ -1,15 +1,13 @@
 id: cyriana
-# TODO: present in Red Rising (book 1)? If so, set introduced to rr and move the first entries to rr.
-introduced: ms
 names:
-  - value: "Cyriana au Tanus"
-    since: ms
-aliases:
+  # Connue d'abord sous son surnom à l'Institut.
   - value: "Thistle"
+    since: rr:c18
+  - value: "Cyriana au Tanus"
     since: ms
 colors:
   - value: gold
-    since: ms
+    since: rr:c18
 
 facts:
   - since: ms
