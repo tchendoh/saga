@@ -166,7 +166,8 @@ export function viewCharacter(
     facts: visibleFacts(visible(character.facts)).map((fact) => resolveTerms(fact.value[language] ?? fact.value.fr ?? fact.value.en ?? "", series, edition)),
     death,
     ...(character.portrait ? { portrait: { src: `/portraits/${series.id}/${character.portrait.file}`, position: facePosition(character.portrait), ratio: character.portrait.ratio, x: character.portrait.x, y: character.portrait.y } } : {}),
-    searchKeys: [...names, ...aliases].flatMap((entry) => allEditions(entry.value)).map(normalize),
+    // Les titres visibles aussi, actuels ou anciens : on cherche « Storm Knight » comme on cherchait le surnom.
+    searchKeys: [...names, ...aliases, ...known(character.titles)].flatMap((entry) => allEditions(entry.value)).map(normalize),
   };
 }
 
@@ -183,7 +184,7 @@ export function facePosition({ x, y, ratio }: { x: number; y: number; ratio: num
   return `${Math.round(px * 100)}% ${Math.round(py * 100)}%`;
 }
 
-/** Keeps the characters whose visible names or aliases contain the query, in any edition. */
+/** Keeps the characters whose visible names, aliases or titles contain the query, in any edition. */
 export function search(views: CharacterView[], query: string): CharacterView[] {
   const q = normalize(query);
   if (q === "") return views;

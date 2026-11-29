@@ -2,9 +2,6 @@ id: kalindora
 names:
   - value: "Kalindora au San"
     since: da
-aliases:
-  - value: "The Love Knight"
-    since: da
 colors:
   - value: gold
     since: da
@@ -14,6 +11,10 @@ death:
   value:
     fr: "Morte de ses blessures."
     en: "Died of her wounds."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Love Knight
+    since: da:c4
 facts:
   - since: da
     value:
@@ -26,6 +27,9 @@ memberships:
     since: da
   - group: society
     since: da
+  - group: olympic-knights
+    how: office
+    since: da:c4
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Olympic Knight, tante d'Alexandar au Arcos, cliente de House Grimmus.

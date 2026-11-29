@@ -36,6 +36,7 @@ Deux autres notions restent à part, pour des raisons pratiques :
 
 - **Couleur** (`colors`) : la caste de Red Rising. C'est en principe un groupe de sorte `caste`, mais elle sert aussi à teinter la fiche et à repérer la particule du nom (« au », « of ») ; elle garde donc son propre champ.
 - **Titre** (`titles`) : un rang ou un titre tel qu'écrit dans l'œuvre (« Lancer », « Lord of Winterfell »). Une fonction exercée au sein d'une institution (Small Council) est une appartenance, pas un titre.
+  La recherche trouve un personnage par ses titres visibles, actuels ou anciens, comme par ses surnoms. Un poste qui porte un nom propre peut être les deux : les chevaliers olympiens de Red Rising appartiennent au groupe `olympic-knights` (`how: office`) et portent leur titre (« Storm Knight »).
 
 ### Les sortes de groupes (`kind`)
 

@@ -2,9 +2,6 @@ id: aja
 names:
   - value: "Aja au Grimmus"
     since: gs
-aliases:
-  - value: "The Protean Knight"
-    since: gs:c14
 colors:
   - value: gold
     since: gs
@@ -14,6 +11,10 @@ death:
     fr: "Tuée par Sevro"
     en: "Dead."
 
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Protean Knight
+    since: gs:c14
 facts:
   - since: gs
     draft: true # à réécrire
@@ -29,6 +30,9 @@ memberships:
   - group: grimmus
     since: gs
   - group: society
+    since: gs:c14
+  - group: olympic-knights
+    how: office
     since: gs:c14
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).

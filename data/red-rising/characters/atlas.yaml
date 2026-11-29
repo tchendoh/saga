@@ -2,9 +2,6 @@ id: atlas
 names:
   - value: "Atlas au Raa"
     since: da
-aliases:
-  - value: "The Fear Knight"
-    since: da:c5
 colors:
   - value: gold
     since: da
@@ -14,6 +11,10 @@ death:
   value:
     fr: "Tué dans le hangar de Lysander."
     en: "Killed in Lysander's hangar."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Fear Knight
+    since: da:c5
 facts:
   - since: da
     value:
@@ -26,6 +27,9 @@ memberships:
     since: da
   - group: society
     since: da
+  - group: olympic-knights
+    how: office
+    since: da:c5
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Frère de Romulus au Raa, Legate de la Zero Legion (les Gorgons), ancien pupille de House Lune, client de House Grimmus.

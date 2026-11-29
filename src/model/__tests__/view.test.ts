@@ -86,6 +86,21 @@ describe("search", () => {
     const early = [viewCharacter(series, hero, 0, "en", "fr")!];
     expect(search(early, "reaper")).toEqual([]);
   });
+  it("finds a character by a revealed title, current or former", () => {
+    const knight = Character.parse({
+      id: "knight",
+      introduced: "one",
+      names: [{ value: "Some Knight", since: "one" }],
+      titles: [
+        { value: "Storm Knight", since: "one", until: "two" },
+        { value: "Sovereign", since: "two" },
+      ],
+    });
+    expect(search([viewCharacter(series, knight, 0, "en", "fr")!], "sovereign")).toEqual([]);
+    const later = [viewCharacter(series, knight, 1, "en", "fr")!];
+    expect(search(later, "sovereign").map((v) => v.id)).toEqual(["knight"]);
+    expect(search(later, "storm knight").map((v) => v.id)).toEqual(["knight"]);
+  });
 });
 
 describe("particle by edition", () => {

@@ -11,6 +11,11 @@ death:
   value:
     fr: "Tué par le Jackal et Lilath."
     en: "Killed by the Jackal and Lilath."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Rage Knight
+    since: rr:c17
+    until: gs:c13
 facts:
   - since: gs
     draft: true # à réécrire
@@ -19,6 +24,10 @@ facts:
 memberships:
   - group: arcos
     since: rr
+  - group: olympic-knights
+    how: office
+    since: rr:c17
+    until: gs:c13
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Ancien Rage Knight, chef de House Arcos.

@@ -40,6 +40,10 @@ memberships:
     since: rr
   - group: sons-of-ares
     since: gs:c42
+  - group: olympic-knights
+    how: office
+    since: gs:c13
+    until: gs:c42
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Ancien Proctor de Mars, père de Sevro.

@@ -2,13 +2,14 @@ id: diomedes
 names:
   - value: "Diomedes au Raa"
     since: ig
-aliases:
-  - value: "The Storm Knight"
-    since: ig
 colors:
   - value: gold
     since: ig
 
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Storm Knight
+    since: ig:c20
 facts:
   - since: ig
     draft: true # à réécrire
@@ -24,6 +25,9 @@ memberships:
   - group: raa
     since: ig
   - group: rim-dominion
+    since: ig:c20
+  - group: olympic-knights
+    how: office
     since: ig:c20
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).

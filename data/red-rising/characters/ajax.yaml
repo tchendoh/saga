@@ -3,9 +3,6 @@ introduced: ig
 names:
   - value: "Ajax"
     since: ig
-aliases:
-  - value: "The Storm Knight"
-    since: da:c4
 colors:
   - value: gold
     since: ig
@@ -15,6 +12,10 @@ death:
   value:
     fr: "Tué au combat ; Victra rapporte sa tête."
     en: "Killed in battle; Victra brings back his head."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Storm Knight
+    since: da:c4
 facts:
   - since: da
     value:
@@ -27,6 +28,9 @@ memberships:
     since: da
   - group: society
     since: da
+  - group: olympic-knights
+    how: office
+    since: da:c4
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Fils d'Aja au Grimmus et d'Atlas au Raa, héritier de House Grimmus, Legate des Iron Leopards.
