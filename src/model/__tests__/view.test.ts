@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { labelIndex } from "../position";
 import { Character, type Series } from "../schema";
 import { compareViews, facePosition, hasNewInfo, nameParts, normalize, search, viewCharacter, withHomonyms, type CharacterView } from "../view";
 
@@ -242,5 +243,29 @@ describe("withHomonyms", () => {
     const [a, b] = withHomonyms([view("magnus", "The Ash Lord"), view("duke", "The Duke of Hands")]);
     expect(a.homonyms).toBeUndefined();
     expect(b.homonyms).toBeUndefined();
+  });
+});
+
+describe("narrator role", () => {
+  const chaptered: Series = { ...series, books: [{ id: "one", title: "One", chapters: 3 }] };
+  const teller = Character.parse({
+    id: "teller",
+    introduced: "one:c1",
+    names: [{ value: "Teller", since: "one:c1" }],
+    colors: [{ value: "red", since: "one:c1" }],
+    roles: [{ value: "narrator", since: "one:c2" }],
+    facts: [{ since: "one:c2", value: { fr: "Un secret.", en: "A secret." } }],
+  });
+  const at = (label: string) => labelIndex(chaptered, label);
+
+  it("shows the role from the chapter it narrates, unlike other information", () => {
+    expect(viewCharacter(chaptered, teller, at("one:c1"), "en", "fr")!.roles).toEqual([]);
+    const view = viewCharacter(chaptered, teller, at("one:c2"), "en", "fr")!;
+    expect(view.roles).toEqual(["narrator"]);
+    expect(view.facts).toEqual([]);
+  });
+
+  it("counts the role as new information from that chapter", () => {
+    expect(hasNewInfo(chaptered, { ...teller, facts: [] }, at("one:c1"), at("one:c2"))).toBe(true);
   });
 });

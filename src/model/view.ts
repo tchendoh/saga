@@ -84,6 +84,14 @@ function allEditions(text: EditionText): string[] {
   return typeof text === "string" ? [text] : Object.values(text);
 }
 
+/**
+ * Exception à visibleFrom : un rôle (narrateur) est annoncé par le titre du chapitre,
+ * il est donc visible dès la section indiquée au lieu de la suivante.
+ */
+function isRoleVisible(series: Series, since: string, position: Position): boolean {
+  return labelIndex(series, since) <= position;
+}
+
 /** Returns null when the character has not been introduced yet at this position. */
 export function viewCharacter(
   series: Series,
@@ -154,7 +162,7 @@ export function viewCharacter(
     previousNames: names.slice(0, -1).reverse().map((n) => inEdition(n.value, edition)),
     aliases: aliases.map((alias) => inEdition(alias.value, edition)),
     color: color && { id: color.id, name: inEdition(color.name, edition), hex: color.hex, particle: color.particle && inEdition(color.particle, edition) },
-    roles: [...new Set(visible(character.roles).map((r) => r.value))],
+    roles: [...new Set(character.roles.filter((r) => isRoleVisible(series, r.since, position)).map((r) => r.value))],
     facts: visibleFacts(visible(character.facts)).map((fact) => resolveTerms(fact.value[language] ?? fact.value.fr ?? fact.value.en ?? "", series, edition)),
     death,
     ...(character.portrait ? { portrait: { src: `/portraits/${series.id}/${character.portrait.file}`, position: facePosition(character.portrait), ratio: character.portrait.ratio, x: character.portrait.x, y: character.portrait.y } } : {}),
@@ -203,7 +211,6 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
     ...character.names,
     ...character.aliases,
     ...character.colors,
-    ...character.roles,
     ...character.memberships,
     ...character.titles,
     ...character.relations,
@@ -212,11 +219,15 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
     // La fin d'un lien est aussi une nouvelle information.
     ...[...character.memberships, ...character.titles].flatMap((e) => (e.until && e.until !== "unknown" ? [{ since: e.until }] : [])),
   ];
-  return entries.some((entry) => {
-    // Une mort n'apparait jamais avec le personnage : pas d'exception pour elle.
-    const introduced = entry === character.death ? undefined : character.introduced;
-    return isVisible(series, entry.since, position, introduced) && !isVisible(series, entry.since, knownAt, introduced);
-  });
+  const newRole = character.roles.some((r) => isRoleVisible(series, r.since, position) && !isRoleVisible(series, r.since, knownAt));
+  return (
+    newRole ||
+    entries.some((entry) => {
+      // Une mort n'apparait jamais avec le personnage : pas d'exception pour elle.
+      const introduced = entry === character.death ? undefined : character.introduced;
+      return isVisible(series, entry.since, position, introduced) && !isVisible(series, entry.since, knownAt, introduced);
+    })
+  );
 }
 
 export type GroupBy = "name" | "family" | "allegiance";
