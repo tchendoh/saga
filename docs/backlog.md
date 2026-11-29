@@ -13,6 +13,15 @@
 - **Avancer la date de sept morts** importées trop tard (marquées d'un `TODO`).
 - **Extraire les relations** des anciennes descriptions (« fils de », « épouse de »…) et des liens de clientèle conservés en commentaires.
 - **Personnages secondaires du tome 1** à ajouter (famille de Darrow à Lykos, élèves de l'Institut…).
+- **Exploiter les résumés de chapitres** (chapter-summaries.com, extraits dans `sources/chapter-summaries/red-rising/chapters.json`, hors du dépôt, par `scripts/extract-chapter-summaries.ts`). Résumés générés par un modèle de langue : tout est à confirmer dans les livres, et rien n'est copié tel quel. Dans l'ordre :
+  1. Première apparition de chaque personnage (tome et chapitre), pour vérifier `introduced` et trouver les personnages manquants.
+  2. Révélations et morts, avec leur tome.
+  3. Narrateurs par chapitre (donnés par les titres à partir d'Iron Gold).
+  4. Lieux et groupes.
+  5. Surnoms et vrais noms, avec leur tome de révélation.
+  6. Changements d'allégeance et de titre.
+  7. Faits marquants pour se rappeler d'un personnage.
+- **Apparence des personnages** : description sommaire (« petit », « grande et belle ») tirée des wikis, pas des résumés, et datée par tome avec `since` (cicatrices, changements de couleur).
 - **Vérifier les termes de l'édition française** (titres, couleurs, allégeances, particules), marqués `TODO` dans `series.yaml`, ainsi que « of » / « O' » dans l'édition anglaise.
 
 ## Interface
