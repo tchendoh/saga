@@ -25,7 +25,12 @@ facts:
 
 - Position : pour l'instant, **le tome seulement** (`rr`, `gs`, `ms`…). Un fait marqué `gs` est visible dès qu'on commence Golden Son.
 - **Règle d'écriture** : la description d'un tome présente le personnage tel qu'on le découvre, sans rien annoncer de ce qui lui arrive dans ce tome. Une révélation (mort, trahison, vraie identité) n'est marquée qu'à partir du **tome suivant**. Exemple : la mort d'Eo n'apparait qu'à partir de `gs`.
-- Le format doit permettre d'aller plus finement plus tard sans réécrire les données existantes : on ajouterait un suffixe (`gs:12`), et `gs` seul resterait synonyme de « début du tome ».
+- **Chapitres** (décidé le 29 novembre 2026, pas encore implémenté) : une position peut préciser la section du tome après un deux-points.
+  - `gs:c12` pour le chapitre 12, `gs:p` pour le prologue, `gs:e` pour l'épilogue.
+  - Chaque tome déclare dans `series.yaml` son nombre de chapitres (`chapters: 65`), et s'il a un prologue ou un épilogue (`prologue: true`, `epilogue: true`). Les sections d'ouverture à titre propre (« The Sovereign », « The Fall of Mercury ») sont listées dans `opening`, avec un code à elles (`da:sovereign`).
+  - Ordre dans un tome : sections d'ouverture, prologue, chapitres 1 à N, épilogue. Une position qui n'existe pas (`ms:c70`) est refusée au build.
+  - `gs` seul garde son sens : visible dès le début du tome, avant toute section. Les données existantes restent justes et sont redatées au chapitre au fil du travail, sans être effacées.
+  - Une révélation datée au chapitre n'apparait qu'à partir de la section suivante, comme elle n'apparait qu'au tome suivant quand on ne connait que le tome.
 - Données saisies en YAML, validées au build avec Zod.
 - Règles de validation propres au projet, par exemple : aucun fait révélé avant l'introduction du personnage, chaque texte présent dans toutes les langues.
 - Les fichiers de données sont indépendants du site, pour pouvoir servir plus tard à une app native (Swift, `Codable`).
