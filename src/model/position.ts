@@ -101,7 +101,11 @@ export function effectivePosition(series: Series, current: string, level: Spoile
  */
 export function visibleFrom(series: Series, since: string, introduced?: string): Position {
   const index = labelIndex(series, since);
-  if (series.medium !== "books" || !since.includes(":") || since === introduced) return index;
+  if (series.medium !== "books" || !since.includes(":")) return index;
+  // Tant que le lecteur ne choisit que son tome, sa position est le début du tome : un personnage qui
+  // apparait dans le tome doit être visible dès ce début, comme avant les chapitres.
+  // TODO: revenir à `index` quand le lecteur pourra choisir son chapitre.
+  if (since === introduced) return labelIndex(series, bookOf(since));
   return index + 1;
 }
 

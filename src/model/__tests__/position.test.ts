@@ -71,11 +71,12 @@ describe("chapters", () => {
     expect(isVisible(withChapters, "two:c1", atC2)).toBe(true);
     expect(isVisible(withChapters, "two:p", atC1)).toBe(true);
   });
-  it("shows a character during the chapter where they appear, with what is dated from it", () => {
+  it("shows a character from the start of the book where they appear, while the reader only picks a book", () => {
+    const atStart = labelIndex(withChapters, "two");
     const atC1 = labelIndex(withChapters, "two:c1");
-    expect(isVisible(withChapters, "two:c1", atC1, "two:c1")).toBe(true);
+    expect(isVisible(withChapters, "two:c2", atStart, "two:c2")).toBe(true);
     expect(isVisible(withChapters, "two:c2", atC1, "two:c1")).toBe(false);
-    expect(visibleFrom(withChapters, "two:c1", "two:c1")).toBe(atC1);
+    expect(visibleFrom(withChapters, "two:c2", "two:c2")).toBe(atStart);
     expect(visibleFrom(withChapters, "two:c1")).toBe(atC1 + 1);
   });
   it("shows what happens in a book's last chapter from the next book's start", () => {
