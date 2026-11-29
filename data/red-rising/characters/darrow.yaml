@@ -65,6 +65,9 @@ memberships:
     since: rr:c8
   - group: republic
     since: ig:mercury
+  - group: mars
+    how: sorted
+    since: rr:c17
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: ArchPrimus de l'Institute of Mars, lancier de House Augustus.

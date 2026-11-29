@@ -20,6 +20,9 @@ facts:
 memberships:
   - group: republic
     since: ig:c16
+  - group: mars
+    how: sorted
+    since: rr:c18
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Howler.

@@ -16,3 +16,7 @@ facts:
     value:
       fr: Élève de l'Institut appréciée de ses camarades, sociable et pleine d'assurance.
       en: Institute student well liked by her peers, sociable and self-assured.
+memberships:
+  - group: mars
+    how: sorted
+    since: rr:c18

@@ -19,6 +19,9 @@ facts:
 memberships:
   - group: rath
     since: rr
+  - group: diana
+    how: sorted
+    since: rr:c30
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lancier de House Augustus.

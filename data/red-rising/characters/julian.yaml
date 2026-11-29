@@ -24,3 +24,6 @@ death:
 memberships:
   - group: bellona
     since: rr
+  - group: mars
+    how: sorted
+    since: rr:c18

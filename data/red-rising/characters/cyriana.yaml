@@ -22,6 +22,9 @@ facts:
 memberships:
   - group: tanus
     since: ms:c43
+  - group: mars
+    how: sorted
+    since: rr:c18
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Ancienne Howler, maintenant lieutenante des Boneriders.

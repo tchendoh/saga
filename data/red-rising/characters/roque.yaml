@@ -35,6 +35,9 @@ memberships:
     since: rr
   - group: society
     since: gs:c51
+  - group: mars
+    how: sorted
+    since: rr:c18
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lancier de House Augustus.

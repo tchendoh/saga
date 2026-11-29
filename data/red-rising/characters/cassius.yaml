@@ -59,6 +59,9 @@ memberships:
   - group: olympic-knights
     how: office
     since: lb:c35
+  - group: mars
+    how: sorted
+    since: rr:c18
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Héritier de House Bellona, fils de Tiberius, lancier de House Bellona.

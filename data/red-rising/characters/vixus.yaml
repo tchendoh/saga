@@ -19,6 +19,9 @@ facts:
 memberships:
   - group: sarna
     since: rr:c22
+  - group: mars
+    how: sorted
+    since: rr:c22
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Ancien de House Mars, lieutenant des Boneriders.

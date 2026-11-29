@@ -42,6 +42,9 @@ memberships:
     since: rr:c29
   - group: society
     since: gs:c51
+  - group: pluto
+    how: sorted
+    since: rr:c32
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de Virginia.

@@ -33,6 +33,9 @@ memberships:
     since: gs
   - group: society
     since: gs:c51
+  - group: mars
+    how: sorted
+    since: rr:c18
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Ancienne de House Mars, demi-sœur de Victra, fille d'Agrippina.

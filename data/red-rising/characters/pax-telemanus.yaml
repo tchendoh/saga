@@ -20,3 +20,6 @@ facts:
 memberships:
   - group: telemanus
     since: rr
+  - group: minerva
+    how: sorted
+    since: rr:c26

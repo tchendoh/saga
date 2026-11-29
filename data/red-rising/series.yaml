@@ -6,6 +6,7 @@ author: Pierce Brown
 # Les familles de cette série sont des maisons.
 groupLabels:
   family: { fr: Maison, en: House }
+  schoolHouse: { fr: Maison de l'Institut, en: Institute House }
 # Sections d'après chapter-summaries.com (tables des matières de l'édition anglaise).
 # TODO: vérifier dans les livres, et dans l'édition française si sa numérotation diffère.
 books:
@@ -80,6 +81,11 @@ groups:
   - { id: valii-rath, name: Valii-Rath, kind: family }
   - { id: velocitor, name: Velocitor, kind: family }
   - { id: votum, name: Votum, kind: family }
+  # Maisons de l'Institut. TODO : vérifier leur nom dans l'édition française.
+  - { id: mars, name: Mars, kind: school-house }
+  - { id: minerva, name: { en: Minerva, fr: Minerve }, kind: school-house }
+  - { id: diana, name: { en: Diana, fr: Diane }, kind: school-house }
+  - { id: pluto, name: { en: Pluto, fr: Pluton }, kind: school-house }
   # TODO: verify French-edition names of the factions below.
   - { id: sons-of-ares, name: { en: Sons of Ares, fr: Fils d'Arès }, kind: faction }
   - { id: society, name: { en: The Society, fr: La Société }, kind: faction }

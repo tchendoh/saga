@@ -23,3 +23,6 @@ death:
 memberships:
   - group: ladros
     since: rr
+  - group: mars
+    how: sorted
+    since: rr:c18
