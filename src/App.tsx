@@ -7,7 +7,7 @@ import { SettingsPage } from "./components/SettingsPage";
 import { stringsFor } from "./i18n";
 import { allSeries } from "./model/data";
 import { viewGroup } from "./model/group";
-import { bookOf, effectivePosition, episodeId, firstUnit, isNewIn, positionLabel, seasonOf, sections, storedPosition, units } from "./model/position";
+import { bookOf, bookStart, effectivePosition, episodeId, firstUnit, isNewIn, positionLabel, seasonOf, sections, storedPosition, units } from "./model/position";
 import { bookNumber, inEdition } from "./model/text";
 import { compareViews, groupViews, hasNewInfo, search, viewCharacter, withHomonyms, type CharacterView, type GroupBy } from "./model/view";
 import { markHintSeen, markKnown, seriesProgress, toggleFavorite, unmarkKnown, type SeriesSettings } from "./settings/settings";
@@ -222,8 +222,8 @@ export default function App() {
             <>
               <label className="book">
                 <span className="visually-hidden">{t.currentBook}</span>
-                {/* Changer de tome ramène à « chapitre non précisé ». */}
-                <select value={currentBook.id} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
+                {/* Changer de tome ramène à sa première section (prologue ou chapitre 1). */}
+                <select value={currentBook.id} onChange={(e) => saveProgress({ ...progress, book: bookStart(series.books.find((b) => b.id === e.target.value)!) })}>
                   {series.books.map((b) => (
                     <option key={b.id} value={b.id}>
                       {bookNumber(series, b.id)}. {inEdition(b.title, edition)}

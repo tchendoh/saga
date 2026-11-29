@@ -71,9 +71,15 @@ export function seasonOf(episode: string): string {
   return episode.replace(/e\d+$/, "");
 }
 
-/** Where a new reader or viewer starts: the first book, or the first episode watched. */
+/** Where a reader starts a book: its first section (opening section, prologue or chapter 1), or the book itself when it declares none. */
+export function bookStart(book: Book): string {
+  const first = sections(book)[0];
+  return first ? `${book.id}:${first}` : book.id;
+}
+
+/** Where a new reader or viewer starts: the first section of the first book, or the first episode watched. */
 export function firstUnit(series: Series): string {
-  return units(series)[0];
+  return series.medium === "books" ? bookStart(series.books[0]) : units(series)[0];
 }
 
 /**

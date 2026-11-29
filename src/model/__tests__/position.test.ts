@@ -84,6 +84,10 @@ describe("chapters", () => {
     expect(isVisible(withChapters, "two:c1", atStart)).toBe(false);
     expect(isVisible(withChapters, "one:c2", atStart)).toBe(true);
   });
+  it("starts a new reader at the first section of the first book", () => {
+    expect(firstUnit(withChapters)).toBe("one:p");
+    expect(firstUnit(series)).toBe("one");
+  });
   it("moves a reader in a chapter to the next book's start when the book is finished", () => {
     expect(effectivePosition(withChapters, "one:c1", "finished")).toBe(labelIndex(withChapters, "two"));
     expect(effectivePosition(withChapters, "one:c1", "none")).toBe(labelIndex(withChapters, "one:c1"));
