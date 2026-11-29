@@ -4,7 +4,7 @@ names:
   - value: "Mustang"
     since: rr:c26
   - value: "Virginia au Augustus"
-    since: gs
+    since: rr:c43
 # Une sentinelle de Minerva l'appelle Virginia devant Darrow (d'après le résumé, à vérifier dans le livre).
 aliases:
   - value: "Virginia"
@@ -20,7 +20,7 @@ facts:
         vite par son habileté.
       en: Institute student, quick-witted, independent and self-assured. She soon
         stands out for her skill.
-  - since: gs
+  - since: rr:c43
     draft: true # à réécrire
     value:
       fr: "Fille de Nero, sœur jumelle d'Adrius."
@@ -39,7 +39,7 @@ facts:
       en: "Sovereign of the Solar Republic and head of House Augustus. Darrow's wife."
 memberships:
   - group: augustus
-    since: gs
+    since: rr:c43
   - group: republic
     since: da
 
