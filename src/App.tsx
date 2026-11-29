@@ -133,6 +133,7 @@ export default function App() {
       onAcknowledge={() => saveProgress(markKnown(progress, view.id, positionLabel(series, position)))}
       newInBook={isNewIn(series, view.introducedIndex, book)}
       highlighted={highlighted === view.id}
+      autoExpand={query.trim() !== "" && results.length === 1}
       onGoTo={goTo}
       onOpenGroup={(id) => {
         setOpenGroup(id);

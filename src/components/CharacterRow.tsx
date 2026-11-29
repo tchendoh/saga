@@ -17,11 +17,17 @@ type Props = {
   highlighted: boolean;
   onGoTo: (id: string) => void;
   onOpenGroup: (id: string) => void;
+  /** Ouvre la fiche complète sans clic (une recherche qui ne trouve que ce personnage). */
+  autoExpand: boolean;
 };
 
 export function CharacterRow(props: Props) {
   const { view, t, favorite, known, isNew, onToggleFavorite, onToggleKnown, onAcknowledge } = props;
   const [showPrevious, setShowPrevious] = useState(false);
+  // Fiche courte par défaut ; un clic l'allonge. Sans choix du lecteur (null), on suit autoExpand.
+  const [open, setOpen] = useState<boolean | null>(null);
+  const expanded = open ?? props.autoExpand;
+  const toggle = () => setOpen(!expanded);
   // Photo agrandie par-dessus la page ; un clic n'importe où la referme.
   const [zoomed, setZoomed] = useState(false);
   // Rapport largeur / hauteur de l'écran, suivi pendant l'agrandissement (on peut tourner le téléphone).
@@ -74,7 +80,15 @@ export function CharacterRow(props: Props) {
         { label: favorite ? t.unfavorite : t.favorite, icon: favorite ? "☆" : "★", onAction: onToggleFavorite },
       ]}
     >
-      <article id={`char-${view.id}`} className={`card${favorite ? " pinned" : ""}${props.highlighted ? " highlight" : ""}`}>
+      <article
+        id={`char-${view.id}`}
+        className={`card${expanded ? "" : " short"}${favorite ? " pinned" : ""}${props.highlighted ? " highlight" : ""}`}
+        onClick={(e) => {
+          // Un clic sur un bouton ou un lien garde son propre effet ; une sélection de texte n'allonge rien.
+          if ((e.target as HTMLElement).closest("button, a") || getSelection()?.toString()) return;
+          toggle();
+        }}
+      >
         {/* Header: identity on the left; color (and, with a mouse, actions) in the top-right corner */}
         <header className="card-head">
           {/* Portrait carré, recadré sur le visage (voir facePosition). */}
@@ -105,6 +119,10 @@ export function CharacterRow(props: Props) {
             )}
           </div>
           {view.color && <span className="tag caste">{view.color.name}</span>}
+          {/* Pour le clavier et les lecteurs d'écran : le même effet que le clic sur la fiche. */}
+          <button className="visually-hidden" aria-expanded={expanded} onClick={toggle}>
+            {expanded ? t.collapseCard : t.expandCard}
+          </button>
           <span className="actions">
             <button className={`act${favorite ? " on" : ""}`} onClick={onToggleFavorite} aria-pressed={favorite} aria-label={favorite ? t.unfavorite : t.favorite} title={favorite ? t.unfavorite : t.favorite}>
               {favorite ? "★" : "☆"}
@@ -115,7 +133,13 @@ export function CharacterRow(props: Props) {
           </span>
         </header>
 
-        {(view.facts.length > 0 || view.death) && (
+        {/* Fiche courte : la première description, sur une ligne. */}
+        {!expanded && view.facts.length > 0 && (
+          <div className="card-body">
+            <p className="desc clamp">{view.facts[0]}</p>
+          </div>
+        )}
+        {expanded && (view.facts.length > 0 || view.death) && (
           <div className="card-body">
             {view.facts.map((fact) => (
               <p key={fact} className="desc">
@@ -127,7 +151,7 @@ export function CharacterRow(props: Props) {
         )}
 
         {/* Details: fixed fields, each shown only when it has a value */}
-        {(view.title || lines.length > 0 || view.formerGroups.length > 0 || view.relations.length > 0 || view.homonyms) && (
+        {expanded && (view.title || lines.length > 0 || view.formerGroups.length > 0 || view.relations.length > 0 || view.homonyms) && (
         <dl className="card-details">
           {/* Une ligne par sorte de groupe : famille, maison d'école, allégeance, fonction, caste. */}
           {lines.map((role) => (
@@ -199,7 +223,7 @@ export function CharacterRow(props: Props) {
               {view.death && <span className="tag dead">† {t.dead}</span>}
             </span>
           )}
-          {view.previousNames.length > 0 && (
+          {expanded && view.previousNames.length > 0 && (
             <span className="previous">
               <button onClick={() => setShowPrevious(!showPrevious)} aria-expanded={showPrevious}>
                 {showPrevious ? t.hidePreviousNames : t.previousNames(view.previousNames.length)}
