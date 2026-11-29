@@ -4,7 +4,7 @@ names:
   - value: "Thistle"
     since: rr:c18
   - value: "Cyriana au Tanus"
-    since: ms
+    since: ms:c43
 colors:
   - value: gold
     since: rr:c18

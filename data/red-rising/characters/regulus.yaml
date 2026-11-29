@@ -1,10 +1,10 @@
 id: regulus
 names:
-  - value: "Regulus ag Sun"
-    since: ms
-aliases:
+  # Connu d'abord sous son surnom, son vrai nom quand les Hurleurs le trouvent.
   - value: "Quicksilver"
     since: ms
+  - value: "Regulus ag Sun"
+    since: ms:c16
 colors:
   - value: silver
     since: ms

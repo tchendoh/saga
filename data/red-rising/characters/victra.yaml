@@ -3,7 +3,7 @@ names:
   - value: "Victra au Julii"
     since: gs
   - value: "Victra au Barca"
-    since: ig
+    since: ms:c55
 colors:
   - value: gold
     since: gs
@@ -25,7 +25,7 @@ memberships:
   - group: julii
     since: gs
   - group: barca
-    since: ig
+    since: ms:c55
   - group: republic
     since: da
 

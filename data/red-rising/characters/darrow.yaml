@@ -12,6 +12,9 @@ colors:
 aliases:
   - value: { en: The Reaper, fr: le Faucheur }
     since: rr:c21
+  # TODO : vérifier le surnom dans l'édition française.
+  - value: Morning Star
+    since: ms:c35
 gender: m
 relations:
   - value: { type: spouse, target: eo }
