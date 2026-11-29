@@ -17,6 +17,10 @@ death:
   value:
     fr: "Pendu sur Luna."
     en: "Hanged on Luna."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: ArchGovernor of Mars
+    since: ms:c20
 facts:
   - since: rr
     value:

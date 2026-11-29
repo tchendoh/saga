@@ -15,6 +15,10 @@ colors:
 roles:
   - value: narrator
     since: da:c18
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Sovereign
+    since: ms:c64
 facts:
   - since: rr
     value:

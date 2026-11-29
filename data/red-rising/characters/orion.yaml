@@ -15,6 +15,7 @@ death:
 titles:
   - value: Captain of the Pax
     since: gs:c22
+    until: ms:c44
 facts:
   - since: ms
     draft: true # à réécrire

@@ -7,6 +7,8 @@ names:
 aliases:
   - value: Goblin
     since: rr
+  - value: Ares
+    since: ms:c7
 colors:
   - value: gold
     since: rr
