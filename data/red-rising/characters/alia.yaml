@@ -1,12 +1,10 @@
 id: alia
-# TODO: present in Red Rising (book 1)? If so, set introduced to rr and move the first entries to rr.
-introduced: ms
 names:
   - value: "Alia Snowsparrow"
-    since: ms
+    since: gs:c21
 colors:
   - value: obsidian
-    since: ms
+    since: gs:c21
 
 facts:
   - since: ms

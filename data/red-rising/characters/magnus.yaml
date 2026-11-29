@@ -1,15 +1,13 @@
 id: magnus
-# TODO: present in Red Rising (book 1)? If so, set introduced to rr and move the first entries to rr.
-introduced: ms
 names:
-  - value: "Magnus au Grimmus"
-    since: ms
-aliases:
+  # Connu d'abord par son titre ; son nom figurait déjà à partir de Morning Star (à vérifier dans le livre).
   - value: "The Ash Lord"
+    since: gs:c36
+  - value: "Magnus au Grimmus"
     since: ms
 colors:
   - value: gold
-    since: ms
+    since: gs:c36
 death:
   since: ig:c60
   value:

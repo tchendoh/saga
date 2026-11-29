@@ -1,16 +1,14 @@
 id: sefi
-# TODO: present in Red Rising (book 1)? If so, set introduced to rr and move the first entries to rr.
-introduced: ms
 names:
   - value: "Sefi the Quiet"
-    since: ms
+    since: gs:c21
   - value: "Sefi"
     since: ig
   - value: "Sefi the Quiet"
     since: da
 colors:
   - value: obsidian
-    since: ms
+    since: gs:c21
 
 facts:
   - since: ms
