@@ -58,6 +58,10 @@ export default function App() {
   const dismiss = (hint: string) => setSettings(markHintSeen(settings, hint));
   const showHint = (hint: string) => !settings.seenHints.includes(hint);
 
+  // « Par camp » n'est proposé que si la série a des camps ; un réglage resté sur « side » revient alors au nom.
+  const groupOptions = (Object.keys(t.groups) as GroupBy[]).filter((by) => by !== "side" || series.groups.some((g) => g.kind === "side"));
+  const groupBy: GroupBy = groupOptions.includes(settings.groupBy) ? settings.groupBy : "name";
+
   const views = withHomonyms(
     characters
       .map((character) => viewCharacter(series, character, position, edition, language, characters))
@@ -250,8 +254,8 @@ export default function App() {
           )}
           <label className="book">
             <span className="visually-hidden">{t.groupBy}</span>
-            <select value={settings.groupBy} onChange={(e) => setSettings({ ...settings, groupBy: e.target.value as GroupBy })}>
-              {(Object.keys(t.groups) as GroupBy[]).map((value) => (
+            <select value={groupBy} onChange={(e) => setSettings({ ...settings, groupBy: e.target.value as GroupBy })}>
+              {groupOptions.map((value) => (
                 <option key={value} value={value}>
                   {t.groups[value]}
                 </option>
@@ -289,7 +293,7 @@ export default function App() {
           </section>
         )}
         {others.length > 0 &&
-          groupViews(others, settings.groupBy, t.otherGroup).map((group, i) => (
+          groupViews(others, groupBy, t.otherGroup).map((group, i) => (
             <section key={group.title ?? "all"}>
               {group.title ? (
                 <h2 className="group">

@@ -231,7 +231,7 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
   );
 }
 
-export type GroupBy = "name" | "family" | "allegiance";
+export type GroupBy = "name" | "family" | "side" | "allegiance";
 
 /** Splits views into titled groups; characters without a value go last, under `otherLabel`. */
 export function groupViews(views: CharacterView[], by: GroupBy, otherLabel: string): { title?: string; views: CharacterView[] }[] {

@@ -52,7 +52,7 @@ const fr = {
   newInBook: "Nouveau dans ce tome",
   notToConfuse: "À ne pas confondre avec",
   groupBy: "Regrouper",
-  groups: { name: "Par nom", family: "Par famille", allegiance: "Par allégeance" } as Record<GroupBy, string>,
+  groups: { name: "Par nom", family: "Par famille", side: "Par camp", allegiance: "Par allégeance" } as Record<GroupBy, string>,
   groupByLabel: (label: string) => `Par ${label.toLowerCase()}`,
   otherGroup: "Autres",
   relation: (type: RelationType, gender?: Gender) =>
@@ -151,7 +151,7 @@ const en: Strings = {
   newInBook: "New in this book",
   notToConfuse: "Not to be confused with",
   groupBy: "Group",
-  groups: { name: "By name", family: "By family", allegiance: "By allegiance" },
+  groups: { name: "By name", family: "By family", side: "By side", allegiance: "By allegiance" },
   groupByLabel: (label) => `By ${label.toLowerCase()}`,
   otherGroup: "Others",
   relation: (type, gender) =>
@@ -278,6 +278,6 @@ export function stringsFor(language: Language, series: Pick<Series, "medium" | "
   return {
     ...base,
     groupRoles,
-    groups: { ...base.groups, family: base.groupByLabel(groupRoles.family), allegiance: base.groupByLabel(groupRoles.allegiance) },
+    groups: { ...base.groups, family: base.groupByLabel(groupRoles.family), side: base.groupByLabel(groupRoles.side), allegiance: base.groupByLabel(groupRoles.allegiance) },
   };
 }

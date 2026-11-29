@@ -6,6 +6,7 @@ describe("stringsFor", () => {
     const t = stringsFor("fr", { medium: "books", groupLabels: {} });
     expect(t.groupRoles.family).toBe("Famille");
     expect(t.groups.family).toBe("Par famille");
+    expect(t.groups.side).toBe("Par camp");
   });
   it("uses the series' own name when it has one", () => {
     const t = stringsFor("fr", { medium: "tv", groupLabels: { family: { fr: "Maison", en: "House" } } });

@@ -25,7 +25,7 @@ export const Settings = z.object({
   series: z.record(z.string(), SeriesSettings).default({}),
   /** How the character list is grouped. */
   // « house » est l'ancien nom de « family » : on le convertit pour garder les réglages déjà enregistrés.
-  groupBy: z.preprocess((v) => (v === "house" ? "family" : v), z.enum(["name", "family", "allegiance"])).default("name"),
+  groupBy: z.preprocess((v) => (v === "house" ? "family" : v), z.enum(["name", "family", "side", "allegiance"])).default("name"),
   /** One-time hints already shown. */
   seenHints: z.array(z.string()).default([]),
 });

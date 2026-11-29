@@ -27,6 +27,7 @@
   - Un personnage déguisé ou à l'identité cachée est noté sous l'identité que le lecteur perçoit, sinon sa présence révèlerait le secret.
   - `introduced` est déduit de la première présence.
 - **Apparence des personnages** : description sommaire (« petit », « grande et belle ») tirée des wikis, pas des résumés, et datée par tome avec `since` (cicatrices, changements de couleur).
+- **Revoir les notions de groupe** (camp, allégeance, fonction, serment envers une maison) une fois plus de groupes saisis : la ligne « Camp » et le regroupement « Par camp » sont une première version.
 - **Vérifier les termes de l'édition française** (titres, couleurs, allégeances, particules), marqués `TODO` dans `series.yaml`, ainsi que « of » / « O' » dans l'édition anglaise.
 
 ## Interface
