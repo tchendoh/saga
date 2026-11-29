@@ -8,9 +8,7 @@
 
 ## Données Red Rising
 
-- **Trier les personnages du tome 1** : chaque fiche importée porte un `TODO` pour indiquer si le personnage apparait déjà dans Red Rising (passer `introduced` et les premières entrées à `rr`).
 - **Réécrire les brouillons** (`draft: true # à réécrire`) dans nos propres mots, en français et en anglais, avant de faire connaitre le site.
-- **Avancer la date de sept morts** importées trop tard (marquées d'un `TODO`).
 - **Extraire les relations** des anciennes descriptions (« fils de », « épouse de »…) et des liens de clientèle conservés en commentaires.
 - **Personnages secondaires du tome 1** à ajouter (famille de Darrow à Lykos, élèves de l'Institut…).
 - **Exploiter les résumés de chapitres** (chapter-summaries.com, extraits dans `sources/chapter-summaries/red-rising/chapters.json`, hors du dépôt, par `scripts/extract-chapter-summaries.ts`). Résumés générés par un modèle de langue : tout est à confirmer dans les livres, et rien n'est copié tel quel. Dans l'ordre :
@@ -27,7 +25,7 @@
   - Recherche : les personnages présents au chapitre en cours passent en tête, puis ceux vus récemment.
   - Une présence au chapitre 42 est visible dès le chapitre 42. Rien d'après la position du lecteur n'est utilisé, ni pour l'affichage ni pour le classement, et le nombre total d'apparitions n'est jamais montré, pour ne pas laisser deviner une mort.
   - Un personnage déguisé ou à l'identité cachée est noté sous l'identité que le lecteur perçoit, sinon sa présence révèlerait le secret.
-  - `introduced` pourrait être déduit de la première présence au lieu d'être écrit à la main.
+  - `introduced` est déduit de la première présence.
 - **Apparence des personnages** : description sommaire (« petit », « grande et belle ») tirée des wikis, pas des résumés, et datée par tome avec `since` (cicatrices, changements de couleur).
 - **Vérifier les termes de l'édition française** (titres, couleurs, allégeances, particules), marqués `TODO` dans `series.yaml`, ainsi que « of » / « O' » dans l'édition anglaise.
 
