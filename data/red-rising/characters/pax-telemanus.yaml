@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr
 gender: m
+death:
+  since: rr:c41
+  value:
+    fr: Mort en protégeant Darrow de son corps.
+    en: Died shielding Darrow with his body.
 facts:
   - since: rr
     value:
