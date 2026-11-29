@@ -2,6 +2,10 @@ id: screwface
 names:
   - value: "Screwface"
     since: rr
+# Identité d'emprunt d'Or sous laquelle il rejoint Darrow.
+aliases:
+  - value: Horatius au Savag
+    since: da:c15
 colors:
   - value: gold
     since: rr

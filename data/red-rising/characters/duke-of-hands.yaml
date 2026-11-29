@@ -2,6 +2,10 @@ id: duke-of-hands
 names:
   - value: "The Duke of Hands"
     since: ig
+# Le nom sous lequel Dancer le connaissait.
+aliases:
+  - value: Faustus
+    since: da:c29
 colors:
   - value: pink
     since: ig
