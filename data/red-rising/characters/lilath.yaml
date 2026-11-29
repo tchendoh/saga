@@ -2,6 +2,9 @@ id: lilath
 names:
   - value: "Lilath au Faran"
     since: rr:c32
+aliases:
+  - value: The Syndicate Queen
+    since: da:c31 # TODO : nom dans l'édition française.
 colors:
   - value: gold
     since: rr:c32

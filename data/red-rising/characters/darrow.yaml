@@ -32,6 +32,9 @@ titles:
   - value: Lancer of House Augustus
     since: rr:c44
     until: gs:c4
+  - value: ArchImperator
+    since: ig:c1
+    until: ig:c16
 facts:
   - since: rr
     value:

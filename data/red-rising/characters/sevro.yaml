@@ -13,6 +13,10 @@ colors:
   - value: gold
     since: rr
 gender: m
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Imperator
+    since: da:c27
 facts:
   - since: rr
     value:
