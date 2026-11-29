@@ -42,6 +42,8 @@ memberships:
     since: rr:c8
   - group: republic
     since: ig:c1
+  - group: vox-populi
+    since: ig:c2
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lieutenant d'Ares.

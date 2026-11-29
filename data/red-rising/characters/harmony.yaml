@@ -26,6 +26,8 @@ memberships:
   - group: sons-of-ares
     since: rr:c7
     until: gs:c46
+  - group: red-hand
+    since: da:c51
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lieutenante de Dancer.

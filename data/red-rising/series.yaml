@@ -88,6 +88,9 @@ groups:
   - { id: pluto, name: { en: Pluto, fr: Pluton }, kind: school-house }
   # TODO: verify French-edition names of the factions and sides below.
   - { id: sons-of-ares, name: { en: Sons of Ares, fr: Fils d'Arès }, kind: faction }
+  - { id: red-hand, name: { en: The Red Hand, fr: La Main rouge }, kind: faction }
+  - { id: vox-populi, name: Vox Populi, kind: faction }
+  - { id: syndicate, name: { en: The Syndicate, fr: Le Syndicat }, kind: faction }
   # Camps : les puissances en guerre, sur leur propre ligne de la fiche.
   - { id: society, name: { en: The Society, fr: La Société }, kind: side }
   - { id: republic, name: { en: The Solar Republic, fr: La République solaire }, kind: side }
