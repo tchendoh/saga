@@ -7,6 +7,11 @@ colors:
   - value: gold
     since: rr
 
+death:
+  since: da:c13
+  value:
+    fr: "Exécuté par Darrow."
+    en: "Executed by Darrow."
 facts:
   - since: da
     value:

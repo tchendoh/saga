@@ -9,6 +9,11 @@ colors:
   - value: red
     since: rr
 
+death:
+  since: da:c31
+  value:
+    fr: "Mort lors des émeutes de Luna."
+    en: "Died in the riots on Luna."
 facts:
   - since: rr
     value:

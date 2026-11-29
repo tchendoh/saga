@@ -6,6 +6,11 @@ colors:
   - value: obsidian
     since: da
 
+death:
+  since: da:c45
+  value:
+    fr: "Retrouvée morte, pendue dans une tour en ruine."
+    en: "Found dead, hanging in a ruined tower."
 facts:
   - since: da
     value:

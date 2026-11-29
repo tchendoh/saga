@@ -9,6 +9,11 @@ colors:
   - value: gold
     since: da
 
+death:
+  since: da:c90
+  value:
+    fr: "Morte de ses blessures."
+    en: "Died of her wounds."
 facts:
   - since: da
     value:

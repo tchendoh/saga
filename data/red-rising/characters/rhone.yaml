@@ -7,6 +7,11 @@ colors:
   - value: gray
     since: ms
 
+death:
+  since: lb:c84
+  value:
+    fr: "Tué sur l'ordre de Lysander."
+    en: "Killed on Lysander's orders."
 facts:
   - since: da
     value:

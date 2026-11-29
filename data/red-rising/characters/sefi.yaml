@@ -10,6 +10,11 @@ colors:
   - value: obsidian
     since: gs:c21
 
+death:
+  since: da:c76
+  value:
+    fr: "Tuée par Volsung Fá."
+    en: "Killed by Volsung Fá."
 facts:
   - since: ms
     draft: true # à réécrire

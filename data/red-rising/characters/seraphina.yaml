@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: ms:c41
 
+death:
+  since: da:c14
+  value:
+    fr: "Tuée au combat pendant l'assaut contre le Storm God."
+    en: "Killed in battle during the assault on the Storm God."
 facts:
   - since: ig
     draft: true # à réécrire

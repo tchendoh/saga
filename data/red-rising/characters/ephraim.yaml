@@ -11,6 +11,11 @@ colors:
   - value: gray
     since: ig
 
+death:
+  since: da:c77
+  value:
+    fr: "Mort aux mains de Volsung Fá."
+    en: "Died at the hands of Volsung Fá."
 facts:
   - since: ig
     draft: true # à réécrire

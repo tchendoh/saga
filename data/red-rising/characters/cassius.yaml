@@ -9,6 +9,11 @@ colors:
   - value: gold
     since: rr
 
+death:
+  since: lb:c84
+  value:
+    fr: "Mort dans les bras de Lysander."
+    en: "Died in Lysander's arms."
 facts:
   - since: rr
     value:

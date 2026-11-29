@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: gs
 
+death:
+  since: da:c31
+  value:
+    fr: "Tué par la foule lors des émeutes de Luna."
+    en: "Killed by the mob in the riots on Luna."
 facts:
   - since: gs
     draft: true # à réécrire

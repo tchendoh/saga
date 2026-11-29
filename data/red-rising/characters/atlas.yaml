@@ -9,6 +9,11 @@ colors:
   - value: gold
     since: da
 
+death:
+  since: lb:c84
+  value:
+    fr: "Tué dans le hangar de Lysander."
+    en: "Killed in Lysander's hangar."
 facts:
   - since: da
     value:

@@ -10,6 +10,11 @@ colors:
   - value: gold
     since: ig
 
+death:
+  since: lb:c31
+  value:
+    fr: "Tué au combat ; Victra rapporte sa tête."
+    en: "Killed in battle; Victra brings back his head."
 facts:
   - since: da
     value:

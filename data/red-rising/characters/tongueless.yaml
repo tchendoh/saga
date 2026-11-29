@@ -6,6 +6,11 @@ colors:
   - value: obsidian
     since: ig
 
+death:
+  since: da:p
+  value:
+    fr: "Tué par Ajax."
+    en: "Killed by Ajax."
 facts:
   - since: da
     value:

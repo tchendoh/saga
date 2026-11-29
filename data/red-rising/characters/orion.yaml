@@ -6,6 +6,11 @@ colors:
   - value: blue
     since: gs:c22
 
+death:
+  since: da:c15
+  value:
+    fr: "Morte pendant la bataille de Mercure."
+    en: "Died during the battle for Mercury."
 facts:
   - since: ms
     draft: true # à réécrire

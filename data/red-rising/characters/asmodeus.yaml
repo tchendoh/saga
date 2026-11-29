@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: ig
 
+death:
+  since: lb:c17
+  value:
+    fr: "Mort pendant la guerre sur Vénus."
+    en: "Died during the war on Venus."
 facts:
   - since: da
     value:
