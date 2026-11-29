@@ -6,12 +6,12 @@ import { inEdition, resolveTerms } from "./text.ts";
  * The line of the card where a membership is shown. It follows the group's kind, except that
  * a sworn membership is an allegiance whatever the group (Bronn sworn to the Lannisters).
  */
-export type GroupRole = "family" | "people" | "schoolHouse" | "allegiance" | "office" | "caste";
-export const GROUP_ROLES: GroupRole[] = ["family", "people", "schoolHouse", "allegiance", "office", "caste"];
+export type GroupRole = "family" | "people" | "schoolHouse" | "side" | "allegiance" | "office" | "caste";
+export const GROUP_ROLES: GroupRole[] = ["family", "people", "schoolHouse", "side", "allegiance", "office", "caste"];
 
 export function roleOf(kind: GroupKind, how?: MembershipWay): GroupRole {
   if (how === "sworn") return "allegiance";
-  const byKind: Record<GroupKind, GroupRole> = { family: "family", "school-house": "schoolHouse", faction: "allegiance", institution: "office", caste: "caste", people: "people" };
+  const byKind: Record<GroupKind, GroupRole> = { family: "family", "school-house": "schoolHouse", side: "side", faction: "allegiance", institution: "office", caste: "caste", people: "people" };
   return byKind[kind];
 }
 

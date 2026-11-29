@@ -38,7 +38,7 @@ const fr = {
   storageNote: "Vos réglages sont enregistrés seulement dans ce navigateur.",
   reset: "Réinitialiser les réglages",
   /** Libellé de chaque ligne de groupe dans la fiche. */
-  groupRoles: { family: "Famille", people: "Peuple", schoolHouse: "Maison", allegiance: "Allégeance", office: "Fonction", caste: "Caste" } as Record<GroupRole, string>,
+  groupRoles: { family: "Famille", people: "Peuple", schoolHouse: "Maison", side: "Camp", allegiance: "Allégeance", office: "Fonction", caste: "Caste" } as Record<GroupRole, string>,
   formerGroups: "Anciennement",
   groupWords: "Devise",
   groupSeat: "Siège",
@@ -137,7 +137,7 @@ const en: Strings = {
   editions: { en: "English (original)", fr: "French" },
   storageNote: "Your settings are stored only in this browser.",
   reset: "Reset settings",
-  groupRoles: { family: "Family", people: "People", schoolHouse: "House", allegiance: "Allegiance", office: "Office", caste: "Caste" },
+  groupRoles: { family: "Family", people: "People", schoolHouse: "House", side: "Side", allegiance: "Allegiance", office: "Office", caste: "Caste" },
   formerGroups: "Formerly",
   groupWords: "Words",
   groupSeat: "Seat",

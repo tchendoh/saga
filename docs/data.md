@@ -44,7 +44,8 @@ Deux autres notions restent à part, pour des raisons pratiques :
 |---|---|---|---|
 | `family` | une famille, une maison noble | Famille | Stark, Lannister, Weasley, Augustus |
 | `school-house` | une maison d'école, où l'on est réparti | Maison | Gryffondor ; Mars, à l'Institut |
-| `faction` | un ordre, une faction, une religion, un camp | Allégeance | Night's Watch, Ordre du Phénix, Sons of Ares |
+| `side` | un camp, une puissance en guerre | Camp | la Société, la République solaire (Red Rising) |
+| `faction` | un ordre, un mouvement, une religion | Allégeance | Night's Watch, Ordre du Phénix, Sons of Ares |
 | `institution` | une institution où l'on exerce une fonction | Fonction | Small Council, Kingsguard, Ministère |
 | `caste` | un rang social | Caste | (réservé ; voir Couleur ci-dessus) |
 | `people` | un peuple, une culture, une origine | Peuple | Dothraki, Northmen, Free Folk ; les Moldus |

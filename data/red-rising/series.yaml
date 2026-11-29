@@ -86,10 +86,11 @@ groups:
   - { id: minerva, name: { en: Minerva, fr: Minerve }, kind: school-house }
   - { id: diana, name: { en: Diana, fr: Diane }, kind: school-house }
   - { id: pluto, name: { en: Pluto, fr: Pluton }, kind: school-house }
-  # TODO: verify French-edition names of the factions below.
+  # TODO: verify French-edition names of the factions and sides below.
   - { id: sons-of-ares, name: { en: Sons of Ares, fr: Fils d'Arès }, kind: faction }
-  - { id: society, name: { en: The Society, fr: La Société }, kind: faction }
-  - { id: republic, name: { en: The Solar Republic, fr: La République solaire }, kind: faction }
-  - { id: rim-dominion, name: { en: The Rim Dominion, fr: Le Dominion de la Bordure }, kind: faction }
+  # Camps : les puissances en guerre, sur leur propre ligne de la fiche.
+  - { id: society, name: { en: The Society, fr: La Société }, kind: side }
+  - { id: republic, name: { en: The Solar Republic, fr: La République solaire }, kind: side }
+  - { id: rim-dominion, name: { en: The Rim Dominion, fr: Le Dominion de la Bordure }, kind: side }
   # TODO : vérifier le nom français des institutions ci-dessous.
   - { id: olympic-knights, name: { en: Olympic Knights, fr: Chevaliers olympiens }, kind: institution }

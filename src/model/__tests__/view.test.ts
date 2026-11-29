@@ -234,6 +234,30 @@ describe("memberships that end", () => {
   });
 });
 
+describe("sides", () => {
+  it("shows a side and a faction on separate lines", () => {
+    const withSides: Series = {
+      ...series,
+      groups: [
+        { id: "republic", name: "Republic", kind: "side" },
+        { id: "sons", name: "Sons", kind: "faction" },
+      ],
+    };
+    const rebel = Character.parse({
+      id: "rebel",
+      introduced: "one",
+      names: [{ value: "Rebel", since: "one" }],
+      memberships: [
+        { group: "sons", since: "one" },
+        { group: "republic", since: "two" },
+      ],
+    });
+    const view = viewCharacter(withSides, rebel, 1, "en", "fr")!;
+    expect(view.groups.side?.name).toBe("Republic");
+    expect(view.groups.allegiance?.name).toBe("Sons");
+  });
+});
+
 describe("facePosition", () => {
   it("centers the face of a wide photo horizontally", () => {
     expect(facePosition({ x: 0.5, y: 0.3, ratio: 16 / 9 })).toBe("50% 50%");
