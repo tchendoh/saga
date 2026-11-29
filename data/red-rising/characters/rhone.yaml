@@ -16,6 +16,7 @@ death:
 titles:
   - value: Dux
     since: da:c89
+    until: lb:c47
 facts:
   - since: da
     value:

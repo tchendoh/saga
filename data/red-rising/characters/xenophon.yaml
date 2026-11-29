@@ -15,5 +15,6 @@ facts:
 memberships:
   - group: society
     since: da:c75
+
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Conseiller de Sefi, un logos.

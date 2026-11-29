@@ -6,6 +6,10 @@ colors:
   - value: red
     since: rr
 
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: ArchGovernor of Mars
+    since: lb:c3
 facts:
   - since: da
     value:

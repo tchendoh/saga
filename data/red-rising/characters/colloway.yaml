@@ -7,6 +7,10 @@ colors:
   - value: blue
     since: ms
 
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Imperator
+    since: lb:c20
 facts:
   - since: da
     value:
