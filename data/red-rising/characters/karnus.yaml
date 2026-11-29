@@ -18,7 +18,7 @@ facts:
       fr: "Fils de Tiberius, frère aîné de Cassius, lancier de House Bellona."
 memberships:
   - group: bellona
-    since: gs
+    since: rr:c44
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Fils de Tiberius, frère aîné de Cassius, lancier de House Bellona.

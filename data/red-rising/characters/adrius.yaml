@@ -35,7 +35,7 @@ facts:
       fr: "ArchGovernor de Mars, frère jumeau de Virginia."
 memberships:
   - group: augustus
-    since: rr:c34
+    since: rr:c29
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de Virginia.

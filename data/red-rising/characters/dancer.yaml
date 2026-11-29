@@ -35,7 +35,7 @@ facts:
         in the Senate."
 memberships:
   - group: sons-of-ares
-    since: gs
+    since: rr:c8
   - group: republic
     since: da
 

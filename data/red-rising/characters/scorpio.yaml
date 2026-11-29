@@ -21,7 +21,7 @@ facts:
         mines and builds the planet's cities."
 memberships:
   - group: votum
-    since: da
+    since: rr
   - group: society
     since: da
 

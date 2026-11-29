@@ -11,6 +11,10 @@ death:
   value:
     fr: "Tué avec une grande partie de sa famille."
     en: "Killed along with much of his family."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Praetor
+    since: rr:c15
 facts:
   - since: gs
     draft: true # à réécrire
@@ -18,7 +22,7 @@ facts:
       fr: "Chef de House Bellona."
 memberships:
   - group: bellona
-    since: gs
+    since: rr:c15
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Chef de House Bellona.

@@ -21,7 +21,7 @@ facts:
       fr: "Ancienne Howler, maintenant lieutenante des Boneriders."
 memberships:
   - group: tanus
-    since: ms
+    since: ms:c43
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Ancienne Howler, maintenant lieutenante des Boneriders.

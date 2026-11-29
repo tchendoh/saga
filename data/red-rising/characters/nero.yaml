@@ -11,6 +11,10 @@ death:
   value:
     fr: "Tué par son fils, le Jackal."
     en: "Killed by his son, the Jackal."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: ArchGovernor of Mars
+    since: rr:c5
 facts:
   - since: rr
     value:

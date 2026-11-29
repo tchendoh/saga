@@ -24,6 +24,12 @@ roles:
     since: rr
   - value: narrator
     since: rr
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Primus of House Mars
+    since: rr:c43
+  - value: Lancer of House Augustus
+    since: rr:c44
 facts:
   - since: rr
     value:
@@ -51,7 +57,7 @@ memberships:
   - group: andromedus
     since: rr:c14
   - group: sons-of-ares
-    since: gs
+    since: rr:c8
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: ArchPrimus de l'Institute of Mars, lancier de House Augustus.

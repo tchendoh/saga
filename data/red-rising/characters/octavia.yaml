@@ -11,6 +11,10 @@ death:
     fr: "Tuée par Darrow"
     en: "Dead."
 
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Sovereign
+    since: rr:c2
 facts:
   - since: gs
     draft: true # à réécrire
@@ -22,7 +26,7 @@ facts:
       en: "Former Sovereign of the Society, Lysander's grandmother."
 memberships:
   - group: lune
-    since: gs
+    since: rr:c2
   - group: society
     since: da
 

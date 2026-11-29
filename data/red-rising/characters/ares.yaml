@@ -13,7 +13,7 @@ facts:
       fr: "Chef terroriste, couleur inconnue."
 memberships:
   - group: sons-of-ares
-    since: gs
+    since: rr:c3
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Chef terroriste, couleur inconnue.

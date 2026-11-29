@@ -17,6 +17,11 @@ death:
   value:
     fr: "Mort dans les bras de Lysander."
     en: "Died in Lysander's arms."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Primus of House Mars
+    since: rr:c34
+    until: rr:c43
 facts:
   - since: rr
     value:

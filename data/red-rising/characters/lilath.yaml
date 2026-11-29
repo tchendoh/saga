@@ -13,7 +13,7 @@ facts:
       fr: "Compagne du Jackal, cheffe des Boneriders."
 memberships:
   - group: faran
-    since: ms
+    since: rr:c32
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Compagne du Jackal, cheffe des Boneriders.
