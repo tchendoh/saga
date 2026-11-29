@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr:c15
 
+death:
+  since: gs:c43
+  value:
+    fr: "Tué avec une grande partie de sa famille."
+    en: "Killed along with much of his family."
 facts:
   - since: gs
     draft: true # à réécrire

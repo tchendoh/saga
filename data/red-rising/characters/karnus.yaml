@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr:c44
 
+death:
+  since: gs:c42
+  value:
+    fr: "Tué par Darrow."
+    en: "Killed by Darrow."
 facts:
   - since: gs
     draft: true # à réécrire

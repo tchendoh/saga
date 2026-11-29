@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr
 
+death:
+  since: gs:c51
+  value:
+    fr: "Tué par son fils, le Jackal."
+    en: "Killed by his son, the Jackal."
 facts:
   - since: rr
     value:

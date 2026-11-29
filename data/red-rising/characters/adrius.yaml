@@ -8,6 +8,11 @@ colors:
   - value: gold
     since: rr
 
+death:
+  since: ms:c64
+  value:
+    fr: "Pendu sur Luna."
+    en: "Hanged on Luna."
 facts:
   - since: rr
     value:

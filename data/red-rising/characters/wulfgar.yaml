@@ -6,6 +6,11 @@ colors:
   - value: obsidian
     since: ig
 
+death:
+  since: ig:c21
+  value:
+    fr: "Tué par accident pendant son arrestation."
+    en: "Killed by accident during his arrest."
 facts:
   - since: ig
     draft: true # à réécrire

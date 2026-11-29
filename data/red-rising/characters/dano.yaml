@@ -6,6 +6,11 @@ colors:
   - value: red
     since: ig
 
+death:
+  since: ig:c39
+  value:
+    fr: "Tué pendant l'enlèvement."
+    en: "Killed during the kidnapping."
 facts:
   - since: ig
     draft: true # à réécrire

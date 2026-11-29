@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr
 
+death:
+  since: gs:c29
+  value:
+    fr: "Tué par Lorn."
+    en: "Killed by Lorn."
 facts:
   - since: gs
     draft: true # à réécrire

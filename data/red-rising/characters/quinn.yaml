@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr
 gender: f
+death:
+  since: gs:c22
+  value:
+    fr: "Morte des blessures infligées par Aja."
+    en: "Died of wounds dealt by Aja."
 facts:
   - since: rr
     value:

@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr:c22
 
+death:
+  since: ms:c4
+  value:
+    fr: "Tué pendant l'évasion de Darrow."
+    en: "Killed during Darrow's escape."
 facts:
   - since: ms
     draft: true # à réécrire

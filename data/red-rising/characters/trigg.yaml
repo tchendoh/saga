@@ -6,6 +6,11 @@ colors:
   - value: gray
     since: ms
 
+death:
+  since: ms:c6
+  value:
+    fr: "Tué par Aja pendant l'évasion."
+    en: "Killed by Aja during the escape."
 facts:
   - since: ms
     draft: true # à réécrire

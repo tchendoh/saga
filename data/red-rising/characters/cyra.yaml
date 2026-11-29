@@ -6,6 +6,11 @@ colors:
   - value: green
     since: ig
 
+death:
+  since: ig:c42
+  value:
+    fr: "Tuée après avoir trahi Ephraim."
+    en: "Killed after betraying Ephraim."
 facts:
   - since: ig
     draft: true # à réécrire

@@ -9,6 +9,11 @@ colors:
   - value: gold
     since: rr:c18
 
+death:
+  since: ms:c52
+  value:
+    fr: "Tuée par Antonia dans sa cellule."
+    en: "Killed by Antonia in her cell."
 facts:
   - since: ms
     draft: true # à réécrire

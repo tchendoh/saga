@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr
 
+death:
+  since: gs:c51
+  value:
+    fr: "Tué par le Jackal et Lilath."
+    en: "Killed by the Jackal and Lilath."
 facts:
   - since: gs
     draft: true # à réécrire

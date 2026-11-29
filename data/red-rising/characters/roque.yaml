@@ -6,6 +6,11 @@ colors:
   - value: gold
     since: rr
 
+death:
+  since: ms:c48
+  value:
+    fr: "S'est donné la mort après sa défaite."
+    en: "Took his own life after his defeat."
 facts:
   - since: rr
     value:

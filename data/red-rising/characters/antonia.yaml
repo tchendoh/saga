@@ -8,6 +8,11 @@ colors:
   - value: gold
     since: rr
 
+death:
+  since: ms:c60
+  value:
+    fr: "Exécutée par Aja."
+    en: "Executed by Aja."
 facts:
   - since: rr
     value:

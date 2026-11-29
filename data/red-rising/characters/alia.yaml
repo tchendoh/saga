@@ -6,6 +6,11 @@ colors:
   - value: obsidian
     since: gs:c21
 
+death:
+  since: ms:c34
+  value:
+    fr: "Décapitée par sa fille Sefi."
+    en: "Beheaded by her daughter Sefi."
 facts:
   - since: ms
     draft: true # à réécrire
