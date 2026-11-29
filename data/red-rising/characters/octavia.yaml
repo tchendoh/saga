@@ -28,7 +28,7 @@ memberships:
   - group: lune
     since: rr:c2
   - group: society
-    since: da
+    since: rr:c2
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Sovereign régnante de la Society.

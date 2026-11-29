@@ -29,7 +29,7 @@ memberships:
   - group: grimmus
     since: gs
   - group: society
-    since: da
+    since: gs:c14
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Garde du corps en chef de la Sovereign.

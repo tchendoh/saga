@@ -15,6 +15,9 @@ death:
 titles:
   - value: Praetor
     since: rr:c15
+    until: gs:c36
+  - value: Imperator
+    since: gs:c36
 facts:
   - since: gs
     draft: true # à réécrire

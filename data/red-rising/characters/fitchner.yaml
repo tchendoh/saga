@@ -18,6 +18,10 @@ death:
 titles:
   - value: Proctor of House Mars
     since: rr:c17
+    until: gs:c13
+  - value: Rage Knight
+    since: gs:c13
+    until: gs:c42
 facts:
   - since: rr
     value:
@@ -34,6 +38,8 @@ facts:
 memberships:
   - group: barca
     since: rr
+  - group: sons-of-ares
+    since: gs:c42
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Ancien Proctor de Mars, père de Sevro.

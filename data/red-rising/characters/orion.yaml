@@ -11,6 +11,10 @@ death:
   value:
     fr: "Morte pendant la bataille de Mercure."
     en: "Died during the battle for Mercury."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Captain of the Pax
+    since: gs:c22
 facts:
   - since: ms
     draft: true # à réécrire

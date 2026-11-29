@@ -11,6 +11,10 @@ death:
     fr: "Tuée par Darrow"
     en: "Dead."
 
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Fury
+    since: gs:c35
 facts:
   - since: gs
     draft: true # à réécrire
@@ -26,7 +30,7 @@ memberships:
   - group: grimmus
     since: gs
   - group: society
-    since: da
+    since: gs:c35
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Politico en chef de la Sovereign.

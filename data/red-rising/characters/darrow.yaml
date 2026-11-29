@@ -28,8 +28,10 @@ roles:
 titles:
   - value: Primus of House Mars
     since: rr:c43
+    until: rr:c44
   - value: Lancer of House Augustus
     since: rr:c44
+    until: gs:c4
 facts:
   - since: rr
     value:

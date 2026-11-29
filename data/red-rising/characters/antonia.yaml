@@ -31,6 +31,8 @@ facts:
 memberships:
   - group: severus-julii
     since: gs
+  - group: society
+    since: gs:c51
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Ancienne de House Mars, demi-sœur de Victra, fille d'Agrippina.

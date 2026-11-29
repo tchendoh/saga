@@ -44,6 +44,8 @@ facts:
 memberships:
   - group: bellona
     since: rr
+  - group: society
+    since: gs:c11
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Héritier de House Bellona, fils de Tiberius, lancier de House Bellona.
