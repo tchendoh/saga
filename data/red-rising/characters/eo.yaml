@@ -15,7 +15,7 @@ facts:
       fr: Épouse de Darrow, qui rêve d'une vie meilleure pour les siens.
       en: Darrow's wife, who dreams of a better life for her people.
 death:
-  since: gs
+  since: rr:c6
   value:
     fr: Exécutée à Lykos. Sa mort pousse Darrow à agir.
     en: Executed in Lykos. Her death sets Darrow in motion.

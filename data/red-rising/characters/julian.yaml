@@ -17,7 +17,7 @@ facts:
       en: Institute student, Cassius's brother. Warm and sociable, he readily welcomes
         others.
 death:
-  since: gs
+  since: rr:c19
   value:
     fr: Mort lors de l'épreuve d'entrée à l'Institut.
     en: Died during the Institute's entrance trial.

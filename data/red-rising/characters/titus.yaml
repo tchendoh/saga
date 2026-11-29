@@ -12,7 +12,7 @@ facts:
       fr: Élève de l'Institut, brutal et autoritaire, qui s'impose par la force.
       en: Institute student, brutal and domineering, who rules by force.
 death:
-  since: gs
+  since: rr:c29
   value:
     fr: Mort à l'Institut.
     en: Died at the Institute.
