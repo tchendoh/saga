@@ -6,6 +6,10 @@ colors:
   - value: blue
     since: da
 
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: ArchImperator
+    since: da:c26
 facts:
   - since: da
     value:

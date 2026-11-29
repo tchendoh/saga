@@ -25,6 +25,7 @@ facts:
 memberships:
   - group: sons-of-ares
     since: rr:c7
+    until: gs:c46
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lieutenante de Dancer.
