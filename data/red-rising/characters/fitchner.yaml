@@ -9,9 +9,8 @@ aliases:
 colors:
   - value: gold
     since: rr
-# TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
-  since: da
+  since: gs:c51
   value:
     fr: "Tué par Cassius au Bellona"
     en: "Dead."

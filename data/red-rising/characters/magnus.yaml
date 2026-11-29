@@ -10,9 +10,8 @@ aliases:
 colors:
   - value: gold
     since: ms
-# TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
-  since: da
+  since: ig:c60
   value:
     fr: "Tué par les Howlers et Apollonius au Valii-Rath"
     en: "Dead."

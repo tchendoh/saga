@@ -7,9 +7,8 @@ names:
 colors:
   - value: obsidian
     since: ms
-# TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
-  since: da
+  since: ms:c30
   value:
     fr: "Tué par Aja"
     en: "Dead."

@@ -7,9 +7,8 @@ names:
 colors:
   - value: gold
     since: gs
-# TODO: this death is probably revealed in an earlier book; move "since" to the book after the one where it happens.
 death:
-  since: da
+  since: ms:c17
   value:
     fr: "Tuée par Darrow"
     en: "Dead."
