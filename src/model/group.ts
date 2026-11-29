@@ -40,9 +40,9 @@ export function viewGroup(
 ): GroupView | null {
   const ref = series.groups.find((g) => g.id === groupId);
   if (!ref) return null;
-  if (sheet?.introduced && !isVisible(series, sheet.introduced, position)) return null;
+  if (sheet?.introduced && !isVisible(series, sheet.introduced, position, sheet.introduced)) return null;
 
-  const visible = <E extends { since: string }>(entries: E[]) => entries.filter((e) => isVisible(series, e.since, position));
+  const visible = <E extends { since: string }>(entries: E[]) => entries.filter((e) => isVisible(series, e.since, position, sheet?.introduced));
   // Un lien à date de fin inconnue reste masqué ; un lien terminé n'est plus actuel.
   const ended = (e: { until?: string }) => e.until !== undefined && e.until !== "unknown" && isVisible(series, e.until, position);
   const known = <E extends { since: string; until?: string }>(entries: E[]) => visible(entries).filter((e) => e.until !== "unknown");

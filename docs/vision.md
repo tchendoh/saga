@@ -30,7 +30,7 @@ facts:
   - Chaque tome déclare dans `series.yaml` son nombre de chapitres (`chapters: 65`), et s'il a un prologue ou un épilogue (`prologue: true`, `epilogue: true`). Les sections d'ouverture à titre propre (« The Sovereign », « The Fall of Mercury ») sont listées dans `opening`, avec un code à elles (`da:sovereign`).
   - Ordre dans un tome : sections d'ouverture, prologue, chapitres 1 à N, épilogue. Une position qui n'existe pas (`ms:c70`) est refusée au build.
   - `gs` seul garde son sens : visible dès le début du tome, avant toute section. Les données existantes restent justes et sont redatées au chapitre au fil du travail, sans être effacées.
-  - Une révélation datée au chapitre n'apparait qu'à partir de la section suivante, comme elle n'apparait qu'au tome suivant quand on ne connait que le tome.
+  - Un chapitre indique où l'information arrive dans le livre ; l'app la cache pendant ce chapitre et la montre à partir du suivant. Exception : un personnage est visible pendant le chapitre où il apparait, avec ce qu'on apprend en le rencontrant, mais jamais sa mort.
 - Données saisies en YAML, validées au build avec Zod.
 - Règles de validation propres au projet, par exemple : aucun fait révélé avant l'introduction du personnage, chaque texte présent dans toutes les langues.
 - Les fichiers de données sont indépendants du site, pour pouvoir servir plus tard à une app native (Swift, `Codable`).

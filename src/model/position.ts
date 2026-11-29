@@ -91,9 +91,23 @@ export function effectivePosition(series: Series, current: string, level: Spoile
   return level === "finished" ? labelIndex(series, seasonOf(current)) : labelIndex(series, current);
 }
 
-/** A piece of information labelled `since` is visible once the position reaches that label. */
-export function isVisible(series: Series, since: string, position: Position): boolean {
-  return labelIndex(series, since) <= position;
+/**
+ * First position where a piece of information labelled `since` is shown.
+ * - A book alone ("gs") is shown from the start of that book.
+ * - A section ("gs:c30") says where it happens: hidden while reading that section, shown from the next one.
+ *   Exception: the section where the character (or group) appears, given as `introduced`. They must be
+ *   findable while that section is read, with what the reader learns on meeting them.
+ * - TV: the episode where it happens, shown once that episode is watched.
+ */
+export function visibleFrom(series: Series, since: string, introduced?: string): Position {
+  const index = labelIndex(series, since);
+  if (series.medium !== "books" || !since.includes(":") || since === introduced) return index;
+  return index + 1;
+}
+
+/** Whether a piece of information labelled `since` is shown at this position (see visibleFrom). */
+export function isVisible(series: Series, since: string, position: Position, introduced?: string): boolean {
+  return visibleFrom(series, since, introduced) <= position;
 }
 
 /**

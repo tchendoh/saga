@@ -1,4 +1,4 @@
-import { isVisible, labelIndex, type Position } from "./position.ts";
+import { isVisible, labelIndex, visibleFrom, type Position } from "./position.ts";
 import type { Character, Edition, EditionText, Gender, GroupKind, Language, MembershipWay, RelationType, Role, Series } from "./schema.ts";
 import { inEdition, resolveTerms } from "./text.ts";
 
@@ -71,9 +71,9 @@ export function viewCharacter(
   language: Language,
   all: Character[] = [],
 ): CharacterView | null {
-  if (!isVisible(series, character.introduced, position)) return null;
+  if (!isVisible(series, character.introduced, position, character.introduced)) return null;
   // Generic over the whole entry, so extra fields (like a fact's `draft`) keep their type.
-  const visible = <E extends { since: string }>(entries: E[]) => entries.filter((entry) => isVisible(series, entry.since, position));
+  const visible = <E extends { since: string }>(entries: E[]) => entries.filter((entry) => isVisible(series, entry.since, position, character.introduced));
 
   const names = visible(character.names);
   const aliases = visible(character.aliases);
@@ -114,8 +114,8 @@ export function viewCharacter(
 
   const relations = visible(character.relations).flatMap(({ value }) => {
     const target = all.find((c) => c.id === value.target);
-    if (!target || !isVisible(series, target.introduced, position)) return [];
-    const targetNames = target.names.filter((n) => isVisible(series, n.since, position));
+    if (!target || !isVisible(series, target.introduced, position, target.introduced)) return [];
+    const targetNames = target.names.filter((n) => isVisible(series, n.since, position, target.introduced));
     return [{ type: value.type, targetId: target.id, targetName: inEdition(targetNames.at(-1)!.value, edition), targetGender: target.gender }];
   });
 
@@ -191,7 +191,8 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
     ...[...character.memberships, ...character.titles].flatMap((e) => (e.until && e.until !== "unknown" ? [{ since: e.until }] : [])),
   ];
   return entries.some((entry) => {
-    const index = labelIndex(series, entry.since);
+    // Une mort n'apparait jamais avec le personnage : pas d'exception pour elle.
+    const index = entry === character.death ? visibleFrom(series, entry.since) : visibleFrom(series, entry.since, character.introduced);
     return index > knownAt && index <= position;
   });
 }

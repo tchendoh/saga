@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { effectivePosition, firstUnit, isNewIn, isVisible, labelIndex, positionLabel, storedPosition, units } from "../position";
+import { effectivePosition, firstUnit, isNewIn, isVisible, labelIndex, positionLabel, storedPosition, units, visibleFrom } from "../position";
 import type { Series } from "../schema";
 
 const series: Series = {
@@ -64,11 +64,22 @@ describe("chapters", () => {
     expect(isVisible(withChapters, "two", labelIndex(withChapters, "one:c2"))).toBe(false);
     expect(isVisible(withChapters, "two", labelIndex(withChapters, "two:sovereign"))).toBe(true);
   });
-  it("shows a chapter from that chapter on, and not before", () => {
+  it("hides what happens in a chapter while it is read, and shows it from the next one", () => {
     const atC1 = labelIndex(withChapters, "two:c1");
-    expect(isVisible(withChapters, "two:c1", atC1)).toBe(true);
-    expect(isVisible(withChapters, "two:c2", atC1)).toBe(false);
+    const atC2 = labelIndex(withChapters, "two:c2");
+    expect(isVisible(withChapters, "two:c1", atC1)).toBe(false);
+    expect(isVisible(withChapters, "two:c1", atC2)).toBe(true);
     expect(isVisible(withChapters, "two:p", atC1)).toBe(true);
+  });
+  it("shows a character during the chapter where they appear, with what is dated from it", () => {
+    const atC1 = labelIndex(withChapters, "two:c1");
+    expect(isVisible(withChapters, "two:c1", atC1, "two:c1")).toBe(true);
+    expect(isVisible(withChapters, "two:c2", atC1, "two:c1")).toBe(false);
+    expect(visibleFrom(withChapters, "two:c1", "two:c1")).toBe(atC1);
+    expect(visibleFrom(withChapters, "two:c1")).toBe(atC1 + 1);
+  });
+  it("shows what happens in a book's last chapter from the next book's start", () => {
+    expect(visibleFrom(withChapters, "one:c2")).toBe(labelIndex(withChapters, "two"));
   });
   it("moves to the next book's start when the current one is finished", () => {
     expect(effectivePosition(withChapters, "one", "finished")).toBe(labelIndex(withChapters, "two"));

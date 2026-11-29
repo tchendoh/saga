@@ -164,8 +164,9 @@ books:
 
 ## Règles anti-spoiler
 
-- **Une information est datée de l'endroit où le lecteur l'apprend.** Une apparition au chapitre 42 porte `gs:c42`.
-- **Ce qui arrive dans un tome n'est marqué qu'à partir du tome suivant** : mort, trahison, vraie identité, lien de parenté révélé. La mort de Julian (tome 1) porte `since: gs`. Quand on connait le chapitre, une révélation est datée de la section **suivante** : une mort au chapitre 42 porte `gs:c43`, puisque le lecteur du chapitre 42 n'en a peut-être pas encore lu la fin.
+- **Un chapitre indique où l'information arrive dans le livre**, tel qu'on le vérifie en le lisant : Ragnar meurt au chapitre 30 de Morning Star, sa mort porte `ms:c30`. L'app la cache pendant le chapitre 30 et la montre à partir du chapitre 31.
+- **Exception : l'apparition.** Un personnage introduit au chapitre 42 (`introduced: gs:c42`) est visible pendant ce chapitre, pour qu'on le trouve en le cherchant, avec tout ce qui est daté du même chapitre (nom, couleur, ce qu'on apprend en le rencontrant). Sa mort n'en profite jamais : elle reste cachée jusqu'au chapitre suivant.
+- **Ce qui arrive dans un tome n'est marqué qu'à partir du tome suivant** : mort, trahison, vraie identité, lien de parenté révélé. La mort de Julian (tome 1) porte `since: gs`. Quand on connait le chapitre, on note le chapitre où elle arrive (`rr:c40`) : il n'est montré qu'à partir du chapitre suivant.
 - **Un nom ou une maison qui trahit une révélation** est daté comme la révélation. Exemple : Sevro s'appelle « Sevro » en `rr` ; « au Barca » révèlerait son père.
 - **Un personnage connu d'abord sous un surnom** a ce surnom comme premier nom (`Mustang`, `le Chacal`), et son vrai nom à partir du tome qui le révèle.
 

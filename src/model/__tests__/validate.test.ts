@@ -104,3 +104,23 @@ describe("checkGroup", () => {
     expect(house({ overlords: [{ value: "nobody", since: "one" }] })).toEqual([expect.stringMatching(/not a known group/)]);
   });
 });
+
+describe("checkCharacter with chapters", () => {
+  const chaptered: Series = { ...series, books: [{ id: "one", title: "One", chapters: 3 }, { id: "two", title: "Two" }] };
+  const checkIn = (overrides: object) => checkCharacter(chaptered, Character.parse({ ...valid, ...overrides }));
+
+  it("accepts a character appearing in a chapter, named from the book's start", () => {
+    expect(checkIn({ introduced: "one:c2" })).toEqual([]);
+  });
+  it("accepts a death in the chapter where the character appears", () => {
+    expect(checkIn({ introduced: "one:c2", death: { since: "one:c2", value: { fr: "Mort.", en: "Dead." } } })).toEqual([]);
+  });
+  it("rejects a death dated from the book alone in the book of introduction", () => {
+    const problems = checkIn({ introduced: "one:c2", death: { since: "one", value: { fr: "Mort.", en: "Dead." } } });
+    expect(problems).toContainEqual(expect.stringMatching(/death must be revealed after/));
+  });
+  it("rejects a chapter the book does not have", () => {
+    expect(checkIn({ introduced: "one:c4" })).toContainEqual(expect.stringMatching(/unknown position "one:c4"/));
+  });
+});
+

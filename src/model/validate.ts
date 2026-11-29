@@ -1,4 +1,4 @@
-import { labelIndex } from "./position.ts";
+import { bookOf, labelIndex, visibleFrom } from "./position.ts";
 import type { Character, Group, Language, Series } from "./schema.ts";
 import { termIds } from "./text.ts";
 
@@ -34,7 +34,9 @@ export function checkCharacter(series: Series, character: Character, all: Charac
   for (const [field, entries] of Object.entries(datedFields)) {
     entries.forEach((entry, i) => {
       const since = index(entry.since, `${field}[${i}].since`);
-      if (since !== undefined && since < introduced) {
+      // Le tome seul (« gs ») reste permis pour un personnage introduit à un chapitre de ce tome (« gs:c12 ») :
+      // la fiche entière est cachée jusqu'à son apparition.
+      if (since !== undefined && since < introduced && entry.since !== bookOf(character.introduced)) {
         problems.push(`${where}: ${field}[${i}] is revealed before the character is introduced`);
       }
     });
@@ -43,7 +45,14 @@ export function checkCharacter(series: Series, character: Character, all: Charac
   // Les couleurs ne sont exigées que si la série en déclare.
   const required = series.colors.length > 0 ? (["names", "colors"] as const) : (["names"] as const);
   for (const field of required) {
-    if (!character[field].some((entry) => entry.since === character.introduced)) {
+    const shown = (since: string) => {
+      try {
+        return visibleFrom(series, since, character.introduced) <= introduced;
+      } catch {
+        return false; // position inconnue, déjà signalée plus haut
+      }
+    };
+    if (!character[field].some((entry) => shown(entry.since))) {
       problems.push(`${where}: needs at least one ${field} entry visible from "${character.introduced}"`);
     }
   }
@@ -100,9 +109,13 @@ export function checkCharacter(series: Series, character: Character, all: Charac
 
   if (character.death) {
     const since = index(character.death.since, "death.since");
-    // Livres : ce qui arrive dans un tome n'est montré qu'à partir du tome suivant.
+    // Livres : une mort n'est jamais montrée en même temps que le personnage. Un tome seul est visible dès son début,
+    // donc une mort datée du tome d'introduction (« rr ») serait montrée trop tôt : on la note au tome suivant,
+    // ou au chapitre où elle arrive (« rr:c40 »), qui n'est montré qu'à partir du chapitre suivant.
     // Télé : on note l'épisode où ça arrive, qui peut être celui de l'introduction.
-    const tooEarly = series.medium === "books" ? since !== undefined && since <= introduced : since !== undefined && since < introduced;
+    const tooEarly =
+      since !== undefined &&
+      (series.medium === "books" ? visibleFrom(series, character.death.since) <= introduced : since < introduced);
     if (tooEarly) {
       problems.push(`${where}: death must be revealed after the ${series.medium === "books" ? "book" : "episode"} where the character is introduced`);
     }
