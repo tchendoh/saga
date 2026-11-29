@@ -20,6 +20,9 @@ death:
   value:
     fr: "Mort aux mains de Volsung Fá."
     en: "Died at the hands of Volsung Fá."
+roles:
+  - value: narrator
+    since: ig:c6
 facts:
   - since: ig
     draft: true # à réécrire

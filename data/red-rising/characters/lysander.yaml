@@ -13,6 +13,9 @@ colors:
   - value: gold
     since: gs
 
+roles:
+  - value: narrator
+    since: ig:c8
 facts:
   - since: gs
     draft: true # à réécrire

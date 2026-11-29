@@ -6,6 +6,9 @@ colors:
   - value: red
     since: ig
 
+roles:
+  - value: narrator
+    since: ig:c4
 facts:
   - since: ig
     draft: true # à réécrire

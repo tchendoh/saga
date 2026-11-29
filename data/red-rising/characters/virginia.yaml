@@ -12,6 +12,9 @@ colors:
   - value: gold
     since: rr
 
+roles:
+  - value: narrator
+    since: da:c18
 facts:
   - since: rr
     value:
