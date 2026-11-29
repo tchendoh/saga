@@ -26,11 +26,25 @@ export type EditionText = z.infer<typeof EditionText>;
 
 const BookId = z.string().regex(/^[a-z][a-z0-9]*$/, "book id: lowercase letters and digits, starting with a letter");
 
+/** Id of an opening section with its own title ("sovereign"); "p", "e" and "c<n>" are taken. */
+const OpeningId = z
+  .string()
+  .regex(/^[a-z][a-z0-9]*$/, "opening section id: lowercase letters and digits, starting with a letter")
+  .refine((id) => !/^(p|e|c\d+)$/.test(id), "opening section id: p, e and c<number> are reserved");
+
 export const Book = z.object({
   id: BookId,
   title: EditionText,
   /** Number of episodes, for a TV season. */
   episodes: z.number().int().positive().optional(),
+  /** Number of numbered chapters, for a book: positions "gs:c1" to "gs:c<n>". */
+  chapters: z.number().int().positive().optional(),
+  /** The book has a prologue ("gs:p"), before chapter 1. */
+  prologue: z.boolean().optional(),
+  /** The book has an epilogue ("gs:e"), after the last chapter. */
+  epilogue: z.boolean().optional(),
+  /** Opening sections with their own title, before the prologue ("da:sovereign"). */
+  opening: z.array(OpeningId).optional(),
 });
 export type Book = z.infer<typeof Book>;
 
@@ -109,13 +123,20 @@ export const Gender = z.enum(["f", "m"]);
 export type Gender = z.infer<typeof Gender>;
 
 /** Wraps a value with the book from which the reader knows it. */
-const dated = <T extends z.ZodType>(value: T) => z.object({ value, since: BookId });
+/**
+ * Where a piece of information becomes known: a book ("gs", its start), one of its sections
+ * ("gs:c12", "gs:p", "gs:e", "da:sovereign") or an episode ("s03e09").
+ * Whether the position exists in the series is checked by validate.ts.
+ */
+const Label = z.string().regex(/^[a-z][a-z0-9]*(:[a-z][a-z0-9]*)?$/, 'position: a book id, optionally followed by ":" and a section ("gs:c12")');
+
+const dated = <T extends z.ZodType>(value: T) => z.object({ value, since: Label });
 
 /**
  * A dated link that may end (a house, an allegiance, a title). `until` is the unit where it ends;
  * "unknown" means it ended at a date not filled in yet: the link stays hidden until then.
  */
-const ranged = <T extends z.ZodType>(value: T) => dated(value).extend({ until: BookId.optional() });
+const ranged = <T extends z.ZodType>(value: T) => dated(value).extend({ until: Label.optional() });
 
 /** Text in one or both interface languages (drafts may have only one). */
 const PartialText = z
@@ -139,13 +160,13 @@ export const MembershipWay = z.enum(MEMBERSHIP_WAYS);
 export type MembershipWay = z.infer<typeof MembershipWay>;
 
 /** A dated link between a character and a group; `until` as for ranged entries. */
-const Membership = z.object({ group: z.string(), how: MembershipWay.optional(), since: BookId, until: BookId.optional() });
+const Membership = z.object({ group: z.string(), how: MembershipWay.optional(), since: Label, until: Label.optional() });
 export type Membership = z.infer<typeof Membership>;
 
 export const Character = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   /** Book where the character first appears. */
-  introduced: BookId,
+  introduced: Label,
   names: z.array(dated(EditionText)).min(1),
   aliases: z.array(dated(EditionText)).default([]),
   /** Required only when the series declares colors (castes in Red Rising). */
@@ -173,7 +194,7 @@ export type Character = z.infer<typeof Character>;
  */
 export const Group = GroupRef.extend({
   /** Unit where the group is first mentioned; absent = known from the very start. */
-  introduced: BookId.optional(),
+  introduced: Label.optional(),
   /** Region, as written in the work (e.g. the North). */
   region: EditionText.optional(),
   /** Motto, e.g. Winter Is Coming. */

@@ -7,7 +7,7 @@ import { SettingsPage } from "./components/SettingsPage";
 import { stringsFor } from "./i18n";
 import { allSeries } from "./model/data";
 import { viewGroup } from "./model/group";
-import { effectivePosition, episodeId, firstUnit, labelIndex, seasonOf, units } from "./model/position";
+import { effectivePosition, episodeId, firstUnit, isNewIn, positionLabel, seasonOf, storedPosition, units } from "./model/position";
 import { bookNumber, inEdition } from "./model/text";
 import { compareViews, groupViews, hasNewInfo, search, viewCharacter, type CharacterView, type GroupBy } from "./model/view";
 import { markHintSeen, markKnown, seriesProgress, toggleFavorite, unmarkKnown, type SeriesSettings } from "./settings/settings";
@@ -118,11 +118,11 @@ export default function App() {
       t={t}
       favorite={favorites.includes(view.id)}
       known={isKnown(view)}
-      isNew={isKnown(view) && hasNewInfo(series, byId.get(view.id)!, known[view.id], position)}
+      isNew={isKnown(view) && hasNewInfo(series, byId.get(view.id)!, storedPosition(series, known[view.id]), position)}
       onToggleFavorite={() => saveProgress(toggleFavorite(progress, view.id))}
-      onToggleKnown={() => saveProgress(isKnown(view) ? unmarkKnown(progress, view.id) : markKnown(progress, view.id, position))}
-      onAcknowledge={() => saveProgress(markKnown(progress, view.id, position))}
-      newInBook={view.introducedIndex === labelIndex(series, book) && view.introducedIndex > 0}
+      onToggleKnown={() => saveProgress(isKnown(view) ? unmarkKnown(progress, view.id) : markKnown(progress, view.id, positionLabel(series, position)))}
+      onAcknowledge={() => saveProgress(markKnown(progress, view.id, positionLabel(series, position)))}
+      newInBook={isNewIn(series, view.introducedIndex, book)}
       highlighted={highlighted === view.id}
       onGoTo={goTo}
       onOpenGroup={(id) => {

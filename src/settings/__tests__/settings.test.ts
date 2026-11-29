@@ -104,9 +104,9 @@ describe("favorites, known characters and hints", () => {
   });
 
   it("marks, updates and unmarks a known character", () => {
-    const known = markKnown(start, "darrow", 0);
-    expect(known.known).toEqual({ darrow: 0 });
-    expect(markKnown(known, "darrow", 2).known).toEqual({ darrow: 2 });
+    const known = markKnown(start, "darrow", "rr");
+    expect(known.known).toEqual({ darrow: "rr" });
+    expect(markKnown(known, "darrow", "gs:c12").known).toEqual({ darrow: "gs:c12" });
     expect(unmarkKnown(known, "darrow").known).toEqual({});
   });
 

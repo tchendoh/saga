@@ -13,7 +13,7 @@ export function checkCharacter(series: Series, character: Character, all: Charac
     try {
       return labelIndex(series, bookId);
     } catch {
-      problems.push(`${where}: ${field} refers to unknown book "${bookId}"`);
+      problems.push(`${where}: ${field} refers to unknown position "${bookId}"`);
       return undefined;
     }
   };
@@ -119,7 +119,7 @@ export function checkGroup(series: Series, group: Group): string[] {
     try {
       return labelIndex(series, label);
     } catch {
-      problems.push(`${where}: ${field} refers to unknown book "${label}"`);
+      problems.push(`${where}: ${field} refers to unknown position "${label}"`);
       return undefined;
     }
   };

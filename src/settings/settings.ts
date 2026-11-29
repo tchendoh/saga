@@ -8,8 +8,11 @@ const SeriesSettings = z.object({
   level: SpoilerLevel.default("none"),
   /** Pinned character ids. */
   favorites: z.array(z.string()).default([]),
-  /** Characters the reader knows, with the position they had reached when marking them. */
-  known: z.record(z.string(), z.number().int().min(0)).default({}),
+  /**
+   * Characters the reader knows, with the position they had reached when marking them:
+   * a label ("gs", "gs:c12"), or a number in older settings (see storedPosition).
+   */
+  known: z.record(z.string(), z.union([z.string(), z.number().int().min(0)])).default({}),
 });
 export type SeriesSettings = z.infer<typeof SeriesSettings>;
 
@@ -71,7 +74,7 @@ export function toggleFavorite(progress: SeriesSettings, id: string): SeriesSett
 }
 
 /** Marks a character as known at the given position (also used to acknowledge new information). */
-export function markKnown(progress: SeriesSettings, id: string, position: number): SeriesSettings {
+export function markKnown(progress: SeriesSettings, id: string, position: string): SeriesSettings {
   return { ...progress, known: { ...progress.known, [id]: position } };
 }
 

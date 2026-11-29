@@ -133,9 +133,39 @@ names:
 - Quand plusieurs valeurs sont visibles, l'app affiche **la plus récente** (dernier nom, dernière couleur, dernière maison). Les noms précédents restent affichés comme anciens noms.
 - `introduced` est le tome où le personnage apparait. Avant, il n'existe nulle part dans l'app, pas même dans la recherche.
 
+### Préciser le chapitre
+
+Une position peut préciser la section du tome après un deux-points :
+
+```yaml
+since: gs        # dès le début de Golden Son, avant toute section
+since: gs:p      # prologue
+since: gs:c12    # chapitre 12
+since: gs:e      # épilogue
+since: da:sovereign  # section d'ouverture à titre propre
+```
+
+Chaque tome déclare ses sections dans `series.yaml` :
+
+```yaml
+books:
+  - id: da
+    title: Dark Age
+    opening: [sovereign]   # sections d'ouverture, dans l'ordre (codes réservés : p, e, c<n>)
+    prologue: true
+    chapters: 92
+    epilogue: false
+```
+
+- Ordre dans un tome : début du tome (`da`), sections d'ouverture, prologue, chapitres 1 à N, épilogue.
+- Une position que le tome ne déclare pas (`ms:c70`, `lb:p`) est refusée au build.
+- `gs` seul reste valable partout : les données sans chapitre n'ont pas à changer, on les précise au fil du travail.
+- Pour l'instant, le lecteur choisit seulement son tome dans l'app. Il voit ce qui est daté de ce tome ou avant, chapitres compris ; le choix du chapitre viendra plus tard.
+
 ## Règles anti-spoiler
 
-- **Ce qui arrive dans un tome n'est marqué qu'à partir du tome suivant** : mort, trahison, vraie identité, lien de parenté révélé. La mort de Julian (tome 1) porte `since: gs`.
+- **Une information est datée de l'endroit où le lecteur l'apprend.** Une apparition au chapitre 42 porte `gs:c42`.
+- **Ce qui arrive dans un tome n'est marqué qu'à partir du tome suivant** : mort, trahison, vraie identité, lien de parenté révélé. La mort de Julian (tome 1) porte `since: gs`. Quand on connait le chapitre, une révélation est datée de la section **suivante** : une mort au chapitre 42 porte `gs:c43`, puisque le lecteur du chapitre 42 n'en a peut-être pas encore lu la fin.
 - **Un nom ou une maison qui trahit une révélation** est daté comme la révélation. Exemple : Sevro s'appelle « Sevro » en `rr` ; « au Barca » révèlerait son père.
 - **Un personnage connu d'abord sous un surnom** a ce surnom comme premier nom (`Mustang`, `le Chacal`), et son vrai nom à partir du tome qui le révèle.
 

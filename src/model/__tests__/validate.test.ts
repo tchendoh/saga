@@ -72,7 +72,7 @@ describe("checkCharacter", () => {
 
   it("rejects an unknown book or color", () => {
     const problems = check({ facts: [{ since: "nine", value: { fr: "x", en: "x" } }], colors: [{ value: "blue", since: "one" }] });
-    expect(problems).toContainEqual(expect.stringMatching(/unknown book "nine"/));
+    expect(problems).toContainEqual(expect.stringMatching(/unknown position "nine"/));
     expect(problems).toContainEqual(expect.stringMatching(/"blue" is not a known color/));
   });
 

@@ -1,8 +1,9 @@
-import type { Series } from "./schema.ts";
+import type { Book, Series } from "./schema.ts";
 
 /**
  * Position in the series, as an index in its list of units:
- * - books: the books, in reading order; 0 = start of the first book (convention "visible from");
+ * - books: each book's start, followed by its sections (opening sections, prologue, chapters, epilogue),
+ *   in reading order; 0 = start of the first book (convention "visible from");
  * - TV: the episodes, in airing order; 0 = after the first episode (convention "happens in").
  * The number of units = past the end ("spoil everything").
  */
@@ -17,9 +18,26 @@ export function episodeId(seasonId: string, episode: number): string {
   return `${seasonId}e${two(episode)}`;
 }
 
-/** Every unit id, in order: the books, or every episode of every season. */
+/**
+ * Sections of a book, in reading order: opening sections ("sovereign"), prologue ("p"),
+ * chapters ("c1"…), epilogue ("e"). Empty when the book declares none.
+ */
+export function sections(book: Book): string[] {
+  const chapters = Array.from({ length: book.chapters ?? 0 }, (_, i) => `c${i + 1}`);
+  return [...(book.opening ?? []), ...(book.prologue ? ["p"] : []), ...chapters, ...(book.epilogue ? ["e"] : [])];
+}
+
+/** The book a label belongs to ("gs:c12" -> "gs"). */
+export function bookOf(label: string): string {
+  return label.split(":")[0];
+}
+
+/**
+ * Every unit id, in order. Books: each book ("gs" = its start), then its sections ("gs:p", "gs:c1"…).
+ * TV: every episode of every season.
+ */
 export function units(series: Series): string[] {
-  if (series.medium === "books") return series.books.map((book) => book.id);
+  if (series.medium === "books") return series.books.flatMap((book) => [book.id, ...sections(book).map((s) => `${book.id}:${s}`)]);
   return series.books.flatMap((season) => Array.from({ length: season.episodes ?? 0 }, (_, i) => episodeId(season.id, i + 1)));
 }
 
@@ -31,11 +49,16 @@ export function bookIndex(series: Series, bookId: string): number {
 
 /**
  * Index of a `since` label among the units.
+ * Books: a book ("gs", its start) or one of its sections ("gs:c12").
  * On TV, a label may be an episode ("s03e09") or a whole season ("s03"):
  * a season-only label means "somewhere in that season", so it counts as its last episode.
  */
 export function labelIndex(series: Series, label: string): number {
-  if (series.medium === "books") return bookIndex(series, label);
+  if (series.medium === "books") {
+    const index = units(series).indexOf(label);
+    if (index === -1) throw new Error(`Unknown position "${label}" in series "${series.id}"`);
+    return index;
+  }
   const all = units(series);
   const episode = all.indexOf(label);
   if (episode !== -1) return episode;
@@ -61,8 +84,9 @@ export function firstUnit(series: Series): string {
 export function effectivePosition(series: Series, current: string, level: SpoilerLevel): Position {
   if (level === "all") return units(series).length;
   if (series.medium === "books") {
-    const index = bookIndex(series, current);
-    return level === "finished" ? index + 1 : index;
+    if (level === "none") return labelIndex(series, current);
+    const next = series.books[bookIndex(series, current) + 1];
+    return next ? labelIndex(series, next.id) : units(series).length;
   }
   return level === "finished" ? labelIndex(series, seasonOf(current)) : labelIndex(series, current);
 }
@@ -71,3 +95,42 @@ export function effectivePosition(series: Series, current: string, level: Spoile
 export function isVisible(series: Series, since: string, position: Position): boolean {
   return labelIndex(series, since) <= position;
 }
+
+/**
+ * Whether a character introduced at `introducedIndex` is new in the current unit:
+ * anywhere in the book being read, or in the episode just watched.
+ */
+export function isNewIn(series: Series, introducedIndex: Position, current: string): boolean {
+  if (introducedIndex === 0) return false;
+  const start = labelIndex(series, current);
+  if (series.medium !== "books") return introducedIndex === start;
+  const next = series.books[bookIndex(series, current) + 1];
+  const end = next ? labelIndex(series, next.id) : units(series).length;
+  return introducedIndex >= start && introducedIndex < end;
+}
+
+/** Label kept in the reader's settings for a position, so it survives new chapters being declared. */
+export function positionLabel(series: Series, position: Position): string {
+  return units(series)[position] ?? END;
+}
+
+/**
+ * Position from a label kept in the settings. Older settings kept a number: for books, it was a book index.
+ * An unknown label (data changed since) counts as the start, so its new information shows again.
+ */
+export function storedPosition(series: Series, stored: string | number): Position {
+  if (typeof stored === "number") {
+    if (series.medium !== "books") return stored;
+    const book = series.books[stored];
+    return book ? labelIndex(series, book.id) : units(series).length;
+  }
+  if (stored === END) return units(series).length;
+  try {
+    return labelIndex(series, stored);
+  } catch {
+    return 0;
+  }
+}
+
+/** Label for a position past the end ("spoil everything"). */
+const END = "end";

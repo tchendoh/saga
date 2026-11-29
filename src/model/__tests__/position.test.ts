@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { effectivePosition, firstUnit, isVisible, labelIndex, units } from "../position";
+import { effectivePosition, firstUnit, isNewIn, isVisible, labelIndex, positionLabel, storedPosition, units } from "../position";
 import type { Series } from "../schema";
 
 const series: Series = {
@@ -38,8 +38,62 @@ describe("isVisible", () => {
   it("hides what comes later", () => {
     expect(isVisible(series, "three", 1)).toBe(false);
   });
-  it("throws on an unknown book", () => {
-    expect(() => isVisible(series, "four", 1)).toThrow(/Unknown book/);
+  it("throws on an unknown position", () => {
+    expect(() => isVisible(series, "four", 1)).toThrow(/Unknown position/);
+  });
+});
+
+describe("chapters", () => {
+  const withChapters: Series = {
+    ...series,
+    books: [
+      { id: "one", title: "One", chapters: 2, prologue: true },
+      { id: "two", title: "Two", chapters: 2, opening: ["sovereign"], prologue: true, epilogue: true },
+      { id: "three", title: "Three" },
+    ],
+  };
+
+  it("lists each book's start, then its sections in reading order", () => {
+    expect(units(withChapters)).toEqual([
+      "one", "one:p", "one:c1", "one:c2",
+      "two", "two:sovereign", "two:p", "two:c1", "two:c2", "two:e",
+      "three",
+    ]);
+  });
+  it("keeps a book alone as its start, before any section", () => {
+    expect(isVisible(withChapters, "two", labelIndex(withChapters, "one:c2"))).toBe(false);
+    expect(isVisible(withChapters, "two", labelIndex(withChapters, "two:sovereign"))).toBe(true);
+  });
+  it("shows a chapter from that chapter on, and not before", () => {
+    const atC1 = labelIndex(withChapters, "two:c1");
+    expect(isVisible(withChapters, "two:c1", atC1)).toBe(true);
+    expect(isVisible(withChapters, "two:c2", atC1)).toBe(false);
+    expect(isVisible(withChapters, "two:p", atC1)).toBe(true);
+  });
+  it("moves to the next book's start when the current one is finished", () => {
+    expect(effectivePosition(withChapters, "one", "finished")).toBe(labelIndex(withChapters, "two"));
+    expect(effectivePosition(withChapters, "three", "finished")).toBe(units(withChapters).length);
+  });
+  it("throws on a section the book does not have", () => {
+    expect(() => labelIndex(withChapters, "one:c3")).toThrow(/Unknown position/);
+    expect(() => labelIndex(withChapters, "one:e")).toThrow(/Unknown position/);
+    expect(() => labelIndex(withChapters, "three:c1")).toThrow(/Unknown position/);
+  });
+  it("counts a character introduced anywhere in the current book as new", () => {
+    expect(isNewIn(withChapters, labelIndex(withChapters, "two:c2"), "two")).toBe(true);
+    expect(isNewIn(withChapters, labelIndex(withChapters, "two"), "two")).toBe(true);
+    expect(isNewIn(withChapters, labelIndex(withChapters, "one:c2"), "two")).toBe(false);
+    expect(isNewIn(withChapters, 0, "one")).toBe(false);
+  });
+  it("keeps the reader's known positions as labels, and reads older numbers as book indexes", () => {
+    const atC1 = labelIndex(withChapters, "two:c1");
+    expect(positionLabel(withChapters, atC1)).toBe("two:c1");
+    expect(storedPosition(withChapters, "two:c1")).toBe(atC1);
+    expect(storedPosition(withChapters, 1)).toBe(labelIndex(withChapters, "two"));
+    expect(storedPosition(withChapters, 3)).toBe(units(withChapters).length);
+    const end = units(withChapters).length;
+    expect(storedPosition(withChapters, positionLabel(withChapters, end))).toBe(end);
+    expect(storedPosition(withChapters, "two:c9")).toBe(0);
   });
 });
 
