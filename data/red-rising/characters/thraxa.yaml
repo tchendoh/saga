@@ -21,7 +21,7 @@ memberships:
   - group: telemanus
     since: ig
   - group: republic
-    since: da
+    since: ig:c1
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Fille de Kavax et de Niobe.

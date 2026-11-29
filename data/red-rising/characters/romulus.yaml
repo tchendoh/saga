@@ -33,7 +33,7 @@ memberships:
   - group: raa
     since: ms
   - group: rim-dominion
-    since: da
+    since: ig:c20
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Chef de House Raa, ArchGovernor d'Io.

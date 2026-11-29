@@ -23,7 +23,7 @@ memberships:
   - group: telemanus
     since: gs
   - group: republic
-    since: da
+    since: ig:c11
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Chef de House Telemanus, allié de House Augustus, père de Daxo et de Pax.

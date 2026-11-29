@@ -19,7 +19,7 @@ facts:
         guard."
 memberships:
   - group: republic
-    since: da
+    since: ig:c14
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Légionnaire, sœur de Trigg.

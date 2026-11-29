@@ -16,7 +16,7 @@ memberships:
   - group: bellona
     since: da
   - group: society
-    since: da
+    since: ig:c10
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Mère de Cassius, dont elle est éloignée, ennemie de Darrow, Primus de ce qui reste de House Bellona.

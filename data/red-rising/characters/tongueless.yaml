@@ -20,7 +20,7 @@ facts:
         Darrow's team."
 memberships:
   - group: republic
-    since: da
+    since: ig:c30
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Ancien prisonnier de Deepgrave.

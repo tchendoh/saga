@@ -6,6 +6,10 @@ colors:
   - value: copper
     since: ig
 
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Tribune
+    since: ig:c10
 facts:
   - since: ig
     draft: true # à réécrire
@@ -17,7 +21,7 @@ facts:
       en: "Copper from Luna, a lawyer and senator for the Coppers."
 memberships:
   - group: republic
-    since: da
+    since: ig:c10
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Le Copper Tribune, chef du Copper bloc.

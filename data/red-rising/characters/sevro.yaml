@@ -41,6 +41,8 @@ memberships:
     since: gs
   - group: sons-of-ares
     since: gs:c46
+  - group: republic
+    since: ig:c1
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Chef des Howlers, fils de Fitchner.

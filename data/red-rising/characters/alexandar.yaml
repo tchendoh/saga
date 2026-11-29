@@ -21,7 +21,7 @@ memberships:
   - group: arcos
     since: ig
   - group: republic
-    since: da
+    since: ig:c16
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Petit-fils aîné de Lorn, Howler.

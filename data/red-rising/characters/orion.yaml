@@ -28,7 +28,7 @@ facts:
       en: "Blue from Phobos, one of the great commanders of the Republic Navy."
 memberships:
   - group: republic
-    since: da
+    since: ig:c1
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Capitaine de vaisseau.

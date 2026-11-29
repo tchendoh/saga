@@ -11,11 +11,19 @@ death:
   value:
     fr: "Tué par accident pendant son arrestation."
     en: "Killed by accident during his arrest."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: ArchWarden
+    since: ig:c1
 facts:
   - since: ig
     draft: true # à réécrire
     value:
       fr: "ArchWarden de la Republic."
+
+memberships:
+  - group: republic
+    since: ig:c1
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: ArchWarden de la Republic.

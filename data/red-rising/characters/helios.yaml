@@ -15,7 +15,7 @@ memberships:
   - group: lux
     since: da
   - group: rim-dominion
-    since: da
+    since: ig:c40
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Co-consul du Rim Dominion, avec Dido.

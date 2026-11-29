@@ -14,7 +14,7 @@ facts:
       en: "Mother of Darrow, Kieran and Leanna."
 memberships:
   - group: republic
-    since: da
+    since: ig:c2
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Mère de Darrow.

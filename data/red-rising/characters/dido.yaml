@@ -19,7 +19,7 @@ memberships:
   - group: raa
     since: ig
   - group: rim-dominion
-    since: da
+    since: ig:c26
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Épouse de Romulus, née Dido au Saud.

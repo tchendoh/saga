@@ -14,6 +14,10 @@ death:
   value:
     fr: "Mort lors des émeutes de Luna."
     en: "Died in the riots on Luna."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Senator
+    since: ig:c1
 facts:
   - since: rr
     value:
@@ -37,7 +41,7 @@ memberships:
   - group: sons-of-ares
     since: rr:c8
   - group: republic
-    since: da
+    since: ig:c1
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Lieutenant d'Ares.

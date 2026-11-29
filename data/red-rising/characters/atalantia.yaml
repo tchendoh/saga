@@ -21,7 +21,7 @@ memberships:
   - group: grimmus
     since: ig
   - group: society
-    since: da
+    since: ig:c1
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Fille du Ash Lord.

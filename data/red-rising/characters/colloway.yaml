@@ -16,7 +16,7 @@ facts:
         Member of Darrow's elite team."
 memberships:
   - group: republic
-    since: da
+    since: ig:c16
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Pilote, as en titre de la marine de la Republic, Howler.

@@ -13,7 +13,7 @@ facts:
       en: "Darrow's older brother and a member of his elite team."
 memberships:
   - group: republic
-    since: da
+    since: ig:c3
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Frère de Darrow, Howler.

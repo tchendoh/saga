@@ -13,7 +13,7 @@ facts:
       en: "Pink from Luna, head of Virginia's intelligence services."
 memberships:
   - group: republic
-    since: da
+    since: ig:c27
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Cheffe des agents Splinter, cliente de House Augustus.

@@ -47,7 +47,7 @@ memberships:
   - group: augustus
     since: rr:c43
   - group: republic
-    since: da
+    since: ig:c1
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Fille de Nero, sœur jumelle d'Adrius.

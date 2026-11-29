@@ -35,7 +35,7 @@ memberships:
   - group: lune
     since: gs
   - group: society
-    since: da
+    since: ig:c63
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Petit-fils d'Octavia, héritier de House Lune.

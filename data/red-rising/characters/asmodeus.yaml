@@ -21,7 +21,7 @@ memberships:
   - group: carthii
     since: da
   - group: society
-    since: da
+    since: ig:c11
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Primus de House Carthii, constructeurs de vaisseaux de Venus.

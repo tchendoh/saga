@@ -24,7 +24,7 @@ memberships:
   - group: raa
     since: ig
   - group: rim-dominion
-    since: da
+    since: ig:c20
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Fils de Romulus et de Dido.

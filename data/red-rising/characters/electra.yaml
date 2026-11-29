@@ -15,7 +15,7 @@ memberships:
   - group: barca
     since: ig
   - group: republic
-    since: da
+    since: ig:c2
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Fille de Sevro et de Victra.

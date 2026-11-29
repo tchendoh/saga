@@ -60,6 +60,8 @@ memberships:
     since: rr:c14
   - group: sons-of-ares
     since: rr:c8
+  - group: republic
+    since: ig:mercury
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: ArchPrimus de l'Institute of Mars, lancier de House Augustus.

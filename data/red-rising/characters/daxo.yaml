@@ -29,7 +29,7 @@ memberships:
   - group: telemanus
     since: gs
   - group: republic
-    since: da
+    since: ig:c2
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # gs: Héritier et fils de Kavax, frère de Pax.
