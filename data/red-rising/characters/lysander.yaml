@@ -2,6 +2,10 @@ id: lysander
 names:
   - value: "Lysander au Lune"
     since: gs
+# Identité d'emprunt devant les Raa, abandonnée au chapitre 41.
+aliases:
+  - value: Castor au Janus
+    since: ig:c25
 colors:
   - value: gold
     since: gs

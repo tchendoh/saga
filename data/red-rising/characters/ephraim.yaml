@@ -5,6 +5,10 @@ names:
     since: ms:c53
   - value: "Ephraim ti Horn"
     since: ig
+# Fausse identité sous laquelle il approche Lyria.
+aliases:
+  - value: Philippe
+    since: ig:c31
 colors:
   - value: unknown
     since: ms:c53

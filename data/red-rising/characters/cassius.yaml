@@ -5,6 +5,9 @@ names:
 aliases:
   - value: "The Morning Knight"
     since: gs:c11
+  # Identité d'emprunt devant les Raa.
+  - value: Regulus au Janus
+    since: ig:c25
 colors:
   - value: gold
     since: rr
