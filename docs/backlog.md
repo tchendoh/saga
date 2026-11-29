@@ -11,14 +11,11 @@
 - **Réécrire les brouillons** (`draft: true # à réécrire`) dans nos propres mots, en français et en anglais, avant de faire connaitre le site.
 - **Extraire les relations** des anciennes descriptions (« fils de », « épouse de »…) et des liens de clientèle conservés en commentaires.
 - **Personnages secondaires du tome 1** à ajouter (famille de Darrow à Lykos, élèves de l'Institut…).
-- **Exploiter les résumés de chapitres** (chapter-summaries.com, extraits dans `sources/chapter-summaries/red-rising/chapters.json`, hors du dépôt, par `scripts/extract-chapter-summaries.ts`). Résumés générés par un modèle de langue : tout est à confirmer dans les livres, et rien n'est copié tel quel. Dans l'ordre :
-  1. Première apparition de chaque personnage (tome et chapitre), pour vérifier `introduced` et trouver les personnages manquants.
-  2. Révélations et morts, avec leur tome.
-  3. Narrateurs par chapitre (donnés par les titres à partir d'Iron Gold).
-  4. Lieux et groupes.
-  5. Surnoms et vrais noms, avec leur tome de révélation.
-  6. Changements d'allégeance et de titre.
-  7. Faits marquants pour se rappeler d'un personnage.
+- **Exploiter les résumés de chapitres** (chapter-summaries.com, extraits dans `sources/chapter-summaries/red-rising/chapters.json`, hors du dépôt, par `scripts/extract-chapter-summaries.ts`). Résumés générés par un modèle de langue : tout est à confirmer dans les livres, et rien n'est copié tel quel. Fait (29 novembre 2026), daté au chapitre dans les six tomes : premières apparitions (présences), morts, narrateurs, surnoms et vrais noms, allégeances et titres. Groupes ajoutés : chevaliers olympiens, maisons de l'Institut, Main rouge, Vox Populi, Syndicat. Les choix à revoir sont notés dans `docs/review-names.md` (fichier de travail, hors du dépôt). Reste :
+  1. Autres groupes : Hurleurs, Valkyries, Garde prétorienne, Wardens, Boneriders, Gorgones, clans de Lykos (Lambda, Gamma).
+  2. Lieux : aucun modèle pour l'instant ; un lieu n'existe que comme siège ou région d'une fiche de groupe. À concevoir avec l'onglet Lexique.
+  3. Personnages manquants : Weed, Harnassus, Gorgo, les élèves de l'Institut (Lea, Tamara, Milia…).
+  4. Faits marquants pour se rappeler d'un personnage.
 - **Présences par chapitre** : un fichier par tome, organisé par chapitre (`data/red-rising/appearances/gs.yaml` : `c1: [darrow, sevro]`), que le build inverse pour chaque fiche. Pré-rempli à partir des résumés de chapitres, puis vérifié.
   - Les fichiers notent tout personnage nommé, présent ou non (décidé le 29 novembre 2026). « Vu pour la dernière fois » demanderait de distinguer les présents des simples mentions (Eo, morte au chapitre 5, est nommée jusqu'au chapitre 44) : à décider si on le construit.
   - Les six tomes sont pré-remplis (`appearances/rr.yaml` à `lb.yaml`). À partir d’Iron Gold, « Pax » désigne le fils de Darrow. Attention : « the Pax » est aussi un vaisseau, que le pré-remplissage a pu confondre avec Pax au Telemanus.

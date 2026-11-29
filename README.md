@@ -8,7 +8,7 @@ Live site: [saga.chummey.com](https://saga.chummey.com)
 
 ## How it works
 
-Every piece of information about a character (name, nickname, color, house, fact, death) is tagged with the book from which the reader knows it:
+Every piece of information about a character (name, nickname, color, house, allegiance, title, fact, death) is tagged with the book, or the chapter, from which the reader knows it:
 
 ```yaml
 names:
@@ -16,10 +16,13 @@ names:
     since: rr        # Red Rising
   - value: Sevro au Barca
     since: gs        # Golden Son: the surname would reveal his father
+aliases:
+  - value: Ares
+    since: ms:c7     # Morning Star, chapter 7: he wears the helm of Ares
 ```
 
 - A character who hasn't appeared yet doesn't exist anywhere in the app, not even in search.
-- Anything that happens in a book (a death, a betrayal, a true identity) is only shown from the **next** book onwards.
+- Anything that happens in a chapter (a death, a betrayal, a true identity) is only shown from the **next** chapter onwards; anything dated to a whole book, from the start of that book.
 - New visitors always start at the beginning of book 1.
 
 Two settings are kept separate: the **interface language** (menus and descriptions) and the **edition you read** (character names, book titles and in-universe vocabulary). A French speaker reading the English edition sees English names with French descriptions.

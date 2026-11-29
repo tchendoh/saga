@@ -8,7 +8,7 @@ Site : [saga.chummey.com](https://saga.chummey.com)
 
 ## Fonctionnement
 
-Chaque information sur un personnage (nom, surnom, couleur, maison, fait, mort) indique à partir de quel tome le lecteur la connait :
+Chaque information sur un personnage (nom, surnom, couleur, maison, allégeance, titre, fait, mort) indique à partir de quel tome, ou de quel chapitre, le lecteur la connait :
 
 ```yaml
 names:
@@ -16,10 +16,13 @@ names:
     since: rr        # Red Rising
   - value: Sevro au Barca
     since: gs        # Golden Son : le nom de famille révèlerait son père
+aliases:
+  - value: Ares
+    since: ms:c7     # Morning Star, chapitre 7 : il porte le casque d'Arès
 ```
 
 - Un personnage pas encore apparu n'existe nulle part dans l'app, pas même dans la recherche.
-- Ce qui arrive dans un tome (une mort, une trahison, une vraie identité) n'apparait qu'à partir du tome **suivant**.
+- Ce qui arrive dans un chapitre (une mort, une trahison, une vraie identité) n'apparait qu'à partir du chapitre **suivant** ; ce qui est daté d'un tome entier, à partir du début de ce tome.
 - Un nouveau visiteur commence toujours au début du tome 1.
 
 Deux réglages sont distincts : la **langue de l'interface** (menus et descriptions) et l'**édition lue** (noms des personnages, titres des tomes et vocabulaire de l'univers). Un francophone qui lit l'édition anglaise voit les noms anglais avec des descriptions en français.
