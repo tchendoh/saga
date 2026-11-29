@@ -1,6 +1,4 @@
 id: holiday
-# TODO: present in Red Rising (book 1)? If so, set introduced to rr and move the first entries to rr.
-introduced: ms
 names:
   - value: "Holiday ti Nakamura"
     since: ms

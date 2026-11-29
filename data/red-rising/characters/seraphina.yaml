@@ -1,12 +1,10 @@
 id: seraphina
-# TODO: present in Red Rising (book 1)? If so, set introduced to rr and move the first entries to rr.
-introduced: ig
 names:
   - value: "Seraphina au Raa"
-    since: ig
+    since: ms:c41
 colors:
   - value: gold
-    since: ig
+    since: ms:c41
 
 facts:
   - since: ig
