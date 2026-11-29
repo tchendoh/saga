@@ -111,14 +111,9 @@ export function visibleFrom(series: Series, since: string, introduced?: string):
   return index + 1;
 }
 
-/**
- * Whether a piece of information labelled `since` is shown at this position (see visibleFrom).
- * A reader who has not chosen a chapter is at the start of the book ("chapter not specified"):
- * they see every character who appears in that book, but nothing of what happens in it.
- */
+/** Whether a piece of information labelled `since` is shown at this position (see visibleFrom). */
 export function isVisible(series: Series, since: string, position: Position, introduced?: string): boolean {
-  if (visibleFrom(series, since, introduced) <= position) return true;
-  return series.medium === "books" && since === introduced && since.includes(":") && position === labelIndex(series, bookOf(since));
+  return visibleFrom(series, since, introduced) <= position;
 }
 
 /**

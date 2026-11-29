@@ -13,7 +13,6 @@ const fr = {
   currentBook: "Tome en cours",
   lastWatched: "Dernier épisode vu",
   currentChapter: "Chapitre en cours",
-  chapterUnspecified: "Chapitre non précisé",
   /** Section d'un tome : « p », « e », « c12 » ou une section d'ouverture (« sovereign »). */
   section: (id: string) =>
     id === "p" ? "Prologue" : id === "e" ? "Épilogue" : /^c\d+$/.test(id) ? `Chapitre ${id.slice(1)}` : id.charAt(0).toUpperCase() + id.slice(1),
@@ -116,7 +115,6 @@ const en: Strings = {
   currentBook: "Current book",
   lastWatched: "Last episode watched",
   currentChapter: "Current chapter",
-  chapterUnspecified: "Chapter not specified",
   section: (id) => (id === "p" ? "Prologue" : id === "e" ? "Epilogue" : /^c\d+$/.test(id) ? `Chapter ${id.slice(1)}` : id.charAt(0).toUpperCase() + id.slice(1)),
   episode: (n) => `Episode ${n}`,
   series: "Series",

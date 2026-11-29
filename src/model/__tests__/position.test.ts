@@ -78,12 +78,6 @@ describe("chapters", () => {
     expect(visibleFrom(withChapters, "two:c1", "two:c1")).toBe(atC1);
     expect(visibleFrom(withChapters, "two:c1")).toBe(atC1 + 1);
   });
-  it("shows every character of the book, but nothing that happens in it, when no chapter is chosen", () => {
-    const atStart = labelIndex(withChapters, "two");
-    expect(isVisible(withChapters, "two:c2", atStart, "two:c2")).toBe(true);
-    expect(isVisible(withChapters, "two:c1", atStart)).toBe(false);
-    expect(isVisible(withChapters, "one:c2", atStart)).toBe(true);
-  });
   it("starts a new reader at the first section of the first book", () => {
     expect(firstUnit(withChapters)).toBe("one:p");
     expect(firstUnit(series)).toBe("one");

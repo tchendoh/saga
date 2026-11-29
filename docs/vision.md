@@ -25,7 +25,7 @@ facts:
 
 - Position : pour l'instant, **le tome seulement** (`rr`, `gs`, `ms`…). Un fait marqué `gs` est visible dès qu'on commence Golden Son.
 - **Règle d'écriture** : la description d'un tome présente le personnage tel qu'on le découvre, sans rien annoncer de ce qui lui arrive dans ce tome. Une révélation (mort, trahison, vraie identité) n'est marquée qu'à partir du **tome suivant**. Exemple : la mort d'Eo n'apparait qu'à partir de `gs`.
-- **Chapitres** (décidé et implémenté le 29 novembre 2026 : le lecteur choisit son tome, puis son chapitre ou « chapitre non précisé ») : une position peut préciser la section du tome après un deux-points.
+- **Chapitres** (décidé et implémenté le 29 novembre 2026 : le lecteur choisit son tome, puis son chapitre) : une position peut préciser la section du tome après un deux-points.
   - `gs:c12` pour le chapitre 12, `gs:p` pour le prologue, `gs:e` pour l'épilogue.
   - Chaque tome déclare dans `series.yaml` son nombre de chapitres (`chapters: 65`), et s'il a un prologue ou un épilogue (`prologue: true`, `epilogue: true`). Les sections d'ouverture à titre propre (« The Sovereign », « The Fall of Mercury ») sont listées dans `opening`, avec un code à elles (`da:sovereign`).
   - Ordre dans un tome : sections d'ouverture, prologue, chapitres 1 à N, épilogue. Une position qui n'existe pas (`ms:c70`) est refusée au build.

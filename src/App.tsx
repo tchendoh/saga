@@ -47,7 +47,10 @@ export default function App() {
   const t = stringsFor(language, series);
   const saved = seriesProgress(settings, series.id, firstUnit(series));
   // Une position inconnue (données modifiées depuis) ramène au point de départ.
-  const progress = units(series).includes(saved.book) ? saved : { ...saved, book: firstUnit(series) };
+  // Un tome seul (ancien réglage, avant les chapitres) devient sa première section, quand il en déclare.
+  const savedBook = series.medium === "books" && !saved.book.includes(":") ? series.books.find((b) => b.id === saved.book) : undefined;
+  const migrated = savedBook ? { ...saved, book: bookStart(savedBook) } : saved;
+  const progress = units(series).includes(migrated.book) ? migrated : { ...migrated, book: firstUnit(series) };
   // Livres : le tome en cours. Télé : le dernier épisode vu (s03e08).
   const { book, level, favorites, known } = progress;
   const position = effectivePosition(series, book, level);
@@ -235,7 +238,6 @@ export default function App() {
                 <label className="book">
                   <span className="visually-hidden">{t.currentChapter}</span>
                   <select value={book} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
-                    <option value={currentBook.id}>{t.chapterUnspecified}</option>
                     {sections(currentBook).map((section) => (
                       <option key={section} value={`${currentBook.id}:${section}`}>
                         {t.section(section)}
