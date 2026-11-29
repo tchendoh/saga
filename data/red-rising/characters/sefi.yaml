@@ -15,6 +15,10 @@ death:
   value:
     fr: "Tuée par Volsung Fá."
     en: "Killed by Volsung Fá."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Queen of All Volk
+    since: da:c45
 facts:
   - since: ms
     draft: true # à réécrire

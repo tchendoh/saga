@@ -12,6 +12,10 @@ death:
   value:
     fr: "Tué sur l'ordre de Lysander."
     en: "Killed on Lysander's orders."
+# TODO : vérifier les titres dans l'édition française.
+titles:
+  - value: Dux
+    since: da:c89
 facts:
   - since: da
     value:
@@ -21,7 +25,7 @@ facts:
         instructor."
 memberships:
   - group: society
-    since: da
+    since: da:c12
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: SubPraetor Lunese, ancien second officier de la garde prétorienne XIII Dracones sous Aja.

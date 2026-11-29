@@ -20,6 +20,9 @@ facts:
 memberships:
   - group: republic
     since: da
+    until: da:c78
+  - group: society
+    since: da:c78
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Architecte et inventeur.
