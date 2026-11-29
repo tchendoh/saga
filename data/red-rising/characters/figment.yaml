@@ -3,6 +3,9 @@ introduced: ig
 names:
   - value: "Figment"
     since: ig
+aliases:
+  - value: Fig
+    since: da:c47
 colors:
   - value: brown
     since: ig

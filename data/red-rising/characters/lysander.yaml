@@ -6,6 +6,9 @@ names:
 aliases:
   - value: Castor au Janus
     since: ig:c25
+  # Identité mercurienne fictive, déjà utilisée chez Glirastes.
+  - value: Cato au Vitruvius
+    since: da:c43
 colors:
   - value: gold
     since: gs
