@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Character, type Series } from "../schema";
-import { compareViews, facePosition, hasNewInfo, nameParts, normalize, search, viewCharacter } from "../view";
+import { compareViews, facePosition, hasNewInfo, nameParts, normalize, search, viewCharacter, withHomonyms, type CharacterView } from "../view";
 
 const series: Series = {
   id: "test",
@@ -226,5 +226,21 @@ describe("facePosition", () => {
   });
   it("centers the face of a tall photo vertically", () => {
     expect(facePosition({ x: 0.5, y: 0.3, ratio: 0.5 })).toBe("50% 10%");
+  });
+});
+
+describe("withHomonyms", () => {
+  const view = (id: string, name: string, aliases: string[] = []) => ({ id, name, previousNames: [], aliases }) as unknown as CharacterView;
+
+  it("links visible characters who share a first name", () => {
+    const [son, uncle, darrow] = withHomonyms([view("pax", "Pax"), view("pax-telemanus", "Pax au Telemanus"), view("darrow", "Darrow")]);
+    expect(son.homonyms).toEqual([{ id: "pax-telemanus", name: "Pax au Telemanus" }]);
+    expect(uncle.homonyms).toEqual([{ id: "pax", name: "Pax" }]);
+    expect(darrow.homonyms).toBeUndefined();
+  });
+  it("ignores words that open a title", () => {
+    const [a, b] = withHomonyms([view("magnus", "The Ash Lord"), view("duke", "The Duke of Hands")]);
+    expect(a.homonyms).toBeUndefined();
+    expect(b.homonyms).toBeUndefined();
   });
 });

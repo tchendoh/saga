@@ -9,7 +9,7 @@ import { allSeries } from "./model/data";
 import { viewGroup } from "./model/group";
 import { effectivePosition, episodeId, firstUnit, isNewIn, positionLabel, seasonOf, storedPosition, units } from "./model/position";
 import { bookNumber, inEdition } from "./model/text";
-import { compareViews, groupViews, hasNewInfo, search, viewCharacter, type CharacterView, type GroupBy } from "./model/view";
+import { compareViews, groupViews, hasNewInfo, search, viewCharacter, withHomonyms, type CharacterView, type GroupBy } from "./model/view";
 import { markHintSeen, markKnown, seriesProgress, toggleFavorite, unmarkKnown, type SeriesSettings } from "./settings/settings";
 import { useSettings } from "./settings/useSettings";
 
@@ -55,10 +55,12 @@ export default function App() {
   const dismiss = (hint: string) => setSettings(markHintSeen(settings, hint));
   const showHint = (hint: string) => !settings.seenHints.includes(hint);
 
-  const views = characters
-    .map((character) => viewCharacter(series, character, position, edition, language, characters))
-    .filter((view): view is CharacterView => view !== null)
-    .sort(compareViews(language));
+  const views = withHomonyms(
+    characters
+      .map((character) => viewCharacter(series, character, position, edition, language, characters))
+      .filter((view): view is CharacterView => view !== null)
+      .sort(compareViews(language)),
+  );
 
   const group = openGroup ? viewGroup(series, openGroup, groups.find((g) => g.id === openGroup), characters, position, edition, language) : null;
   if (group) {

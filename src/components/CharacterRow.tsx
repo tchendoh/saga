@@ -127,7 +127,7 @@ export function CharacterRow(props: Props) {
         )}
 
         {/* Details: fixed fields, each shown only when it has a value */}
-        {(view.title || lines.length > 0 || view.formerGroups.length > 0 || view.relations.length > 0) && (
+        {(view.title || lines.length > 0 || view.formerGroups.length > 0 || view.relations.length > 0 || view.homonyms) && (
         <dl className="card-details">
           {/* Une ligne par sorte de groupe : famille, maison d'école, allégeance, fonction, caste. */}
           {lines.map((role) => (
@@ -163,6 +163,21 @@ export function CharacterRow(props: Props) {
               </dd>
             </div>
           ))}
+          {view.homonyms && (
+            <div>
+              <dt>{t.notToConfuse}</dt>
+              <dd>
+                {view.homonyms.map((other, i) => (
+                  <span key={other.id}>
+                    {i > 0 && ", "}
+                    <button className="link" onClick={() => props.onGoTo(other.id)}>
+                      {other.name}
+                    </button>
+                  </span>
+                ))}
+              </dd>
+            </div>
+          )}
         </dl>
         )}
 

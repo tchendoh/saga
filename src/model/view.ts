@@ -41,7 +41,29 @@ export type CharacterView = {
   portrait?: { src: string; position: string; ratio: number; x: number; y: number };
   /** Every visible name and alias, in every edition, normalized for search. */
   searchKeys: string[];
+  /** Other visible characters who share a first name with this one (filled by withHomonyms). */
+  homonyms?: { id: string; name: string }[];
 };
+
+/** Words that open a name without identifying anyone ("The Ash Lord"). */
+const NAME_PREFIXES = new Set(["the", "lord", "lady", "ser", "sir", "old", "little"]);
+
+/**
+ * Marks characters who share a first name among those visible ("Pax" and "Pax au Telemanus"),
+ * so the card can say who not to confuse them with. Only visible names count: no spoiler.
+ */
+export function withHomonyms(views: CharacterView[]): CharacterView[] {
+  const firstWord = (name: string) => name.trim().split(/\s+/)[0].toLowerCase();
+  const words = (view: CharacterView) =>
+    new Set([view.name, ...view.previousNames, ...view.aliases].map(firstWord).filter((w) => w.length > 1 && !NAME_PREFIXES.has(w)));
+  const byWord = new Map<string, CharacterView[]>();
+  for (const view of views) for (const word of words(view)) byWord.set(word, [...(byWord.get(word) ?? []), view]);
+  return views.map((view) => {
+    const others = new Map<string, string>();
+    for (const word of words(view)) for (const other of byWord.get(word)!) if (other.id !== view.id) others.set(other.id, other.name);
+    return others.size === 0 ? view : { ...view, homonyms: [...others].map(([id, name]) => ({ id, name })) };
+  });
+}
 
 
 /**
