@@ -71,13 +71,22 @@ describe("chapters", () => {
     expect(isVisible(withChapters, "two:c1", atC2)).toBe(true);
     expect(isVisible(withChapters, "two:p", atC1)).toBe(true);
   });
-  it("shows a character from the start of the book where they appear, while the reader only picks a book", () => {
-    const atStart = labelIndex(withChapters, "two");
+  it("shows a character during the chapter where they appear, with what is dated from it", () => {
     const atC1 = labelIndex(withChapters, "two:c1");
-    expect(isVisible(withChapters, "two:c2", atStart, "two:c2")).toBe(true);
-    expect(isVisible(withChapters, "two:c2", atC1, "two:c1")).toBe(false);
-    expect(visibleFrom(withChapters, "two:c2", "two:c2")).toBe(atStart);
+    expect(isVisible(withChapters, "two:c1", atC1, "two:c1")).toBe(true);
+    expect(isVisible(withChapters, "two:c2", atC1, "two:c2")).toBe(false);
+    expect(visibleFrom(withChapters, "two:c1", "two:c1")).toBe(atC1);
     expect(visibleFrom(withChapters, "two:c1")).toBe(atC1 + 1);
+  });
+  it("shows every character of the book, but nothing that happens in it, when no chapter is chosen", () => {
+    const atStart = labelIndex(withChapters, "two");
+    expect(isVisible(withChapters, "two:c2", atStart, "two:c2")).toBe(true);
+    expect(isVisible(withChapters, "two:c1", atStart)).toBe(false);
+    expect(isVisible(withChapters, "one:c2", atStart)).toBe(true);
+  });
+  it("moves a reader in a chapter to the next book's start when the book is finished", () => {
+    expect(effectivePosition(withChapters, "one:c1", "finished")).toBe(labelIndex(withChapters, "two"));
+    expect(effectivePosition(withChapters, "one:c1", "none")).toBe(labelIndex(withChapters, "one:c1"));
   });
   it("shows what happens in a book's last chapter from the next book's start", () => {
     expect(visibleFrom(withChapters, "one:c2")).toBe(labelIndex(withChapters, "two"));

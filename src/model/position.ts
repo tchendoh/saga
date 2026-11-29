@@ -85,7 +85,7 @@ export function effectivePosition(series: Series, current: string, level: Spoile
   if (level === "all") return units(series).length;
   if (series.medium === "books") {
     if (level === "none") return labelIndex(series, current);
-    const next = series.books[bookIndex(series, current) + 1];
+    const next = series.books[bookIndex(series, bookOf(current)) + 1];
     return next ? labelIndex(series, next.id) : units(series).length;
   }
   return level === "finished" ? labelIndex(series, seasonOf(current)) : labelIndex(series, current);
@@ -101,17 +101,18 @@ export function effectivePosition(series: Series, current: string, level: Spoile
  */
 export function visibleFrom(series: Series, since: string, introduced?: string): Position {
   const index = labelIndex(series, since);
-  if (series.medium !== "books" || !since.includes(":")) return index;
-  // Tant que le lecteur ne choisit que son tome, sa position est le début du tome : un personnage qui
-  // apparait dans le tome doit être visible dès ce début, comme avant les chapitres.
-  // TODO: revenir à `index` quand le lecteur pourra choisir son chapitre.
-  if (since === introduced) return labelIndex(series, bookOf(since));
+  if (series.medium !== "books" || !since.includes(":") || since === introduced) return index;
   return index + 1;
 }
 
-/** Whether a piece of information labelled `since` is shown at this position (see visibleFrom). */
+/**
+ * Whether a piece of information labelled `since` is shown at this position (see visibleFrom).
+ * A reader who has not chosen a chapter is at the start of the book ("chapter not specified"):
+ * they see every character who appears in that book, but nothing of what happens in it.
+ */
 export function isVisible(series: Series, since: string, position: Position, introduced?: string): boolean {
-  return visibleFrom(series, since, introduced) <= position;
+  if (visibleFrom(series, since, introduced) <= position) return true;
+  return series.medium === "books" && since === introduced && since.includes(":") && position === labelIndex(series, bookOf(since));
 }
 
 /**
@@ -120,9 +121,9 @@ export function isVisible(series: Series, since: string, position: Position, int
  */
 export function isNewIn(series: Series, introducedIndex: Position, current: string): boolean {
   if (introducedIndex === 0) return false;
-  const start = labelIndex(series, current);
-  if (series.medium !== "books") return introducedIndex === start;
-  const next = series.books[bookIndex(series, current) + 1];
+  if (series.medium !== "books") return introducedIndex === labelIndex(series, current);
+  const start = labelIndex(series, bookOf(current));
+  const next = series.books[bookIndex(series, bookOf(current)) + 1];
   const end = next ? labelIndex(series, next.id) : units(series).length;
   return introducedIndex >= start && introducedIndex < end;
 }

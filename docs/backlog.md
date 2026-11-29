@@ -38,4 +38,4 @@
 - **Onglet Lexique** : lieux, groupes (familles, factions, institutions), grades et couleurs.
   - Allégeances : afficher leurs membres connus au tome choisi, à partir des fiches.
   - Données à ajouter dans `series.yaml` : un `introduced` par allégeance (la République solaire et le Dominion de la Bordure n'existent pas au tome 1, leur nom ne doit pas apparaitre avant) et des faits datés avec `since`, comme pour les personnages.
-- **Position plus fine que le tome** (parties et jalons d'histoire), voir `vision.md`.
+- **Position plus fine que le tome** : le choix du chapitre existe. Restent les parties et jalons d'histoire pour qui écoute en audio, voir `vision.md`.

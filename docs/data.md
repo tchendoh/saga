@@ -160,7 +160,7 @@ books:
 - Ordre dans un tome : début du tome (`da`), sections d'ouverture, prologue, chapitres 1 à N, épilogue.
 - Une position que le tome ne déclare pas (`ms:c70`, `lb:p`) est refusée au build.
 - `gs` seul reste valable partout : les données sans chapitre n'ont pas à changer, on les précise au fil du travail.
-- Pour l'instant, le lecteur choisit seulement son tome dans l'app. Il voit ce qui est daté de ce tome ou avant, chapitres compris ; le choix du chapitre viendra plus tard.
+- Dans l'app, le lecteur choisit son tome, puis son chapitre. « Chapitre non précisé » montre tous les personnages du tome, mais rien de ce qui arrive dans ce tome.
 
 ## Présences par chapitre
 

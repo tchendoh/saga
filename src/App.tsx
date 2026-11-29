@@ -7,7 +7,7 @@ import { SettingsPage } from "./components/SettingsPage";
 import { stringsFor } from "./i18n";
 import { allSeries } from "./model/data";
 import { viewGroup } from "./model/group";
-import { effectivePosition, episodeId, firstUnit, isNewIn, positionLabel, seasonOf, storedPosition, units } from "./model/position";
+import { bookOf, effectivePosition, episodeId, firstUnit, isNewIn, positionLabel, seasonOf, sections, storedPosition, units } from "./model/position";
 import { bookNumber, inEdition } from "./model/text";
 import { compareViews, groupViews, hasNewInfo, search, viewCharacter, withHomonyms, type CharacterView, type GroupBy } from "./model/view";
 import { markHintSeen, markKnown, seriesProgress, toggleFavorite, unmarkKnown, type SeriesSettings } from "./settings/settings";
@@ -133,7 +133,8 @@ export default function App() {
       }}
     />
   );
-  const currentTitle = series.medium === "tv" ? book.toUpperCase() : inEdition(series.books.find((b) => b.id === book)!.title, edition);
+  const currentBook = series.books.find((b) => b.id === bookOf(book))!;
+  const currentTitle = series.medium === "tv" ? book.toUpperCase() : inEdition(currentBook.title, edition);
   const season = series.books.find((b) => b.id === seasonOf(book))!;
 
   return (
@@ -166,7 +167,7 @@ export default function App() {
           </button>
         </div>
         <h1>Saga</h1>
-        <p className="sub">{t.tagline(series.medium === "tv" ? 0 : bookNumber(series, book), currentTitle)}</p>
+        <p className="sub">{t.tagline(series.medium === "tv" ? 0 : bookNumber(series, currentBook.id), currentTitle)}</p>
       </header>
 
       <div className="bar">
@@ -218,16 +219,32 @@ export default function App() {
               </label>
             </>
           ) : (
-            <label className="book">
-              <span className="visually-hidden">{t.currentBook}</span>
-              <select value={book} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
-                {series.books.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {bookNumber(series, b.id)}. {inEdition(b.title, edition)}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <>
+              <label className="book">
+                <span className="visually-hidden">{t.currentBook}</span>
+                {/* Changer de tome ramène à « chapitre non précisé ». */}
+                <select value={currentBook.id} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
+                  {series.books.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {bookNumber(series, b.id)}. {inEdition(b.title, edition)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {sections(currentBook).length > 0 && (
+                <label className="book">
+                  <span className="visually-hidden">{t.currentChapter}</span>
+                  <select value={book} onChange={(e) => saveProgress({ ...progress, book: e.target.value })}>
+                    <option value={currentBook.id}>{t.chapterUnspecified}</option>
+                    {sections(currentBook).map((section) => (
+                      <option key={section} value={`${currentBook.id}:${section}`}>
+                        {t.section(section)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </>
           )}
           <label className="book">
             <span className="visually-hidden">{t.groupBy}</span>

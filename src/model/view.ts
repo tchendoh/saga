@@ -1,4 +1,4 @@
-import { isVisible, labelIndex, visibleFrom, type Position } from "./position.ts";
+import { isVisible, labelIndex, type Position } from "./position.ts";
 import type { Character, Edition, EditionText, Gender, GroupKind, Language, MembershipWay, RelationType, Role, Series } from "./schema.ts";
 import { inEdition, resolveTerms } from "./text.ts";
 
@@ -214,8 +214,8 @@ export function hasNewInfo(series: Series, character: Character, knownAt: Positi
   ];
   return entries.some((entry) => {
     // Une mort n'apparait jamais avec le personnage : pas d'exception pour elle.
-    const index = entry === character.death ? visibleFrom(series, entry.since) : visibleFrom(series, entry.since, character.introduced);
-    return index > knownAt && index <= position;
+    const introduced = entry === character.death ? undefined : character.introduced;
+    return isVisible(series, entry.since, position, introduced) && !isVisible(series, entry.since, knownAt, introduced);
   });
 }
 
