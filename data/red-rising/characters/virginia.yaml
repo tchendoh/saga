@@ -1,12 +1,13 @@
 id: virginia
 names:
-  - value: "Mustang"
+  # Une sentinelle de Minerva l'appelle Virginia devant Darrow (d'après le résumé, à vérifier dans le livre).
+  - value: "Virginia"
     since: rr:c26
+  # Fitchner révèle son nom complet et sa famille.
   - value: "Virginia au Augustus"
     since: rr:c43
-# Une sentinelle de Minerva l'appelle Virginia devant Darrow (d'après le résumé, à vérifier dans le livre).
 aliases:
-  - value: "Virginia"
+  - value: "Mustang"
     since: rr:c26
 colors:
   - value: gold
