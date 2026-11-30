@@ -34,4 +34,5 @@
 - **Onglet Lexique** : lieux, groupes (familles, factions, institutions), grades et couleurs.
   - Allégeances : afficher leurs membres connus au tome choisi, à partir des fiches.
   - Données à ajouter dans `series.yaml` : un `introduced` par allégeance (la République solaire et le Dominion de la Bordure n'existent pas au tome 1, leur nom ne doit pas apparaitre avant) et des faits datés avec `since`, comme pour les personnages.
+- **Filtrer la liste selon le tome en cours** : montrer seulement les personnages mentionnés dans le présent livre (jusqu'au chapitre du lecteur), sinon la liste devient très longue au fil des tomes. Les autres resteraient accessibles, par exemple par la recherche ou un réglage. Les fichiers de présences (`data/red-rising/appearances/`) notent déjà tout personnage nommé à chaque chapitre, présent ou simplement mentionné. Pour Game of Thrones, il faudrait l'équivalent par épisode.
 - **Position plus fine que le tome** : le choix du chapitre existe. Restent les parties et jalons d'histoire pour qui écoute en audio, voir `vision.md`.
