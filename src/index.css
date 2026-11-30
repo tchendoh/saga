@@ -142,9 +142,6 @@ main { margin-top: 12px; }
 .aliases { font: 13px var(--mono); color: var(--accent); margin-top: 1px; }
 .desc { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
 .desc.death { font-style: italic; }
-/* Fiche courte : une ligne de description ; toute la fiche se clique pour s'allonger. */
-.desc.clamp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card { cursor: pointer; }
 .previous { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .previous button {
   font: 12px var(--mono); color: var(--muted); background: none; border: 0; padding: 4px 0;
