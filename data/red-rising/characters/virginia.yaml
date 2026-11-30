@@ -11,7 +11,11 @@ aliases:
 colors:
   - value: gold
     since: rr
-
+gender: f
+relations:
+  # Mariés hors champ entre Morning Star et Iron Gold.
+  - value: { type: spouse, target: darrow }
+    since: ig
 roles:
   - value: narrator
     since: da:c18

@@ -19,6 +19,9 @@ gender: m
 relations:
   - value: { type: spouse, target: eo }
     since: rr
+  # Mariés hors champ entre Morning Star et Iron Gold.
+  - value: { type: spouse, target: virginia }
+    since: ig
 roles:
   - value: protagonist
     since: rr
