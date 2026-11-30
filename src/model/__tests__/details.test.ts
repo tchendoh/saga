@@ -128,3 +128,16 @@ describe("character known only by an alias", () => {
     expect(checkCharacter(series, nameless, [nameless]).join()).toMatch(/needs at least one names or aliases entry/);
   });
 });
+
+describe("previous names", () => {
+  const person = (names: string[]) =>
+    Character.parse({ id: "p", introduced: "one", names: names.map((value, i) => ({ value, since: i ? "two" : "one" })), colors: [{ value: "red", since: "one" }] });
+
+  it("hides a first name that opens the current name", () => {
+    expect(viewCharacter(series, person(["Virginia", "Virginia au Augustus"]), 1, "en", "en")!.previousNames).toEqual([]);
+  });
+
+  it("keeps a real change of name", () => {
+    expect(viewCharacter(series, person(["Darrow of Lykos", "Darrow au Andromedus"]), 1, "en", "en")!.previousNames).toEqual(["Darrow of Lykos"]);
+  });
+});

@@ -175,7 +175,12 @@ export function viewCharacter(
     // The latest revealed name is the one the reader knows best.
     name: referenceName(series, character, position, edition),
     nameKnown: names.length > 0,
-    previousNames: names.slice(0, -1).reverse().map((n) => inEdition(n.value, edition)),
+    // Un ancien nom qui ouvre le nom actuel (« Virginia », puis « Virginia au Augustus ») n'a pas changé : on a appris la suite.
+    previousNames: names
+      .slice(0, -1)
+      .reverse()
+      .map((n) => inEdition(n.value, edition))
+      .filter((previous) => !inEdition(names.at(-1)!.value, edition).startsWith(`${previous} `)),
     aliases: aliases.map((alias) => inEdition(alias.value, edition)),
     color: color && { id: color.id, name: inEdition(color.name, edition), hex: color.hex, particle: color.particle && inEdition(color.particle, edition) },
     roles: [...new Set(character.roles.filter((r) => isRoleVisible(series, r.since, position)).map((r) => r.value))],
