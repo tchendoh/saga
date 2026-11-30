@@ -6,13 +6,6 @@ const SpoilerLevel = z.enum(["none", "finished", "all"]);
 const SeriesSettings = z.object({
   book: z.string(),
   level: SpoilerLevel.default("none"),
-  /** Pinned character ids. */
-  favorites: z.array(z.string()).default([]),
-  /**
-   * Characters the reader knows, with the position they had reached when marking them:
-   * a label ("gs", "gs:c12"), or a number in older settings (see storedPosition).
-   */
-  known: z.record(z.string(), z.union([z.string(), z.number().int().min(0)])).default({}),
 });
 export type SeriesSettings = z.infer<typeof SeriesSettings>;
 
@@ -65,22 +58,7 @@ export function saveSettings(store: KeyValueStore | undefined, settings: Setting
 
 /** Progress for one series; a new reader always starts at the beginning of the first book. */
 export function seriesProgress(settings: Settings, seriesId: string, firstBook: string): SeriesSettings {
-  return settings.series[seriesId] ?? { book: firstBook, level: "none", favorites: [], known: {} };
-}
-
-export function toggleFavorite(progress: SeriesSettings, id: string): SeriesSettings {
-  const favorites = progress.favorites.includes(id) ? progress.favorites.filter((f) => f !== id) : [...progress.favorites, id];
-  return { ...progress, favorites };
-}
-
-/** Marks a character as known at the given position (also used to acknowledge new information). */
-export function markKnown(progress: SeriesSettings, id: string, position: string): SeriesSettings {
-  return { ...progress, known: { ...progress.known, [id]: position } };
-}
-
-export function unmarkKnown(progress: SeriesSettings, id: string): SeriesSettings {
-  const { [id]: _removed, ...known } = progress.known;
-  return { ...progress, known };
+  return settings.series[seriesId] ?? { book: firstBook, level: "none" };
 }
 
 export function markHintSeen(settings: Settings, hint: string): Settings {

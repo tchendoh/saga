@@ -2,17 +2,10 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { STRINGS } from "../i18n";
 import { facePosition, GROUP_ROLES, nameParts, type CharacterView } from "../model/view";
-import { SwipeRow } from "./SwipeRow";
 
 type Props = {
   view: CharacterView;
   t: (typeof STRINGS)["fr"];
-  favorite: boolean;
-  known: boolean;
-  isNew: boolean;
-  onToggleFavorite: () => void;
-  onToggleKnown: () => void;
-  onAcknowledge: () => void;
   newInBook: boolean;
   highlighted: boolean;
   onGoTo: (id: string) => void;
@@ -20,7 +13,7 @@ type Props = {
 };
 
 export function CharacterRow(props: Props) {
-  const { view, t, favorite, known, isNew, onToggleFavorite, onToggleKnown, onAcknowledge } = props;
+  const { view, t } = props;
   const [showPrevious, setShowPrevious] = useState(false);
   // Photo agrandie par-dessus la page ; un clic n'importe où la referme.
   const [zoomed, setZoomed] = useState(false);
@@ -66,18 +59,11 @@ export function CharacterRow(props: Props) {
     </h2>
   );
 
-  const hasFooterTags = isNew || props.newInBook || view.roles.length > 0 || view.death !== undefined;
+  const hasFooterTags = props.newInBook || view.roles.length > 0 || view.death !== undefined;
 
   return (
-    <SwipeRow
-      className="card-swipe"
-      style={color}
-      actions={[
-        { label: known ? t.unmarkKnownShort : t.markKnownShort, icon: "✓", onAction: onToggleKnown, tone: "accent" },
-        { label: favorite ? t.unfavorite : t.favorite, icon: favorite ? "☆" : "★", onAction: onToggleFavorite },
-      ]}
-    >
-      <article id={`char-${view.id}`} className={`card${favorite ? " pinned" : ""}${props.highlighted ? " highlight" : ""}`}>
+    <div className="card-frame" style={color}>
+      <article id={`char-${view.id}`} className={`card${props.highlighted ? " highlight" : ""}`}>
         {/* Header: identity on the left; color (and, with a mouse, actions) in the top-right corner */}
         <header className="card-head">
           {/* Portrait carré, recadré sur le visage (voir facePosition). */}
@@ -108,14 +94,6 @@ export function CharacterRow(props: Props) {
             )}
           </div>
           {view.color && <span className="tag caste">{view.color.name}</span>}
-          <span className="actions">
-            <button className={`act${favorite ? " on" : ""}`} onClick={onToggleFavorite} aria-pressed={favorite} aria-label={favorite ? t.unfavorite : t.favorite} title={favorite ? t.unfavorite : t.favorite}>
-              {favorite ? "★" : "☆"}
-            </button>
-            <button className={`act${known ? " on" : ""}`} onClick={onToggleKnown} aria-pressed={known} aria-label={known ? t.unmarkKnown : t.markKnown} title={known ? t.unmarkKnown : t.markKnown}>
-              ✓
-            </button>
-          </span>
         </header>
 
         {(view.facts.length > 0 || view.death) && (
@@ -189,11 +167,6 @@ export function CharacterRow(props: Props) {
           {hasFooterTags && (
             <span className="tags">
               {props.newInBook && <span className="tag fresh">{t.newInBook}</span>}
-              {isNew && (
-                <button className="tag new" onClick={onAcknowledge} title={t.acknowledge}>
-                  {t.newInfo}
-                </button>
-              )}
               {view.roles.map((role) => (
                 <span key={role} className="tag role">
                   {t.roles[role]}
@@ -212,6 +185,6 @@ export function CharacterRow(props: Props) {
           )}
         </footer>
       </article>
-    </SwipeRow>
+    </div>
   );
 }

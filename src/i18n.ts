@@ -68,23 +68,8 @@ const fr = {
       } as Record<RelationType, Gendered>)[type],
       gender,
     ),
-  favorite: "Épingler",
-  unfavorite: "Désépingler",
-  markKnown: "Je sais qui c'est",
-  unmarkKnown: "Je ne m'en souviens plus",
-  markKnownShort: "Connu",
-  unmarkKnownShort: "Oublié",
-  hintSwipe: "Astuce : glissez un personnage vers la gauche pour le marquer comme connu ou l'épingler. Glissez jusqu'au bout pour « Je sais qui c'est ».",
-  newInfo: "Nouveau",
-  acknowledge: "Marquer comme vu",
-  pinned: "Épinglés",
-  everyone: "Tous les personnages",
-  hideKnown: "Masquer les connus",
-  showKnown: (n: number) => `Afficher les connus (${n})`,
   gotIt: "Compris",
   welcome: "Choisissez le tome que vous lisez : Saga ne vous montrera que ce que vous savez déjà.",
-  hintFavorite: "Les personnages épinglés restent en haut de la liste.",
-  hintKnown: "Ce personnage passe en fin de liste. Une pastille « Nouveau » vous signalera toute nouvelle information sur lui.",
   help: "Comment ça marche",
   helpSections: [
     {
@@ -94,10 +79,6 @@ const fr = {
     {
       title: "Divulgâcheurs",
       body: "« Rien » montre ce que vous savez au début du tome. « Tome fini » ajoute ce que le tome actuel révèle, pour vous rafraichir la mémoire. « Tout » dévoile la série entière : un bandeau le rappelle tant qu'il est actif. Ce réglage se trouve dans les réglages.",
-    },
-    {
-      title: "Épingler et « Je sais qui c'est »",
-      body: "L'étoile garde un personnage en haut de la liste. Le crochet envoie en fin de liste un personnage que vous connaissez déjà, pour laisser la place à ceux que vous cherchez. Si un nouveau tome révèle quelque chose sur lui, une pastille « Nouveau » vous le signale. Sur un écran tactile, glissez le personnage vers la gauche pour accéder à ces deux actions, ou jusqu'au bout pour le marquer comme connu.",
     },
     {
       title: "Langue et édition",
@@ -168,23 +149,8 @@ const en: Strings = {
       } as Record<RelationType, Gendered>)[type],
       gender,
     ),
-  favorite: "Pin",
-  unfavorite: "Unpin",
-  markKnown: "I know who this is",
-  unmarkKnown: "I don't remember anymore",
-  markKnownShort: "Known",
-  unmarkKnownShort: "Forget",
-  hintSwipe: "Tip: swipe a character to the left to mark them as known or pin them. Swipe all the way for “I know who this is”.",
-  newInfo: "New",
-  acknowledge: "Mark as seen",
-  pinned: "Pinned",
-  everyone: "All characters",
-  hideKnown: "Hide known",
-  showKnown: (n) => `Show known (${n})`,
   gotIt: "Got it",
   welcome: "Pick the book you are reading: Saga will only show what you already know.",
-  hintFavorite: "Pinned characters stay at the top of the list.",
-  hintKnown: "This character moves to the end of the list. A “New” badge will flag any new information about them.",
   help: "How it works",
   helpSections: [
     {
@@ -194,10 +160,6 @@ const en: Strings = {
     {
       title: "Spoiler levels",
       body: "“None” shows what you know at the start of the book. “Book done” adds what the current book reveals, to refresh your memory. “All” reveals the whole series: a banner reminds you while it is on. You will find this in the settings.",
-    },
-    {
-      title: "Pin and “I know who this is”",
-      body: "The star keeps a character at the top of the list. The check mark sends a character you already know to the end of the list, leaving room for the ones you are looking for. If a new book reveals something about them, a “New” badge tells you. On a touch screen, swipe the character to the left for both actions, or all the way to mark them as known.",
     },
     {
       title: "Language and edition",
@@ -229,10 +191,6 @@ const frTv: Partial<Strings> = {
       body: "« Rien » montre ce que vous avez vu jusqu'au dernier épisode choisi. « Saison finie » ajoute le reste de la saison, pour vous rafraichir la mémoire. « Tout » dévoile la série entière : un bandeau le rappelle tant qu'il est actif. Ce réglage se trouve dans les réglages.",
     },
     {
-      title: "Épingler et « Je sais qui c'est »",
-      body: "L'étoile garde un personnage en haut de la liste. Le crochet envoie en fin de liste un personnage que vous connaissez déjà, pour laisser la place à ceux que vous cherchez. Si un nouvel épisode révèle quelque chose sur lui, une pastille « Nouveau » vous le signale. Sur un écran tactile, glissez le personnage vers la gauche pour accéder à ces deux actions, ou jusqu'au bout pour le marquer comme connu.",
-    },
-    {
       title: "Langue et version",
       body: "La langue de l'application concerne les menus et les descriptions. La version concerne les noms, surnoms et termes de l'univers : vous pouvez regarder en version originale avec des descriptions en français. La recherche fouille toutes les versions.",
     },
@@ -257,10 +215,6 @@ const enTv: Partial<Strings> = {
     {
       title: "Spoiler levels",
       body: "“None” shows what you have seen up to the chosen episode. “Season done” adds the rest of the season, to refresh your memory. “All” reveals the whole series: a banner reminds you while it is on. You will find this in the settings.",
-    },
-    {
-      title: "Pin and “I know who this is”",
-      body: "The star keeps a character at the top of the list. The check mark sends a character you already know to the end of the list, leaving room for the ones you are looking for. If a new episode reveals something about them, a “New” badge tells you. On a touch screen, swipe the character to the left for both actions, or all the way to mark them as known.",
     },
     {
       title: "Language and version",

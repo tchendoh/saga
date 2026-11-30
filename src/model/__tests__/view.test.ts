@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { labelIndex } from "../position";
 import { Character, type Series } from "../schema";
-import { compareViews, facePosition, hasNewInfo, nameParts, normalize, search, viewCharacter, withHomonyms, type CharacterView } from "../view";
+import { compareViews, facePosition, nameParts, normalize, search, viewCharacter, withHomonyms, type CharacterView } from "../view";
 
 const series: Series = {
   id: "test",
@@ -126,18 +126,6 @@ describe("nameParts", () => {
   });
   it("returns the whole name when the color has no particle", () => {
     expect(nameParts("Ragnar Volarus")).toEqual([{ text: "Ragnar Volarus", isParticle: false }]);
-  });
-});
-
-describe("hasNewInfo", () => {
-  it("is false while nothing new is revealed", () => {
-    expect(hasNewInfo(series, hero, 0, 0)).toBe(false);
-  });
-  it("is true once a later book reveals something", () => {
-    expect(hasNewInfo(series, hero, 0, 1)).toBe(true);
-  });
-  it("is false again after acknowledging at the new position", () => {
-    expect(hasNewInfo(series, hero, 1, 1)).toBe(false);
   });
 });
 
@@ -302,9 +290,5 @@ describe("narrator role", () => {
     const view = viewCharacter(chaptered, teller, at("one:c2"), "en", "fr")!;
     expect(view.roles).toEqual(["narrator"]);
     expect(view.facts).toEqual([]);
-  });
-
-  it("counts the role as new information from that chapter", () => {
-    expect(hasNewInfo(chaptered, { ...teller, facts: [] }, at("one:c1"), at("one:c2"))).toBe(true);
   });
 });

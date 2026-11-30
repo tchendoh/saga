@@ -224,34 +224,6 @@ export function nameParts(name: string, particle?: string): { text: string; isPa
   return name.split(/(\s+)/).map((text) => ({ text, isParticle: text.toLowerCase() === particle.toLowerCase() }));
 }
 
-/**
- * True when something about the character became visible after the reader marked them as known,
- * i.e. revealed in a book after `knownAt` and up to the current position.
- */
-export function hasNewInfo(series: Series, character: Character, knownAt: Position, position: Position): boolean {
-  const entries: { since: string }[] = [
-    ...character.names,
-    ...character.aliases,
-    ...character.colors,
-    ...character.memberships,
-    ...character.titles,
-    ...character.relations,
-    ...character.facts,
-    ...(character.death ? [character.death] : []),
-    // La fin d'un lien est aussi une nouvelle information.
-    ...[...character.memberships, ...character.titles].flatMap((e) => (e.until && e.until !== "unknown" ? [{ since: e.until }] : [])),
-  ];
-  const newRole = character.roles.some((r) => isRoleVisible(series, r.since, position) && !isRoleVisible(series, r.since, knownAt));
-  return (
-    newRole ||
-    entries.some((entry) => {
-      // Une mort n'apparait jamais avec le personnage : pas d'exception pour elle.
-      const introduced = entry === character.death ? undefined : character.introduced;
-      return isVisible(series, entry.since, position, introduced) && !isVisible(series, entry.since, knownAt, introduced);
-    })
-  );
-}
-
 export type GroupBy = "name" | "family" | "side" | "allegiance";
 
 /** Splits views into titled groups; characters without a value go last, under `otherLabel`. */

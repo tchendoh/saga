@@ -129,28 +129,3 @@ export function isNewIn(series: Series, introducedIndex: Position, current: stri
   return introducedIndex >= start && introducedIndex < end;
 }
 
-/** Label kept in the reader's settings for a position, so it survives new chapters being declared. */
-export function positionLabel(series: Series, position: Position): string {
-  return units(series)[position] ?? END;
-}
-
-/**
- * Position from a label kept in the settings. Older settings kept a number: for books, it was a book index.
- * An unknown label (data changed since) counts as the start, so its new information shows again.
- */
-export function storedPosition(series: Series, stored: string | number): Position {
-  if (typeof stored === "number") {
-    if (series.medium !== "books") return stored;
-    const book = series.books[stored];
-    return book ? labelIndex(series, book.id) : units(series).length;
-  }
-  if (stored === END) return units(series).length;
-  try {
-    return labelIndex(series, stored);
-  } catch {
-    return 0;
-  }
-}
-
-/** Label for a position past the end ("spoil everything"). */
-const END = "end";

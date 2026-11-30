@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { effectivePosition, firstUnit, isNewIn, isVisible, labelIndex, positionLabel, storedPosition, units, visibleFrom } from "../position";
+import { effectivePosition, firstUnit, isNewIn, isVisible, labelIndex, units, visibleFrom } from "../position";
 import type { Series } from "../schema";
 
 const series: Series = {
@@ -103,16 +103,6 @@ describe("chapters", () => {
     expect(isNewIn(withChapters, labelIndex(withChapters, "two"), "two")).toBe(true);
     expect(isNewIn(withChapters, labelIndex(withChapters, "one:c2"), "two")).toBe(false);
     expect(isNewIn(withChapters, 0, "one")).toBe(false);
-  });
-  it("keeps the reader's known positions as labels, and reads older numbers as book indexes", () => {
-    const atC1 = labelIndex(withChapters, "two:c1");
-    expect(positionLabel(withChapters, atC1)).toBe("two:c1");
-    expect(storedPosition(withChapters, "two:c1")).toBe(atC1);
-    expect(storedPosition(withChapters, 1)).toBe(labelIndex(withChapters, "two"));
-    expect(storedPosition(withChapters, 3)).toBe(units(withChapters).length);
-    const end = units(withChapters).length;
-    expect(storedPosition(withChapters, positionLabel(withChapters, end))).toBe(end);
-    expect(storedPosition(withChapters, "two:c9")).toBe(0);
   });
 });
 

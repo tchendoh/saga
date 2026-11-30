@@ -60,8 +60,6 @@ Enregistrés dans le navigateur (`localStorage`), séparément pour chaque séri
   - **Rien** (par défaut) : seulement ce qui est connu au début du tome choisi.
   - **J'ai fini ce tome** : ajoute ce que le tome actuel révèle. Variante envisagée : révélations floutées, qu'on touche pour les dévoiler une à une.
   - **Tout** : toute la série (équivaut à une position après le dernier tome). Signalé en permanence à l'écran par un bandeau ; un lien partagé ne l'active jamais à l'insu de celui qui l'ouvre.
-- **Favoris** : le personnage remonte en haut de la liste.
-- **Connus** (« je sais qui c'est ») : le personnage est replié ou grisé. On enregistre la position au moment du marquage ; si un nouveau fait devient visible ensuite, une pastille « nouveau » le signale. Filtre pour afficher ou masquer les connus, et possibilité d'annuler.
 
 Le code d'accès aux réglages est isolé dans un module `settings`, pour pouvoir le brancher plus tard sur un service avec comptes (par exemple Supabase) si la synchronisation entre appareils devient nécessaire. La position peut aussi être placée dans l'URL (`?at=gs`) pour la partager ou la mettre en favori.
 
@@ -74,7 +72,6 @@ Beaucoup de lecteurs écoutent les livres en audio et ne voient pas les numéros
 - Champ de recherche toujours visible en haut, recherche tolérante aux fautes et aux accents.
 - Position de lecture dans l'en-tête (« Golden Son »), modifiable d'un pouce.
 - Liste de fiches repliables : nom, couleur, une ligne de résumé ; on touche pour déplier.
-- Boutons favori et connu bien visibles (pas seulement par balayage).
 - Cibles tactiles d'au moins 44 points.
 - Mode sombre, selon le réglage du téléphone par défaut.
 - PWA installable sur l'écran d'accueil et utilisable hors ligne.

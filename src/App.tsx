@@ -7,19 +7,16 @@ import { SettingsPage } from "./components/SettingsPage";
 import { stringsFor } from "./i18n";
 import { allSeries } from "./model/data";
 import { viewGroup } from "./model/group";
-import { bookOf, bookStart, effectivePosition, episodeId, firstUnit, isNewIn, positionLabel, seasonOf, sections, storedPosition, units } from "./model/position";
+import { bookOf, bookStart, effectivePosition, episodeId, firstUnit, isNewIn, seasonOf, sections, units } from "./model/position";
 import { bookNumber, inEdition } from "./model/text";
-import { compareViews, groupViews, hasNewInfo, search, viewCharacter, withHomonyms, type CharacterView, type GroupBy } from "./model/view";
-import { markHintSeen, markKnown, seriesProgress, toggleFavorite, unmarkKnown, type SeriesSettings } from "./settings/settings";
+import { compareViews, groupViews, search, viewCharacter, withHomonyms, type CharacterView, type GroupBy } from "./model/view";
+import { markHintSeen, seriesProgress, type SeriesSettings } from "./settings/settings";
 import { useSettings } from "./settings/useSettings";
-
-const isTouch = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 
 export default function App() {
   const { settings, setSettings, reset } = useSettings();
   const [page, setPage] = useState<"list" | "settings" | "help">("list");
   const [query, setQuery] = useState("");
-  const [hideKnown, setHideKnown] = useState(false);
   const [highlighted, setHighlighted] = useState<string | null>(null);
   // Groupe ouvert depuis une fiche (page de maison, de faction…), ou null pour la liste.
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -32,7 +29,6 @@ export default function App() {
 
   const goTo = (id: string) => {
     setQuery("");
-    setHideKnown(false);
     setHighlighted(id);
     // Wait for the list to re-render without the search filter.
     requestAnimationFrame(() => document.getElementById(`char-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
@@ -41,7 +37,6 @@ export default function App() {
   // Série active : celle des réglages, sinon la première où la personne a une progression, sinon la première chargée.
   const { series, characters, groups } =
     allSeries.find((s) => s.series.id === settings.activeSeries) ?? allSeries.find((s) => s.series.id in settings.series) ?? allSeries[0];
-  const byId = new Map(characters.map((c) => [c.id, c]));
 
   const { language, edition } = settings;
   const t = stringsFor(language, series);
@@ -52,7 +47,7 @@ export default function App() {
   const migrated = savedBook ? { ...saved, book: bookStart(savedBook) } : saved;
   const progress = units(series).includes(migrated.book) ? migrated : { ...migrated, book: firstUnit(series) };
   // Livres : le tome en cours. Télé : le dernier épisode vu (s03e08).
-  const { book, level, favorites, known } = progress;
+  const { book, level } = progress;
   const position = effectivePosition(series, book, level);
   const saveProgress = (next: SeriesSettings) => setSettings({ ...settings, series: { ...settings.series, [series.id]: next } });
   const dismiss = (hint: string) => setSettings(markHintSeen(settings, hint));
@@ -111,26 +106,13 @@ export default function App() {
     );
   }
 
-  const isKnown = (view: CharacterView) => view.id in known;
-  const knownCount = views.filter(isKnown).length;
-  const results = search(views, query).filter((view) => !(hideKnown && isKnown(view) && !favorites.includes(view.id)));
-  const pinned = results.filter((view) => favorites.includes(view.id));
-  // Characters the reader already knows go to the end; the sort is stable, so the usual order is kept within each group.
-  const others = results
-    .filter((view) => !favorites.includes(view.id))
-    .sort((a, b) => Number(isKnown(a)) - Number(isKnown(b)));
+  const results = search(views, query);
 
   const renderRow = (view: CharacterView) => (
     <CharacterRow
       key={view.id}
       view={view}
       t={t}
-      favorite={favorites.includes(view.id)}
-      known={isKnown(view)}
-      isNew={isKnown(view) && hasNewInfo(series, byId.get(view.id)!, storedPosition(series, known[view.id]), position)}
-      onToggleFavorite={() => saveProgress(toggleFavorite(progress, view.id))}
-      onToggleKnown={() => saveProgress(isKnown(view) ? unmarkKnown(progress, view.id) : markKnown(progress, view.id, positionLabel(series, position)))}
-      onAcknowledge={() => saveProgress(markKnown(progress, view.id, positionLabel(series, position)))}
       newInBook={isNewIn(series, view.introducedIndex, book)}
       highlighted={highlighted === view.id}
       onGoTo={goTo}
@@ -262,11 +244,6 @@ export default function App() {
               ))}
             </select>
           </label>
-          {knownCount > 0 && (
-            <button className="chip" aria-pressed={hideKnown} onClick={() => setHideKnown(!hideKnown)}>
-              {hideKnown ? t.showKnown(knownCount) : t.hideKnown}
-            </button>
-          )}
           <span className="count">{results.length}</span>
         </div>
       </div>
@@ -275,37 +252,17 @@ export default function App() {
 
       <main>
         {showHint("welcome") && <Hint text={t.welcome} dismissLabel={t.gotIt} onDismiss={() => dismiss("welcome")} />}
-        {favorites.length > 0 && showHint("favorite") && (
-          <Hint text={t.hintFavorite} dismissLabel={t.gotIt} onDismiss={() => dismiss("favorite")} />
-        )}
-        {isTouch && !showHint("welcome") && showHint("swipe") && (
-          <Hint text={t.hintSwipe} dismissLabel={t.gotIt} onDismiss={() => dismiss("swipe")} />
-        )}
-        {Object.keys(known).length > 0 && showHint("known") && (
-          <Hint text={t.hintKnown} dismissLabel={t.gotIt} onDismiss={() => dismiss("known")} />
-        )}
 
         {results.length === 0 && <p className="empty">{t.noResults}</p>}
-        {pinned.length > 0 && (
-          <section>
-            <h2 className="group">{t.pinned}</h2>
-            {pinned.map(renderRow)}
-          </section>
-        )}
-        {others.length > 0 &&
-          groupViews(others, groupBy, t.otherGroup).map((group, i) => (
+        {results.length > 0 &&
+          groupViews(results, groupBy, t.otherGroup).map((group) => (
             <section key={group.title ?? "all"}>
-              {group.title ? (
+              {group.title && (
                 <h2 className="group">
                   {group.title} · {group.views.length}
                 </h2>
-              ) : (
-                pinned.length > 0 && i === 0 && <h2 className="group">{t.everyone}</h2>
               )}
-              {group.views
-                .slice()
-                .sort((a, b) => Number(isKnown(a)) - Number(isKnown(b)))
-                .map(renderRow)}
+              {group.views.map(renderRow)}
             </section>
           ))}
       </main>

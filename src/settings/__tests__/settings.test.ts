@@ -3,12 +3,9 @@ import {
   defaultSettings,
   loadSettings,
   markHintSeen,
-  markKnown,
   saveSettings,
   seriesProgress,
   STORAGE_KEY,
-  toggleFavorite,
-  unmarkKnown,
   type KeyValueStore,
 } from "../settings";
 
@@ -41,7 +38,7 @@ describe("loadSettings and saveSettings", () => {
     const settings = {
       language: "fr" as const,
       edition: "en" as const,
-      series: { "red-rising": { book: "gs", level: "finished" as const, favorites: ["sevro"], known: { darrow: 1 } } },
+      series: { "red-rising": { book: "gs", level: "finished" as const } },
       groupBy: "family" as const,
       seenHints: ["welcome"],
     };
@@ -83,33 +80,18 @@ describe("loadSettings and saveSettings", () => {
 
 describe("seriesProgress", () => {
   it("starts a new reader at the first book with no spoilers", () => {
-    expect(seriesProgress(defaultSettings(), "red-rising", "rr")).toEqual({ book: "rr", level: "none", favorites: [], known: {} });
+    expect(seriesProgress(defaultSettings(), "red-rising", "rr")).toEqual({ book: "rr", level: "none" });
   });
 
-  it("reads older saved progress without favorites or known characters", () => {
+  it("drops pins and known characters from older saved progress", () => {
     const store = fakeStore({
-      [STORAGE_KEY]: JSON.stringify({ language: "fr", edition: "en", series: { "red-rising": { book: "gs", level: "none" } } }),
+      [STORAGE_KEY]: JSON.stringify({ language: "fr", edition: "en", series: { "red-rising": { book: "gs", level: "none", favorites: ["sevro"], known: { darrow: 1 } } } }),
     });
-    expect(seriesProgress(loadSettings(store), "red-rising", "rr")).toEqual({ book: "gs", level: "none", favorites: [], known: {} });
+    expect(seriesProgress(loadSettings(store), "red-rising", "rr")).toEqual({ book: "gs", level: "none" });
   });
 });
 
-describe("favorites, known characters and hints", () => {
-  const start = seriesProgress(defaultSettings(), "red-rising", "rr");
-
-  it("toggles a favorite on and off", () => {
-    const once = toggleFavorite(start, "sevro");
-    expect(once.favorites).toEqual(["sevro"]);
-    expect(toggleFavorite(once, "sevro").favorites).toEqual([]);
-  });
-
-  it("marks, updates and unmarks a known character", () => {
-    const known = markKnown(start, "darrow", "rr");
-    expect(known.known).toEqual({ darrow: "rr" });
-    expect(markKnown(known, "darrow", "gs:c12").known).toEqual({ darrow: "gs:c12" });
-    expect(unmarkKnown(known, "darrow").known).toEqual({});
-  });
-
+describe("hints", () => {
   it("records a hint only once", () => {
     const seen = markHintSeen(markHintSeen(defaultSettings(), "welcome"), "welcome");
     expect(seen.seenHints).toEqual(["welcome"]);
