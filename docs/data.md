@@ -187,7 +187,7 @@ c26: [darrow, cassius, virginia, sevro]
 - **Exception : le narrateur.** Le rôle `narrator` est visible dès le chapitre où il est daté, puisque le titre du chapitre l'annonce (voir « Narrateurs »).
 - **Ce qui arrive dans un tome n'est marqué qu'à partir du tome suivant** : mort, trahison, vraie identité, lien de parenté révélé. La mort de Julian (tome 1) porte `since: gs`. Quand on connait le chapitre, on note le chapitre où elle arrive (`rr:c40`) : il n'est montré qu'à partir du chapitre suivant.
 - **Un nom ou une maison qui trahit une révélation** est daté comme la révélation. Exemple : Sevro s'appelle « Sevro » en `rr` ; « au Barca » révèlerait son père.
-- **Un personnage connu d'abord sous un surnom** a ce surnom comme premier nom (`Mustang`, `le Chacal`), et son vrai nom à partir du tome qui le révèle.
+- **Un personnage connu d'abord sous un surnom** a ce surnom dans `aliases`, et ses noms à partir du moment où ils sont révélés. Tant qu'aucun nom n'est visible, la fiche affiche « Nom inconnu » au-dessus des surnoms, et les listes et les liens le désignent par son premier surnom. Le fichier doit quand même contenir au moins un nom. Un ancien nom par lequel commence le nom actuel (`Virginia`, puis `Virginia au Augustus`) n'est pas affiché comme ancien nom.
 
 Vérifications automatiques (`validate.ts`) :
 
