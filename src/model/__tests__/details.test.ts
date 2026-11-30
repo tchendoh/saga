@@ -95,3 +95,36 @@ describe("groupViews", () => {
     expect(groups[0].views.map((v) => v.id)).toEqual(["hero"]);
   });
 });
+
+describe("character known only by an alias", () => {
+  // Nom révélé au deuxième tome ; avant, seul le surnom est connu.
+  const masked = Character.parse({
+    id: "masked",
+    introduced: "one",
+    names: [{ value: "Real Name", since: "two" }],
+    aliases: [{ value: "Mask", since: "one" }],
+    colors: [{ value: "red", since: "one" }],
+  });
+  const friend = Character.parse({ ...base("friend", "one"), relations: [{ value: { type: "sibling", target: "masked" }, since: "one" }] });
+
+  it("is referred to by the alias while the name is unknown", () => {
+    const view = viewCharacter(series, masked, 0, "en", "en", [masked, friend])!;
+    expect(view.nameKnown).toBe(false);
+    expect(view.name).toBe("Mask");
+    expect(view.aliases).toEqual(["Mask"]);
+    expect(viewCharacter(series, friend, 0, "en", "en", [masked, friend])!.relations[0].targetName).toBe("Mask");
+  });
+
+  it("uses the name once it is revealed", () => {
+    const view = viewCharacter(series, masked, 1, "en", "en", [masked, friend])!;
+    expect(view.nameKnown).toBe(true);
+    expect(view.name).toBe("Real Name");
+    expect(view.previousNames).toEqual([]);
+  });
+
+  it("is valid with an alias but no name at its introduction, not with neither", () => {
+    expect(checkCharacter(series, masked, [masked])).toEqual([]);
+    const nameless = Character.parse({ ...masked, aliases: [] });
+    expect(checkCharacter(series, nameless, [nameless]).join()).toMatch(/needs at least one names or aliases entry/);
+  });
+});

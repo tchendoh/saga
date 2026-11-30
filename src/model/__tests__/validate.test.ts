@@ -65,9 +65,9 @@ describe("checkCharacter", () => {
     expect(check({ death: { since: "two", value: { fr: "x", en: "x" } } })).toEqual([]);
   });
 
-  it("requires a name visible from the introduction", () => {
+  it("requires a name or an alias visible from the introduction", () => {
     const problems = check({ names: [{ value: "Hero", since: "two" }] });
-    expect(problems).toEqual([expect.stringMatching(/needs at least one names entry/)]);
+    expect(problems).toEqual([expect.stringMatching(/needs at least one names or aliases entry/)]);
   });
 
   it("rejects an unknown book or color", () => {

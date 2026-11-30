@@ -42,7 +42,10 @@ export function CharacterRow(props: Props) {
   const tint = view.color?.hex ?? view.familyHex;
   const color = (tint ? { "--c": tint } : {}) as CSSProperties;
 
-  const name = (
+  const name = !view.nameKnown ? (
+    // Seul un surnom est connu (Mustang) : il s'affiche sous ce titre, avec les autres.
+    <h2 className="name unknown">{t.unknownName}</h2>
+  ) : (
     <h2 className="name">
       {/* Découpé mot à mot, pour styliser la particule et rendre le nom de famille cliquable. */}
       {nameParts(view.name, view.color?.particle)

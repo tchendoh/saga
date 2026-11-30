@@ -42,19 +42,20 @@ export function checkCharacter(series: Series, character: Character, all: Charac
     });
   }
 
-  // Les couleurs ne sont exigées que si la série en déclare.
-  const required = series.colors.length > 0 ? (["names", "colors"] as const) : (["names"] as const);
-  for (const field of required) {
-    const shown = (since: string) => {
-      try {
-        return visibleFrom(series, since, character.introduced) <= introduced;
-      } catch {
-        return false; // position inconnue, déjà signalée plus haut
-      }
-    };
-    if (!character[field].some((entry) => shown(entry.since))) {
-      problems.push(`${where}: needs at least one ${field} entry visible from "${character.introduced}"`);
+  const shown = (since: string) => {
+    try {
+      return visibleFrom(series, since, character.introduced) <= introduced;
+    } catch {
+      return false; // position inconnue, déjà signalée plus haut
     }
+  };
+  // Un nom, ou à défaut un surnom : la fiche dit alors que le nom est inconnu.
+  if (![...character.names, ...character.aliases].some((entry) => shown(entry.since))) {
+    problems.push(`${where}: needs at least one names or aliases entry visible from "${character.introduced}"`);
+  }
+  // Les couleurs ne sont exigées que si la série en déclare.
+  if (series.colors.length > 0 && !character.colors.some((entry) => shown(entry.since))) {
+    problems.push(`${where}: needs at least one colors entry visible from "${character.introduced}"`);
   }
 
   const colorIds = new Set(series.colors.map((color) => color.id));

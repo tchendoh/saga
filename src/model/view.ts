@@ -18,7 +18,13 @@ export function roleOf(kind: GroupKind, how?: MembershipWay): GroupRole {
 /** What the reader is allowed to see of a character, resolved for one edition and language. */
 export type CharacterView = {
   id: string;
+  /**
+   * How the character is referred to: the latest revealed name or, while no name is revealed,
+   * the first revealed alias ("Mustang"). Used in lists, links and sorting.
+   */
   name: string;
+  /** False while the reader knows only an alias: the card then says the name is unknown. */
+  nameKnown: boolean;
   /** Names the character had before the current one, most recent first. */
   previousNames: string[];
   aliases: string[];
@@ -44,6 +50,16 @@ export type CharacterView = {
   /** Other visible characters who share a first name with this one (filled by withHomonyms). */
   homonyms?: { id: string; name: string }[];
 };
+
+/**
+ * How a character is referred to at a position: the latest visible name, else the first visible
+ * alias. Validation guarantees that one of them is visible once the character is introduced.
+ */
+function referenceName(series: Series, character: Character, position: Position, edition: Edition): string {
+  const shown = <E extends { since: string }>(entries: E[]) => entries.filter((e) => isVisible(series, e.since, position, character.introduced));
+  const entry = shown(character.names).at(-1) ?? shown(character.aliases)[0];
+  return inEdition(entry.value, edition);
+}
 
 /** Words that open a name without identifying anyone ("The Ash Lord"). */
 const NAME_PREFIXES = new Set(["the", "lord", "lady", "ser", "sir", "old", "little"]);
@@ -145,8 +161,7 @@ export function viewCharacter(
   const relations = visible(character.relations).flatMap(({ value }) => {
     const target = all.find((c) => c.id === value.target);
     if (!target || !isVisible(series, target.introduced, position, target.introduced)) return [];
-    const targetNames = target.names.filter((n) => isVisible(series, n.since, position, target.introduced));
-    return [{ type: value.type, targetId: target.id, targetName: inEdition(targetNames.at(-1)!.value, edition), targetGender: target.gender }];
+    return [{ type: value.type, targetId: target.id, targetName: referenceName(series, target, position, edition), targetGender: target.gender }];
   });
 
   return {
@@ -158,7 +173,8 @@ export function viewCharacter(
     relations,
     introducedIndex: labelIndex(series, character.introduced),
     // The latest revealed name is the one the reader knows best.
-    name: inEdition(names.at(-1)!.value, edition),
+    name: referenceName(series, character, position, edition),
+    nameKnown: names.length > 0,
     previousNames: names.slice(0, -1).reverse().map((n) => inEdition(n.value, edition)),
     aliases: aliases.map((alias) => inEdition(alias.value, edition)),
     color: color && { id: color.id, name: inEdition(color.name, edition), hex: color.hex, particle: color.particle && inEdition(color.particle, edition) },
