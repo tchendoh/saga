@@ -78,6 +78,8 @@ src/generated
 
 # Sources tierces téléchargées pour vérification, jamais commitées ni publiées
 sources
+# Fichiers de travail personnels (scripts de téléchargement, notes), jamais commités
+local
 
 # Réglages locaux de Claude Code (permissions propres à chaque machine)
 .claude/settings.local.json
