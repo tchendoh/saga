@@ -1,6 +1,7 @@
 id: renly-baratheon
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e03
 names:
   - value: Renly Baratheon
+    since: s01e03
+memberships:
+  - group: baratheon
     since: s01e03

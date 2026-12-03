@@ -1,6 +1,7 @@
 id: beric-dondarrion
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e06
 names:
   - value: Beric Dondarrion
+    since: s01e06
+memberships:
+  - group: dondarrion
     since: s01e06

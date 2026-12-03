@@ -1,8 +1,9 @@
 id: tyrion-lannister
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Tyrion Lannister
+    since: s01e01
+memberships:
+  - group: lannister
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: tyrion-lannister.jpg, x: 0.616, y: 0.473, ratio: 1.5 }

@@ -1,6 +1,7 @@
 id: rodrik-cassel
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Rodrik Cassel
+    since: s01e01
+memberships:
+  - group: cassel
     since: s01e01

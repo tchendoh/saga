@@ -1,8 +1,9 @@
 id: jaime-lannister
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Jaime Lannister
+    since: s01e01
+memberships:
+  - group: lannister
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: jaime-lannister.jpg, x: 0.374, y: 0.426, ratio: 2 }

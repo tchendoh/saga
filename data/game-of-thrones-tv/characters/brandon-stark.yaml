@@ -1,8 +1,9 @@
 id: brandon-stark
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Bran Stark
+    since: s01e01
+memberships:
+  - group: stark
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: brandon-stark.jpg, x: 0.448, y: 0.431, ratio: 1.778 }

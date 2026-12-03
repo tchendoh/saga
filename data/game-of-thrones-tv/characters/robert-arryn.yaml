@@ -1,6 +1,7 @@
 id: robert-arryn
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e05
 names:
   - value: Robin Arryn
+    since: s01e05
+memberships:
+  - group: arryn
     since: s01e05

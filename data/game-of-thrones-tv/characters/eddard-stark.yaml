@@ -1,8 +1,9 @@
 id: eddard-stark
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Eddard Stark
+    since: s01e01
+memberships:
+  - group: stark
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: eddard-stark.jpg, x: 0.566, y: 0.233, ratio: 1.6 }

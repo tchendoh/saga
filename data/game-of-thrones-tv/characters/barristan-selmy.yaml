@@ -1,6 +1,7 @@
 id: barristan-selmy
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e03
 names:
   - value: Barristan Selmy
+    since: s01e03
+memberships:
+  - group: selmy
     since: s01e03

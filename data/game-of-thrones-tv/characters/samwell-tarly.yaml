@@ -1,8 +1,9 @@
 id: samwell-tarly
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e04
 names:
   - value: Samwell Tarly
+    since: s01e04
+memberships:
+  - group: tarly
     since: s01e04
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: samwell-tarly.jpg, x: 0.766, y: 0.502, ratio: 1.905 }

@@ -3,3 +3,6 @@ introduced: s01e06
 names:
   - value: Rhaegar Targaryen
     since: s01e06
+memberships:
+  - group: targaryen
+    since: s01e06

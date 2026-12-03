@@ -1,6 +1,7 @@
 id: gregor-clegane
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e04
 names:
   - value: Gregor Clegane
+    since: s01e04
+memberships:
+  - group: clegane
     since: s01e04

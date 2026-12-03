@@ -1,8 +1,10 @@
 id: jon-snow
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Jon Snow
+    since: s01e01
+memberships:
+  # Bâtard de Ned, élevé à Winterfell avec les Stark (s01e01).
+  - group: stark
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: jon-snow.jpg, x: 0.541, y: 0.243, ratio: 1.778 }

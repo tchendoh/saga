@@ -1,8 +1,9 @@
 id: jeor-mormont
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e03
 names:
   - value: Jeor Mormont
+    since: s01e03
+memberships:
+  - group: mormont
     since: s01e03
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: jeor-mormont.jpg, x: 0.362, y: 0.284, ratio: 1.778 }

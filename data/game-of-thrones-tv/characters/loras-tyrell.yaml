@@ -1,6 +1,7 @@
 id: loras-tyrell
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e05
 names:
   - value: Loras Tyrell
+    since: s01e05
+memberships:
+  - group: tyrell
     since: s01e05

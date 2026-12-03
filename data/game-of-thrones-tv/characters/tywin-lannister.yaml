@@ -3,5 +3,8 @@ id: tywin-lannister
 names:
   - value: Tywin Lannister
     since: s01e06
+memberships:
+  - group: lannister
+    since: s01e06
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: tywin-lannister.jpg, x: 0.853, y: 0.514, ratio: 1.778 }

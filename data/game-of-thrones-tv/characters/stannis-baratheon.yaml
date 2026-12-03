@@ -3,5 +3,8 @@ id: stannis-baratheon
 names:
   - value: Stannis Baratheon
     since: s01e07
+memberships:
+  - group: baratheon
+    since: s01e07
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: stannis-baratheon.jpg, x: 0.706, y: 0.509, ratio: 1 }

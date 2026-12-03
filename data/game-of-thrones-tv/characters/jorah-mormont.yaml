@@ -1,8 +1,9 @@
 id: jorah-mormont
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Jorah Mormont
+    since: s01e01
+memberships:
+  - group: mormont
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: jorah-mormont.jpg, x: 0.547, y: 0.403, ratio: 1.778 }

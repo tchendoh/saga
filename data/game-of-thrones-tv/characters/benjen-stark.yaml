@@ -1,6 +1,7 @@
 id: benjen-stark
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Benjen Stark
+    since: s01e01
+memberships:
+  - group: stark
     since: s01e01

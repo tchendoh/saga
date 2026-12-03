@@ -1,8 +1,12 @@
 id: cersei-lannister
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Cersei Lannister
+    since: s01e01
+memberships:
+  - group: lannister
+    since: s01e01
+  # Baratheon par mariage ; écrite en dernier pour rester affichée.
+  - group: baratheon
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: cersei-lannister.jpg, x: 0.584, y: 0.206, ratio: 1.6 }

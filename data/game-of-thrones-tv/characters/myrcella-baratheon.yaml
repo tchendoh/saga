@@ -1,6 +1,7 @@
 id: myrcella-baratheon
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Myrcella Baratheon
+    since: s01e01
+memberships:
+  - group: baratheon
     since: s01e01

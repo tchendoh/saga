@@ -1,8 +1,9 @@
 id: sandor-clegane
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Sandor Clegane
+    since: s01e01
+memberships:
+  - group: clegane
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: sandor-clegane.jpg, x: 0.502, y: 0.243, ratio: 1.197 }

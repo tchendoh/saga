@@ -1,6 +1,8 @@
 id: aemon-targaryen
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e03
 names:
   - value: Aemon
     since: s01e03
+memberships:
+  # Il révèle à Jon être un Targaryen en s01e09.
+  - group: targaryen
+    since: s01e09

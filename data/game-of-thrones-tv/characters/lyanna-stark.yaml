@@ -3,3 +3,6 @@ introduced: s01e01
 names:
   - value: Lyanna Stark
     since: s01e01
+memberships:
+  - group: stark
+    since: s01e01

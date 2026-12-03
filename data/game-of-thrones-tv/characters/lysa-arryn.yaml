@@ -3,3 +3,10 @@ id: lysa-arryn
 names:
   - value: Lysa Arryn
     since: s01e01
+memberships:
+  # Sœur de Catelyn : Tully dès que la famille de Catelyn est nommée (s01e04).
+  - group: tully
+    since: s01e04
+  # Arryn par mariage ; écrite en dernier pour rester affichée.
+  - group: arryn
+    since: s01e01

@@ -1,8 +1,9 @@
 id: sansa-stark
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Sansa Stark
+    since: s01e01
+memberships:
+  - group: stark
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: sansa-stark.jpg, x: 0.612, y: 0.442, ratio: 1.778 }

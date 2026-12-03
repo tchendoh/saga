@@ -1,6 +1,7 @@
 id: walder-frey-1090
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e09
 names:
   - value: Walder Frey
+    since: s01e09
+memberships:
+  - group: frey
     since: s01e09

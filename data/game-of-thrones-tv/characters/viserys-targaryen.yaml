@@ -3,3 +3,6 @@ introduced: s01e01
 names:
   - value: Viserys Targaryen
     since: s01e01
+memberships:
+  - group: targaryen
+    since: s01e01

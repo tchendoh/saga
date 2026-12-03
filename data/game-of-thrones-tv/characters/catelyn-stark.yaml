@@ -1,8 +1,13 @@
 id: catelyn-stark
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Catelyn Stark
+    since: s01e01
+memberships:
+  # Tully de naissance : elle invoque son père, Hoster Tully, en s01e04.
+  - group: tully
+    since: s01e04
+  # Stark par mariage, dès s01e01 ; écrite en dernier pour rester affichée.
+  - group: stark
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: catelyn-stark.jpg, x: 0.566, y: 0.363, ratio: 1.778 }

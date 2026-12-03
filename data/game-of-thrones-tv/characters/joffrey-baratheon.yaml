@@ -1,8 +1,9 @@
 id: joffrey-baratheon
-legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
-introduced: s01e01
 names:
   - value: Joffrey Baratheon
+    since: s01e01
+memberships:
+  - group: baratheon
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: joffrey-baratheon.jpg, x: 0.478, y: 0.433, ratio: 1.778 }
