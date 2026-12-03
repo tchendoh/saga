@@ -1,20 +1,8 @@
-# first seen: s01e03 Lord Snow
-# wiki seasons: s01, s06
-
-# book name: Nan
-
-# API 1749, seasons: s01, s06
-# played by: Margaret John | Annette Tierney
-# aliases: Old Nan
 id: nan
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
-  - value: { en: Old Nan, fr: Vieille Nan }
-    since: s01e03
-gender: f
-memberships:
-  - group: northmen
-    since: s01e03
-  - group: stark
-    how: sworn
+  - value:
+      en: Old Nan
+      fr: Vieille Nan
     since: s01e03

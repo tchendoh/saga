@@ -1,19 +1,6 @@
-# first seen: s01e03 Lord Snow
-# wiki seasons: s01, s02
-
-# API 1856, seasons: s01, s02
-# played by: Elyes Gabel
-# titles: Ko | Bloodrider of Daenerys Targaryen
-# culture: Dothraki
 id: rakharo
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Rakharo
-    since: s01e03
-gender: m
-memberships:
-  - group: dothraki
-    since: s01e03
-  - group: targaryen
-    how: sworn
     since: s01e03

@@ -1,33 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 957, seasons: s01, s02, s03, s04, s05, s06
-# played by: Sophie Turner
-# aliases: Little bird | Alayne Stone | Jonquil
-# titles: Princess
-# culture: Northmen
-# born: In 286 AC, at Winterfell
 id: sansa-stark
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Sansa Stark
     since: s01e01
-gender: f
-memberships:
-  - group: northmen
-    since: s01e01
-  - group: stark
-    how: birth
-    since: s01e01
-  - group: lannister
-    how: marriage
-    since: s03e08
-  - group: bolton
-    how: marriage
-    since: s05e06
-  - group: targaryen
-    how: sworn
-    since: s08e01
-    until: s08e05
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: sansa-stark.jpg, x: 0.612, y: 0.442, ratio: 1.778 }

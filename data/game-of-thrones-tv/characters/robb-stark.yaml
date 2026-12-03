@@ -1,24 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s03e09 The Rains of Castamere
-# wiki seasons: s01, s02, s03, s06
-
-# API 1880, seasons: s01, s02, s03
-# played by: Richard Madden
-# aliases: The Young Wolf | The King Who Lost the North | Robb the Lord | The Boy Wolf
-# titles: King in the North | King of the Trident | Lord of Winterfell
-# born: 283 AC, at Riverrun
-# died: 299 AC, at the Twins
 id: robb-stark
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Robb Stark
-    since: s01e01
-gender: m
-memberships:
-  - group: northmen
-    since: s01e01
-  - group: stark
-    how: birth
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: robb-stark.jpg, x: 0.376, y: 0.432, ratio: 1.333 }

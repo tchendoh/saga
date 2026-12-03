@@ -1,18 +1,6 @@
-# first seen: s01e10 Fire and Blood
-# wiki seasons: s01, s02
-
-# API 1626, seasons: s01, s02
-# played by: Eros Vlahos
-# aliases: Lommy Greenhands
-# died: In 299 AC, at Riverlands
 id: lommy
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e10
 names:
   - value: Lommy
-    since: s01e10
-gender: m
-memberships:
-  - group: crownlands-men
-    since: s01e10
-  - group: night-s-watch
     since: s01e10

@@ -1,29 +1,8 @@
-# first seen: s01e03 Lord Snow
-# wiki seasons: s01, s02, s03
-
-# API 547, seasons: s01, s02, s03
-# played by: James Cosmo
-# aliases: The Old Bear
-# titles: Lord of Bear Island (formerly) | Lord Commander of the Night's Watch
-# culture: Northmen
-# born: In 230 AC
-# died: In 299 AC, at Craster's Keep
 id: jeor-mormont
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Jeor Mormont
-    since: s01e03
-gender: m
-memberships:
-  - group: northmen
-    since: s01e03
-  - group: mormont
-    how: birth
-    since: s01e03
-  - group: stark
-    how: sworn
-    since: s01e03
-  - group: night-s-watch
     since: s01e03
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: jeor-mormont.jpg, x: 0.362, y: 0.284, ratio: 1.778 }

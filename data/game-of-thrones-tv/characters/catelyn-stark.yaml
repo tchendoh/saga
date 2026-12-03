@@ -1,29 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s03e09 The Rains of Castamere
-# wiki seasons: s01, s02, s03, s06
-
-# API 232, seasons: s01, s02, s03
-# played by: Michelle Fairley
-# aliases: Catelyn Tully | Lady Stoneheart | The Silent Sistet | Mother Mercilesr | The Hangwomans
-# titles: Lady of Winterfell
-# culture: Rivermen
-# born: In 264 AC, at Riverrun
-# died: In 299 AC, at the Twins
 id: catelyn-stark
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Catelyn Stark
     since: s01e01
-gender: f
-memberships:
-  # Tully de naissance, Stark par mariage : le nom de mariage reste affiché.
-  - group: tully
-    how: birth
-    since: s01e01
-  - group: stark
-    how: marriage
-    since: s01e01
-  - group: rivermen
-    since: s01e04
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: catelyn-stark.jpg, x: 0.566, y: 0.363, ratio: 1.778 }

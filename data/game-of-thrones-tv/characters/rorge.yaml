@@ -1,22 +1,6 @@
-# first seen: s01e10 Fire and Blood
-# wiki seasons: s01, s02, s04
-
-# API 1903, seasons: s01, s02, s04
-# played by: Unknown extra | Andy Beckwith
-# aliases: Broken Nose | The Mad Dog of Saltpans | The Hound (II)
-# died: In 300 AC, at the inn at the crossroads
 id: rorge
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e10
 names:
   - value: Rorge
     since: s01e10
-gender: m
-memberships:
-  - group: crownlands-men
-    since: s01e10
-  - group: night-s-watch
-    since: s01e10
-  - group: lannister
-    how: sworn
-    since: s01e10
-    until: unknown

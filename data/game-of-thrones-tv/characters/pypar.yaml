@@ -1,22 +1,6 @@
-# first seen: s01e03 Lord Snow
-# death: s04e09 The Watchers on the Wall
-# wiki seasons: s01, s03, s04
-
-# API 829, seasons: s01, s03, s04
-# played by: Jozef Altin
-# aliases: Pyp | Monkey | Mummer's Monkey
 id: pypar
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Pypar
-    since: s01e03
-gender: m
-memberships:
-  - group: rivermen
-    since: s01e03
-  - group: smallwood
-    how: sworn
-    since: s01e03
-    until: unknown
-  - group: night-s-watch
     since: s01e03

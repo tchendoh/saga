@@ -99,7 +99,7 @@ export function checkCharacter(series: Series, character: Character, all: Charac
   }
 
   // Un lien qui prend fin : la fin vient après le début (au plus tôt dans la même unité, pour la télé).
-  for (const field of ["memberships", "titles"] as const) {
+  for (const field of ["memberships", "titles", "relations"] as const) {
     character[field].forEach((entry, i) => {
       if (!entry.until || entry.until === "unknown") return;
       const start = index(entry.since, `${field}[${i}].since`);
@@ -108,6 +108,14 @@ export function checkCharacter(series: Series, character: Character, all: Charac
       if (series.medium === "books" ? end <= start : end < start) problems.push(`${where}: ${field}[${i}] ends before it starts`);
     });
   }
+  // Une relation démentie l'est après avoir été crue.
+  character.relations.forEach((entry, i) => {
+    if (!entry.disproved) return;
+    const start = index(entry.since, `relations[${i}].since`);
+    const end = index(entry.disproved, `relations[${i}].disproved`);
+    if (start === undefined || end === undefined) return;
+    if (series.medium === "books" ? end <= start : end < start) problems.push(`${where}: relations[${i}] is disproved before it starts`);
+  });
 
   if (character.death) {
     const since = index(character.death.since, "death.since");

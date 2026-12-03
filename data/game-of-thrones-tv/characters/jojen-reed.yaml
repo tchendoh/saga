@@ -1,23 +1,6 @@
-# first seen: s03e02 Dark Wings, Dark Words
-# wiki seasons: s03, s04
-
-# API 571, seasons: s03, s04
-# played by: Thomas Brodie-Sangster
-# aliases: Little Grandfather
-# culture: Crannogmen
-# born: In 286 AC, at Greywater Watch
 id: jojen-reed
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e02
 names:
   - value: Jojen Reed
-    since: s03e02
-gender: m
-memberships:
-  - group: crannogmen
-    since: s03e02
-  - group: reed
-    how: birth
-    since: s03e02
-  - group: stark
-    how: sworn
     since: s03e02

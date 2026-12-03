@@ -1,34 +1,7 @@
-# first seen: s01e07 You Win or You Die
-# death: s04e10 The Children
-# wiki seasons: s01, s02, s03, s04, s05
-
-# API 27, seasons: s01, s02, s03, s04
-# played by: Charles Dance
-# aliases: The Lion of Lannister | The Old Lion | The Great Lion of the Rock
-# titles: Lord of Casterly Rock | Shield of Lannisport | Warden of the West | Hand of the King | Savior of the City (of King's Landing)
-# born: In 242 AC
-# died: In 300 AC, at King's Landing
 id: tywin-lannister
-introduced: s01e07
+# Introduction déduite des présences : évoqué en s01e06, vu en s01e07.
 names:
   - value: Tywin Lannister
-    since: s01e07
-gender: m
-memberships:
-  - group: westermen
-    since: s01e07
-  - group: lannister
-    how: birth
-    since: s01e07
-  - group: targaryen
-    how: sworn
-    since: s01e07
-    until: s01e07
-  - group: baratheon
-    how: sworn
-    since: s01e10
-  - group: small-council
-    how: office
-    since: s01e10
+    since: s01e06
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: tywin-lannister.jpg, x: 0.853, y: 0.514, ratio: 1.778 }

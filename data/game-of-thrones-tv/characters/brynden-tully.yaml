@@ -1,21 +1,6 @@
-# first seen: s03e03 Walk of Punishment
-# wiki seasons: s03, s06
-
-# API 223, seasons: s03, s04, s06
-# played by: Clive Russell
-# aliases: Blackfish | Ser Brynden the Blackfish | Brynden Blackfish
-# titles: Ser | Warden of the Southern Marches | Knight of the Gate (formerly)
-# culture: Rivermen
-# born: In or between 242 AC and 245 AC
 id: brynden-tully
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e03
 names:
   - value: Brynden Tully
-    since: s03e03
-gender: m
-memberships:
-  - group: rivermen
-    since: s03e03
-  - group: tully
-    how: birth
     since: s03e03

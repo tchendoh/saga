@@ -52,6 +52,8 @@ const fr = {
   title: "Titre",
   newInBook: "Nouveau dans ce tome",
   notToConfuse: "À ne pas confondre avec",
+  /** Lu par les lecteurs d'écran après une relation rayée. */
+  disproved: "(démenti)",
   groupBy: "Regrouper",
   groups: { name: "Par nom", family: "Par famille", side: "Par camp", allegiance: "Par allégeance" } as Record<GroupBy, string>,
   groupByLabel: (label: string) => `Par ${label.toLowerCase()}`,
@@ -133,6 +135,7 @@ const en: Strings = {
   title: "Title",
   newInBook: "New in this book",
   notToConfuse: "Not to be confused with",
+  disproved: "(disproved)",
   groupBy: "Group",
   groups: { name: "By name", family: "By family", side: "By side", allegiance: "By allegiance" },
   groupByLabel: (label) => `By ${label.toLowerCase()}`,

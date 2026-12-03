@@ -1,32 +1,8 @@
-# first seen: s01e03 Lord Snow
-# death: s06e10 The Winds of Winter
-# wiki seasons: s01, s02, s03, s04, s05, s06
-
-# API 1826, seasons: s01, s02, s03, s04, s05, s06
-# played by: Julian Glover
-# titles: Grand Maester
-# born: In 216 AC
-# died: In 300 AC, at the Red Keep, King's Landing
 id: pycelle
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Pycelle
-    since: s01e03
-gender: m
-memberships:
-  - group: order-of-maesters
-    how: office
-    since: s01e03
-  - group: targaryen
-    how: sworn
-    since: s01e03
-    until: unknown
-  - group: lannister
-    how: sworn
-    since: s01e03
-    until: unknown
-  - group: baratheon
-    how: sworn
     since: s01e03
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: pycelle.jpg, x: 0.551, y: 0.391, ratio: 1.778 }

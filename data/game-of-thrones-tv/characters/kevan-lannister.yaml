@@ -1,24 +1,6 @@
-# first seen: s01e08 The Pointy End
-# wiki seasons: s01, s02, s05, s06
-
-# API 605, seasons: s01, s02, s05, s06
-# played by: Ian Gelder
-# titles: Ser | Master of laws | Lord Regent | Protector of the Realm
-# born: In 244 AC
-# died: In 300 AC, at King's Landing
 id: kevan-lannister
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e08
 names:
   - value: Kevan Lannister
     since: s01e08
-gender: m
-memberships:
-  - group: westermen
-    since: s01e08
-  - group: lannister
-    how: birth
-    since: s01e08
-  - group: baratheon
-    how: sworn
-    since: s01e08
-    until: unknown

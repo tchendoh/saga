@@ -1,25 +1,6 @@
-# first seen: s02e01 The North Remembers
-# wiki seasons: s02, s03, s04, s05
-
-# book name: Selyse Florent
-
-# API 1935, seasons: s02, s03, s04
-# played by: Sarah MacKeever | Tara Fitzgerald
-# aliases: Light of the North
-# titles: Lady | Queen
 id: selyse-florent
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e01
 names:
   - value: Selyse Baratheon
     since: s02e01
-gender: f
-memberships:
-  # Florent de naissance, Baratheon par mariage : le nom de mariage reste affiché.
-  - group: florent
-    how: birth
-    since: s02e01
-  - group: baratheon
-    how: marriage
-    since: s02e01
-  - group: men-of-the-reach
-    since: s04e02

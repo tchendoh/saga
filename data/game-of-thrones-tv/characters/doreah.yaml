@@ -1,20 +1,6 @@
-# first seen: s01e02 The Kingsroad
-# wiki seasons: s01, s02
-
-# API 1340, seasons: s01, s02
-# played by: Roxanne McKee
-# culture: Lysene
-# born: In 278 or 279 AC
-# died: In 299 AC, at Red waste
 id: doreah
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e02
 names:
   - value: Doreah
-    since: s01e02
-gender: f
-memberships:
-  - group: lys
-    since: s01e02
-  - group: targaryen
-    how: sworn
     since: s01e02

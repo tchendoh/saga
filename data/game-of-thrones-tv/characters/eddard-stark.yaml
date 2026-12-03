@@ -1,34 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s01e09 Baelor
-# wiki seasons: s01, s02, s03, s04, s06, s07
-
-# API 339, seasons: s01, s06
-# played by: Sean Bean | Sebastian Croft | Robert Aramayo
-# aliases: Ned | The Ned | The Quiet Wolf
-# titles: Lord of Winterfell | Warden of the North | Hand of the King | Protector of the Realm | Regent
-# culture: Northmen
-# born: In 263 AC, at Winterfell
-# died: In 299 AC, at Great Sept of Baelor in King's Landing
 id: eddard-stark
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Eddard Stark
     since: s01e01
-gender: m
-memberships:
-  - group: northmen
-    since: s01e01
-  - group: stark
-    how: birth
-    since: s01e01
-  - group: baratheon
-    how: sworn
-    since: s01e01
-  - group: small-council
-    how: office
-    since: s01e01
-  - group: arryn
-    how: sworn
-    since: s06e02
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: eddard-stark.jpg, x: 0.566, y: 0.233, ratio: 1.6 }

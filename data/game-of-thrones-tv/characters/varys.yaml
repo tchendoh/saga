@@ -1,31 +1,8 @@
-# first seen: s01e03 Lord Snow
-# death: s08e05 The Bells
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 2069, seasons: s01, s02, s03, s04, s05, s06
-# played by: Conleth Hill
-# aliases: The Spider | The Eunuch | Rugen | Varys of Lys
-# titles: Master of Whisperers
-# born: At Lys
 id: varys
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Varys
     since: s01e03
-gender: m
-memberships:
-  - group: baratheon
-    how: sworn
-    since: s01e03
-    until: s04e10
-  - group: small-council
-    how: office
-    since: s01e03
-    until: s04e10
-  - group: lys
-    since: s04e06
-  - group: targaryen
-    how: sworn
-    since: s05e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: varys.jpg, x: 0.509, y: 0.421, ratio: 1.778 }

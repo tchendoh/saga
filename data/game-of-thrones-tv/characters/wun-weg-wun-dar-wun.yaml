@@ -1,16 +1,6 @@
-# first seen: s05e08 Hardhome
-# wiki seasons: s05, s06
-
-# API 2118, seasons: s05, s06
-# played by: Ian Whyte
-# aliases: Wun Wun
-# born: At Beyond the Wall
 id: wun-weg-wun-dar-wun
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s05e08
 names:
   - value: Wun Weg Wun Dar Wun
-    since: s05e08
-gender: m
-memberships:
-  - group: giants
     since: s05e08

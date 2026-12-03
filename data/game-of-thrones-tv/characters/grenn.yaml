@@ -1,18 +1,6 @@
-# first seen: s01e03 Lord Snow
-# death: s04e09 The Watchers on the Wall
-# wiki seasons: s01, s02, s03, s04
-
-# API 439, seasons: s01, s02, s03, s04
-# played by: Mark Stanley
-# aliases: Aurochs
-# culture: Westeros
-# born: In 281 AC or 282 AC
 id: grenn
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Grenn
-    since: s01e03
-gender: m
-memberships:
-  - group: night-s-watch
     since: s01e03

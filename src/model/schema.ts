@@ -166,6 +166,11 @@ export type Membership = z.infer<typeof Membership>;
 
 export const Character = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
+  /**
+   * Sheet from the old base, not reviewed yet: before any change, it is rewritten from scratch
+   * (only its id and portrait are kept) and loses this marker. See docs/data.md.
+   */
+  legacy: z.literal(true).optional(),
   /** Book where the character first appears. */
   introduced: Label,
   names: z.array(dated(EditionText)).min(1),
@@ -178,7 +183,17 @@ export const Character = z.object({
   memberships: z.array(Membership).default([]),
   /** Rank, function or title as written in the books (e.g. Lancer). */
   titles: z.array(ranged(EditionText)).default([]),
-  relations: z.array(dated(z.object({ type: RelationType, target: z.string() }))).default([]),
+  /**
+   * A relation may end (`until`: shown under "Formerly", like a dissolved marriage) or turn out false
+   * (`disproved`: struck through from then on, like Ned as Jon's father). Not both.
+   */
+  relations: z
+    .array(
+      ranged(z.object({ type: RelationType, target: z.string() }))
+        .extend({ disproved: Label.optional() })
+        .refine((r) => !(r.until && r.disproved), "a relation either ends (until) or is disproved, not both"),
+    )
+    .default([]),
   facts: z.array(Fact).default([]),
   death: dated(LocalizedText).optional(),
   /**

@@ -1,22 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s01e10 Fire and Blood
-# wiki seasons: s01, s02
-
-# API 1346, seasons: s01, s02
-# played by: Jason Momoa
-# aliases: Great Rider | Great Khal
-# titles: Khal
-# culture: Dothraki
-# born: In or around 267 AC
-# died: In 298 AC, at Dothraki sea
 id: drogo
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Drogo
     since: s01e01
-gender: m
-memberships:
-  - group: dothraki
-    since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
-portrait: { file: drogo.jpg, x: 0.478, y: 0.4, ratio: 2.0 }
+portrait: { file: drogo.jpg, x: 0.478, y: 0.4, ratio: 2 }

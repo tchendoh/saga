@@ -1,33 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 1052, seasons: s01, s02, s03, s04, s05, s06
-# played by: Peter Dinklage
-# aliases: The Imp | Halfman | The boyman | Giant of Lannister | Lord Tywin's Doom | Lord Tywin's Bane | Yollo | Hugor Hill | No-Nose | Freak | Dwarf
-# titles: Acting Hand of the King (former) | Master of Coin (former)
-# born: In 273 AC, at Casterly Rock
 id: tyrion-lannister
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Tyrion Lannister
     since: s01e01
-gender: m
-memberships:
-  - group: westermen
-    since: s01e01
-  - group: lannister
-    how: birth
-    since: s01e01
-  - group: baratheon
-    how: sworn
-    since: s02e01
-    until: s04e10
-  - group: small-council
-    how: office
-    since: s02e01
-  - group: targaryen
-    how: sworn
-    since: s05e08
-    until: s08e05
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: tyrion-lannister.jpg, x: 0.616, y: 0.473, ratio: 1.5 }

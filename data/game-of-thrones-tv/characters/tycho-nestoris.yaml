@@ -1,19 +1,6 @@
-# first seen: s04e06 The Laws of Gods and Men
-# wiki seasons: s04, s05, s07
-
-# API 2040, seasons: s04, s05
-# played by: Mark Gatiss
-# aliases: The Braavosi
-# culture: Braavosi
 id: tycho-nestoris
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s04e06
 names:
   - value: Tycho Nestoris
-    since: s04e06
-gender: m
-memberships:
-  - group: braavos
-    since: s04e06
-  - group: iron-bank-of-braavos
-    how: office
     since: s04e06

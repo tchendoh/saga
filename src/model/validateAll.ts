@@ -1,5 +1,5 @@
 import { parse } from "yaml";
-import { labelIndex, sections } from "./position.ts";
+import { episodeId, labelIndex, sections } from "./position.ts";
 import { Appearances, type Character, CharacterFile, Group, Series } from "./schema.ts";
 import { checkCharacter, checkGroup } from "./validate.ts";
 
@@ -47,7 +47,8 @@ export function validateAll(files: Record<string, string>): LoadedSeries[] {
     }
     for (const group of groups) problems.push(...checkGroup(series, group).map((p) => `${groupPaths.get(group.id)}: ${p}`));
 
-    // Présences par chapitre : un fichier par tome, lu avant les fiches puisqu'il peut fournir `introduced`.
+    // Présences : un fichier par tome (clés : sections) ou par saison (clés : épisodes, s01e01),
+    // lu avant les fiches puisqu'il peut fournir `introduced`.
     const appearances: Record<string, string[]> = {};
     const appearancePaths = new Map<string, string>();
     for (const path of Object.keys(files)
@@ -55,8 +56,8 @@ export function validateAll(files: Record<string, string>): LoadedSeries[] {
       .sort()) {
       const bookId = path.slice(path.lastIndexOf("/") + 1, -".yaml".length);
       const book = series.books.find((b) => b.id === bookId);
-      if (series.medium !== "books" || !book) {
-        problems.push(`${path}: appearances need a book of a book series, named after its id (e.g. rr.yaml)`);
+      if (!book) {
+        problems.push(`${path}: appearances need a book or season of the series, named after its id (e.g. rr.yaml, s01.yaml)`);
         continue;
       }
       const parsed = Appearances.safeParse(parse(files[path]) ?? {});
@@ -64,17 +65,19 @@ export function validateAll(files: Record<string, string>): LoadedSeries[] {
         problems.push(`${path}: ${parsed.error.message}`);
         continue;
       }
-      const known = sections(book);
+      const tv = series.medium === "tv";
+      const known = tv ? Array.from({ length: book.episodes ?? 0 }, (_, i) => episodeId(book.id, i + 1)) : sections(book);
       for (const [section, ids] of Object.entries(parsed.data)) {
         if (!known.includes(section)) {
-          problems.push(`${path}: unknown section "${section}" in book "${bookId}"`);
+          problems.push(`${path}: unknown ${tv ? "episode" : "section"} "${section}" in ${tv ? "season" : "book"} "${bookId}"`);
           continue;
         }
         const seen = new Set<string>();
         for (const id of ids) {
           if (seen.has(id)) problems.push(`${path}: "${id}" listed twice in "${section}"`);
           seen.add(id);
-          (appearances[id] ??= []).push(`${bookId}:${section}`);
+          // Un épisode (s01e01) est déjà une position ; une section se préfixe de son tome (rr:c1).
+          (appearances[id] ??= []).push(tv ? section : `${bookId}:${section}`);
           appearancePaths.set(id, path);
         }
       }

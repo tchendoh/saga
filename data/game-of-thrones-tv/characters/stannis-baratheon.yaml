@@ -1,30 +1,7 @@
-# first seen: s02e01 The North Remembers
-# wiki seasons: s02, s03, s04, s05
-
-# API 1963, seasons: s02, s03, s04, s05
-# played by: Stephen Dillane
-# aliases: The King in the Narrow Sea | The King of the Painted Table | The King of Dragonstone | The King at the Wall | Azor Ahai reborncome again
-# titles: Master of ships (formerly) | Lord of Dragonstone | Lord of Storm's End | Lord Paramount of the Stormlands | King of Westeros
-# born: 264 AC
 id: stannis-baratheon
-introduced: s02e01
+# Introduction déduite des présences : évoqué en s01e07, vu en s02e01.
 names:
   - value: Stannis Baratheon
-    since: s02e01
-gender: m
-memberships:
-  - group: stormlanders
-    since: s02e01
-  - group: baratheon
-    how: birth
-    since: s02e01
-  - group: baratheon
-    how: sworn
-    since: s02e01
-    until: s02e01
-  - group: small-council
-    how: office
-    since: s02e01
-    until: s02e01
+    since: s01e07
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
-portrait: { file: stannis-baratheon.jpg, x: 0.706, y: 0.509, ratio: 1.0 }
+portrait: { file: stannis-baratheon.jpg, x: 0.706, y: 0.509, ratio: 1 }

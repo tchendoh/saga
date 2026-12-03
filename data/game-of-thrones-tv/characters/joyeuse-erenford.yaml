@@ -1,25 +1,6 @@
-# first seen: s01e09 Baelor
-# death: s03e09 The Rains of Castamere
-# wiki seasons: s01, s03, s06
-
-# book name: Joyeuse Erenford
-
-# API 600, seasons: s01, s03
-# played by: Kelly Long
-# titles: Lady of the Crossing
-# born: In 282 AC or 283 AC
 id: joyeuse-erenford
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e09
 names:
   - value: Joyeuse Frey
-    since: s01e09
-gender: f
-memberships:
-  - group: rivermen
-    since: s01e09
-  - group: erenford
-    how: birth
-    since: s01e09
-  - group: frey
-    how: marriage
     since: s01e09

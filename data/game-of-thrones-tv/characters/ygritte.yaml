@@ -1,20 +1,10 @@
-# first seen: s02e06 The Old Gods and the New
-# death: s04e09 The Watchers on the Wall
-# wiki seasons: s02, s03, s04
-
-# API 2126, seasons: s02, s03, s04
-# played by: Rose Leslie
-# culture: Free Folk
-# born: In 280 AC
-# died: In 299 AC, at Castle Black
 id: ygritte
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e06
 names:
-  - value: { en: Ygritte, fr: Ygrid }
-    since: s02e06
-gender: f
-memberships:
-  - group: free-folk
+  - value:
+      en: Ygritte
+      fr: Ygrid
     since: s02e06
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
-portrait: { file: ygritte.jpg, x: 0.576, y: 0.441, ratio: 2.0 }
+portrait: { file: ygritte.jpg, x: 0.576, y: 0.441, ratio: 2 }

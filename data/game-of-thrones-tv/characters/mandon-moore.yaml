@@ -1,23 +1,6 @@
-# first seen: s01e07 You Win or You Die
-# wiki seasons: s01, s02
-
-# API 701, seasons: s01, s02
-# played by: James Doran
-# titles: Ser
-# culture: Valemen
-# died: In 299 AC, at the Blackwater Rush
 id: mandon-moore
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e07
 names:
   - value: Mandon Moore
-    since: s01e07
-gender: m
-memberships:
-  - group: valemen
-    since: s01e07
-  - group: moore
-    how: birth
-    since: s01e07
-  - group: kingsguard
-    how: office
     since: s01e07

@@ -1,21 +1,8 @@
-# first seen: s01e09 Baelor
-# wiki seasons: s01, s02, s03, s04
-
-# API 1938, seasons: s01, s02, s03, s04
-# played by: Sibel Kekilli
-# born: In 280 AC or 281 AC
-# died: In 300 AC, at King's Landing
 id: shae
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e09
 names:
   - value: Shae
     since: s01e09
-gender: f
-memberships:
-  - group: lannister
-    how: sworn
-    since: s01e09
-  - group: lorath
-    since: s02e09
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
-portrait: { file: shae.jpg, x: 0.518, y: 0.422, ratio: 2.0 }
+portrait: { file: shae.jpg, x: 0.518, y: 0.422, ratio: 2 }

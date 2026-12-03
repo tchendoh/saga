@@ -1,31 +1,6 @@
-# first seen: s01e03 Lord Snow
-# wiki seasons: s01, s03, s04, s05
-
-# book name: Aemon Targaryen
-
-# API 54, seasons: s01, s03, s04, s05
-# played by: Peter Vaughan
-# aliases: Aemon Targaryen | Maester Aemon | Uncle Maester
-# titles: Maester
-# culture: Valyrian
-# born: In 198 AC, at King's Landing
-# died: In 300 AC, at the Cinnamon Wind, off the coast of Dorne, at the Summer Sea
 id: aemon-targaryen
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Aemon
     since: s01e03
-gender: m
-memberships:
-  - group: crownlands-men
-    since: s01e03
-  - group: order-of-maesters
-    how: office
-    since: s01e03
-  - group: night-s-watch
-    since: s01e03
-  - group: valyrians
-    since: s01e09
-  - group: targaryen
-    how: birth
-    since: s01e09

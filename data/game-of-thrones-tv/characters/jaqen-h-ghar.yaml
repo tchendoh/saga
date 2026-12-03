@@ -1,20 +1,8 @@
-# first seen: s01e10 Fire and Blood
-# wiki seasons: s01, s02, s05, s06
-
-# API 1532, seasons: s02, s06
-# played by: Tom Wlaschiha | Patrick O'Kane
-# aliases: Lorath
 id: jaqen-h-ghar
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e10
 names:
   - value: Jaqen H'ghar
     since: s01e10
-gender: m
-memberships:
-  - group: lorath
-    since: s01e10
-  - group: faceless-men
-    since: s01e10
-    until: unknown
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: jaqen-h-ghar.jpg, x: 0.551, y: 0.399, ratio: 1.778 }

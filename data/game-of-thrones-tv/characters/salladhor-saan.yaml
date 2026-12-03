@@ -1,20 +1,8 @@
-# first seen: s02e02 The Night Lands
-# wiki seasons: s02, s03, s04
-
-# API 1925, seasons: s02, s03, s04
-# played by: Lucian Msamati
-# aliases: Salla
-# titles: Prince of the Narrow Sea | Lord of Blackwater Bay
-# culture: Lysene
 id: salladhor-saan
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e02
 names:
-  - value: { en: Salladhor Saan, fr: Sladhor Saan }
-    since: s02e02
-gender: m
-memberships:
-  - group: summer-isles
-    since: s02e02
-  - group: baratheon
-    how: sworn
+  - value:
+      en: Salladhor Saan
+      fr: Sladhor Saan
     since: s02e02

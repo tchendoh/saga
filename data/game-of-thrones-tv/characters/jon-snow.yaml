@@ -1,32 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s05e10 Mother's Mercy
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 583, seasons: s01, s02, s03, s04, s05, s06
-# played by: Kit Harington
-# aliases: Lord Snow | Ned Stark's Bastard | The Snow of Winterfell | The Crow-Come-Over | The 998th Lord Commander of the Night's Watch | The Bastard of Winterfell | The Black Bastard of the Wall | Lord Crow
-# titles: Lord Commander of the Night's Watch
-# culture: Northmen
-# born: In 283 AC
 id: jon-snow
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Jon Snow
     since: s01e01
-gender: m
-memberships:
-  - group: stark
-    how: sworn
-    since: s01e01
-  # Le wiki cite s08e06 ; Jon arrive à Castle Black en s01e03.
-  - group: night-s-watch
-    since: s01e03
-  - group: targaryen
-    how: birth
-    since: s07e07
-  - group: northmen
-    since: s01e01
-  - group: free-folk
-    since: s08e06
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: jon-snow.jpg, x: 0.541, y: 0.243, ratio: 1.778 }

@@ -1,30 +1,6 @@
-# first seen: s01e03 Lord Snow
-# wiki seasons: s01, s02
-
-# API 862, seasons: s01, s02
-# played by: Gethin Anthony
-# aliases: The King in Highgarden | The King in the South
-# titles: Lord Paramount of the Stormlands | Lord of Storm's End | Master of laws | Lord of the Seven Kingdoms (claimant)
-# culture: Stormlands
-# born: In 277 AC
-# died: In 299 AC, at Storm's End
 id: renly-baratheon
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Renly Baratheon
     since: s01e03
-gender: m
-memberships:
-  - group: baratheon
-    how: sworn
-    since: s01e03
-    until: s01e07
-  - group: small-council
-    how: office
-    since: s01e03
-    until: s01e07
-  - group: stormlanders
-    since: s01e06
-  - group: baratheon
-    how: birth
-    since: s01e06

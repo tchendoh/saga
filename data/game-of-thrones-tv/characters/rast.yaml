@@ -1,19 +1,6 @@
-# first seen: s01e02 The Kingsroad
-# wiki seasons: s01, s03, s04
-
-# API 1861, seasons: s01, s03, s04
-# played by: Luke McEwan
-# aliases: Rat
-# died: In +/- 299 AC, at Castle Black
 id: rast
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e02
 names:
   - value: Rast
     since: s01e02
-gender: m
-memberships:
-  - group: night-s-watch
-    since: s01e02
-  - group: mutineers
-    since: s01e02
-    until: unknown

@@ -1,25 +1,8 @@
-# first seen: s04e01 Two Swords
-# wiki seasons: s04, s05, s06, s07
-
-# API 364, seasons: s04, s05
-# played by: Indira Varma
-# aliases: The serpent's whore
-# culture: Dornish
 id: ellaria-sand
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s04e01
 names:
   - value: Ellaria Sand
     since: s04e01
-gender: f
-memberships:
-  - group: dornishmen
-    since: s04e01
-  - group: martell
-    how: sworn
-    since: s04e01
-  - group: targaryen
-    how: sworn
-    since: s04e01
-    until: unknown
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: ellaria-sand.jpg, x: 0.386, y: 0.277, ratio: 1.505 }

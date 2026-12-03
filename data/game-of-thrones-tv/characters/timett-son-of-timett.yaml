@@ -1,22 +1,6 @@
-# first seen: s01e08 The Pointy End
-# wiki seasons: s01, s02
-
-# book name: Timett son of Timett
-
-# API 2009, seasons: s01, s02
-# played by: Tobias Winter
-# aliases: Timett One-Eye
-# titles: Red Hand
-# culture: Mountain clans
-# born: In or between 278 AC and 282 AC
 id: timett-son-of-timett
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e08
 names:
   - value: Timett
-    since: s01e08
-gender: m
-memberships:
-  - group: hill-tribes
-    since: s01e08
-  - group: burned-men
     since: s01e08

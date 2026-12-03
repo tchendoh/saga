@@ -1,24 +1,6 @@
-# first seen: s01e10 Fire and Blood
-# wiki seasons: s01, s02, s03
-
-# API 884, seasons: s01, s02, s03
-# played by: Steven Blount | John Stahl
-# titles: Lord of Karhold
-# culture: Northmen
-# born: At Karhold
-# died: In 299 AC, at Riverrun (executed)
 id: rickard-karstark
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e10
 names:
   - value: Rickard Karstark
-    since: s01e10
-gender: m
-memberships:
-  - group: northmen
-    since: s01e10
-  - group: karstark
-    how: birth
-    since: s01e10
-  - group: stark
-    how: sworn
     since: s01e10

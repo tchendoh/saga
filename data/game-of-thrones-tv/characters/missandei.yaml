@@ -1,24 +1,8 @@
-# first seen: s03e01 Valar Dohaeris
-# death: s08e04 The Last of the Starks
-# wiki seasons: s03, s04, s05, s06, s07, s08
-
-# API 1709, seasons: s03, s04, s05, s06
-# played by: Nathalie Emmanuel
-# culture: Naathi
-# born: In 288 AC or 289 AC, at Naath
 id: missandei
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e01
 names:
   - value: Missandei
     since: s03e01
-gender: f
-memberships:
-  - group: good-masters
-    since: s03e01
-  - group: targaryen
-    how: sworn
-    since: s03e03
-  - group: naath
-    since: s04e04
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: missandei.jpg, x: 0.631, y: 0.26, ratio: 1.778 }

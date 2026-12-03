@@ -1,37 +1,8 @@
-# first seen: s01e03 Lord Snow
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07
-
-# API 823, seasons: s01, s02, s03, s04, s05, s06
-# played by: Aidan Gillen
-# aliases: Littlefinger
-# titles: Master of coin (formerly) | Lord Paramount of the Trident | Lord of Harrenhal | Lord Protector of the Vale
-# culture: Valemen
-# born: In 268 AC, at the Fingers
 id: petyr-baelish
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Petyr Baelish
     since: s01e03
-gender: m
-memberships:
-  - group: valemen
-    since: s01e03
-  - group: baelish
-    how: birth
-    since: s01e03
-  - group: tully
-    how: sworn
-    since: s01e03
-    until: unknown
-  - group: arryn
-    how: sworn
-    since: s01e03
-    until: unknown
-  - group: baratheon
-    how: sworn
-    since: s01e03
-  - group: stark
-    how: sworn
-    since: s06e09
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: petyr-baelish.jpg, x: 0.548, y: 0.314, ratio: 1.778 }

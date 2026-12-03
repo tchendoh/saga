@@ -58,6 +58,27 @@ describe("character details", () => {
     expect(view.title).toBe("Lancier");
     expect(view.relations.map((r) => r.targetId)).toEqual(["wife", "brother"]);
   });
+
+  it("moves an ended relation under Formerly, strikes a disproved one, and hides one whose end is unknown", () => {
+    const believed = Character.parse({
+      ...base("believed", "one"),
+      relations: [
+        { value: { type: "spouse", target: "wife" }, since: "one", until: "two" },
+        { value: { type: "parent", target: "hero" }, since: "one", disproved: "two" },
+        { value: { type: "sibling", target: "brother" }, since: "two", until: "unknown" },
+      ],
+    });
+    const everyone = [...all, believed];
+    const before = viewCharacter(series, believed, 0, "en", "en", everyone)!;
+    expect(before.relations).toEqual([
+      { type: "spouse", targetId: "wife", targetName: "Wife", targetGender: "f" },
+      { type: "parent", targetId: "hero", targetName: "Hero", targetGender: "m" },
+    ]);
+    expect(before.formerRelations).toEqual([]);
+    const after = viewCharacter(series, believed, 1, "en", "en", everyone)!;
+    expect(after.relations).toEqual([{ type: "parent", targetId: "hero", targetName: "Hero", targetGender: "m", disproved: true }]);
+    expect(after.formerRelations).toEqual([{ type: "spouse", targetId: "wife", targetName: "Wife", targetGender: "f" }]);
+  });
 });
 
 describe("checkCharacter with details", () => {
@@ -79,6 +100,17 @@ describe("checkCharacter with details", () => {
     const problems = checkCharacter(series, bad, [bad]);
     expect(problems).toContainEqual(expect.stringMatching(/memberships\[0\] "venus"/));
     expect(problems).toContainEqual(expect.stringMatching(/unknown character "nobody"/));
+  });
+
+  it("rejects a relation that ends before it starts", () => {
+    const backwards = Character.parse({ ...base("backwards", "one"), relations: [{ value: { type: "spouse", target: "wife" }, since: "two", until: "one" }] });
+    expect(checkCharacter(series, backwards, [...all, backwards])).toContainEqual(expect.stringMatching(/relations\[0\] ends before it starts/));
+  });
+
+  it("rejects a relation disproved before it starts, or both ended and disproved", () => {
+    const backwards = Character.parse({ ...base("backwards", "one"), relations: [{ value: { type: "parent", target: "wife" }, since: "two", disproved: "one" }] });
+    expect(checkCharacter(series, backwards, [...all, backwards])).toContainEqual(expect.stringMatching(/relations\[0\] is disproved before it starts/));
+    expect(Character.safeParse({ ...base("both", "one"), relations: [{ value: { type: "parent", target: "wife" }, since: "one", until: "two", disproved: "two" }] }).success).toBe(false);
   });
 });
 

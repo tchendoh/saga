@@ -1,25 +1,6 @@
-# first seen: s01e03 Lord Snow
-# wiki seasons: s01, s02, s05, s06
-
-# API 613, seasons: s01, s02, s05
-# played by: Eugene Simon
-# titles: Ser | Lord of Darry
-# born: In 282 AC
 id: lancel-lannister
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e03
 names:
   - value: Lancel Lannister
     since: s01e03
-gender: m
-memberships:
-  - group: westermen
-    since: s01e03
-  - group: lannister
-    how: birth
-    since: s01e03
-  - group: sparrows
-    since: s01e03
-    until: unknown
-  - group: faith-militant
-    since: s01e03
-    until: unknown

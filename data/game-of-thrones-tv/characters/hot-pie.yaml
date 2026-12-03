@@ -1,14 +1,8 @@
-# first seen: s01e10 Fire and Blood
-# wiki seasons: s01, s02, s03, s04, s07
-
-# API 1508, seasons: s01, s02, s03, s04
-# played by: Ben Hawkey
 id: hot-pie
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e10
 names:
-  - value: { en: Hot Pie, fr: Tourte-Chaude }
-    since: s01e10
-gender: m
-memberships:
-  - group: crownlands-men
+  - value:
+      en: Hot Pie
+      fr: Tourte-Chaude
     since: s01e10

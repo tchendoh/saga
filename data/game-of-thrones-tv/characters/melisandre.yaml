@@ -1,21 +1,10 @@
-# first seen: s02e01 The North Remembers
-# wiki seasons: s02, s03, s04, s05, s06, s07, s08
-
-# API 743, seasons: s02, s03, s04, s05, s06
-# played by: Carice van Houten
-# aliases: The Red Priestess | The Red Woman | The King's Red Shadow | Lady Red | Lot Seven
-# culture: Asshai
-# born: At Unknown
 id: melisandre
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e01
 names:
-  - value: { en: Melisandre, fr: Mélisandre }
+  - value:
+      en: Melisandre
+      fr: Mélisandre
     since: s02e01
-gender: f
-memberships:
-  - group: lord-of-light
-    since: s02e01
-  - group: asshai
-    since: s03e07
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: melisandre.jpg, x: 0.529, y: 0.176, ratio: 1.778 }

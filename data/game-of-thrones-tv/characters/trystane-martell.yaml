@@ -1,20 +1,8 @@
-# first seen: s05e02 The House of Black and White
-# wiki seasons: s05, s06
-
-# API 1043, seasons: s05, s06
-# played by: Toby Sebastian
-# titles: Prince
-# culture: Dornish
-# born: In 287 AC
 id: trystane-martell
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s05e02
 names:
-  - value: { en: Trystane Martell, fr: Trystan Martell }
-    since: s05e02
-gender: m
-memberships:
-  - group: dornishmen
-    since: s05e02
-  - group: martell
-    how: birth
+  - value:
+      en: Trystane Martell
+      fr: Trystan Martell
     since: s05e02

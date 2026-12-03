@@ -1,26 +1,6 @@
-# first seen: s03e02 Dark Wings, Dark Words
-# wiki seasons: s03, s06, s07
-
-# book name: Thoros of Myr
-
-# API 2002, seasons: s03, s06
-# played by: Paul Kaye
-# aliases: The red wizard | The Ember
-# culture: Myrish
 id: thoros-of-myr
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e02
 names:
   - value: Thoros
-    since: s03e02
-gender: m
-memberships:
-  - group: myr
-    since: s03e02
-  - group: lord-of-light
-    since: s03e02
-  - group: baratheon
-    how: sworn
-    since: s03e02
-    until: s03e02
-  - group: brotherhood-without-banners
     since: s03e02

@@ -1,21 +1,10 @@
-# first seen: s05e03 High Sparrow
-# wiki seasons: s05, s06
-
-# API 15, seasons: s05, s06
-# played by: Jonathan Pryce
-# aliases: The High Sparrow
-# titles: High Septon | His High Holiness | Father of the Faithful | Voice of the Seven on Earth
 id: high-septon
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s05e03
 names:
-  - value: { en: High Sparrow, fr: Grand Moineau }
+  - value:
+      en: High Sparrow
+      fr: Grand Moineau
     since: s05e03
-gender: m
-memberships:
-  - group: sparrows
-    since: s05e03
-  - group: faith-militant
-    since: s05e03
-    until: unknown
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
-portrait: { file: high-septon.jpg, x: 0.512, y: 0.241, ratio: 2.0 }
+portrait: { file: high-septon.jpg, x: 0.512, y: 0.241, ratio: 2 }

@@ -1,20 +1,8 @@
-# first seen: s01e10 Fire and Blood
-# wiki seasons: s01, s02, s04
-
-# API 1222, seasons: s01, s02, s04
-# played by: Unknown extra | Gerard Jordan
-# died: In 300 AC, at the inn at the crossroads
 id: biter
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e10
 names:
-  - value: { en: Biter, fr: Mordeur }
+  - value:
+      en: Biter
+      fr: Mordeur
     since: s01e10
-gender: m
-memberships:
-  - group: crownlands-men
-    since: s01e10
-  - group: night-s-watch
-    since: s01e10
-  - group: lannister
-    how: sworn
-    since: s02e08

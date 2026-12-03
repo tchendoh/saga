@@ -1,26 +1,8 @@
-# first seen: s01e04 Cripples, Bastards, and Broken Things
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 217, seasons: s01, s02, s03, s04, s06
-# played by: Jerome Flynn
-# aliases: Ser Bronn of the Blackwater | Lord Stokeworth
-# titles: Ser | Lord Protector of Stokeworth
-# born: In or between 264 AC and 268 AC
 id: bronn
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e04
 names:
   - value: Bronn
     since: s01e04
-gender: m
-memberships:
-  - group: lannister
-    how: sworn
-    since: s01e09
-  - group: city-watch-of-king-s-landing
-    how: office
-    since: s02e02
-  - group: small-council
-    how: office
-    since: s08e06
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: bronn.jpg, x: 0.343, y: 0.274, ratio: 1.778 }

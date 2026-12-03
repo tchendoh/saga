@@ -1,22 +1,6 @@
-# first seen: s05e04 Sons of the Harpy
-# wiki seasons: s05, s06, s07
-
-# API 1766, seasons: s05, s06
-# played by: Jessica Henwick
-# aliases: Lady Nym
-# culture: Dornish
-# born: In 274 AC or 275 AC
 id: nymeria-sand
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s05e04
 names:
   - value: Nymeria Sand
-    since: s05e04
-gender: f
-memberships:
-  - group: yi-ti
-    since: s05e04
-  - group: dornishmen
-    since: s05e04
-  - group: martell
-    how: sworn
     since: s05e04

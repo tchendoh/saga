@@ -1,31 +1,8 @@
-# first seen: s01e04 Cripples, Bastards, and Broken Things
-# wiki seasons: s01, s02, s03, s07, s08
-
-# book name: Gendry
-
-# API 1418, seasons: s01, s02, s03
-# played by: Joe Dempsie
-# aliases: The Bull | Ser Gendry of the hollow hill
-# titles: Ser
-# born: In 284 AC, at King's Landing
 id: gendry
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e04
 names:
   - value: Gendry
     since: s01e04
-  # Légitimé par Daenerys en s08e04 (référence GOT804 du wiki).
-  - value: Gendry Baratheon
-    since: s08e04
-gender: m
-memberships:
-  - group: crownlands-men
-    since: s01e04
-  - group: baratheon
-    how: birth
-    since: s08e04
-  - group: targaryen
-    how: sworn
-    since: s08e04
-    until: s08e05
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
-portrait: { file: gendry.jpg, x: 0.478, y: 0.452, ratio: 2.0 }
+portrait: { file: gendry.jpg, x: 0.478, y: 0.452, ratio: 2 }

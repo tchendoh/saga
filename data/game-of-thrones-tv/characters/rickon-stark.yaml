@@ -1,22 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# wiki seasons: s01, s02, s03, s06
-
-# API 891, seasons: s01, s02, s03, s04
-# played by: Art Parkinson
-# titles: Prince of Winterfell | Heir to Winterfell
-# culture: Northmen
-# born: In 295 AC, at Winterfell
 id: rickon-stark
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Rickon Stark
-    since: s01e01
-gender: m
-memberships:
-  - group: northmen
-    since: s01e01
-  - group: stark
-    how: birth
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: rickon-stark.jpg, x: 0.472, y: 0.365, ratio: 1.778 }

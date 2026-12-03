@@ -1,24 +1,6 @@
-# first seen: s01e01 Winter Is Coming
-# death: s07e06 Beyond the Wall
-# wiki seasons: s01, s06, s07
-
-# API 181, seasons: s01, s06
-# played by: Joseph Mawle | Matteo Elezi
-# aliases: The Wolf Pup | Ben Stark
-# titles: First Ranger
-# culture: Northmen
-# born: In 267 AC or later, at Winterfell
 id: benjen-stark
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Benjen Stark
-    since: s01e01
-gender: m
-memberships:
-  - group: northmen
-    since: s01e01
-  - group: stark
-    how: birth
-    since: s01e01
-  - group: night-s-watch
     since: s01e01

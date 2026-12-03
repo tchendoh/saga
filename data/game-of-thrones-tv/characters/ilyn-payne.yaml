@@ -1,26 +1,6 @@
-# first seen: s01e02 The Kingsroad
-# wiki seasons: s01, s02, s06
-
-# API 521, seasons: s01, s02
-# played by: Wilko Johnson
-# titles: Ser King's Justice
-# culture: Westeros
 id: ilyn-payne
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e02
 names:
   - value: Ilyn Payne
-    since: s01e02
-gender: m
-memberships:
-  - group: westermen
-    since: s01e02
-  - group: payne
-    how: birth
-    since: s01e02
-  - group: lannister
-    how: sworn
-    since: s01e02
-    until: unknown
-  - group: baratheon
-    how: sworn
     since: s01e02

@@ -1,27 +1,6 @@
-# first seen: s01e04 Cripples, Bastards, and Broken Things
-# wiki seasons: s01, s02, s04, s05
-
-# API 533, seasons: s01, s02, s04, s05
-# played by: Dominic Carter
-# titles: Commander of the City Watch Lord of Harrenhal
-# born: In or between 278 AC and 260 AC, at King's Landing
-# died: In 300 AC, at Castle Black
 id: janos-slynt
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e04
 names:
   - value: Janos Slynt
     since: s01e04
-gender: m
-memberships:
-  - group: crownlands-men
-    since: s01e04
-  - group: slynt
-    how: birth
-    since: s01e04
-  - group: city-watch-of-king-s-landing
-    how: office
-    since: s01e04
-    until: s02e03
-  - group: night-s-watch
-    since: s01e04
-    until: unknown

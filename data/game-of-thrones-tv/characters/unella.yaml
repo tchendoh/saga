@@ -1,15 +1,6 @@
-# first seen: s05e07 The Gift
-# wiki seasons: s05, s06
-
-# API 28, seasons: s05, s06
-# played by: Hannah Waddingham
-# titles: Septa
 id: unella
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s05e07
 names:
   - value: Unella
-    since: s05e07
-gender: f
-memberships:
-  - group: faith-of-the-seven
     since: s05e07

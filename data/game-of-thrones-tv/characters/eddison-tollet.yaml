@@ -1,25 +1,6 @@
-# first seen: s02e01 The North Remembers
-# death: s08e03 The Long Night
-# wiki seasons: s02, s03, s04, s05, s06, s07, s08
-
-# API 341, seasons: s02, s03, s04, s05, s06
-# played by: Ben Crompton
-# aliases: Dolorous Edd
-# culture: Valemen
 id: eddison-tollet
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e01
 names:
   - value: Eddison Tollett
     since: s02e01
-gender: m
-memberships:
-  - group: valemen
-    since: s02e01
-  - group: tollett
-    how: birth
-    since: s02e01
-  - group: night-s-watch
-    since: s02e01
-  - group: white-walkers
-    since: s02e01
-    until: unknown

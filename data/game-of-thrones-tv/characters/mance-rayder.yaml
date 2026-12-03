@@ -1,21 +1,6 @@
-# first seen: s03e01 Valar Dohaeris
-# wiki seasons: s03, s04, s05
-
-# API 1666, seasons: s03, s04, s05
-# played by: Ciarán Hinds
-# aliases: The Mance | Abel | The Unburnt King
-# titles: King-Beyond-the-Wall
-# culture: Free folk
-# born: , at Beyond the Wall
 id: mance-rayder
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e01
 names:
   - value: Mance Rayder
     since: s03e01
-gender: m
-memberships:
-  - group: free-folk
-    since: s03e01
-  - group: night-s-watch
-    since: s03e01
-    until: unknown

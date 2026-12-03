@@ -1,30 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s08e05 The Bells
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 238, seasons: s01, s02, s03, s04, s05, s06
-# played by: Lena Headey
-# aliases: Brotherfucker | The bitch queen
-# titles: Light of the West | Queen Dowager | Protector of the Realm | Lady of Casterly Rock | Queen Regent
-# culture: Westerman
-# born: In 266 AC, at Casterly Rock
 id: cersei-lannister
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Cersei Lannister
     since: s01e01
-gender: f
-memberships:
-  - group: westermen
-    since: s01e01
-  - group: lannister
-    how: birth
-    since: s01e01
-  - group: baratheon
-    how: marriage
-    since: s01e01
-  - group: small-council
-    how: office
-    since: s02e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: cersei-lannister.jpg, x: 0.584, y: 0.206, ratio: 1.6 }

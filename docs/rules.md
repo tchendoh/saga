@@ -20,7 +20,7 @@ Dans le code et les données, une saison est rangée dans `books` : seul le voca
 3. **Chaque information est datée** par un `since` : elle est visible à partir du début de cette unité.
 4. **Ce qui arrive dans une unité n'est daté qu'à partir de l'unité suivante** : mort, trahison, vraie identité, lien de parenté révélé.
 5. **Un nom qui trahit une révélation** est daté comme la révélation (Sevro « au Barca », Ramsay « Bolton »).
-6. **Un lien peut prendre fin** (appartenance à un groupe, titre) : `until` donne l'unité où il se termine. Avant, il est affiché comme actuel ; après, sous « Anciennement ». `until: unknown` signale une fin pas encore datée : le lien reste masqué, pour ne rien divulguer.
+6. **Un lien peut prendre fin** (appartenance à un groupe, titre, relation) : `until` donne l'unité où il se termine. Avant, il est affiché comme actuel ; après, sous « Anciennement ». Une relation peut aussi se révéler fausse (`disproved`, comme Ned, « père » de Jon) : elle reste alors affichée, rayée. `until: unknown` signale une fin pas encore datée : le lien reste masqué, pour ne rien divulguer.
 7. **Quand plusieurs valeurs sont visibles**, l'app affiche la plus récente ; les anciens noms restent affichés comme anciens noms.
 8. **Trois niveaux de divulgâcheurs**, réglés pour chaque série :
    - « Rien » : ce qu'on sait au début de l'unité choisie ;
@@ -32,7 +32,7 @@ Dans le code et les données, une saison est rangée dans `books` : seul le voca
 
 1. **Les noms sont ceux de la série**, pas ceux des livres (Yara et non Asha, Hodor et non Walder). Source : le Game of Thrones Wiki (Fandom).
 2. **Les noms de la version doublée** remplacent ceux de la version originale quand ils diffèrent (Grey Worm / Ver Gris).
-3. **Seules les apparitions à l'écran comptent.** Un personnage seulement mentionné n'est pas introduit.
+3. **Un personnage entre dans Saga à l'épisode où il compte pour la première fois**, vu à l'écran ou évoqué de façon importante (Lyanna Stark, Rhaegar). Les figurants nommés (un garde, une servante, un chevalier dans la foule) ne sont pas listés. Repère pratique : le personnage est nommé dans le résumé Wikipédia d'un épisode ; les cas limites se tranchent à la main. Il entre alors au **premier épisode où il est vu** à l'écran, même si Wikipédia ne le nomme que plus tard (Bronn est vu en s01e04, nommé dans le résumé de s01e06 : il entre en s01e04). Un personnage seulement évoqué entre à l'épisode où il est évoqué.
 
 ## Série télé : l'épisode
 

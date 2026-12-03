@@ -1,19 +1,10 @@
-# first seen: s02e01 The North Remembers
-# wiki seasons: s02, s03, s04, s05, s06, s07, s08
-
-# API 1427, seasons: s02, s03, s04, s05, s06
-# played by: Hannah Murray
-# aliases: the rabbit keeper
-# culture: Free Folk
-# born: In either 282 AC, 283 AC or 284 AC, at Craster's Keep
 id: gilly
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e01
 names:
-  - value: { en: Gilly, fr: Vère }
-    since: s02e01
-gender: f
-memberships:
-  - group: free-folk
+  - value:
+      en: Gilly
+      fr: Vère
     since: s02e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: gilly.jpg, x: 0.356, y: 0.302, ratio: 1.798 }

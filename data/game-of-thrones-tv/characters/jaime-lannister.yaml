@@ -1,32 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s08e05 The Bells
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 529, seasons: s01, s02, s03, s04, s05
-# played by: Nikolaj Coster-Waldau
-# aliases: The Kingslayer | The Lion of Lannister | The Young Lion | Cripple
-# titles: Ser | Lord Commander of the Kingsguard | Warden of the East (formerly)
-# culture: Westerlands
-# born: In 266 AC, at Casterly Rock
 id: jaime-lannister
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Jaime Lannister
     since: s01e01
-gender: m
-memberships:
-  - group: westermen
-    since: s01e01
-  - group: lannister
-    how: birth
-    since: s01e01
-  - group: kingsguard
-    how: office
-    since: s01e01
-    until: s06e06
-  - group: small-council
-    how: office
-    since: s06e03
-    until: s07e07
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
-portrait: { file: jaime-lannister.jpg, x: 0.374, y: 0.426, ratio: 2.0 }
+portrait: { file: jaime-lannister.jpg, x: 0.374, y: 0.426, ratio: 2 }

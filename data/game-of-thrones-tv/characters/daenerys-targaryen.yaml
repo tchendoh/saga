@@ -1,26 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s08e06 The Iron Throne
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 1303, seasons: s01, s02, s03, s04, s05, s06
-# played by: Emilia Clarke
-# aliases: Dany | Daenerys Stormborn | The Unburnt | Mother of Dragons | Mother | Mhysa | The Silver Queen | Silver Lady | Dragonmother | The Dragon Queen | The Mad King's daughter
-# titles: Queen of the Andals and the Rhoynar and the First Men, Lord of the Seven Kingdoms | Khaleesi of the Great Grass Sea | Breaker of Shackles/Chains | Queen of Meereen | Princess of Dragonstone
-# culture: Valyrian
-# born: In 284 AC, at Dragonstone
 id: daenerys-targaryen
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Daenerys Targaryen
     since: s01e01
-gender: f
-memberships:
-  - group: valyrians
-    since: s01e01
-  - group: targaryen
-    how: birth
-    since: s01e01
-  - group: dothraki
-    since: s01e03
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: daenerys-targaryen.jpg, x: 0.453, y: 0.3, ratio: 1.505 }

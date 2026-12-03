@@ -16,6 +16,8 @@ export function roleOf(kind: GroupKind, how?: MembershipWay): GroupRole {
 }
 
 /** What the reader is allowed to see of a character, resolved for one edition and language. */
+export type RelationView = { type: RelationType; targetId: string; targetName: string; targetGender?: Gender; disproved?: true };
+
 export type CharacterView = {
   id: string;
   /**
@@ -38,7 +40,10 @@ export type CharacterView = {
   /** Groups and titles that have ended, oldest first. `sworn` marks a former allegiance to a family. */
   formerGroups: { name: string; sworn?: boolean }[];
   title?: string;
-  relations: { type: RelationType; targetId: string; targetName: string; targetGender?: Gender }[];
+  /** Current relations; `disproved` marks one revealed false, shown struck through. */
+  relations: RelationView[];
+  /** Relations that have ended (a dissolved marriage), shown under "Formerly". */
+  formerRelations: RelationView[];
   /** Index of the book where the character first appears. */
   introducedIndex: number;
   facts: string[];
@@ -158,11 +163,16 @@ export function viewCharacter(
   ];
   const title = current(character.titles);
 
-  const relations = visible(character.relations).flatMap(({ value }) => {
-    const target = all.find((c) => c.id === value.target);
-    if (!target || !isVisible(series, target.introduced, position, target.introduced)) return [];
-    return [{ type: value.type, targetId: target.id, targetName: referenceName(series, target, position, edition), targetGender: target.gender }];
-  });
+  // Relations : une relation terminée passe sous « Anciennement » ; une relation démentie reste à sa place, rayée.
+  const relationViews = (entries: typeof character.relations): RelationView[] =>
+    entries.flatMap((entry) => {
+      const target = all.find((c) => c.id === entry.value.target);
+      if (!target || !isVisible(series, target.introduced, position, target.introduced)) return [];
+      const disproved = entry.disproved !== undefined && isVisible(series, entry.disproved, position);
+      return [{ type: entry.value.type, targetId: target.id, targetName: referenceName(series, target, position, edition), targetGender: target.gender, ...(disproved ? { disproved } : {}) }];
+    });
+  const relations = relationViews(known(character.relations).filter((e) => !ended(e)));
+  const formerRelations = relationViews(known(character.relations).filter(ended));
 
   return {
     id: character.id,
@@ -171,6 +181,7 @@ export function viewCharacter(
     formerGroups,
     title: title && inEdition(title, edition),
     relations,
+    formerRelations,
     introducedIndex: labelIndex(series, character.introduced),
     // The latest revealed name is the one the reader knows best.
     name: referenceName(series, character, position, edition),

@@ -1,33 +1,8 @@
-# first seen: s03e01 Valar Dohaeris
-# wiki seasons: s03, s04, s05, s06, s07, s08
-
-# API 1848, seasons: s03, s04, s05, s06
-# played by: Anton Lesser
-# aliases: The Bloody Maester
-# titles: Master of whisperers
-# born: In 217AC or after
 id: qyburn
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e01
 names:
   - value: Qyburn
     since: s03e01
-gender: m
-memberships:
-  - group: order-of-maesters
-    how: office
-    since: s03e01
-    until: unknown
-  - group: bolton
-    how: sworn
-    since: s03e01
-    until: unknown
-  - group: baratheon
-    how: sworn
-    since: s03e01
-    until: unknown
-  - group: lannister
-    how: sworn
-    since: s03e01
-    until: unknown
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: qyburn.jpg, x: 0.533, y: 0.361, ratio: 1.5 }

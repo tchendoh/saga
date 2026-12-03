@@ -1,28 +1,6 @@
-# first seen: s05e02 The House of Black and White
-# wiki seasons: s05, s06
-
-# API 326, seasons: s05, s06
-# played by: Alexander Siddig
-# titles: Prince of Dorne
-# culture: Dornish
-# born: In 247 AC or 248 AC, at Sunspear
 id: doran-martell
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s05e02
 names:
   - value: Doran Martell
     since: s05e02
-gender: m
-memberships:
-  - group: dornishmen
-    since: s05e02
-  - group: martell
-    how: birth
-    since: s05e02
-  - group: targaryen
-    how: sworn
-    since: s05e02
-    until: unknown
-  - group: baratheon
-    how: sworn
-    since: s05e02
-    until: unknown

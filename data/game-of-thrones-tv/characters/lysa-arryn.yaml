@@ -1,27 +1,5 @@
-# first seen: s01e05 The Wolf and the Lion
-# wiki seasons: s01, s04
-
-# API 688, seasons: s01, s04
-# played by: Kate Dickie
-# aliases: Lysa Tully
-# titles: Lady of the Vale
-# born: In 266 AC or 267 AC, at Riverrun
-# died: In 300 AC, at the Eyrie
 id: lysa-arryn
-introduced: s01e05
+# Introduction déduite des présences : évoquée en s01e01 (sa lettre à Catelyn), vue en s01e05.
 names:
   - value: Lysa Arryn
-    since: s01e05
-gender: f
-memberships:
-  - group: arryn
-    how: marriage
-    since: s01e05
-  - group: rivermen
-    since: s03e10
-  - group: tully
-    how: birth
-    since: s03e10
-  - group: baelish
-    how: marriage
-    since: s04e05
+    since: s01e01

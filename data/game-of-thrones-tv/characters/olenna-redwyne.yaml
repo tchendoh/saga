@@ -1,30 +1,8 @@
-# first seen: s03e02 Dark Wings, Dark Words
-# wiki seasons: s03, s04, s05, s06, s07
-
-# book name: Olenna Redwyne
-
-# API 784, seasons: s03, s04, s06
-# played by: Diana Rigg
-# aliases: The Queen of Thorns
-# titles: Dowager Lady of Highgarden
-# born: In 228 AC, at Arbor
 id: olenna-redwyne
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e02
 names:
   - value: Olenna Tyrell
     since: s03e02
-gender: f
-memberships:
-  - group: men-of-the-reach
-    since: s03e02
-  - group: redwyne
-    how: birth
-    since: s03e02
-  - group: tyrell
-    how: marriage
-    since: s03e02
-  - group: targaryen
-    how: sworn
-    since: s06e10
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: olenna-redwyne.jpg, x: 0.627, y: 0.253, ratio: 0.665 }

@@ -62,3 +62,26 @@ describe("appearances", () => {
     expect(() => load({ "/data/t/characters/hero.yaml": hero(), "/data/t/appearances/one.yaml": "c1: [hero, ghost]\n" })).toThrow(/unknown character "ghost"/);
   });
 });
+
+describe("appearances in a TV series", () => {
+  const series = "id: t\ntitle: T\nauthor: A\nmedium: tv\nbooks:\n  - { id: s01, title: Season 1, episodes: 3 }\n  - { id: s02, title: Season 2, episodes: 2 }\ncolors: []\n";
+  const hero = (extra = "") => `id: hero\n${extra}names:\n  - { value: Hero, since: s01e02 }\n`;
+  const load = (files: Record<string, string>) => validateAll({ "/data/t/series.yaml": series, ...files });
+
+  it("uses episode codes as keys, one file per season, in airing order", () => {
+    const [loaded] = load({
+      "/data/t/characters/hero.yaml": hero(),
+      "/data/t/appearances/s02.yaml": "s02e01: [hero]\n",
+      "/data/t/appearances/s01.yaml": "s01e03: [hero]\ns01e02: [hero]\n",
+    });
+    expect(loaded.characters[0].introduced).toBe("s01e02");
+    expect(loaded.appearances.hero).toEqual(["s01e02", "s01e03", "s02e01"]);
+  });
+  it("rejects an episode outside the season of the file", () => {
+    expect(() => load({ "/data/t/characters/hero.yaml": hero(), "/data/t/appearances/s01.yaml": "s01e04: [hero]\n" })).toThrow(/unknown episode "s01e04" in season "s01"/);
+    expect(() => load({ "/data/t/characters/hero.yaml": hero(), "/data/t/appearances/s01.yaml": "s02e01: [hero]\n" })).toThrow(/unknown episode "s02e01"/);
+  });
+  it("rejects an appearance before the written introduced", () => {
+    expect(() => load({ "/data/t/characters/hero.yaml": hero("introduced: s01e03\n"), "/data/t/appearances/s01.yaml": "s01e01: [hero]\n" })).toThrow(/before "introduced"/);
+  });
+});

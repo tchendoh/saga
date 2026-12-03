@@ -1,31 +1,8 @@
-# first seen: s02e04 Garden of Bones
-# death: s06e02 Home
-# wiki seasons: s02, s03, s04, s05, s06
-
-# API 933, seasons: s02, s03, s04, s05, s06
-# played by: Michael McElhatton
-# aliases: The Leech Lord
-# titles: Lord of the Dreadfort | Warden of the North
-# culture: Northmen
-# born: In 260 AC or before, at the Dreadfort
 id: roose-bolton
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e04
 names:
   - value: Roose Bolton
     since: s02e04
-gender: m
-memberships:
-  - group: northmen
-    since: s02e04
-  - group: bolton
-    how: birth
-    since: s02e04
-  - group: stark
-    how: sworn
-    since: s02e04
-    until: s03e09
-  - group: baratheon
-    how: sworn
-    since: s03e10
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: roose-bolton.jpg, x: 0.549, y: 0.417, ratio: 1.778 }

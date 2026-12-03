@@ -92,6 +92,22 @@ memberships:
 - La famille est toujours affichée, même si le nom la contient (« Arya Stark ») ; dans le titre de la fiche, le nom de famille mène aussi à la page de la famille.
 - Les appartenances terminées et les titres terminés sont regroupés sous **Anciennement**.
 
+### Écrire une relation
+
+Une relation est datée comme une appartenance. On note ce que le lecteur ou le spectateur croit à ce moment-là. Elle peut ensuite prendre fin (`until`) ou se révéler fausse (`disproved`), jamais les deux :
+
+```yaml
+relations:
+  - value: { type: parent, target: eddard-stark }
+    since: s01e01
+    disproved: s06e10     # faux : on découvre sa vraie mère
+```
+
+- **`until`** : le lien a existé puis pris fin. Il passe sous **Anciennement**, avec son type, par exemple un mariage dissous : « Tyrion Lannister (époux) ».
+- **`disproved`** : le lien n'a jamais existé. Il reste à sa place, **rayé** (« Père : ~~Eddard Stark~~ »), et les lecteurs d'écran entendent « (démenti) ».
+- `until: unknown` garde la relation masquée, comme pour une appartenance.
+- Les faits n'ont pas de fin : on les écrit pour qu'ils restent vrais (« élevé comme le bâtard de Ned Stark » plutôt que « fils bâtard de Ned Stark »).
+
 ### Une fiche de groupe
 
 Un groupe qui a des choses à dire reçoit sa fiche `groups/<id>.yaml`. Elle reprend `id`, `name`, `kind` et `hex`, et peut ajouter : `introduced`, `region`, `words` (devise), `sigil` (blason, dans nos mots), `seats` (sièges, qui peuvent prendre fin avec `until`), `overlords` (groupes suzerains) et `facts`. Mêmes règles de datation que les personnages.
@@ -164,7 +180,7 @@ books:
 - `gs` seul reste valable partout : les données sans chapitre n'ont pas à changer, on les précise au fil du travail.
 - Dans l'app, le lecteur choisit son tome, puis son chapitre ; un tome commence à sa première section (ouverture, prologue ou chapitre 1). Un ancien réglage qui ne donnait que le tome devient sa première section.
 
-## Présences par chapitre
+## Présences par chapitre ou par épisode
 
 Un fichier par tome, `data/<série>/appearances/<tome>.yaml`, liste les personnages nommés ou présents dans chaque section :
 
@@ -175,10 +191,19 @@ c1: [darrow, eo, kieran, leanna, narol]
 c26: [darrow, cassius, virginia, sevro]
 ```
 
-- Les clés sont les sections déclarées dans `series.yaml` (`p`, `c1`…, `e`, sections d'ouverture). Les identifiants sont ceux des fiches.
+Pour une série télé, un fichier par saison, dont les clés sont les codes d'épisode (les mêmes que dans `since` et `introduced`) :
+
+```yaml
+# data/game-of-thrones-tv/appearances/s01.yaml
+s01e01: [arya-stark, bran-stark, eddard-stark]
+s01e02: [arya-stark, joffrey-baratheon]
+```
+
+- Les clés sont les sections déclarées dans `series.yaml` (`p`, `c1`…, `e`, sections d'ouverture), ou les épisodes de la saison (`s01e01` à `s01e10` pour `episodes: 10`). Les identifiants sont ceux des fiches.
 - **`introduced` est déduit de la première présence** quand la fiche ne le donne pas. S'il est écrit, aucune présence ne peut le précéder ; on le retire alors pour le laisser déduire.
-- Un personnage est noté sous l'identité que le lecteur perçoit : déguisé, il est noté sous son déguisement, sinon sa présence révèlerait le secret.
-- **On note tout personnage nommé dans le chapitre**, présent ou non : s'il est mentionné pour la première fois au chapitre 12, c'est là que le lecteur le découvre et veut pouvoir le chercher. Le fichier ne dit donc pas qui est physiquement là.
+- Un personnage est noté sous l'identité que le lecteur ou le spectateur perçoit : déguisé, il est noté sous son déguisement, sinon sa présence révèlerait le secret. Un personnage montré sans être nommé (connu plus tard sous son vrai nom) a besoin d'un nom ou d'un alias visible dès cette présence, comme pour un personnage d'abord connu par un alias.
+- **Livres : on note tout personnage nommé dans le chapitre**, présent ou non : s'il est mentionné pour la première fois au chapitre 12, c'est là que le lecteur le découvre et veut pouvoir le chercher. Le fichier ne dit donc pas qui est physiquement là.
+- **Télé : on note les personnages qui comptent dans l'épisode**, vus à l'écran ou évoqués de façon importante, pas les figurants nommés. Repère : ils sont nommés dans le résumé Wikipédia d'un épisode ; ils entrent au premier épisode où ils sont vus, sinon à celui où ils sont évoqués (voir `rules.md`).
 
 ## Règles anti-spoiler
 
@@ -266,6 +291,13 @@ Un fait marqué `draft: true # à réécrire` est un texte importé, à reformul
 
 - Un brouillon peut n'exister qu'en une langue.
 - Les brouillons sont des instantanés par tome : seul le plus récent visible est affiché, alors que les faits réécrits s'additionnent.
+
+## Anciennes fiches (`legacy`)
+
+Une fiche marquée `legacy: true` vient de l'ancienne base et n'a pas été revue. En décembre 2026, toutes les fiches de Game of Thrones ont été vidées et marquées ainsi : il ne leur reste que l'identifiant, le premier nom avec son introduction, et la photo.
+
+- **Avant toute modification**, une ancienne fiche est refaite à neuf : on garde l'identifiant et la photo (`portrait`), on réécrit tout le reste selon les règles actuelles (introduction, noms, appartenances, relations, faits), et on retire `legacy`.
+- Le nom et l'introduction d'une ancienne fiche sont à vérifier : ils viennent de l'ancienne base.
 
 ## Narrateurs
 

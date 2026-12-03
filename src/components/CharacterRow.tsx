@@ -108,7 +108,7 @@ export function CharacterRow(props: Props) {
         )}
 
         {/* Details: fixed fields, each shown only when it has a value */}
-        {(view.title || lines.length > 0 || view.formerGroups.length > 0 || view.relations.length > 0 || view.homonyms) && (
+        {(view.title || lines.length > 0 || view.formerGroups.length > 0 || view.formerRelations.length > 0 || view.relations.length > 0 || view.homonyms) && (
         <dl className="card-details">
           {/* Une ligne par sorte de groupe : famille, maison d'école, allégeance, fonction, caste. */}
           {lines.map((role) => (
@@ -128,10 +128,22 @@ export function CharacterRow(props: Props) {
               <dd>{view.title}</dd>
             </div>
           )}
-          {view.formerGroups.length > 0 && (
+          {(view.formerGroups.length > 0 || view.formerRelations.length > 0) && (
             <div>
               <dt>{t.formerGroups}</dt>
-              <dd>{view.formerGroups.map((g) => (g.sworn ? `${g.name} (${t.groupRoles.allegiance.toLowerCase()})` : g.name)).join(", ")}</dd>
+              <dd>
+                {view.formerGroups.map((g) => (g.sworn ? `${g.name} (${t.groupRoles.allegiance.toLowerCase()})` : g.name)).join(", ")}
+                {/* Une relation terminée (mariage dissous) : « Tyrion Lannister (époux) ». */}
+                {view.formerRelations.map((relation, i) => (
+                  <span key={`${relation.type}-${relation.targetId}`}>
+                    {(i > 0 || view.formerGroups.length > 0) && ", "}
+                    <button className="link" onClick={() => props.onGoTo(relation.targetId)}>
+                      {relation.targetName}
+                    </button>{" "}
+                    ({t.relation(relation.type, relation.targetGender).toLowerCase()})
+                  </span>
+                ))}
+              </dd>
             </div>
           )}
           {view.relations.map((relation) => (
@@ -139,8 +151,10 @@ export function CharacterRow(props: Props) {
               <dt>{t.relation(relation.type, relation.targetGender)}</dt>
               <dd>
                 <button className="link" onClick={() => props.onGoTo(relation.targetId)}>
-                  {relation.targetName}
+                  {/* Une relation démentie (Ned, « père » de Jon) reste à sa place, rayée. */}
+                  {relation.disproved ? <s>{relation.targetName}</s> : relation.targetName}
                 </button>
+                {relation.disproved && <span className="visually-hidden"> {t.disproved}</span>}
               </dd>
             </div>
           ))}

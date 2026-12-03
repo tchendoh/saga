@@ -1,24 +1,6 @@
-# first seen: s02e03 What Is Dead May Never Die
-# wiki seasons: s02, s04
-
-# API 1814, seasons: s02, s04
-# played by: Andy Kellegher
-# aliases: Polly
-# titles: Castellan of Harrenhal
-# died: In 300 AC, at Inn at the Crossroads
 id: polliver
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e03
 names:
   - value: Polliver
-    since: s02e03
-gender: m
-memberships:
-  - group: westermen
-    since: s02e03
-  - group: lorch
-    how: sworn
-    since: s02e03
-    until: unknown
-  - group: lannister
-    how: sworn
     since: s02e03

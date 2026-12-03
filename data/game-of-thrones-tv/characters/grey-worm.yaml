@@ -1,21 +1,10 @@
-# first seen: s03e05 Kissed by Fire
-# wiki seasons: s03, s04, s05, s06, s07, s08
-
-# API 1445, seasons: s03, s04, s05, s06
-# played by: Jacob Anderson
 id: grey-worm
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e05
 names:
-  - value: { en: Grey Worm, fr: Ver Gris }
+  - value:
+      en: Grey Worm
+      fr: Ver Gris
     since: s03e05
-gender: m
-memberships:
-  - group: unsullied
-    since: s03e05
-  - group: targaryen
-    how: sworn
-    since: s03e05
-  - group: summer-isles
-    since: s04e03
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: grey-worm.jpg, x: 0.402, y: 0.267, ratio: 1.505 }

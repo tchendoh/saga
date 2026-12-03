@@ -1,20 +1,8 @@
-# first seen: s02e08 The Prince of Winterfell
-# wiki seasons: s02, s03, s05
-
-# API 1630, seasons: s02, s03
-# played by: Edward Dogliani
-# aliases: Rattleshirt | Lord o' Bones | Bag o' Bones
-# culture: Free Folk
-# died: In 300 AC, at Castle Black
 id: lord-of-bones
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e08
 names:
-  - value: { en: Lord of Bones, fr: Seigneur des Os }
+  - value:
+      en: Lord of Bones
+      fr: Seigneur des Os
     since: s02e08
-gender: m
-memberships:
-  - group: free-folk
-    since: s02e08
-  - group: white-walkers
-    since: s02e08
-    until: unknown

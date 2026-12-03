@@ -1,28 +1,8 @@
-# first seen: s03e02 Dark Wings, Dark Words
-# wiki seasons: s03, s04, s05, s06
-
-# book name: Ramsay Snow
-
-# API 849, seasons: s03, s04, s05, s06
-# played by: Iwan Rheon
-# aliases: Ramsay Bolton | The Bastard of Bolton | The Bastard of the Dreadfort | Reek | Red Helm | Monster
-# titles: Lord of the Hornwood | Lord of Winterfell | Castellan of the Dreadfort
-# culture: Northmen
-# born: In 282 AC or before
 id: ramsay-snow
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e02
 names:
   - value: Ramsay Snow
     since: s03e02
-  # Légitimé par Roose en s04e08 (référence GOT408 du wiki).
-  - value: Ramsay Bolton
-    since: s04e08
-gender: m
-memberships:
-  - group: northmen
-    since: s04e02
-  - group: bolton
-    how: birth
-    since: s04e08
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: ramsay-snow.jpg, x: 0.425, y: 0.479, ratio: 1.778 }

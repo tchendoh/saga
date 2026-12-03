@@ -1,21 +1,6 @@
-# first seen: s01e08 The Pointy End
-# wiki seasons: s01, s02, s03, s04, s05
-
-# API 752, seasons: s01, s02, s03, s04, s05
-# played by: Ian Beattie
-# titles: Ser
 id: meryn-trant
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e08
 names:
   - value: Meryn Trant
-    since: s01e08
-gender: m
-memberships:
-  - group: stormlanders
-    since: s01e08
-  - group: trant
-    how: birth
-    since: s01e08
-  - group: kingsguard
-    how: office
     since: s01e08

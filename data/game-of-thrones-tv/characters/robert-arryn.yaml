@@ -1,26 +1,6 @@
-# first seen: s01e05 The Wolf and the Lion
-# wiki seasons: s01, s04, s05, s06, s08
-
-# book name: Robert Arryn
-
-# API 894, seasons: s01, s04, s05
-# played by: Lino Facioli
-# aliases: Sweetrobin | True Warden of the East
-# titles: Lord of the Eyrie | Defender of the Vale | Warden of the East
-# culture: Valemen
-# born: In 292 AC
 id: robert-arryn
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e05
 names:
   - value: Robin Arryn
     since: s01e05
-gender: m
-memberships:
-  - group: valemen
-    since: s01e05
-  - group: arryn
-    how: birth
-    since: s01e05
-  - group: royce
-    how: sworn
-    since: s05e01

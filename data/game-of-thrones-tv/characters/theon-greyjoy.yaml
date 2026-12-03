@@ -1,33 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s08e03 The Long Night
-# wiki seasons: s01, s02, s03, s04, s05, s06, s07, s08
-
-# API 1022, seasons: s01, s02, s03, s04, s05, s06
-# played by: Alfie Allen
-# aliases: Prince of Fools | Theon Turncloak | Reek | Theon Kinslayer
-# titles: Prince of Winterfell | Captain of Sea Bitch | Lord of the Iron Islands (by law of the green lands)
-# culture: Ironborn
-# born: In 278 AC or 279 AC, at Pyke
 id: theon-greyjoy
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Theon Greyjoy
     since: s01e01
-gender: m
-memberships:
-  - group: stark
-    how: sworn
-    since: s01e01
-  - group: ironborn
-    since: s01e04
-  - group: greyjoy
-    how: birth
-    since: s01e04
-  - group: bolton
-    how: sworn
-    since: s04e02
-  - group: targaryen
-    how: sworn
-    since: s06e10
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: theon-greyjoy.jpg, x: 0.537, y: 0.259, ratio: 1.5 }

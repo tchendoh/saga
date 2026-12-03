@@ -1,24 +1,6 @@
-# first seen: s03e03 Walk of Punishment
-# wiki seasons: s03, s04
-
-# book name: Karl
-
-# API 1577, seasons: s03, s04
-# played by: Burn Gorman
-# aliases: Clubfoot Karl
-# died: In 300 AC, at the haunted forest
 id: karl
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s03e03
 names:
   - value: Karl Tanner
     since: s03e03
-gender: m
-memberships:
-  - group: crownlands-men
-    since: s03e03
-  - group: night-s-watch
-    since: s03e03
-    until: s03e04
-  - group: mutineers
-    since: s03e03
-    until: unknown

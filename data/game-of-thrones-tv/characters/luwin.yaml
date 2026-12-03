@@ -1,24 +1,6 @@
-# first seen: s01e01 Winter Is Coming
-# wiki seasons: s01, s02
-
-# API 1649, seasons: s01, s02
-# played by: Donald Sumpter
-# culture: Westeros
-# died: In 299 AC, at Winterfell
 id: luwin
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Luwin
     since: s01e01
-gender: m
-memberships:
-  - group: order-of-maesters
-    how: office
-    since: s01e01
-  - group: stark
-    how: sworn
-    since: s01e01
-  - group: greyjoy
-    how: sworn
-    since: s01e01
-    until: unknown

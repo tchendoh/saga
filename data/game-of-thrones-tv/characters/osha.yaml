@@ -1,19 +1,6 @@
-# first seen: s01e06 A Golden Crown
-# wiki seasons: s01, s02, s03, s06
-
-# API 1787, seasons: s01, s02, s03, s06
-# played by: Natalia Tena
-# culture: Free Folk
 id: osha
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e06
 names:
   - value: Osha
     since: s01e06
-gender: f
-memberships:
-  - group: free-folk
-    since: s01e06
-  - group: stark
-    how: sworn
-    since: s01e06
-    until: unknown

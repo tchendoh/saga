@@ -1,24 +1,8 @@
-# first seen: s01e01 Winter Is Coming
-# death: s04e02 The Lion and the Rose
-# wiki seasons: s01, s02, s03, s04
-
-# API 565, seasons: s01, s02, s03, s04
-# played by: Jack Gleeson
-# aliases: Joffrey the Illborn | The Young Usurper | Aerys the Third | Joffrey-called-Baratheon
-# titles: King of the Andals, the Rhoynar and the First Men | Lord of the Seven Kingdoms | Protector of the Realm
-# born: 286 AC, at King's Landing
-# died: 300 AC, at Red Keep, King's Landing
 id: joffrey-baratheon
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e01
 names:
   - value: Joffrey Baratheon
-    since: s01e01
-gender: m
-memberships:
-  - group: baratheon
-    how: birth
-    since: s01e01
-  - group: crownlands-men
     since: s01e01
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: joffrey-baratheon.jpg, x: 0.478, y: 0.433, ratio: 1.778 }

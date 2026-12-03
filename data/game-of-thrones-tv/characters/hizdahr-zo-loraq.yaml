@@ -1,26 +1,6 @@
-# first seen: s04e03 Breaker of Chains
-# wiki seasons: s04, s05
-
-# API 1501, seasons: s04, s05
-# played by: Joel Fry
-# aliases: Hizdak | Hizdahr of the tepid kisses
-# titles: King of Meereen | Scion of Ghis | Octarch of the Old Empire | Master of the Skahazadhan, Consort to Dragons | Blood of the Harpy
-# culture: Ghiscari
 id: hizdahr-zo-loraq
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s04e03
 names:
   - value: Hizdahr zo Loraq
     since: s04e03
-gender: m
-memberships:
-  - group: meereen
-    since: s04e03
-  - group: loraq
-    how: birth
-    since: s04e03
-  - group: great-masters
-    since: s04e03
-  - group: targaryen
-    how: sworn
-    since: s04e03
-    until: unknown

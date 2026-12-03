@@ -1,19 +1,8 @@
-# first seen: s05e04 Sons of the Harpy
-# wiki seasons: s05, s06, s07
-
-# API 2041, seasons: s05, s06
-# played by: Rosabell Laurenti Sellers
-# culture: Dornish
-# born: In 276 AC or 277 AC
 id: tyene-sand
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s05e04
 names:
-  - value: { en: Tyene Sand, fr: Tyerne Sand }
-    since: s05e04
-gender: f
-memberships:
-  - group: dornishmen
-    since: s05e04
-  - group: martell
-    how: sworn
+  - value:
+      en: Tyene Sand
+      fr: Tyerne Sand
     since: s05e04

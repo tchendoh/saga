@@ -1,22 +1,8 @@
-# first seen: s01e04 Cripples, Bastards, and Broken Things
-# death: s06e05 The Door
-# wiki seasons: s01, s03, s04, s06, s02
-
-# API 1242, seasons: s04, s06
-# played by: Struan Rodger | Max Von Sydow
-# aliases: Lord Bloodraven | The three-eyed crow
-# titles: Ser | Hand of the King | Lord Commander of the Night's Watch
-# culture: Valyrian
-# born: In 175 AC, at King's Landing
-# died: In 252 AC(presumed), at beyond the Wall
 id: brynden-rivers
-introduced: s01e04
+# Bran le rencontre en personne en s04e10 ; avant, il n'est qu'un corbeau dans ses rêves (s01e06).
+introduced: s04e10
 names:
-  # La série ne le nomme jamais Brynden Rivers, et ne révèle pas sa lignée Targaryen.
-  - value: { en: Three-Eyed Raven, fr: Corneille à trois yeux }
-    since: s01e04
-gender: m
-memberships:
-  # Bran le rejoint, avec les Enfants de la forêt, en s04e10. Le reste vient de son passé dans les livres.
-  - group: children-of-the-forest
+  - value:
+      en: Three-Eyed Raven
+      fr: Corneille à trois yeux
     since: s04e10

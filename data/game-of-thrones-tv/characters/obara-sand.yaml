@@ -1,19 +1,6 @@
-# first seen: s05e04 Sons of the Harpy
-# wiki seasons: s05, s06, s07
-
-# API 1768, seasons: s05, s06
-# played by: Keisha Castle-Hughes
-# culture: Dornish
-# born: In 271 AC or 272 AC, at Oldtown
 id: obara-sand
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s05e04
 names:
   - value: Obara Sand
-    since: s05e04
-gender: f
-memberships:
-  - group: dornishmen
-    since: s05e04
-  - group: martell
-    how: sworn
     since: s05e04

@@ -1,30 +1,6 @@
-# first seen: s01e04 Cripples, Bastards, and Broken Things
-# wiki seasons: s01, s02, s04, s05, s06, s07, s08
-
-# API 1442, seasons: s01, s02, s04, s05, s06
-# played by: Conan Stevens | Ian Whyte | Hafþór Júlíus Björnsson
-# aliases: The Mountain That Rides | The Mountain | The Great Dog
-# titles: Ser | Knight of Clegane's Keep
-# born: In 265 AC or 266 AC
-# died: In 300 AC
 id: gregor-clegane
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s01e04
 names:
   - value: Gregor Clegane
     since: s01e04
-gender: m
-memberships:
-  - group: westermen
-    since: s01e04
-  - group: clegane
-    how: birth
-    since: s01e04
-  - group: lannister
-    how: sworn
-    since: s01e06
-  - group: kingsguard
-    how: office
-    since: s05e10
-  - group: queensguard
-    how: office
-    since: s07e01

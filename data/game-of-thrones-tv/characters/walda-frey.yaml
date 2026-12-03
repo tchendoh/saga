@@ -1,22 +1,6 @@
-# first seen: s04e02 The Lion and the Rose
-# wiki seasons: s04, s05, s06
-
-# API 1084, seasons: s04, s05, s06
-# played by: Elizabeth Webster
-# aliases: Fat Walda | Walda Bolton
-# born: In 283 AC or 284 AC
 id: walda-frey
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s04e02
 names:
   - value: Walda Frey
-    since: s04e02
-gender: f
-memberships:
-  - group: rivermen
-    since: s04e02
-  - group: frey
-    how: birth
-    since: s04e02
-  - group: bolton
-    how: marriage
     since: s04e02

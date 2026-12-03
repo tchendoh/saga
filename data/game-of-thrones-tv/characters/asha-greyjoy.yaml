@@ -1,29 +1,8 @@
-# first seen: s02e02 The Night Lands
-# wiki seasons: s02, s03, s04, s06, s07, s08
-
-# book name: Asha Greyjoy
-
-# API 150, seasons: s02, s03, s04
-# played by: Gemma Whelan
-# aliases: Esgred | The Kraken's Daughter
-# titles: Princess | Captain of the Black Wind | Conqueror of Deepwood Motte
-# culture: Ironborn
-# born: In 275 AC or 276 AC, at Pyke
 id: asha-greyjoy
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s02e02
 names:
   - value: Yara Greyjoy
     since: s02e02
-gender: f
-memberships:
-  - group: ironborn
-    since: s02e02
-  - group: greyjoy
-    how: birth
-    since: s02e02
-  - group: targaryen
-    how: sworn
-    since: s02e02
-    until: unknown
 # Photo reprise de Cekidon (usage privé) ; x, y : centre du visage, ratio : largeur / hauteur.
 portrait: { file: asha-greyjoy.jpg, x: 0.517, y: 0.321, ratio: 1.333 }

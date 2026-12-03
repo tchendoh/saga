@@ -1,28 +1,6 @@
-# first seen: s04e02 The Lion and the Rose
-# wiki seasons: s04, s05, s06
-
-# API 691, seasons: s04, s05, s06
-# played by: Roger Ashton-Griffiths
-# aliases: Lord Oaf | The Fat Flower | Lord Puff Fish
-# titles: Lord of Highgarden | Defender of the Marches | High Marshal of the Reach | Warden of the South | Hand of the King | Master of ships (formerly)
-# born: In After 256 AC
 id: mace-tyrell
+legacy: true # ancienne fiche : à refaire à neuf avant toute modification (voir docs/data.md)
 introduced: s04e02
 names:
   - value: Mace Tyrell
     since: s04e02
-gender: m
-memberships:
-  - group: men-of-the-reach
-    since: s04e02
-  - group: tyrell
-    how: birth
-    since: s04e02
-  - group: targaryen
-    how: sworn
-    since: s04e02
-    until: s04e02
-  - group: baratheon
-    how: sworn
-    since: s04e02
-    until: unknown
