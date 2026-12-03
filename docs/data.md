@@ -294,7 +294,7 @@ Un fait marqué `draft: true # à réécrire` est un texte importé, à reformul
 
 ## Anciennes fiches (`legacy`)
 
-Une fiche marquée `legacy: true` vient de l'ancienne base et n'a pas été revue. En décembre 2026, toutes les fiches de Game of Thrones ont été vidées et marquées ainsi : il ne leur reste que l'identifiant, le premier nom avec son introduction, et la photo.
+Une fiche de personnage marquée `legacy: true` vient de l'ancienne base et n'a pas été revue. Le marqueur ne s'applique qu'aux personnages : les fiches de groupe ne le portent pas. En décembre 2026, toutes les fiches de personnages de Game of Thrones ont été vidées et marquées ainsi : il ne leur reste que l'identifiant, le premier nom avec son introduction, et la photo.
 
 - **Avant toute modification**, une ancienne fiche est refaite à neuf : on garde l'identifiant et la photo (`portrait`), on réécrit tout le reste selon les règles actuelles (introduction, noms, appartenances, relations, faits), et on retire `legacy`.
 - Le nom et l'introduction d'une ancienne fiche sont à vérifier : ils viennent de l'ancienne base.
