@@ -1,0 +1,34 @@
+# Sources et attributions
+
+Les sources tierces sont téléchargées dans `sources/` (hors du dépôt) pour vérifier et dater les fiches. Ce document indique d'où vient chaque source, sous quelle licence, et ce qu'on a le droit d'en faire. L'écran « Crédits » de l'app doit reprendre la colonne « Attribution » de toutes les sources dont le texte est publié.
+
+## Règle générale
+
+- **Les faits** (qui apparait à quel chapitre, qui meurt, quel surnom) ne sont pas protégés : on peut les tirer de n'importe quelle source, à condition de les vérifier.
+- **Le texte** (un résumé, une description) ne peut être publié que si sa licence le permet, et avec l'attribution qu'elle exige.
+- Une source sans licence explicite est sous tous droits réservés : on n'en publie jamais le texte, même reformulé de près.
+
+## Red Rising
+
+| Source | Contenu | Licence | Publication du texte |
+|---|---|---|---|
+| [Chapter Summaries](https://chapter-summaries.com/) | Résumés par chapitre des tomes (`sources/chapter-summaries/red-rising/`), extraits par `scripts/extract-chapter-summaries.ts` | Aucune licence indiquée : tous droits réservés | **Interdite.** Sert seulement à repérer des faits, à confirmer dans les livres. Les résumés de l'app devront être rédigés par nous. |
+
+Selon sa page [About](https://chapter-summaries.com/about/), le site génère ses résumés avec un modèle de langue à partir des livres, avec une révision humaine seulement ciblée : tout fait qui en vient est à confirmer dans le texte.
+
+## Game of Thrones (série télé)
+
+| Source | Contenu | Licence | Attribution |
+|---|---|---|---|
+| [Wikipédia (anglais)](https://en.wikipedia.org/) | Section « Plot » des pages d'épisodes (`sources/episode-plots/`), par `local/wikipedia-episode-plots.ts` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | « Résumés adaptés de Wikipédia, sous licence CC BY-SA 4.0 », avec un lien vers la page de chaque épisode |
+| [Game of Thrones Wiki (Fandom)](https://gameofthrones.fandom.com/) | Apparitions, maisons et affiliations (`sources/episode-summaries/`), par `local/fandom-episode-summaries.ts`, `local/got-appearances.ts` et `scripts/fandom-groups.ts`; noms des personnages (voir `docs/rules.md`) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | « Données tirées du Game of Thrones Wiki (Fandom), sous licence CC BY-SA 3.0 », avec un lien vers le wiki |
+| [TVmaze](https://www.tvmaze.com/) | Liste des épisodes (`episodes.json`), par l'[API TVmaze](https://www.tvmaze.com/api) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | « Données d'épisodes fournies par TVmaze », avec un lien vers tvmaze.com |
+| [An API of Ice and Fire](https://anapioficeandfire.com/) | Utilisée par `scripts/import-got.ts` | À vérifier avant toute publication | Aucune tant que seuls des faits en sont tirés |
+
+## Conditions CC BY-SA
+
+Pour tout texte publié qui vient d'une source CC BY-SA, même modifié :
+
+1. **Attribution** : nommer la source et la licence, avec un lien vers la page d'origine et vers la licence.
+2. **Partage dans les mêmes conditions** : ce texte reste sous la même licence. Ça vise seulement le texte adapté, pas le code de l'app ni nos propres fiches.
+3. **Indiquer les modifications** : préciser « adapté de » quand le texte a été changé.
