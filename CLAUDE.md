@@ -4,7 +4,7 @@ Compagnon sans divulgâcheur pour les grandes sagas : le lecteur indique où il 
 
 ## Projet actif
 
-Le projet actif est le **serveur MCP en Python** (`mcp-server/`, à créer), puis l'**app iOS** (`ios/`, plus tard). Le plan et l'ordre de travail sont dans `docs/plan-agentique.md`.
+Le projet actif est le **serveur MCP en Python** (`mcp-server/`), puis l'**app iOS** (`ios/`, plus tard). Le plan et l'ordre de travail sont dans `docs/plan-agentique.md`.
 
 `web/` est l'**ancien site** (React, TypeScript, Zod), encore en ligne sur saga.chummey.com :
 
@@ -26,6 +26,10 @@ Le projet actif est le **serveur MCP en Python** (`mcp-server/`, à créer), pui
 - `docs/sources.md` : licences et attributions.
 - `docs/vision.md` : principes du produit. Les parties sur l'interface et la pile technique décrivent l'ancien site.
 - `docs/backlog.md` : idées et travaux en attente, surtout pour les données et l'ancien site.
+
+## Commandes du serveur MCP
+
+Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute une dépendance.
 
 ## Règles du serveur MCP
 

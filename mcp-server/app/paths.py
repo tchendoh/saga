@@ -1,0 +1,9 @@
+"""Emplacement des fichiers utilisés par le serveur."""
+
+from pathlib import Path
+
+# paths.py -> app/ -> mcp-server/ -> racine du dépôt
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+# Les fiches en YAML, communes à tous les projets.
+DATA_DIR = REPO_ROOT / "data"
