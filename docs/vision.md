@@ -95,6 +95,8 @@ Beaucoup de lecteurs écoutent les livres en audio et ne voient pas les numéros
 
 ## Stack technique
 
+> Cette section décrit l'ancien site (`web/`). Pour le serveur MCP et l'app iOS, voir `plan-agentique.md`.
+
 | Besoin | Choix |
 |---|---|
 | Base | Vite, React, TypeScript 7 |

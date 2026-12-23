@@ -4,7 +4,9 @@ Dec 19, 2026 · @Eric Chandonnet
 
 ## Le pitch
 
-Saga aide les lecteurs de grandes sagas à se retrouver parmi les personnages, sans jamais révéler ce qui vient après leur position dans l’histoire. Le projet sert de terrain d’apprentissage pour un profil en IA agentique, autour d’un fil conducteur : **un agent puissant, mais qui ne peut pas tricher**.
+Saga aide les lecteurs de grandes sagas à se retrouver parmi les personnages, sans jamais révéler ce qui vient après leur position dans l’histoire. Le projet sert de terrain d’apprentissage pour un profil en IA agentique, autour d’un fil conducteur : **un agent puissant, relié à un serveur qui ne lui transmet jamais un fait futur**.
+
+La promesse porte sur le serveur, pas sur le modèle : un modèle comme Claude connait probablement déjà ces histoires et peut répondre de mémoire.
 
 **Le message pour un recruteur :** « J’ai construit un agent IA relié à des données réelles, avec des garde-fous vérifiables et des tests automatisés, et je l’ai intégré nativement dans une application iOS. »
 
@@ -20,11 +22,20 @@ Un relais vers l’API de Claude n’est pas offert au public, faute de modèle 
 
 Pour être utilisable par Claude et par l’app, le serveur doit être accessible sur Internet en HTTPS.
 
+## Décisions (23 décembre 2026)
+
+- **On repart des données.** Le serveur est un projet neuf : il lit directement les YAML de `data/` et les valide avec Pydantic. Le site de `web/` n’est plus une référence, et le filtre Python devient la version de référence des règles de `rules.md`.
+- **L’usager indique sa position** (tome et chapitre, ou dernier épisode vu). Dans l’app, c’est le code Swift qui l’ajoute à chaque requête : le modèle d’Apple ne la fournit pas. L’app pourra aussi aider l’usager à trouver où il est rendu. Dans Claude, l’usager la donne dans la conversation et Claude la transmet à l’outil.
+- **La position est obligatoire**, et chaque réponse la rappelle, pour que l’usager remarque une erreur.
+- **Un personnage pas encore introduit et un nom inventé reçoivent la même réponse** : « Aucun personnage de ce nom à cette position. »
+
 ## Ce que le projet permet d’apprendre
 
-1. **Les données comme garde-fou** : chaque fait est daté selon le livre qui le révèle (YAML validé par Zod). La sécurité ne dépend pas de la bonne volonté du modèle, mais de ce qu’on lui donne à voir.
-2. **Un serveur MCP Saga** (Python) : des outils comme `personnage(nom, position)` ou `relations(nom, position)`, qui filtrent tout ce qui dépasse la position du lecteur. N’importe quel agent compatible peut s’y brancher sans pouvoir divulgacher.
-3. **L’évaluation** : un jeu de tests qui vérifie que l’agent choisit le bon outil, répond correctement et ne laisse fuir aucun fait futur, même devant des questions piégées (« Est-ce que Eo survit? »).
+1. **Les données comme garde-fou** : chaque fait est daté selon le livre qui le révèle (YAML validé par Pydantic). Ce que le serveur transmet ne dépend pas de la bonne volonté du modèle.
+2. **Un serveur MCP Saga** (Python) : des outils comme `personnage(nom, position)` ou `relations(nom, position)`, qui filtrent tout ce qui dépasse la position du lecteur. N’importe quel agent compatible peut s’y brancher sans recevoir de faits futurs.
+3. **L’évaluation** : un jeu de tests qui vérifie que l’agent choisit le bon outil et répond correctement, même devant des questions piégées (« Est-ce que Eo survit? »). Les fuites se mesurent séparément :
+   - **celles du serveur** : zéro, vérifiable à coup sûr par des tests ordinaires, sans IA ;
+   - **celles du modèle**, qui répondrait de mémoire : un taux, à réduire par les consignes.
 4. **L’intégration native iOS** : des personnages exposés en `AppEntity` et des App Intents pour Siri, Spotlight, les Raccourcis et Apple Intelligence, testés avec App Intents Testing.
 5. **L’automatisation** : des workflows GitHub Actions (YAML) qui lancent les tests du serveur et de l’app à chaque push.
 6. **Le bilinguisme** : interface en français, noms tirés de l’édition lue, évaluation de la qualité des réponses en français. Un atout direct pour les employeurs québécois.
@@ -39,7 +50,7 @@ Pour être utilisable par Claude et par l’app, le serveur doit être accessibl
 
 ## Ordre de travail proposé
 
-1. Ajouter un dossier `mcp-server/` à la racine du dépôt Saga, à côté de `data/` (commun à tous les projets) et de `web/` (le site React).
+1. Ajouter un dossier `mcp-server/` à la racine du dépôt Saga, à côté de `data/` (commun à tous les projets) et de `web/` (l’ancien site).
 2. Construire le serveur MCP en Python avec un ou deux outils qui lisent les données YAML existantes, puis l’utiliser soi-même avec Claude.
 3. Écrire les premiers tests d’évaluation anti-divulgachage.
 4. Ajouter le workflow GitHub Actions qui lance ces tests.
@@ -54,7 +65,7 @@ Le serveur est une API publique en lecture seule : les données ne sont pas priv
 
 - **Abus** : limiter le nombre de requêtes par adresse IP.
 - **Droits sur les données** : respecter l’attribution exigée par la licence Creative Commons de Fandom et vérifier la provenance des résumés de chapitres et des portraits avant d’ouvrir le serveur au public.
-- **Accès restreint pendant l’apprentissage** : garder le serveur sur le réseau local ou accessible seulement par Tailscale.
+- **Accès restreint pendant l’apprentissage** : garder le serveur sur le réseau local ou accessible seulement par Tailscale. Claude Code peut s’y brancher ainsi, mais pas les connecteurs de Claude, qui partent des serveurs d’Anthropic et exigent une adresse publique.
 - **Authentification** : MCP prend en charge OAuth si l’accès doit un jour être réservé.
 
 ## Modèle d’affaires

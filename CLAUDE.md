@@ -1,0 +1,39 @@
+# Saga
+
+Compagnon sans divulgâcheur pour les grandes sagas : le lecteur indique où il en est, et Saga ne montre que ce qui a été révélé jusque-là.
+
+## Projet actif
+
+Le projet actif est le **serveur MCP en Python** (`mcp-server/`, à créer), puis l'**app iOS** (`ios/`, plus tard). Le plan et l'ordre de travail sont dans `docs/plan-agentique.md`.
+
+`web/` est l'**ancien site** (React, TypeScript, Zod), encore en ligne sur saga.chummey.com :
+
+- Ne pas s'en servir comme référence d'architecture ou de code pour le serveur MCP ou l'app.
+- Ne pas le modifier, sauf demande explicite.
+- Il sert encore à deux choses : le site public, et la page `/edit` pour réécrire les brouillons.
+
+## Dossiers
+
+- `data/` : les fiches en YAML, communes à tous les projets. C'est la source de vérité.
+- `docs/` : la documentation (voir plus bas).
+- `sources/` et `local/` : textes de tiers et fichiers de travail, hors du dépôt. Ne jamais les commiter ni en publier le texte.
+
+## Documentation
+
+- `docs/plan-agentique.md` : architecture et étapes du projet actif.
+- `docs/rules.md` : ce que Saga montre ou cache selon la position. À lire avant de toucher au filtre.
+- `docs/data.md` : format des YAML et règles d'écriture des fiches. À lire avant de modifier `data/`.
+- `docs/sources.md` : licences et attributions.
+- `docs/vision.md` : principes du produit. Les parties sur l'interface et la pile technique décrivent l'ancien site.
+- `docs/backlog.md` : idées et travaux en attente, surtout pour les données et l'ancien site.
+
+## Règles du serveur MCP
+
+- Python lit directement les YAML de `data/` et les valide avec Pydantic. Il ne dépend pas de `web/`.
+- Le filtre est du code ordinaire, testé sans IA : le serveur ne transmet jamais un fait qui dépasse la position reçue.
+- La position est obligatoire dans chaque outil, et chaque réponse la rappelle.
+- Un personnage pas encore introduit et un nom inventé reçoivent la même réponse.
+
+## Attention
+
+- Un push sur `main` déploie l'ancien site, qui valide `data/` avec Zod. Après une modification de `data/`, lancer `npm run data` dans `web/` pour vérifier que le site accepte encore les fiches.

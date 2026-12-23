@@ -7,7 +7,7 @@ Comment Saga décide de ce qu'il montre. La vision est dans `vision.md`, le form
 | Notion | Livres (`medium: books`) | Série télé (`medium: tv`) |
 |---|---|---|
 | Unité de progression | le tome (`rr`, `gs`…) | la saison (`s01`, `s02`…) |
-| Unité fine | le chapitre (à venir, `gs:12`) | l'épisode (`s03e09`) |
+| Unité fine | le chapitre (`gs:c12`) | l'épisode (`s03e09`) |
 | Ce qui change les noms et les termes | l'édition lue (originale ou traduite) | la version regardée (originale ou doublée) |
 | Verbe dans l'interface | lire | regarder |
 
@@ -16,17 +16,33 @@ Dans le code et les données, une saison est rangée dans `books` : seul le voca
 ## Règles communes
 
 1. **Aucun spoiler, jamais.** Un personnage pas encore introduit n'apparait nulle part, pas même dans la recherche.
-2. **Un nouveau visiteur commence au début de la première unité** (tome 1, saison 1).
-3. **Chaque information est datée** par un `since` : elle est visible à partir du début de cette unité.
-4. **Ce qui arrive dans une unité n'est daté qu'à partir de l'unité suivante** : mort, trahison, vraie identité, lien de parenté révélé.
+2. **Un nouveau visiteur commence au début** : première section du tome 1, ou premier épisode vu.
+3. **Chaque information est datée** par un `since`, qui indique où elle arrive dans l'histoire : un chapitre (`gs:c12`) ou un épisode (`s03e09`).
+4. **Une révélation n'est montrée qu'après** (mort, trahison, vraie identité, lien de parenté) : au chapitre suivant, ou une fois l'épisode vu. Voir « Quand une information devient visible ».
 5. **Un nom qui trahit une révélation** est daté comme la révélation (Sevro « au Barca », Ramsay « Bolton »).
 6. **Un lien peut prendre fin** (appartenance à un groupe, titre, relation) : `until` donne l'unité où il se termine. Avant, il est affiché comme actuel ; après, sous « Anciennement ». Une relation peut aussi se révéler fausse (`disproved`, comme Ned, « père » de Jon) : elle reste alors affichée, rayée. `until: unknown` signale une fin pas encore datée : le lien reste masqué, pour ne rien divulguer.
 7. **Quand plusieurs valeurs sont visibles**, l'app affiche la plus récente ; les anciens noms restent affichés comme anciens noms.
 8. **Trois niveaux de divulgâcheurs**, réglés pour chaque série :
-   - « Rien » : ce qu'on sait au début de l'unité choisie ;
-   - « Tome fini » / « Saison finie » : ajoute ce que l'unité choisie révèle ;
+   - « Rien » : ce qu'on sait à la position choisie (chapitre en cours ou dernier épisode vu) ;
+   - « Tome fini » / « Saison finie » : ajoute ce que révèle le reste du tome ou de la saison ;
    - « Tout » : la série entière, avec un bandeau d'avertissement.
 9. **Descriptions dans nos propres mots**, en français et en anglais. Aucun texte repris d'un livre, d'un wiki ou d'un guide officiel.
+
+## Quand une information devient visible
+
+| `since` | Visible |
+|---|---|
+| un tome seul (`gs`) | dès le début du tome, avant toute section |
+| un chapitre (`gs:c12`) | à partir du chapitre suivant |
+| un épisode (`s03e09`) | une fois cet épisode vu |
+| une saison seule (`s03`) | une fois son dernier épisode vu |
+
+Pour les livres, deux exceptions :
+
+- **L'apparition** : un personnage est visible pendant le chapitre où il apparait, avec tout ce qui est daté de ce même chapitre. Sa mort n'en profite jamais.
+- **Le narrateur** : ce rôle est visible dès le chapitre où il est daté, puisque le titre du chapitre l'annonce.
+
+Un tome seul est visible dès son début : une révélation dont on ne connait pas le chapitre est donc datée du tome **suivant**.
 
 ## Règles propres à la série télé
 
@@ -46,11 +62,4 @@ Décidé :
 - **Un nouveau spectateur part de S01E01 vu** : la liste n'est jamais vide.
 - **Le spectateur indique le dernier épisode vu** (« J'ai vu jusqu'à S03E08 »). L'app montre tout ce qui arrive dans les épisodes vus, et rien de la suite.
 
-Attention : pour les séries télé, cette convention remplace les règles communes 3 et 4 (« visible à partir du début de l'unité », « daté de l'unité suivante »).
-
-**Deux conventions, une par type de série** (décidé). Les livres gardent « visible à partir de » ; la télé utilise « arrive dans ». Un tome est long et se lit sur des semaines : le lecteur doit voir ses personnages dès le début, d'où le décalage des révélations au tome suivant. Un épisode est court : on note où ça arrive et on montre ce qui a été vu. À terme, les livres auront la même structure que la télé, tome + chapitre (décidé, plus tard) : le chapitre jouera le rôle de l'épisode, et Red Rising passera à la convention « arrive dans ». Il n'y aura alors qu'une seule règle.
-
-Questions ouvertes :
-
-- **Une étiquette sans épisode** (`s03`) voudrait dire « arrive quelque part pendant la saison 3 », donc visible seulement une fois la saison 3 entièrement vue. Les 116 fiches actuelles sont datées par saison seulement : il faudra leur ajouter l'épisode d'introduction (le wiki Fandom indique « First seen »).
-- **Le format du chapitre** : quel code pour « tome + chapitre », l'équivalent de `s03e09` ?
+Un épisode est court : on montre ce qui a été vu. Un chapitre, lui, est choisi pendant qu'on le lit : ce qui y arrive reste donc caché jusqu'au suivant.
