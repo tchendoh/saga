@@ -1,6 +1,23 @@
 # Backlog
 
-## Technique
+## Serveur MCP et app iOS
+
+Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux et les décisions en attente.
+
+À décider :
+
+- **Fiches hors ligne dans l'app** : si oui, les données et le filtre devront aussi exister en Swift ; sinon, l'app interroge le serveur. À trancher avant l'étape 6.
+- **Tests qui font travailler Claude** : à la main ou à chaque push ? Ils consomment des jetons, contrairement aux tests du filtre. À trancher avant l'étape 4.
+- **Avenir de l'ancien site** : tant qu'il est en ligne, le format des YAML doit rester compatible avec lui.
+
+À faire :
+
+- **Tâche VS Code** pour lancer les tests de `mcp-server/`, sans changer Cmd+Shift+B, et plus tard une tâche pour démarrer le serveur.
+- **Version du SDK Python de MCP** : vérifier celle qu'utilise le cours « Build an MCP server » (`FastMCP` est devenu `MCPServer` dans la version 2).
+- **README** : présenter le serveur MCP quand un premier outil fonctionnera ; le texte actuel décrit l'ancien site.
+- **Avertissement des README** : ajouter HBO et George R. R. Martin.
+
+## Ancien site : technique
 
 - **Alléger Zod dans le navigateur.** Les données arrivent déjà validées en JSON (`npm run data`), mais Zod reste dans le bundle (380 Ko) parce que `settings.ts` valide les réglages lus dans `localStorage`. Options : garder tel quel, passer à `zod/mini`, ou valider les réglages à la main.
 - **Déplacer `yaml` dans `devDependencies`** : il ne sert plus qu'au script de build.
@@ -27,7 +44,7 @@
 - **Revoir les notions de groupe** (camp, allégeance, fonction, serment envers une maison) une fois plus de groupes saisis : la ligne « Camp » et le regroupement « Par camp » sont une première version.
 - **Vérifier les termes de l'édition française** (titres, couleurs, allégeances, particules), marqués `TODO` dans `series.yaml`, ainsi que « of » / « O' » dans l'édition anglaise.
 
-## Interface
+## Ancien site : interface
 
 - **Photos qui changent avec la saison** : `portrait` deviendrait une liste datée (`since`), comme les noms, pour qu'une photo de saison avancée ne révèle pas l'apparence future d'un personnage (blessure, tenue, âge). La photo affichée serait la plus récente visible.
 - **Mode clair** (le site est en mode sombre seulement), avec une variante lisible pour les couleurs White et Silver.

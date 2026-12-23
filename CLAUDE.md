@@ -25,7 +25,7 @@ Le projet actif est le **serveur MCP en Python** (`mcp-server/`), puis l'**app i
 - `docs/data.md` : format des YAML et règles d'écriture des fiches. À lire avant de modifier `data/`.
 - `docs/sources.md` : licences et attributions.
 - `docs/vision.md` : principes du produit. Les parties sur l'interface et la pile technique décrivent l'ancien site.
-- `docs/backlog.md` : idées et travaux en attente, surtout pour les données et l'ancien site.
+- `docs/backlog.md` : idées, travaux et décisions en attente. Y noter ce qui est remis à plus tard.
 
 ## Commandes du serveur MCP
 
