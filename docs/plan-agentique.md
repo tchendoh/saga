@@ -1,0 +1,73 @@
+# Saga iOS : plan d’apprentissage en IA agentique
+
+Dec 19, 2026 · @Eric Chandonnet
+
+## Le pitch
+
+Saga aide les lecteurs de grandes sagas à se retrouver parmi les personnages, sans jamais révéler ce qui vient après leur position dans l’histoire. Le projet sert de terrain d’apprentissage pour un profil en IA agentique, autour d’un fil conducteur : **un agent puissant, mais qui ne peut pas tricher**.
+
+**Le message pour un recruteur :** « J’ai construit un agent IA relié à des données réelles, avec des garde-fous vérifiables et des tests automatisés, et je l’ai intégré nativement dans une application iOS. »
+
+## Architecture
+
+Le serveur MCP Saga est le cœur du système : il détient les données et applique le garde-fou anti-divulgachage. Aucune des trois façons de l’utiliser ne coute de jetons d’IA au développeur.
+
+1. **Les fiches dans l’app iOS, sans IA** : consultation des personnages filtrés selon la position du lecteur. C’est le cœur du produit, du filtrage de données classique.
+2. **L’assistant dans l’app, avec Foundation Models** : le modèle d’Apple tourne sur l’iPhone de l’usager (gratuit, privé). Ses outils Swift (protocole `Tool`) interrogent le serveur par HTTP. Exige un appareil compatible avec Apple Intelligence.
+3. **Le serveur MCP dans Claude** : les abonnés à Claude ajoutent le connecteur eux-mêmes et posent leurs questions dans Claude. Leur abonnement paie le travail du modèle.
+
+Un relais vers l’API de Claude n’est pas offert au public, faute de modèle d’affaires pour couvrir les jetons. Il pourrait servir uniquement aux démos, avec une limite très basse.
+
+Pour être utilisable par Claude et par l’app, le serveur doit être accessible sur Internet en HTTPS.
+
+## Ce que le projet permet d’apprendre
+
+1. **Les données comme garde-fou** : chaque fait est daté selon le livre qui le révèle (YAML validé par Zod). La sécurité ne dépend pas de la bonne volonté du modèle, mais de ce qu’on lui donne à voir.
+2. **Un serveur MCP Saga** (Python) : des outils comme `personnage(nom, position)` ou `relations(nom, position)`, qui filtrent tout ce qui dépasse la position du lecteur. N’importe quel agent compatible peut s’y brancher sans pouvoir divulgacher.
+3. **L’évaluation** : un jeu de tests qui vérifie que l’agent choisit le bon outil, répond correctement et ne laisse fuir aucun fait futur, même devant des questions piégées (« Est-ce que Eo survit? »).
+4. **L’intégration native iOS** : des personnages exposés en `AppEntity` et des App Intents pour Siri, Spotlight, les Raccourcis et Apple Intelligence, testés avec App Intents Testing.
+5. **L’automatisation** : des workflows GitHub Actions (YAML) qui lancent les tests du serveur et de l’app à chaque push.
+6. **Le bilinguisme** : interface en français, noms tirés de l’édition lue, évaluation de la qualité des réponses en français. Un atout direct pour les employeurs québécois.
+
+## Formations suggérées (gratuites)
+
+- **Introduction to Model Context Protocol** (Anthropic Academy, aussi sur Coursera, environ 4 heures) : construire un serveur et un client MCP en Python, les trois primitives (outils, ressources, prompts) et le test avec le MCP Server Inspector. À suivre avant l’étape 2.
+- **Model Context Protocol: Advanced Topics** (Anthropic Academy) : transports, déploiement en production. Utile à l’étape 5.
+- **Python** : syntaxe, environnements virtuels, `pip`/`uv`, appris en construisant le serveur.
+- **Cours sur les agents de Hugging Face** : vue d’ensemble indépendante d’un fournisseur.
+- **WWDC 2026** : les sessions sur App Intents Testing et sur Siri et Apple Intelligence.
+
+## Ordre de travail proposé
+
+1. Ajouter un dossier `mcp-server/` au dépôt Saga actuel, sans déplacer le site web.
+2. Construire le serveur MCP en Python avec un ou deux outils qui lisent les données YAML existantes, puis l’utiliser soi-même avec Claude.
+3. Écrire les premiers tests d’évaluation anti-divulgachage.
+4. Ajouter le workflow GitHub Actions qui lance ces tests.
+5. Rendre le serveur accessible sur Internet en HTTPS.
+6. Ajouter un dossier `ios/` et porter les fiches de Saga en SwiftUI.
+7. Intégrer l’assistant Foundation Models, dont les outils Swift interrogent le serveur.
+8. Ajouter les App Intents (Siri, Spotlight, Raccourcis), testés avec App Intents Testing.
+
+## Serveur public : précautions
+
+Le serveur est une API publique en lecture seule : les données ne sont pas privées, et la position du lecteur est envoyée avec chaque question sans être conservée.
+
+- **Abus** : limiter le nombre de requêtes par adresse IP.
+- **Droits sur les données** : respecter l’attribution exigée par la licence Creative Commons de Fandom et vérifier la provenance des résumés de chapitres et des portraits avant d’ouvrir le serveur au public.
+- **Accès restreint pendant l’apprentissage** : garder le serveur sur le réseau local ou accessible seulement par Tailscale.
+- **Authentification** : MCP prend en charge OAuth si l’accès doit un jour être réservé.
+
+## Modèle d’affaires
+
+Le projet vise d’abord le portfolio. Le serveur MCP reste gratuit et sert de canal de visibilité.
+
+- **Dons après quelques mois d’utilisation**, par un « pot à pourboires » dans l’app : trois ou quatre achats intégrés consommables (par exemple 2 $, 5 $ et 10 $), avec StoreKit 2.
+- Au Canada, un don au développeur doit passer par l’achat intégré d’Apple ; un lien externe (PayPal, Ko-fi) n’est pas permis. Vérifier les règles au moment de publier.
+- Avec le Small Business Program, Apple prélève 15 % au lieu de 30 %.
+- Aucun relais vers l’API de Claude pour le public, afin de n’avoir aucun cout de jetons.
+
+## Notes techniques
+
+- **Simulateur** : Apple Intelligence fonctionne dans le simulateur iOS si elle est activée sur le Mac (le MacBook Pro M4 la prend en charge).
+- **Bogue connu** : des développeurs signalent que les Raccourcis et App Intents ne s’exécutent plus dans les simulateurs à partir d’iOS 26.4. Solutions : installer un environnement plus ancien (iOS 26.3 ou 18.x) dans Xcode sous **Settings > Components**, ou tester avec App Intents Testing.
+- **iPhone 11** : prend en charge les App Intents classiques (Siri, Spotlight, Raccourcis), mais pas Apple Intelligence.
