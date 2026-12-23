@@ -2,7 +2,7 @@
 
 *[Version française](README.fr.md)*
 
-A spoiler-free companion for epic sagas, whether books or TV series. Tell it where you are in the story, and it only shows what has been revealed so far. Current series: **Red Rising** by Pierce Brown and **Game of Thrones**, the HBO series.
+A spoiler-free reading or binge-watching companion for epic sagas, whether books or TV series. Tell it where you are in the story, and it only shows what has been revealed so far. Current series: **Red Rising** by Pierce Brown and **Game of Thrones**, the HBO series.
 
 Live site: [saga.chummey.com](https://saga.chummey.com)
 
