@@ -3,7 +3,9 @@ name = "saga-mcp-server"
 version = "0.1.0"
 description = "Serveur MCP de Saga : les personnages, sans divulgâcheur"
 requires-python = ">=3.14,<3.15"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
