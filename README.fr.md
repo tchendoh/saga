@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Un compagnon de lecture sans spoiler pour les grandes sagas littéraires. Vous indiquez où vous en êtes dans la série, et le site n'affiche que ce que les livres ont révélé jusque-là. Première série : **Red Rising** de Pierce Brown.
+Un compagnon sans spoiler pour les grandes sagas, en livres ou en série télé. Vous indiquez où vous en êtes dans l'histoire, et le site n'affiche que ce qui a été révélé jusque-là. Séries : **Red Rising** de Pierce Brown et **Game of Thrones**, la série de HBO.
 
 Site : [saga.chummey.com](https://saga.chummey.com)
 

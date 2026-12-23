@@ -2,7 +2,7 @@
 
 *[Version française](README.fr.md)*
 
-A spoiler-free reading companion for long book series. Tell it where you are in the series, and it only shows what the books have revealed so far. The first series is **Red Rising** by Pierce Brown.
+A spoiler-free companion for epic sagas, whether books or TV series. Tell it where you are in the story, and it only shows what has been revealed so far. Current series: **Red Rising** by Pierce Brown and **Game of Thrones**, the HBO series.
 
 Live site: [saga.chummey.com](https://saga.chummey.com)
 
