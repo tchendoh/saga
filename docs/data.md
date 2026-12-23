@@ -1,6 +1,6 @@
 # Données : format et règles d'écriture
 
-Référence pour rédiger ou modifier les fichiers de `data/`. La vision d'ensemble est dans `vision.md` ; ce document décrit le format réel, validé par `src/model/schema.ts` (Zod) et `src/model/validate.ts`.
+Référence pour rédiger ou modifier les fichiers de `data/`. La vision d'ensemble est dans `vision.md` ; ce document décrit le format réel, validé par `web/src/model/schema.ts` (Zod) et `web/src/model/validate.ts`.
 
 ## Organisation
 
@@ -127,10 +127,10 @@ seats:
 
 ## Page d'édition
 
-Avec `npm run dev`, la page <http://localhost:5173/edit> présente une file de textes à écrire dans nos propres mots : brouillons à réécrire, morts dont l'épisode est connu, descriptions manquantes (les personnages les plus présents d'abord), devises sans français. Chaque élément montre les indices tirés des commentaires de la fiche.
+Avec `npm run dev` (lancé dans `web/`), la page <http://localhost:5173/edit> présente une file de textes à écrire dans nos propres mots : brouillons à réécrire, morts dont l'épisode est connu, descriptions manquantes (les personnages les plus présents d'abord), devises sans français. Chaque élément montre les indices tirés des commentaires de la fiche.
 
 - « Enregistrer » écrit le texte dans la fiche YAML, après la même validation qu'au build : une erreur est affichée et rien n'est écrit.
-- La page et son API (`scripts/editor.ts`) n'existent qu'en développement ; le site publié ne les contient pas.
+- La page et son API (`web/scripts/editor.ts`) n'existent qu'en développement ; le site publié ne les contient pas.
 - Relisez les fiches modifiées avec git avant de commiter.
 
 ## Les tomes et le marqueur `since`
@@ -281,7 +281,7 @@ facts:
 - Fonctionne dans les faits (`facts`) et la mort (`death`).
 - Un marqueur qui pointe vers un terme absent de `series.yaml` est une erreur de validation.
 - Les articles et accords restent dans la phrase : le terme est un groupe nominal. Si un article change selon l'édition, on peut l'inclure dans le terme (`l'Institut`), mais il faut alors l'écrire partout de la même façon.
-- Code : `termIds` et `resolveTerms` dans `src/model/text.ts`.
+- Code : `termIds` et `resolveTerms` dans `web/src/model/text.ts`.
 
 Les termes français non vérifiés dans les livres sont signalés par un `TODO` dans `series.yaml`.
 

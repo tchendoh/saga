@@ -30,7 +30,7 @@ Deux réglages sont distincts : la **langue de l'interface** (menus et descripti
 ## Parcours des données
 
 ```
-data/**/*.yaml  →  npm run data  →  src/generated/data.json  →  site
+data/**/*.yaml  →  npm run data  →  web/src/generated/data.json  →  site
                    (schéma Zod + règles anti-spoiler)
 ```
 
@@ -41,16 +41,17 @@ Les données sont rédigées à la main en YAML, une fiche par personnage. Le sc
 Nécessite **Node 26** (le script de build exécute le TypeScript directement dans Node).
 
 ```bash
+cd web
 npm install
 npm run dev        # valide les données, puis lance Vite
 ```
 
 | Commande | Rôle |
 | --- | --- |
-| `npm run data` | Valide `data/` et écrit `src/generated/data.json` |
+| `npm run data` | Valide `data/` et écrit `web/src/generated/data.json` |
 | `npx vitest run` | Lance les tests, dont la validation des vraies données |
 | `npm run lint` | Analyse le code avec oxlint (avec les types) |
-| `npm run build` | Génère les données, vérifie les types et construit `dist/` |
+| `npm run build` | Génère les données, vérifie les types et construit `web/dist/` |
 
 Un push sur `main` déploie le site par GitHub Actions.
 

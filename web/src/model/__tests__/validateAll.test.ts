@@ -4,9 +4,10 @@ import { describe, expect, it } from "vitest";
 import { loadAll } from "../load";
 import { validateAll } from "../validateAll";
 
-const root = join(import.meta.dirname, "../../..");
+// Racine du dépôt, où se trouve data/.
+const root = join(import.meta.dirname, "../../../..");
 
-/** Lit les YAML de /data avec fs, comme le fera le script de build, au format de import.meta.glob. */
+/** Lit les YAML de /data avec fs, comme le fera le script de build, avec les mêmes clés que load.ts. */
 function readDataFiles(): Record<string, string> {
   const files: Record<string, string> = {};
   for (const entry of readdirSync(join(root, "data"), { recursive: true, withFileTypes: true })) {

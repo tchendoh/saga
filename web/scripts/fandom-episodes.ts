@@ -13,7 +13,7 @@ import { parse } from "yaml";
 const WIKI = "https://gameofthrones.fandom.com/api.php";
 const TVMAZE = "https://api.tvmaze.com/shows/82/episodes"; // 82 : Game of Thrones sur TVmaze
 const USER_AGENT = "saga-character-names/0.1 (personal project)";
-const dir = join(import.meta.dirname, "../data/game-of-thrones-tv/characters");
+const dir = join(import.meta.dirname, "../../data/game-of-thrones-tv/characters");
 const dryRun = process.argv.includes("--dry-run");
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

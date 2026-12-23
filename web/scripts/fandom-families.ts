@@ -18,7 +18,7 @@ import { parse, parseDocument } from "yaml";
 
 const WIKI = "https://gameofthrones.fandom.com/api.php";
 const USER_AGENT = "saga-character-names/0.1 (personal project)";
-const seriesDir = join(import.meta.dirname, "../data/game-of-thrones-tv");
+const seriesDir = join(import.meta.dirname, "../../data/game-of-thrones-tv");
 const groupsDir = join(seriesDir, "groups");
 const dryRun = process.argv.includes("--dry-run");
 

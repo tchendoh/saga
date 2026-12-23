@@ -14,7 +14,7 @@ import { parseDocument } from "yaml";
 const API = "https://gameofthrones.fandom.com/api.php";
 // L'API demande d'identifier les programmes qui l'utilisent.
 const USER_AGENT = "saga-character-names/0.1 (personal project)";
-const dir = join(import.meta.dirname, "../data/game-of-thrones-tv/characters");
+const dir = join(import.meta.dirname, "../../data/game-of-thrones-tv/characters");
 const dryRun = process.argv.includes("--dry-run");
 
 type Page = { title: string; missing?: string; langlinks?: { lang: string; "*": string }[] };

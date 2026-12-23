@@ -30,7 +30,7 @@ Two settings are kept separate: the **interface language** (menus and descriptio
 ## Data pipeline
 
 ```
-data/**/*.yaml  →  npm run data  →  src/generated/data.json  →  site
+data/**/*.yaml  →  npm run data  →  web/src/generated/data.json  →  site
                    (Zod schema + spoiler rules)
 ```
 
@@ -41,16 +41,17 @@ The data is written by hand in YAML, one file per character. The build script va
 Requires **Node 26** (the build script runs TypeScript directly in Node).
 
 ```bash
+cd web
 npm install
 npm run dev        # validates the data, then starts Vite
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npm run data` | Validates `data/` and writes `src/generated/data.json` |
+| `npm run data` | Validates `data/` and writes `web/src/generated/data.json` |
 | `npx vitest run` | Runs the tests, including validation of the real data |
 | `npm run lint` | Lints with oxlint (type-aware) |
-| `npm run build` | Generates the data, type-checks and builds to `dist/` |
+| `npm run build` | Generates the data, type-checks and builds to `web/dist/` |
 
 Pushing to `main` deploys the site through GitHub Actions.
 

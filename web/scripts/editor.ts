@@ -13,15 +13,17 @@ import type { Plugin } from "vite";
 import type { QueueItem, SaveRequest, SaveResponse } from "../src/editor/types.ts";
 import { validateAll } from "../src/model/validateAll.ts";
 
-const root = join(import.meta.dirname, "..");
+// data/ est à la racine du dépôt, commun à tous les projets ; le JSON est écrit dans web/.
+const repoRoot = join(import.meta.dirname, "../..");
+const webRoot = join(import.meta.dirname, "..");
 
-/** Tous les YAML de /data, avec les mêmes clés que import.meta.glob ("/data/red-rising/series.yaml"). */
+/** Tous les YAML de /data, avec les mêmes clés que load.ts ("/data/red-rising/series.yaml"). */
 function readData(): Record<string, string> {
   const files: Record<string, string> = {};
-  for (const entry of readdirSync(join(root, "data"), { recursive: true, withFileTypes: true })) {
+  for (const entry of readdirSync(join(repoRoot, "data"), { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith(".yaml")) continue;
     const full = join(entry.parentPath, entry.name);
-    files[`/${relative(root, full)}`] = readFileSync(full, "utf8");
+    files[`/${relative(repoRoot, full)}`] = readFileSync(full, "utf8");
   }
   return files;
 }
@@ -133,10 +135,10 @@ function save(request: SaveRequest): SaveResponse {
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : String(error) };
   }
-  writeFileSync(join(root, item.file), updated[key]);
+  writeFileSync(join(repoRoot, item.file), updated[key]);
   if (!fr || !en) return { ok: true, note: `Enregistré comme brouillon : il manque le texte ${fr ? "anglais" : "français"}.` };
-  mkdirSync(join(root, "src/generated"), { recursive: true });
-  writeFileSync(join(root, "src/generated/data.json"), `${JSON.stringify(all)}\n`);
+  mkdirSync(join(webRoot, "src/generated"), { recursive: true });
+  writeFileSync(join(webRoot, "src/generated/data.json"), `${JSON.stringify(all)}\n`);
   return { ok: true };
 }
 

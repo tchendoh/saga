@@ -1,6 +1,6 @@
 # Game of Thrones, the HBO series (2011-2019), adapted from George R. R. Martin.
 # Each season plays the role of a book: `since: s03` means known from season 3 on.
-# Groups (factions, institutions) and memberships from the Game of Thrones Wiki (Fandom), via scripts/fandom-groups.ts.
+# Groups (factions, institutions) and memberships from the Game of Thrones Wiki (Fandom), via web/scripts/fandom-groups.ts.
 # Families have their own sheets in groups/; their colors come from the Cekidon project (HouseColors.swift),
 # with Greyjoy lightened for the dark background.
 # TODO: add French dub names for houses.

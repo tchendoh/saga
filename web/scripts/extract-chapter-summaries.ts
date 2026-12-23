@@ -21,7 +21,8 @@ interface Book {
 }
 
 const series = process.argv[2] ?? 'red-rising'
-const dir = join('sources', 'chapter-summaries', series)
+// sources/ est à la racine du dépôt, quel que soit le dossier d'où le script est lancé.
+const dir = join(import.meta.dirname, '../../sources/chapter-summaries', series)
 
 // Décode les entités HTML courantes et retire les balises restantes
 function text(html: string): string {

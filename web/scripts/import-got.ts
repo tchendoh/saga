@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parse, stringify } from "yaml";
 
 const API = "https://anapioficeandfire.com/api";
-const root = join(import.meta.dirname, "..");
+const root = join(import.meta.dirname, "../..");
 const seriesDir = join(root, "data/game-of-thrones-tv");
 const charactersDir = join(seriesDir, "characters");
 

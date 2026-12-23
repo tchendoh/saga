@@ -31,7 +31,7 @@ Pour être utilisable par Claude et par l’app, le serveur doit être accessibl
 
 ## Formations suggérées (gratuites)
 
-- **Introduction to Model Context Protocol** (Anthropic Academy, aussi sur Coursera, environ 4 heures) : construire un serveur et un client MCP en Python, les trois primitives (outils, ressources, prompts) et le test avec le MCP Server Inspector. À suivre avant l’étape 2.
+- **[Build an MCP server](https://academy.claude.com/fr/courses/build-an-mcp-server)** (Claude Academy, 13 leçons, environ 2 h 30) : écrire et tester les outils d’un serveur MCP (MCP Inspector, Claude Code), rédiger leurs descriptions et leurs messages d’erreur, ajouter des ressources et des prompts. À suivre avant l’étape 2 ; les leçons 10 à 13 (hébergement, connexion) serviront à l’étape 5.
 - **Model Context Protocol: Advanced Topics** (Anthropic Academy) : transports, déploiement en production. Utile à l’étape 5.
 - **Python** : syntaxe, environnements virtuels, `pip`/`uv`, appris en construisant le serveur.
 - **Cours sur les agents de Hugging Face** : vue d’ensemble indépendante d’un fournisseur.
@@ -39,7 +39,7 @@ Pour être utilisable par Claude et par l’app, le serveur doit être accessibl
 
 ## Ordre de travail proposé
 
-1. Ajouter un dossier `mcp-server/` au dépôt Saga actuel, sans déplacer le site web.
+1. Ajouter un dossier `mcp-server/` à la racine du dépôt Saga, à côté de `data/` (commun à tous les projets) et de `web/` (le site React).
 2. Construire le serveur MCP en Python avec un ou deux outils qui lisent les données YAML existantes, puis l’utiliser soi-même avec Claude.
 3. Écrire les premiers tests d’évaluation anti-divulgachage.
 4. Ajouter le workflow GitHub Actions qui lance ces tests.

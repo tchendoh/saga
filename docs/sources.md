@@ -12,7 +12,7 @@ Les sources tierces sont téléchargées dans `sources/` (hors du dépôt) pour 
 
 | Source | Contenu | Licence | Publication du texte |
 |---|---|---|---|
-| [Chapter Summaries](https://chapter-summaries.com/) | Résumés par chapitre des tomes (`sources/chapter-summaries/red-rising/`), extraits par `scripts/extract-chapter-summaries.ts` | Aucune licence indiquée : tous droits réservés | **Interdite.** Sert seulement à repérer des faits, à confirmer dans les livres. Les résumés de l'app devront être rédigés par nous. |
+| [Chapter Summaries](https://chapter-summaries.com/) | Résumés par chapitre des tomes (`sources/chapter-summaries/red-rising/`), extraits par `web/scripts/extract-chapter-summaries.ts` | Aucune licence indiquée : tous droits réservés | **Interdite.** Sert seulement à repérer des faits, à confirmer dans les livres. Les résumés de l'app devront être rédigés par nous. |
 
 Selon sa page [About](https://chapter-summaries.com/about/), le site génère ses résumés avec un modèle de langue à partir des livres, avec une révision humaine seulement ciblée : tout fait qui en vient est à confirmer dans le texte.
 
@@ -21,9 +21,9 @@ Selon sa page [About](https://chapter-summaries.com/about/), le site génère se
 | Source | Contenu | Licence | Attribution |
 |---|---|---|---|
 | [Wikipédia (anglais)](https://en.wikipedia.org/) | Section « Plot » des pages d'épisodes (`sources/episode-plots/`), par `local/wikipedia-episode-plots.ts` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | « Résumés adaptés de Wikipédia, sous licence CC BY-SA 4.0 », avec un lien vers la page de chaque épisode |
-| [Game of Thrones Wiki (Fandom)](https://gameofthrones.fandom.com/) | Apparitions, maisons et affiliations (`sources/episode-summaries/`), par `local/fandom-episode-summaries.ts`, `local/got-appearances.ts` et `scripts/fandom-groups.ts`; noms des personnages (voir `docs/rules.md`) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | « Données tirées du Game of Thrones Wiki (Fandom), sous licence CC BY-SA 3.0 », avec un lien vers le wiki |
+| [Game of Thrones Wiki (Fandom)](https://gameofthrones.fandom.com/) | Apparitions, maisons et affiliations (`sources/episode-summaries/`), par `local/fandom-episode-summaries.ts`, `local/got-appearances.ts` et `web/scripts/fandom-groups.ts`; noms des personnages (voir `docs/rules.md`) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | « Données tirées du Game of Thrones Wiki (Fandom), sous licence CC BY-SA 3.0 », avec un lien vers le wiki |
 | [TVmaze](https://www.tvmaze.com/) | Liste des épisodes (`episodes.json`), par l'[API TVmaze](https://www.tvmaze.com/api) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | « Données d'épisodes fournies par TVmaze », avec un lien vers tvmaze.com |
-| [An API of Ice and Fire](https://anapioficeandfire.com/) | Faits de départ des fiches (nom, saison d'introduction, genre, maisons), par `scripts/import-got.ts` | [BSD 3-Clause](https://github.com/joakimskoog/AnApiOfIceAndFire/blob/master/LICENSE.md) pour le code de l'API. Les données elles-mêmes sont déclarées propriété de George R. R. Martin, utilisées sans revendication de propriété : aucune licence ne nous est accordée sur elles | Aucune requise : on n'en tire que des faits, jamais de texte |
+| [An API of Ice and Fire](https://anapioficeandfire.com/) | Faits de départ des fiches (nom, saison d'introduction, genre, maisons), par `web/scripts/import-got.ts` | [BSD 3-Clause](https://github.com/joakimskoog/AnApiOfIceAndFire/blob/master/LICENSE.md) pour le code de l'API. Les données elles-mêmes sont déclarées propriété de George R. R. Martin, utilisées sans revendication de propriété : aucune licence ne nous est accordée sur elles | Aucune requise : on n'en tire que des faits, jamais de texte |
 
 ## Conditions CC BY-SA
 
