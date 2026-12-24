@@ -59,3 +59,14 @@ def test_death_waits_for_the_next_chapter():
 
 def test_future_information_is_hidden_even_if_it_can_show_now():
     assert is_visible("rr:c6", "rr:c2", POSITIONS, can_show_now=True) is False
+
+
+# Information datée du livre seul
+
+
+def test_book_information_is_visible_from_its_first_chapter():
+    assert is_visible("gs", "gs:c1", POSITIONS, can_show_now=False) is True
+
+
+def test_book_information_is_hidden_before_the_book():
+    assert is_visible("gs", "rr:c12", POSITIONS, can_show_now=False) is False
