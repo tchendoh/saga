@@ -11,6 +11,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 - **Avenir de l'ancien site** : tant qu'il est en ligne, le format des YAML doit rester compatible avec lui.
 
 - **Révélation au chapitre d'apparition, autre qu'une mort** (décidé le 24 décembre 2026 : une date dit toujours où l'information arrive vraiment, jamais un chapitre plus tard pour la cacher). Un personnage qui trahit au chapitre où il apparait demanderait donc un marqueur dans la fiche, par exemple `reveal: true`. À concevoir au premier cas réel, en restant compatible avec l'ancien site.
+- **Types d'information montrés dès le chapitre d'apparition** (idée d'Eric, 24 décembre 2026) : quand un personnage apparait au chapitre que le lecteur est en train de lire, sa fiche existe, mais le type de chaque information décide si elle est montrée tout de suite ou au chapitre suivant. Le nom : tout de suite ; la mort : jamais avant le suivant. À déterminer : couleur, surnoms, titres, appartenances, relations, faits. Un type non classé reste caché. Pourrait rendre le marqueur `reveal` inutile.
 - **Dates au tome seul** : une révélation dont le chapitre est inconnu est datée du tome suivant, ce qui contredit le principe ci-dessus. Trouver les vrais chapitres, ou une autre façon de noter « quelque part dans ce tome ».
 
 À faire :
