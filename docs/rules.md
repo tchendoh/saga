@@ -39,10 +39,17 @@ Dans le code et les données, une saison est rangée dans `books` : seul le voca
 
 Pour les livres, deux exceptions :
 
-- **L'apparition** : un personnage est visible pendant le chapitre où il apparait, avec tout ce qui est daté de ce même chapitre. Sa mort n'en profite jamais.
+- **L'apparition** : un personnage est visible pendant le chapitre où il apparait. Pour les informations datées de ce même chapitre, c'est le type qui décide (24 décembre 2026) :
+
+  | Type | Pendant le chapitre d'apparition |
+  |---|---|
+  | nom, surnom, couleur, titre, appartenance | montré tout de suite |
+  | relation, fait, mort | au chapitre suivant |
+
+  Un type absent de ce tableau attend le chapitre suivant. L'ancien site, lui, montre encore tout sauf la mort.
 - **Le narrateur** : ce rôle est visible dès le chapitre où il est daté, puisque le titre du chapitre l'annonce.
 
-Un tome seul est visible dès son début : une révélation dont on ne connait pas le chapitre est donc datée du tome **suivant**.
+Une date dit toujours où l'information arrive vraiment, jamais un chapitre plus tard pour la cacher : c'est le filtre qui la cache. Reste une exception à corriger (voir le backlog) : un tome seul est visible dès son début : une révélation dont on ne connait pas le chapitre est donc datée du tome **suivant**.
 
 ## Règles propres à la série télé
 

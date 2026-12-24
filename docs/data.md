@@ -208,7 +208,7 @@ s01e02: [arya-stark, joffrey-baratheon]
 ## Règles anti-spoiler
 
 - **Un chapitre indique où l'information arrive dans le livre**, tel qu'on le vérifie en le lisant : Ragnar meurt au chapitre 30 de Morning Star, sa mort porte `ms:c30`. L'app la cache pendant le chapitre 30 et la montre à partir du chapitre 31.
-- **Exception : l'apparition.** Un personnage introduit au chapitre 42 (`introduced: gs:c42`) est visible pendant ce chapitre, pour qu'on le trouve en le cherchant, avec tout ce qui est daté du même chapitre (nom, couleur, ce qu'on apprend en le rencontrant). Sa mort n'en profite jamais : elle reste cachée jusqu'au chapitre suivant.
+- **Exception : l'apparition.** Un personnage introduit au chapitre 42 (`introduced: gs:c42`) est visible pendant ce chapitre, pour qu'on le trouve en le cherchant. Son nom, ses surnoms, sa couleur, ses titres et ses appartenances datés du même chapitre sont montrés tout de suite ; ses relations, ses faits et sa mort attendent le chapitre suivant (voir `rules.md`).
 - **Exception : le narrateur.** Le rôle `narrator` est visible dès le chapitre où il est daté, puisque le titre du chapitre l'annonce (voir « Narrateurs »).
 - **Ce qui arrive dans un tome n'est marqué qu'à partir du tome suivant** : mort, trahison, vraie identité, lien de parenté révélé. La mort de Julian (tome 1) porte `since: gs`. Quand on connait le chapitre, on note le chapitre où elle arrive (`rr:c40`) : il n'est montré qu'à partir du chapitre suivant.
 - **Un nom ou une maison qui trahit une révélation** est daté comme la révélation. Exemple : Sevro s'appelle « Sevro » en `rr` ; « au Barca » révèlerait son père.
