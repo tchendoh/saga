@@ -1,13 +1,87 @@
-"""Modèles d'une série : ses tomes et leurs sections."""
+"""Modèles d'une série : ses tomes, ses couleurs, ses groupes et ses termes."""
 
-from pydantic import BaseModel
+import re
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, field_validator
+
+Edition = Literal["en", "fr"]
+Language = Literal["fr", "en"]
 
 
-class Book(BaseModel):
+class StrictModel(BaseModel):
+    """Refuse un champ inconnu : une faute de frappe dans une fiche devient une erreur."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class BothLanguages(StrictModel):
+    """Un texte présent en français et en anglais."""
+
+    fr: str
+    en: str
+
+
+# Un nom ou un titre : un simple texte s'il est identique dans toutes les éditions.
+EditionText = str | BothLanguages
+
+
+def in_edition(text: EditionText, edition: Edition) -> str:
+    """Le texte dans l'édition lue."""
+    if isinstance(text, str):
+        return text
+    return getattr(text, edition)
+
+
+class Book(StrictModel):
     """Un tome, tel que déclaré dans series.yaml."""
 
     id: str
+    title: EditionText = ""
     opening: list[str] = []
     prologue: bool = False
     chapters: int = 0
     epilogue: bool = False
+    episodes: int = 0
+
+    @field_validator("opening")
+    @classmethod
+    def refuse_reserved_codes(cls, opening: list[str]) -> list[str]:
+        """p, e et c<n> désignent déjà le prologue, l'épilogue et les chapitres."""
+        for section in opening:
+            if re.fullmatch(r"p|e|c\d+", section):
+                raise ValueError(f"section d'ouverture « {section} » : code réservé")
+        return opening
+
+
+class Color(StrictModel):
+    id: str
+    name: EditionText
+    hex: str
+    particle: EditionText | None = None
+
+
+class Group(StrictModel):
+    id: str
+    name: EditionText
+    kind: str
+    hex: str | None = None
+
+
+class Term(StrictModel):
+    id: str
+    name: EditionText
+
+
+class Series(StrictModel):
+    """Le contenu de series.yaml."""
+
+    id: str
+    title: EditionText
+    author: str
+    medium: Literal["books", "tv"] = "books"
+    books: list[Book]
+    colors: list[Color] = []
+    groups: list[Group] = []
+    groupLabels: dict[str, BothLanguages] = {}
+    terms: list[Term] = []

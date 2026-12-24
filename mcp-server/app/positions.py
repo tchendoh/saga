@@ -25,3 +25,13 @@ def series_positions(books: list[Book]) -> list[str]:
     for book in books:
         list_positions.extend(book_positions(book))
     return list_positions
+
+
+def reader_start(reader_position: str, books: list[Book]) -> str:
+    """Place un lecteur qui donne seulement le livre à la première section de ce livre."""
+    for book in books:
+        if book.id == reader_position:
+            positions = book_positions(book)
+            if len(positions) > 1:
+                return positions[1]
+    return reader_position

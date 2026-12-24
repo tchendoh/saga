@@ -31,6 +31,8 @@ Le projet actif est le **serveur MCP en Python** (`mcp-server/`), puis l'**app i
 
 Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute une dépendance.
 
+Parcours des données dans `mcp-server/app/` : `loading.py` lit et valide les YAML, `positions.py` donne l'ordre de lecture, `visibility.py` contient les règles, `character_view.py` construit la fiche filtrée. Rien ne sort du serveur sans passer par `character_view.py`.
+
 ## Règles du serveur MCP
 
 - Python lit directement les YAML de `data/` et les valide avec Pydantic. Il ne dépend pas de `web/`.

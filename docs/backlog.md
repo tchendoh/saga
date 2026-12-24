@@ -16,8 +16,8 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 À faire :
 
 - **Tâche VS Code** pour lancer les tests de `mcp-server/`, sans changer Cmd+Shift+B, et plus tard une tâche pour démarrer le serveur.
-- **Codes réservés** : refuser dans `Book` une section d'ouverture nommée `p`, `e` ou `c<n>`, au moment de lire les YAML.
-- **« Nouveau personnage »** (libellé choisi le 24 décembre 2026) : signaler dans la réponse que le personnage apparait au chapitre en cours, pour que le lecteur sache qu'il ne l'a pas oublié. Le libellé reste juste même si le personnage est seulement nommé.
+- **« Nouveau personnage »** (libellé choisi le 24 décembre 2026) : la fiche filtrée le signale déjà (`is_new`) ; reste à l'écrire dans la réponse de l'outil MCP et dans l'app.
+- **Séries télé** : `loading.py` les refuse pour l'instant. Il faudra les positions par épisode, la règle « visible une fois l'épisode vu » et les fiches de groupe.
 - **Version du SDK Python de MCP** : vérifier celle qu'utilise le cours « Build an MCP server » (`FastMCP` est devenu `MCPServer` dans la version 2).
 - **README** : présenter le serveur MCP quand un premier outil fonctionnera ; le texte actuel décrit l'ancien site.
 - **Avertissement des README** : ajouter HBO et George R. R. Martin.
