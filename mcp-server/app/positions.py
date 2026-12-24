@@ -17,3 +17,11 @@ def book_positions(book: Book) -> list[str]:
     if book.epilogue:
         list_positions.append(f"{book.id}:e")
     return list_positions
+
+
+def series_positions(books: list[Book]) -> list[str]:
+    """Toutes les positions d'une série, dans l'ordre de lecture."""
+    list_positions = []
+    for book in books:
+        list_positions.extend(book_positions(book))
+    return list_positions

@@ -1,6 +1,6 @@
 """Ordre des positions dans une série (voir docs/rules.md et docs/data.md)."""
 
-from app.positions import book_positions
+from app.positions import book_positions, series_positions
 from app.series import Book
 
 
@@ -25,3 +25,15 @@ def test_prologue_comes_before_chapters_and_epilogue_after():
 def test_opening_sections_come_before_the_prologue():
     book = Book(id="da", opening=["sovereign"], prologue=True, chapters=1)
     assert book_positions(book) == ["da", "da:sovereign", "da:p", "da:c1"]
+
+
+# Série complète
+
+
+def test_books_follow_each_other_in_reading_order():
+    books = [Book(id="rr", chapters=2), Book(id="gs", prologue=True, chapters=1)]
+    assert series_positions(books) == ["rr", "rr:c1", "rr:c2", "gs", "gs:p", "gs:c1"]
+
+
+def test_series_without_books_has_no_positions():
+    assert series_positions([]) == []
