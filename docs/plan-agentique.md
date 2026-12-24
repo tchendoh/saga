@@ -42,7 +42,7 @@ Pour être utilisable par Claude et par l’app, le serveur doit être accessibl
 
 ## Formations suggérées (gratuites)
 
-- **[Build an MCP server](https://academy.claude.com/fr/courses/build-an-mcp-server)** (Claude Academy, 13 leçons, environ 2 h 30) : écrire et tester les outils d’un serveur MCP (MCP Inspector, Claude Code), rédiger leurs descriptions et leurs messages d’erreur, ajouter des ressources et des prompts. À suivre avant l’étape 2 ; les leçons 10 à 13 (hébergement, connexion) serviront à l’étape 5.
+- **[Build an MCP server](https://academy.claude.com/fr/courses/build-an-mcp-server)** (Claude Academy, 13 leçons, environ 2 h 30) : écrire et tester les outils d’un serveur MCP (MCP Inspector, Claude Code), rédiger leurs descriptions et leurs messages d’erreur, ajouter des ressources et des prompts. Le cours utilise la version 2 du SDK Python (`from mcp.server import MCPServer`), comme le fera Saga (vérifié le 24 décembre 2026). À suivre avant l’étape 2 ; les leçons 10 à 13 (hébergement, connexion) serviront à l’étape 5.
 - **Model Context Protocol: Advanced Topics** (Anthropic Academy) : transports, déploiement en production. Utile à l’étape 5.
 - **Python** : syntaxe, environnements virtuels, `pip`/`uv`, appris en construisant le serveur.
 - **Cours sur les agents de Hugging Face** : vue d’ensemble indépendante d’un fournisseur.
