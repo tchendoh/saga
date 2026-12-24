@@ -10,6 +10,9 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 - **Tests qui font travailler Claude** : à la main ou à chaque push ? Ils consomment des jetons, contrairement aux tests du filtre. À trancher avant l'étape 4.
 - **Avenir de l'ancien site** : tant qu'il est en ligne, le format des YAML doit rester compatible avec lui.
 
+- **Révélation au chapitre d'apparition, autre qu'une mort** (décidé le 24 décembre 2026 : une date dit toujours où l'information arrive vraiment, jamais un chapitre plus tard pour la cacher). Un personnage qui trahit au chapitre où il apparait demanderait donc un marqueur dans la fiche, par exemple `reveal: true`. À concevoir au premier cas réel, en restant compatible avec l'ancien site.
+- **Dates au tome seul** : une révélation dont le chapitre est inconnu est datée du tome suivant, ce qui contredit le principe ci-dessus. Trouver les vrais chapitres, ou une autre façon de noter « quelque part dans ce tome ».
+
 À faire :
 
 - **Tâche VS Code** pour lancer les tests de `mcp-server/`, sans changer Cmd+Shift+B, et plus tard une tâche pour démarrer le serveur.
