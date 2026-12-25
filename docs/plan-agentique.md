@@ -32,7 +32,7 @@ Pour être utilisable par Claude et par l’app, le serveur doit être accessibl
 ## Ce que le projet permet d’apprendre
 
 1. **Les données comme garde-fou** : chaque fait est daté selon le livre qui le révèle (YAML validé par Pydantic). Ce que le serveur transmet ne dépend pas de la bonne volonté du modèle.
-2. **Un serveur MCP Saga** (Python) : des outils comme `personnage(nom, position)` ou `relations(nom, position)`, qui filtrent tout ce qui dépasse la position du lecteur. N’importe quel agent compatible peut s’y brancher sans recevoir de faits futurs.
+2. **Un serveur MCP Saga** (Python) : des outils comme `get_character(name, position)` ou `get_relations(name, position)`, qui filtrent tout ce qui dépasse la position du lecteur. N’importe quel agent compatible peut s’y brancher sans recevoir de faits futurs.
 3. **L’évaluation** : un jeu de tests qui vérifie que l’agent choisit le bon outil et répond correctement, même devant des questions piégées (« Est-ce que Eo survit? »). Les fuites se mesurent séparément :
    - **celles du serveur** : zéro, vérifiable à coup sûr par des tests ordinaires, sans IA ;
    - **celles du modèle**, qui répondrait de mémoire : un taux, à réduire par les consignes.
@@ -43,9 +43,9 @@ Pour être utilisable par Claude et par l’app, le serveur doit être accessibl
 ## Formations suggérées (gratuites)
 
 - **[Build an MCP server](https://academy.claude.com/fr/courses/build-an-mcp-server)** (Claude Academy, 13 leçons, environ 2 h 30) : écrire et tester les outils d’un serveur MCP (MCP Inspector, Claude Code), rédiger leurs descriptions et leurs messages d’erreur, ajouter des ressources et des prompts. Le cours utilise la version 2 du SDK Python (`from mcp.server import MCPServer`), comme le fera Saga (vérifié le 24 décembre 2026). À suivre en alternance avec l’étape 2 (décidé le 25 décembre 2026) :
-  1. Finir la leçon 2, puis créer une première version de l’outil `personnage`, même imparfaite.
-  2. Lire les leçons 3 et 4 (MCP Inspector, ajout à Claude Code) et les appliquer à `personnage`.
-  3. Lire les leçons 5 et 6 (descriptions, messages d’erreur), puis améliorer `personnage`.
+  1. Finir la leçon 2, puis créer une première version de l’outil `get_character`, même imparfaite.
+  2. Lire les leçons 3 et 4 (MCP Inspector, ajout à Claude Code) et les appliquer à `get_character`.
+  3. Lire les leçons 5 et 6 (descriptions, messages d’erreur), puis améliorer `get_character`.
   4. Garder les leçons 7 à 13 pour plus tard : ressources et prompts au besoin, hébergement et connexion à l’étape 5.
 - **Model Context Protocol: Advanced Topics** (Anthropic Academy) : transports, déploiement en production. Utile à l’étape 5.
 - **Python** : syntaxe, environnements virtuels, `pip`/`uv`, appris en construisant le serveur.

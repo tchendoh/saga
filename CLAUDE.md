@@ -39,6 +39,7 @@ Parcours des données dans `mcp-server/app/` : `loading.py` lit et valide les YA
 - Le filtre est du code ordinaire, testé sans IA : le serveur ne transmet jamais un fait qui dépasse la position reçue.
 - La position est obligatoire dans chaque outil, et chaque réponse la rappelle.
 - Un personnage pas encore introduit et un nom inventé reçoivent la même réponse.
+- Les noms d'outils et de paramètres sont en anglais (`get_character`) ; les docstrings et les messages destinés au modèle sont en français.
 
 ## Attention
 
