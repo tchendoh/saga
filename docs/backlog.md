@@ -17,6 +17,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 - **Tâche VS Code** pour lancer les tests de `mcp-server/`, sans changer Cmd+Shift+B, et plus tard une tâche pour démarrer le serveur.
 - **« Nouveau personnage »** (libellé choisi le 24 décembre 2026) : la fiche filtrée le signale déjà (`is_new`) ; reste à l'écrire dans la réponse de l'outil MCP et dans l'app.
+- **Fautes dans un nom** : proposer des noms proches (« Vouliez-vous dire Sevro ? »), pris seulement parmi ceux que le lecteur connait. À voir après la leçon 6 du cours MCP.
 - **Séries télé** : `loading.py` les refuse pour l'instant. Il faudra les positions par épisode, la règle « visible une fois l'épisode vu » et les fiches de groupe.
 - **README** : présenter le serveur MCP quand un premier outil fonctionnera ; le texte actuel décrit l'ancien site.
 - **Avertissement des README** : ajouter HBO et George R. R. Martin.
@@ -26,6 +27,8 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
 
 - **Aider l'usager à trouver sa position**, surtout en livre audio, où les chapitres ne sont pas visibles : parties et jalons d'histoire, voir `vision.md`.
+- **Retenir la position du lecteur** pour ne pas la lui redemander. Dans l'app, elle serait gardée sur l'appareil et mise à jour par le lecteur ; le serveur ne la conserve pas.
+- **Questions à la voix** : reconnaitre un nom prononcé (« Sevro ») parmi les orthographes possibles : personnages, lieux, couleurs, groupes. La liste des candidats se limite à ce que le lecteur connait, sinon une correction pourrait divulgâcher.
 - **Filtrer la liste selon le tome en cours** : montrer seulement les personnages mentionnés dans le présent livre (jusqu'au chapitre du lecteur), sinon la liste devient très longue au fil des tomes. Les autres resteraient accessibles, par exemple par la recherche ou un réglage. Les fichiers de présences (`data/red-rising/appearances/`) notent déjà tout personnage nommé à chaque chapitre. Pour Game of Thrones, il faudrait l'équivalent par épisode.
 - **Lexique** : lieux, groupes (familles, factions, institutions), grades et couleurs.
   - Allégeances : afficher leurs membres connus à la position du lecteur, à partir des fiches.
