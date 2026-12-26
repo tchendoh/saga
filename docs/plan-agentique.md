@@ -34,7 +34,8 @@ Pour être utilisable dans l’application Claude, le serveur doit être accessi
 **L’app fonctionne hors ligne, avec un fichier de versions.**
 
 - Le filtre reste en Python. Pour chaque personnage, il produit une nouvelle version de la fiche seulement quand elle change. L’app applique une seule règle : prendre la dernière version atteinte par le lecteur.
-- Mesuré avec Red Rising : 446 versions, 166 Ko (11 Ko compressés), au lieu de 31 263 fiches pour une copie complète par position. La règle redonne la bonne fiche aux 419 positions.
+- Avec Red Rising : 347 versions pour 99 fiches, au lieu de 31 263 fiches pour une copie complète par position. Un test vérifie que la règle redonne la bonne fiche à chacune des 419 positions.
+- Le format : chaque version est complète, les champs vides sont omis, un groupe porte sa sorte et une relation porte l’`id` du personnage lié. Pas de `is_new` : un personnage est nouveau quand le lecteur est exactement au `from` de sa première version.
 - Le fichier est livré avec l’app. Internet sert seulement à recevoir les fiches corrigées, publiées comme un simple fichier sur l’hébergement du site.
 - La position du lecteur reste sur l’iPhone. L’app ne dépend pas du serveur MCP.
 - L’iPhone contient donc des faits futurs : le choix de la version doit être bien testé.

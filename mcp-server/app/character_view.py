@@ -2,15 +2,25 @@
 
 import re
 
+from pydantic import Field
+
 from app.character import Character, Dated, Ranged
 from app.loading import SeriesData
 from app.series import Edition, Language, StrictModel, in_edition
 from app.visibility import can_show_now, is_passed, is_reached, is_visible
 
 
+class GroupView(StrictModel):
+    name: str
+    # family, school-house, side, faction, institution, caste ou people.
+    kind: str
+
+
 class RelationView(StrictModel):
     type: str
     name: str
+    # Pour le fichier de l'app seulement. Exclu des réponses : un id peut trahir un nom à venir.
+    target_id: str = Field(exclude=True)
     # Vrai si l'histoire a révélé que ce lien était faux.
     disproved: bool = False
 
@@ -25,8 +35,8 @@ class CharacterView(StrictModel):
     aliases: list[str]
     color: str | None
     roles: list[str]
-    groups: list[str]
-    former_groups: list[str]
+    groups: list[GroupView]
+    former_groups: list[GroupView]
     titles: list[str]
     former_titles: list[str]
     relations: list[RelationView]
@@ -54,7 +64,9 @@ def view_character(
     titles = [t for t in visible("titles", character.titles) if t.until != "unknown"]
     relations = [r for r in visible("relations", character.relations) if r.until != "unknown"]
 
-    group_names = {group.id: in_edition(group.name, edition) for group in data.series.groups}
+    group_views = {
+        group.id: GroupView(name=in_edition(group.name, edition), kind=group.kind) for group in data.series.groups
+    }
     color_names = {color.id: in_edition(color.name, edition) for color in data.series.colors}
 
     def relation_views(entries: list) -> list[RelationView]:
@@ -68,7 +80,9 @@ def view_character(
                 relation.disproved, reader_position, data.positions
             )
             name = known_name(target, reader_position, data.positions, edition)
-            views.append(RelationView(type=relation.value.type, name=name, disproved=disproved))
+            views.append(
+                RelationView(type=relation.value.type, name=name, target_id=target.id, disproved=disproved)
+            )
         return views
 
     names = [in_edition(name.value, edition) for name in visible("names", character.names)]
@@ -93,8 +107,8 @@ def view_character(
         aliases=[in_edition(alias.value, edition) for alias in visible("aliases", character.aliases)],
         color=color_names[colors[-1].value] if colors else None,
         roles=roles,
-        groups=[group_names[m.group] for m in memberships if not ended(m)],
-        former_groups=[group_names[m.group] for m in memberships if ended(m)],
+        groups=[group_views[m.group] for m in memberships if not ended(m)],
+        former_groups=[group_views[m.group] for m in memberships if ended(m)],
         titles=[in_edition(t.value, edition) for t in titles if not ended(t)],
         former_titles=[in_edition(t.value, edition) for t in titles if ended(t)],
         relations=relation_views([r for r in relations if not ended(r)]),

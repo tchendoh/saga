@@ -16,11 +16,10 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 - **Tâche VS Code** pour lancer les tests de `mcp-server/`, sans changer Cmd+Shift+B, et plus tard une tâche pour démarrer le serveur.
 - **« Nouveau personnage »** (libellé choisi le 24 décembre 2026) : la fiche filtrée le signale déjà (`is_new`) ; reste à l'écrire dans la réponse de l'outil MCP et dans l'app.
-- **Sorte de groupe dans la fiche** (maison, famille, faction) : la transmettre à Claude, qui la devine pour l'instant.
-- **Fichier de versions pour l'app iOS** : un script Python qui produit, avec les fonctions de `app/`, le JSON des versions de chaque fiche, identifiée par son `id` ; y ajouter aussi l'`id` du personnage lié dans les relations (voir les décisions du 26 décembre 2026 dans `plan-agentique.md`). Remplace l'API FastAPI prévue. À faire avant l'app.
+- **Noms français dans l'app** : le fichier de versions ne contient que les noms de l'édition anglaise. La recherche de l'app ne trouvera donc pas un nom propre à l'édition française, contrairement à celle du serveur MCP.
 - **Nom complet encore ambigu** : après Iron Gold, « Pax » trouve toujours plusieurs personnages, dont Pax au Telemanus ; choisir « Pax » redonne donc la même liste. Même chose pour « Ares ». Ne pas régler ça en montrant les id : ils peuvent trahir un nom à venir.
 - **Fautes dans un nom** : proposer des noms proches (« Vouliez-vous dire Sevro ? »), pris seulement parmi ceux que le lecteur connait. À voir après la leçon 6 du cours MCP.
-- **Séries télé** : `loading.py` les refuse pour l'instant. Il faudra les positions par épisode, la règle « visible une fois l'épisode vu » et les fiches de groupe.
+- **Séries télé** : `loading.py` les refuse pour l'instant. Les photos (`portrait`), utiles pour Game of Thrones, sont à ajouter au fichier de l'app à ce moment-là ; Red Rising n'en a pas. Il faudra les positions par épisode, la règle « visible une fois l'épisode vu » et les fiches de groupe.
 - **README** : présenter le serveur MCP quand un premier outil fonctionnera ; le texte actuel décrit l'ancien site.
 - **Avertissement des README** : ajouter HBO et George R. R. Martin.
 

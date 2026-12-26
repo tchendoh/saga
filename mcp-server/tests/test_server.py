@@ -55,3 +55,9 @@ def test_position_description_lists_every_book():
     description = tools[0].input_schema["properties"]["position"]["description"]
     for book in data.series.books:
         assert f"{book.id} (" in description
+
+
+def test_related_character_id_is_never_sent():
+    assert call_get_character("Darrow", "rr:c5")["relations"] == [
+        {"type": "spouse", "name": "Eo of Lykos", "disproved": False}
+    ]
