@@ -35,7 +35,8 @@ Pour être utilisable dans l’application Claude, le serveur doit être accessi
 
 - Le filtre reste en Python. Pour chaque personnage, il produit une nouvelle version de la fiche seulement quand elle change. L’app applique une seule règle : prendre la dernière version atteinte par le lecteur.
 - Avec Red Rising : 347 versions pour 99 fiches, au lieu de 31 263 fiches pour une copie complète par position. Un test vérifie que la règle redonne la bonne fiche à chacune des 419 positions.
-- Le format : chaque version est complète, les champs vides sont omis, un groupe porte sa sorte et une relation porte l’`id` du personnage lié. Pas de `is_new` : un personnage est nouveau quand le lecteur est exactement au `from` de sa première version.
+- Le format : chaque version est complète, les champs vides sont omis, un groupe porte sa sorte et une relation porte l’`id` du personnage lié. Pas de `is_new` : un personnage est nouveau quand le lecteur est exactement au `from` de sa première version. Le genre (`gender`) sert à accorder « époux » ou « épouse » dans l’app.
+- **Multilingue** : un fichier par combinaison de langue (descriptions) et d’édition lue (noms, vocabulaire), tous de même structure : `red-rising.fr-en.json` est en français, avec les noms de l’édition anglaise. Chaque version porte `search_names`, les noms connus dans toutes les éditions. Les menus et les libellés des codes (`spouse`, `school-house`) sont traduits dans l’app, avec un String Catalog. L’app commence avec `fr-en` seulement.
 - Le fichier est livré avec l’app. Internet sert seulement à recevoir les fiches corrigées, publiées comme un simple fichier sur l’hébergement du site.
 - La position du lecteur reste sur l’iPhone. L’app ne dépend pas du serveur MCP.
 - L’iPhone contient donc des faits futurs : le choix de la version doit être bien testé.
@@ -44,7 +45,7 @@ Pour être utilisable dans l’application Claude, le serveur doit être accessi
 
 - **ETag** : l’app l’envoie dans `If-None-Match` ; le serveur répond 304 si rien n’a changé. Elle enregistre le nouvel ETag seulement après avoir lu et sauvegardé le fichier sans erreur.
 - **Numéro de publication**, dans le fichier : il augmente à chaque publication et indique lequel est le plus récent, le fichier livré avec l’app ou celui téléchargé.
-- **Numéro de format**, dans l’adresse (`/v1/red-rising.json`) : les anciennes apps gardent le format qu’elles savent lire.
+- **Numéro de format**, dans l’adresse (`/v1/red-rising.fr-en.json`) : les anciennes apps gardent le format qu’elles savent lire.
 - L’app vérifie à l’ouverture, au plus une fois par jour. Sans réseau, elle garde le fichier qu’elle a.
 - À tester chez Funio : que le serveur répond bien 304, même avec la compression.
 

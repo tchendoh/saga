@@ -1,21 +1,32 @@
-"""Produit le fichier de l'app iOS. À lancer après une modification des fiches : uv run python export_app.py"""
+"""Produit les fichiers de l'app iOS. À lancer après une modification des fiches : uv run python export_app.py
+
+Un fichier par combinaison : red-rising.fr-en.json = descriptions en français, édition anglaise des livres.
+"""
 
 import json
+from typing import get_args
 
-from app.loading import load_red_rising
+from app.loading import SeriesData, load_red_rising
 from app.paths import EXPORT_DIR
+from app.series import Edition, Language
 from app.versions import app_content, with_release
 
 
 def main() -> None:
-    content = app_content(load_red_rising())
-    path = EXPORT_DIR / f"{content['series']}.json"
+    data = load_red_rising()
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    for language in get_args(Language):
+        for edition in get_args(Edition):
+            export(data, language, edition)
+
+
+def export(data: SeriesData, language: Language, edition: Edition) -> None:
+    path = EXPORT_DIR / f"{data.series.id}.{language}-{edition}.json"
     published = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    result = with_release(content, published)
+    result = with_release(app_content(data, language, edition), published)
     if result == published:
         print(f"{path.name} : rien n'a changé (publication {result['release']})")
         return
-    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     versions = sum(len(character["versions"]) for character in result["characters"])
     print(f"{path.name} : publication {result['release']}, {len(result['characters'])} fiches, {versions} versions")

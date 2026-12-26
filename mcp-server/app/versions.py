@@ -4,23 +4,39 @@ from typing import Any
 
 from app.character_view import CharacterView, RelationView, view_character
 from app.loading import SeriesData
-from app.series import in_edition
+from app.search import known_names
+from app.series import Edition, Language, in_edition
 
 
-def app_content(data: SeriesData) -> dict[str, Any]:
-    """Tout ce que l'app doit savoir d'une série, prêt à écrire en JSON."""
+def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[str, Any]:
+    """Tout ce que l'app doit savoir d'une série, prêt à écrire en JSON.
+
+    `language` est la langue des descriptions, `edition` celle du livre lu : noms, titres et vocabulaire.
+    """
     return {
         "series": data.series.id,
-        "books": [{"id": book.id, "title": in_edition(book.title, "en")} for book in data.series.books],
+        "language": language,
+        "edition": edition,
+        "books": [{"id": book.id, "title": in_edition(book.title, edition)} for book in data.series.books],
         "positions": data.positions,
-        "characters": [
-            {"id": character_id, "versions": character_versions(character_id, data)}
-            for character_id in data.characters
-        ],
+        "characters": [character_content(character_id, data, language, edition) for character_id in data.characters],
     }
 
 
-def character_versions(character_id: str, data: SeriesData) -> list[dict[str, Any]]:
+def character_content(character_id: str, data: SeriesData, language: Language, edition: Edition) -> dict[str, Any]:
+    """Un personnage : ce qui ne change jamais, puis ses versions."""
+    content: dict[str, Any] = {"id": character_id}
+    # Pour accorder les libellés de l'app : « époux » ou « épouse ».
+    gender = data.characters[character_id].gender
+    if gender:
+        content["gender"] = gender
+    content["versions"] = character_versions(character_id, data, language, edition)
+    return content
+
+
+def character_versions(
+    character_id: str, data: SeriesData, language: Language, edition: Edition
+) -> list[dict[str, Any]]:
     """Une version complète de la fiche chaque fois que le lecteur apprend quelque chose.
 
     L'app prend la dernière version dont le `from` est atteint. Avant la première, le personnage est inconnu.
@@ -28,10 +44,11 @@ def character_versions(character_id: str, data: SeriesData) -> list[dict[str, An
     versions = []
     previous = None
     for position in data.positions:
-        view = view_character(character_id, position, data)
+        view = view_character(character_id, position, data, edition=edition, language=language)
         if view is None:
             continue
         content = version_content(view)
+        content["search_names"] = search_names(character_id, position, data)
         if content != previous:
             versions.append({"from": position, **content})
             previous = content
@@ -47,6 +64,12 @@ def version_content(view: CharacterView) -> dict[str, Any]:
     content["relations"] = [relation_content(relation) for relation in view.relations]
     content["former_relations"] = [relation_content(relation) for relation in view.former_relations]
     return {field: value for field, value in content.items() if value not in (None, [])}
+
+
+def search_names(character_id: str, position: str, data: SeriesData) -> list[str]:
+    """Les noms connus du lecteur, dans toutes les éditions, en minuscules et sans accents."""
+    names = known_names(data.characters[character_id], position, data.positions)
+    return list(dict.fromkeys(names))
 
 
 def relation_content(relation: RelationView) -> dict[str, Any]:
