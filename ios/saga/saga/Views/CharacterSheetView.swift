@@ -74,10 +74,12 @@ struct CharacterSheetView: View {
 
             HStack {
                 if let color = sheet.color {
-                    Tag(text: color, tint: content.hex(ofColor: color).flatMap(Color.init(hex:)) ?? .gray)
+                    CasteTag(name: color, color: content.color(named: color))
                 }
                 if sheet.death != nil {
-                    Tag(text: SheetLabels.dead(gender: character.gender), tint: .gray)
+                    TagLabel(SheetLabels.dead(gender: character.gender))
+                        .foregroundStyle(.primary)
+                        .background(.gray.opacity(0.35), in: TagLabel.shape)
                 }
             }
             .padding(.top, 6)
@@ -116,31 +118,4 @@ struct CharacterSheetView: View {
 /// Ce qu'on touche pour ouvrir une autre fiche.
 struct CharacterLink: Hashable {
     let id: String
-}
-
-/// Une pastille : la couleur d'une caste, ou un décès.
-private struct Tag: View {
-    let text: String
-    let tint: Color
-
-    var body: some View {
-        Text(text)
-            .font(.subheadline)
-            .foregroundStyle(.primary)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
-            .background(tint.opacity(0.35), in: .rect(cornerRadius: 8))
-    }
-}
-
-nonisolated private extension Color {
-    /// « #d4a72c », tel qu'écrit dans le fichier de la saga.
-    init?(hex: String) {
-        guard hex.count == 7, hex.first == "#", let value = Int(hex.dropFirst(), radix: 16) else { return nil }
-        self.init(
-            red: Double(value >> 16 & 0xFF) / 255,
-            green: Double(value >> 8 & 0xFF) / 255,
-            blue: Double(value & 0xFF) / 255
-        )
-    }
 }

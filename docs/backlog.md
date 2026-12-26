@@ -28,6 +28,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
 
+- **Pastilles des castes** : métal pour Gold, Silver et Copper, mates pour les autres (26 décembre 2026). Eric les trouve encore un peu « cheap » : à raffiner. Pistes : un reflet qui passe une fois à l'ouverture de la fiche, ou qui suit l'inclinaison de l'iPhone. Écarté : la lueur, et une bordure en dégradé, qui donne un air bombé.
 - **Aider l'usager à trouver sa position**, surtout en livre audio, où les chapitres ne sont pas visibles : parties et jalons d'histoire, voir `vision.md`.
 - **Retenir la position du lecteur** pour ne pas la lui redemander. Dans l'app, elle serait gardée sur l'appareil et mise à jour par le lecteur ; le serveur ne la conserve pas.
 - **Bouton « Demander à mon IA »** (retenu le 26 décembre 2026) : prépare une question avec le personnage et la position du lecteur, à envoyer dans son app d'IA préférée, branchée au serveur MCP. C'est la façon d'utiliser son propre forfait : Anthropic interdit aux apps tierces de se servir de l'abonnement Claude de leurs usagers. Utile aussi sur les iPhone sans Apple Intelligence. Demande que le serveur soit en ligne (étape 5).

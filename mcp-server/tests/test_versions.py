@@ -56,6 +56,10 @@ def test_every_color_of_a_sheet_has_a_hex_value(content):
     assert used <= known
 
 
+def test_only_the_metal_castes_are_metallic(content):
+    assert [color["name"] for color in content["colors"] if color.get("metallic")] == ["Gold", "Silver", "Copper"]
+
+
 def test_group_kinds_come_with_their_labels(content):
     kinds = {kind["id"]: kind for kind in content["group_kinds"]}
     assert kinds["school-house"] == {"id": "school-house", "label": "Maison", "context": "À l'Institut"}

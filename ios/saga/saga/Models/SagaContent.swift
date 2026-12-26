@@ -41,6 +41,8 @@ nonisolated struct SagaContent: Decodable, Sendable {
         let name: String
         /// Par exemple « #d4a72c ».
         let hex: String
+        /// Vrai pour une caste nommée d'après un métal. Absent du fichier quand elle ne l'est pas.
+        let metallic: Bool?
     }
 
     struct Book: Decodable, Identifiable, Sendable {
@@ -91,8 +93,8 @@ nonisolated extension SagaContent {
     }
 
     /// La teinte d'une couleur nommée dans une fiche.
-    func hex(ofColor name: String) -> String? {
-        colors.first { $0.name == name }?.hex
+    func color(named name: String) -> SheetColor? {
+        colors.first { $0.name == name }
     }
 
     /// La position telle qu'on la montre au lecteur : « gs:c20 » devient « Golden Son, ch. 20 ».

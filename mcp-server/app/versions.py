@@ -5,7 +5,7 @@ from typing import Any
 from app.character_view import CharacterView, GroupView, RelationView, view_character
 from app.loading import SeriesData
 from app.search import known_names
-from app.series import Edition, GroupKind, Language, in_edition
+from app.series import Color, Edition, GroupKind, Language, in_edition
 
 
 def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[str, Any]:
@@ -25,9 +25,17 @@ def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[
         # Dans l'ordre d'affichage.
         "group_kinds": [group_kind_content(kind, language) for kind in data.series.groupKinds],
         # Les couleurs des castes, telles que nommées dans les fiches, et leur teinte à l'écran.
-        "colors": [{"name": in_edition(color.name, edition), "hex": color.hex} for color in data.series.colors],
+        "colors": [color_content(color, edition) for color in data.series.colors],
         "characters": [character_content(character_id, data, language, edition) for character_id in data.characters],
     }
+
+
+def color_content(color: Color, edition: Edition) -> dict[str, Any]:
+    """La couleur d'une caste. `metallic` est omis quand il est faux."""
+    content = {"name": in_edition(color.name, edition), "hex": color.hex}
+    if color.metallic:
+        content["metallic"] = True
+    return content
 
 
 def group_kind_content(kind: GroupKind, language: Language) -> dict[str, Any]:

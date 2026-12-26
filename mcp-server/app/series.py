@@ -58,6 +58,8 @@ class Color(StrictModel):
     id: str
     name: EditionText
     hex: str
+    # Vrai pour une caste nommée d'après un métal : l'app lui donne un reflet.
+    metallic: bool = False
     particle: EditionText | None = None
 
 
