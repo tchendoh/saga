@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      // Cmd+Shift+B: start the Vite dev server
+      // Cmd+Shift+B propose deux choix : « summaries » (éditeur des résumés) et « dev » (ancien site, serveur Vite).
       "label": "dev",
       "type": "npm",
       "script": "dev",
@@ -32,6 +32,19 @@
       "type": "npm",
       "script": "lint",
       "path": "web",
+      "problemMatcher": []
+    },
+    {
+      // Cmd+Shift+B : ouvre l'éditeur des résumés de chapitres.
+      // Si l'éditeur tourne déjà, une deuxième instance rouvre la page et se termine.
+      "label": "summaries",
+      "type": "shell",
+      "command": "uv run python edit_summaries.py --open",
+      "options": { "cwd": "${workspaceFolder}/mcp-server" },
+      "isBackground": true,
+      "group": { "kind": "build", "isDefault": true },
+      "runOptions": { "instanceLimit": 2 },
+      "presentation": { "reveal": "silent", "panel": "dedicated" },
       "problemMatcher": []
     }
   ]

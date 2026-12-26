@@ -29,7 +29,7 @@ Le projet actif est le **serveur MCP en Python** (`mcp-server/`), puis l'**app i
 
 ## Commandes du serveur MCP
 
-Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute une dépendance. `uv run python export_app.py` produit les quatre fichiers de l'app iOS (`export/v1/red-rising.<langue>-<édition>.json`), à relancer après une modification de `data/`. `uv run python edit_summaries.py` ouvre l'éditeur local des résumés de chapitres (http://localhost:8765).
+Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute une dépendance. `uv run python export_app.py` produit les quatre fichiers de l'app iOS (`export/v1/red-rising.<langue>-<édition>.json`), à relancer après une modification de `data/`. `uv run python edit_summaries.py` ouvre l'éditeur local des résumés de chapitres (http://localhost:8765) ; dans VS Code, Cmd+Shift+B puis « summaries ».
 
 Parcours des données dans `mcp-server/app/` : `loading.py` lit et valide les YAML, `positions.py` donne l'ordre de lecture, `visibility.py` contient les règles, `search.py` trouve un personnage parmi les noms connus du lecteur, `character_view.py` construit la fiche filtrée. `versions.py` en tire les fichiers de l'app. Rien ne sort du serveur sans passer par `character_view.py`.
 

@@ -6,6 +6,9 @@
 
 import json
 import re
+import socket
+import sys
+import webbrowser
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +28,7 @@ from app.series import in_edition
 from app.summaries import Summary, read_summaries, save_summary
 
 PORT = 8765
+URL = f"http://localhost:{PORT}"
 PAGE = Path(__file__).parent / "editor" / "summaries.html"
 REFERENCES = REPO_ROOT / "sources" / "chapter-summaries" / "red-rising" / "chapters.json"
 # La position de lecture d'Eric, hors du dépôt.
@@ -152,20 +156,28 @@ def create_app(data: SeriesData, references: dict[str, dict], folder: Path, read
 
 
 def main() -> None:
+    # « --open » ouvre la page dans le navigateur ; c'est ce que fait la tâche de VS Code.
+    open_page = "--open" in sys.argv
+    # 127.0.0.1 : accessible de ce Mac seulement.
+    try:
+        listener = socket.create_server(("127.0.0.1", PORT))
+    except OSError:
+        print(f"L'éditeur semble déjà ouvert : {URL}")
+        if open_page:
+            webbrowser.open(URL)
+        return
+
     data = load_red_rising()
     if REFERENCES.exists():
         references = read_references(REFERENCES, data)
     else:
         references = {}
         print("Notes de référence absentes de cette machine : l'éditeur fonctionne sans elles.")
-    print(f"Éditeur des résumés : http://localhost:{PORT} (Ctrl+C pour arrêter)")
-    # 127.0.0.1 : accessible de ce Mac seulement.
-    uvicorn.run(
-        create_app(data, references, DATA_DIR / "red-rising", READER_FILE),
-        host="127.0.0.1",
-        port=PORT,
-        log_level="warning",
-    )
+    print(f"Éditeur des résumés : {URL} (Ctrl+C pour arrêter)")
+    if open_page:
+        webbrowser.open(URL)
+    app = create_app(data, references, DATA_DIR / "red-rising", READER_FILE)
+    uvicorn.Server(uvicorn.Config(app, log_level="warning")).run(sockets=[listener])
 
 
 if __name__ == "__main__":
