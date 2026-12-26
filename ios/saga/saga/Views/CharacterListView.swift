@@ -9,7 +9,9 @@ import SwiftUI
 struct CharacterListView: View {
     let content: SagaContent
     let position: String
+    let onChangePosition: (String) -> Void
 
+    @State private var isChoosingPosition = false
     @State private var query = ""
 
     private var isSearching: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty }
@@ -23,6 +25,7 @@ struct CharacterListView: View {
                     link(to: result.character, detail: result.otherName.map { "Aussi : \($0)" })
                 }
             } else {
+                Section { positionRow }
                 ForEach(letters, id: \.letter) { group in
                     Section(group.letter) {
                         ForEach(group.characters) { link(to: $0) }
@@ -43,7 +46,56 @@ struct CharacterListView: View {
         .navigationTitle("Personnages")
         .searchable(text: $query, prompt: "Nom ou surnom")
         .autocorrectionDisabled()
-        .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
+        .sheet(isPresented: $isChoosingPosition) {
+            NavigationStack {
+                PositionPickerView(content: content, current: position) { newPosition in
+                    onChangePosition(newPosition)
+                    isChoosingPosition = false
+                }
+            }
+        }
+    }
+
+    /// Où est rendu le lecteur, et le geste le plus fréquent : passer à la section suivante.
+    private var positionRow: some View {
+        HStack {
+            Button {
+                isChoosingPosition = true
+            } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(content.book(ofPosition: position)?.title ?? "")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text(content.sectionLabel(ofPosition: position))
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Changer de position")
+
+            if let next = content.section(after: position) {
+                Button {
+                    onChangePosition(next)
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(nextLabel(next))
+                        Image(systemName: "arrow.right")
+                    }
+                }
+                .buttonStyle(.bordered)
+                .accessibilityLabel("Passer à : \(content.label(ofPosition: next))")
+            }
+        }
+    }
+
+    /// Le tome suivant s'annonce par son titre, puisque « Prologue » ne dirait pas lequel.
+    private func nextLabel(_ next: String) -> String {
+        let book = content.book(ofPosition: next)
+        if let book, book.id != content.book(ofPosition: position)?.id { return book.title }
+        return content.sectionLabel(ofPosition: next)
     }
 
     private var letters: [(letter: String, characters: [KnownCharacter])] {

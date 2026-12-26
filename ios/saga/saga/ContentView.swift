@@ -8,23 +8,45 @@
 import SwiftUI
 
 struct ContentView: View {
-    // Temporaire : le lecteur choisira sa position.
-    private let position = "gs:c20"
-
     @State private var content = try? SagaContent.bundled()
 
     var body: some View {
         if let content {
-            NavigationStack {
-                CharacterListView(content: content, position: position)
+            SagaView(content: content)
+        } else {
+            ContentUnavailableView("Saga illisible", systemImage: "exclamationmark.triangle")
+        }
+    }
+}
+
+/// Une saga, à la position du lecteur, que l'app retient.
+private struct SagaView: View {
+    let content: SagaContent
+    @AppStorage private var savedPosition: String?
+
+    init(content: SagaContent) {
+        self.content = content
+        // Une position par saga.
+        _savedPosition = AppStorage("position.\(content.series)")
+    }
+
+    /// Nil au premier lancement, ou si la position retenue n'existe plus dans le fichier.
+    private var position: String? {
+        savedPosition.flatMap { content.sections.contains($0) ? $0 : nil }
+    }
+
+    var body: some View {
+        NavigationStack {
+            if let position {
+                CharacterListView(content: content, position: position) { savedPosition = $0 }
                     .navigationDestination(for: CharacterLink.self) { link in
                         if let character = content.character(id: link.id, at: position) {
                             CharacterSheetView(character: character, content: content, position: position)
                         }
                     }
+            } else {
+                PositionPickerView(content: content, current: nil) { savedPosition = $0 }
             }
-        } else {
-            ContentUnavailableView("Saga illisible", systemImage: "exclamationmark.triangle")
         }
     }
 }

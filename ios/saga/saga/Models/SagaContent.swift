@@ -97,20 +97,6 @@ nonisolated extension SagaContent {
         colors.first { $0.name == name }
     }
 
-    /// La position telle qu'on la montre au lecteur : « gs:c20 » devient « Golden Son, ch. 20 ».
-    func label(ofPosition position: String) -> String {
-        let parts = position.split(separator: ":", maxSplits: 1)
-        guard let bookID = parts.first, let book = books.first(where: { $0.id == bookID }) else { return "" }
-        guard parts.count == 2 else { return book.title }
-
-        let section = parts[1]
-        if section == "p" { return "\(book.title), prologue" }
-        if section == "e" { return "\(book.title), épilogue" }
-        if section.first == "c", let chapter = Int(section.dropFirst()) { return "\(book.title), ch. \(chapter)" }
-        // Une section d'ouverture n'a pas de libellé dans le fichier : le tome suffit.
-        return book.title
-    }
-
     /// Les positions que le lecteur a atteintes, la sienne comprise.
     private func reachedPositions(at position: String) -> Set<String>? {
         guard let index = positions.firstIndex(of: position) else { return nil }

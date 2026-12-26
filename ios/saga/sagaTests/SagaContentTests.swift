@@ -99,8 +99,8 @@ struct RedRisingTests {
     }
 
     @Test("La position est lisible", arguments: [
-        ("gs", "Golden Son"), ("gs:p", "Golden Son, prologue"), ("gs:c20", "Golden Son, ch. 20"),
-        ("ig:mercury", "Iron Gold"), ("inconnu", ""),
+        ("gs", "Golden Son"), ("gs:p", "Golden Son, prologue"), ("gs:c20", "Golden Son, chapitre 20"),
+        ("ig:mercury", "Iron Gold, ouverture"), ("inconnu", ""),
     ])
     func positionLabel(position: String, label: String) {
         #expect(content.label(ofPosition: position) == label)
@@ -186,5 +186,35 @@ struct SearchTests {
         #expect(names("").isEmpty && names("  ").isEmpty)
         // Virginia n'a pas encore de nom : son surnom seul la trouve.
         #expect(names("augustus virginia", at: "rr:c25").isEmpty)
+    }
+}
+
+/// Avancer et reculer dans la saga.
+struct ReadingPositionTests {
+    let content: SagaContent
+
+    init() throws {
+        content = try SagaContent.bundled()
+    }
+
+    @Test("Un tome commence par son ouverture, puis son prologue")
+    func sectionsInReadingOrder() {
+        #expect(Array(content.sections(ofBook: "da").prefix(3)) == ["da:sovereign", "da:p", "da:c1"])
+        #expect(content.sections(ofBook: "rr").count == 45)
+    }
+
+    @Test("On passe d'un tome à l'autre, sans s'arrêter au tome seul")
+    func stepsAcrossBooks() {
+        #expect(content.section(after: "gs:c20") == "gs:c21")
+        #expect(content.section(after: "rr:c44") == "gs:p")
+        #expect(content.section(before: "gs:p") == "rr:c44")
+        #expect(content.section(before: "rr:p") == nil)
+        #expect(content.section(after: content.positions.last ?? "") == nil)
+    }
+
+    @Test func distanceIsSigned() {
+        #expect(content.distance(from: "gs:c20", to: "gs:c25") == 5)
+        #expect(content.distance(from: "gs:p", to: "rr:c43") == -2)
+        #expect(content.distance(from: "gs", to: "gs:c1") == nil)
     }
 }
