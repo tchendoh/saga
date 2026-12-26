@@ -28,7 +28,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
 
-- **Écran de test de la voix** (demandé le 26 décembre 2026, juste après le micro) : dire un nom et voir ce qu'iOS a entendu, le personnage trouvé et les autres noms proches avec leur score. Sert à régler le rapprochement par le son (`SoundMatch`) avec la vraie voix d'Eric.
+- **Écran de test des noms, la suite** : l'écran existe (coccinelle en haut de la liste, versions Debug seulement) avec un champ écrit. Y ajouter le micro, une fois l'écoute essayée, pour régler `SoundMatch` avec la vraie voix d'Eric.
 - **Variantes entendues** (idée du 26 décembre 2026) : noter dans les fiches YAML ce qu'iOS entend pour un nom (« Sevran »), sans jamais l'afficher. Chaque variante suit la date de son nom. Partir des erreurs relevées dans l'écran de test.
 - **Commandes parlées, la suite** : « Prochain chapitre » et « Je suis rendu au chapitre 34 », puis le modèle d'Apple pour comprendre des phrases plus libres. L'IA choisit la commande, elle n'écrit jamais la réponse : elle pourrait connaitre la suite de l'histoire.
 - **Une description par groupe** (« Sons of Ares »), datée, puisque ce qu'on en sait change au fil des tomes. Les sortes de groupes ont déjà la leur, approuvée par Eric le 26 décembre 2026.

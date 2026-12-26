@@ -283,3 +283,60 @@ struct KnownGroupTests {
         #expect(content.groupKind(id: "side")?.fullLabel == "Camp")
     }
 }
+
+/// Retrouver un personnage dont la dictée a mal écrit le nom.
+struct SpokenQuestionTests {
+    let content: SagaContent
+
+    init() throws {
+        content = try SagaContent.bundled()
+    }
+
+    /// Le nom du personnage ouvert, ou les noms proposés.
+    private func names(for question: String, at position: String = "gs:c51") -> [String] {
+        switch content.answer(toSpoken: question, at: position) {
+        case .character(let character): [character.sheet.name]
+        case .choices(let characters): characters.map(\.sheet.name)
+        case .nobody: []
+        }
+    }
+
+    @Test("Les formules reconnues", arguments: [
+        "C'est qui, Sevro ?", "Qui est Sevro ?", "Montre-moi la fiche de Sevro", "Parle-moi de Sevro.", "Sevro", "C’est qui Sevro déjà ?",
+    ])
+    func phrases(question: String) {
+        #expect(SpokenQuestion.name(in: question) == "sevro")
+    }
+
+    /// De vraies erreurs de la dictée d'Apple en français du Canada.
+    @Test("Une erreur de dictée propose le bon personnage", arguments: [
+        ("C'est qui Sevran?", "Sevro au Barca"),
+        ("Montre-moi la fiche de mustang", "Virginia au Augustus"),
+        ("C'est qui Cathy Bellona?", "Cassius au Bellona"),
+        ("Parle-moi de Daronne", "Darrow au Andromedus"),
+        ("C'est qui danser", "Dancer"),
+        ("Qui est renard", "Ragnar Volarus"),
+        ("C'est qui Victor ou Julien?", "Victra au Julii"),
+    ])
+    func misheardNames(question: String, expected: String) {
+        #expect(names(for: question).first == expected)
+    }
+
+    @Test func opensOnlyWhenTheNameIsClear() {
+        guard case .character = content.answer(toSpoken: "C'est qui Sevro ?", at: "gs:c51") else {
+            Issue.record("Un nom exact doit ouvrir la fiche")
+            return
+        }
+        guard case .choices = content.answer(toSpoken: "moustache", at: "gs:c51") else {
+            Issue.record("Un nom approchant doit être confirmé")
+            return
+        }
+    }
+
+    @Test("Un personnage à venir reçoit la même réponse qu'un nom inventé")
+    func futureCharacterStaysUnknown() {
+        #expect(content.answer(toSpoken: "C'est qui Ragnar ?", at: "rr:c5") == .nobody)
+        #expect(content.answer(toSpoken: "C'est qui Gandalf ?", at: "rr:c5") == .nobody)
+        #expect(content.answer(toSpoken: "C'est qui ?", at: "gs:c51") == .nobody)
+    }
+}

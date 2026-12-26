@@ -9,12 +9,16 @@ nonisolated extension SagaContent {
     /// Les personnages connus dont un nom ressemble à celui-ci, le plus proche en premier.
     /// On ne compare qu'aux noms connus à cette position : un nom proche ne trahit jamais la suite.
     func soundAlikes(of name: String, at position: String) -> [(character: KnownCharacter, score: Double)] {
-        let candidates = characters(at: position)
-            .map { (character: $0, score: SoundMatch.bestScore(of: name, among: $0.sheet.searchNames)) }
-            .filter { $0.score >= SoundMatch.possible }
-            .sorted { $0.score > $1.score }
+        let candidates = soundScores(of: name, at: position).filter { $0.score >= SoundMatch.possible }
         guard let best = candidates.first else { return [] }
         return Array(candidates.prefix { best.score - $0.score < SoundMatch.margin }.prefix(SoundMatch.maximumChoices))
+    }
+
+    /// Tous les personnages connus et leur ressemblance avec ce nom, de 0 à 1, la meilleure en premier.
+    func soundScores(of name: String, at position: String) -> [(character: KnownCharacter, score: Double)] {
+        characters(at: position)
+            .map { (character: $0, score: SoundMatch.bestScore(of: name, among: $0.sheet.searchNames)) }
+            .sorted { $0.score > $1.score }
     }
 }
 

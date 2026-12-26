@@ -52,6 +52,17 @@ struct CharacterListView: View {
         .navigationTitle("Personnages")
         .searchable(text: $query, prompt: "Nom ou surnom")
         .autocorrectionDisabled()
+        #if DEBUG
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink {
+                    NameTestView(content: content, position: position)
+                } label: {
+                    Label("Test des noms", systemImage: "ladybug")
+                }
+            }
+        }
+        #endif
         .sheet(isPresented: $isChoosingPosition) {
             NavigationStack {
                 PositionPickerView(content: content, current: position) { newPosition in
