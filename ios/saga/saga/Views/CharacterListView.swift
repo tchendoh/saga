@@ -70,6 +70,8 @@ struct CharacterListView: View {
                     isChoosingPosition = false
                 }
             }
+            // On peut l'agrandir, pour les grandes tailles de texte.
+            .presentationDetents([.medium, .large])
         }
     }
 

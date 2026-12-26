@@ -45,6 +45,8 @@ struct PositionPickerView: View {
                     .foregroundStyle(isLargeJump ? Color.orange : Color.secondary)
             }
         }
+        .listSectionSpacing(.compact)
+        .contentMargins(.top, 8, for: .scrollContent)
         .navigationTitle("Où êtes-vous rendu ?")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
