@@ -29,6 +29,14 @@ Pour être utilisable par Claude et par l’app, le serveur doit être accessibl
 - **La position est obligatoire**, et chaque réponse la rappelle, pour que l’usager remarque une erreur.
 - **Un personnage pas encore introduit et un nom inventé reçoivent la même réponse** : « Aucun personnage de ce nom à cette position. »
 
+## Décision (26 décembre 2026) : une copie locale déjà filtrée
+
+L’app fonctionne hors ligne, sans filtre en Swift et sans contenir de faits futurs.
+
+- Quand le lecteur change de position, l’app demande au serveur toutes les fiches visibles à cette position et les garde sur l’appareil. La liste, la recherche et les fiches fonctionnent ensuite sans réseau.
+- **Le lecteur avance sans réseau** : l’app garde les anciennes fiches et indique à quelle position elles correspondent.
+- **Le lecteur recule** : les fiches gardées en montrent trop. L’app les cache jusqu’à ce qu’elle reçoive les nouvelles.
+
 ## Ce que le projet permet d’apprendre
 
 1. **Les données comme garde-fou** : chaque fait est daté selon le livre qui le révèle (YAML validé par Pydantic). Ce que le serveur transmet ne dépend pas de la bonne volonté du modèle.

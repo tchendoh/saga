@@ -83,3 +83,6 @@ local
 
 # Réglages locaux de Claude Code (permissions propres à chaque machine)
 .claude/settings.local.json
+
+# Réglages personnels de Xcode (fenêtres ouvertes, points d’arrêt)
+xcuserdata
