@@ -23,9 +23,9 @@ facts:
       fr: "Capitaine de vaisseau."
   - since: da
     value:
-      fr: "Bleue de Phobos, l'une des grandes commandantes de la marine de la
+      fr: "{term:blue-f} de Phobos, l'une des grandes commandantes de la marine de la
         République."
-      en: "Blue from Phobos, one of the great commanders of the Republic Navy."
+      en: "{term:blue-f} from Phobos, one of the great commanders of the Republic Navy."
 memberships:
   - group: republic
     since: ig:c1

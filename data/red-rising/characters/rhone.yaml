@@ -20,9 +20,9 @@ titles:
 facts:
   - since: da
     value:
-      fr: "Gris de Luna, officier de la garde prétorienne, ancien instructeur de tir
+      fr: "{term:gray} de Luna, officier de la garde prétorienne, ancien instructeur de tir
         de Lysander."
-      en: "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting
+      en: "{term:gray} from Luna, a Praetorian Guard officer and Lysander's former shooting
         instructor."
 memberships:
   - group: society

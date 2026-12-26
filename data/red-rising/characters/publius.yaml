@@ -17,8 +17,8 @@ facts:
       fr: "Le Copper Tribune, chef du Copper bloc."
   - since: da
     value:
-      fr: "Cuivre de Luna, avocat et sénateur qui représente les Cuivres."
-      en: "Copper from Luna, a lawyer and senator for the Coppers."
+      fr: "{term:copper} de Luna, avocat et sénateur qui représente les {term:copper-s}."
+      en: "{term:copper} from Luna, a lawyer and senator for the {term:copper-s}."
 memberships:
   - group: republic
     since: ig:c10

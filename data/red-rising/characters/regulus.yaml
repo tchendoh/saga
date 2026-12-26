@@ -20,9 +20,9 @@ facts:
       fr: "Homme le plus riche de la Republic."
   - since: da
     value:
-      fr: "Surnommé Quicksilver, l'Argent le plus riche de la République et
+      fr: "Surnommé Quicksilver, {term:the-silver} le plus riche de la République et
         cofondateur des Fils d'Arès."
-      en: "Known as Quicksilver, the richest Silver in the Republic and co-founder of
+      en: "Known as Quicksilver, the richest {term:silver} in the Republic and co-founder of
         the Sons of Ares."
 memberships:
   - group: republic

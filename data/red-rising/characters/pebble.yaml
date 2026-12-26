@@ -13,9 +13,9 @@ facts:
       fr: "Howler."
   - since: da
     value:
-      fr: "Or de Mars, l'une des premières membres de l'équipe d'élite de Darrow,
+      fr: "{term:gold} de Mars, l'une des premières membres de l'équipe d'élite de Darrow,
         depuis l'Institut. Mariée à Clown."
-      en: "Gold from Mars, one of the original members of Darrow's elite team since
+      en: "{term:gold} from Mars, one of the original members of Darrow's elite team since
         the Institute. Married to Clown."
 memberships:
   - group: republic

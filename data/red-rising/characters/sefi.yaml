@@ -30,8 +30,8 @@ facts:
       fr: "Reine des Valkyrie, sœur de Ragnar."
   - since: da
     value:
-      fr: "Reine des Obsidiens, surnommée la Silencieuse, sœur de Ragnar."
-      en: "Queen of the Obsidians, known as the Quiet, Ragnar's sister."
+      fr: "Reine des {term:obsidian-s}, surnommée la Silencieuse, sœur de Ragnar."
+      en: "Queen of the {term:obsidian-s}, known as the Quiet, Ragnar's sister."
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ms: Cheffe de guerre des Valkyrie, fille d'Alia, sœur de Ragnar.

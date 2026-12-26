@@ -13,8 +13,8 @@ colors:
 facts:
   - since: da
     value:
-      fr: "Rose de Luna, lieutenant haut placé du Syndicat, le réseau criminel de la lune."
-      en: "Pink from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
+      fr: "{term:pink} de Luna, lieutenant haut placé du Syndicat, le réseau criminel de la lune."
+      en: "{term:pink} from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
 
 memberships:
   - group: syndicate

@@ -13,8 +13,8 @@ colors:
 facts:
   - since: da
     value:
-      fr: "Brune qui travaille à son compte comme mercenaire, sous un nom de code."
-      en: "Brown who works freelance as a mercenary, under a code name."
+      fr: "{term:brown-f} qui travaille à son compte comme mercenaire, sous un nom de code."
+      en: "{term:brown-f} who works freelance as a mercenary, under a code name."
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Mercenaire.

@@ -9,8 +9,8 @@ colors:
 facts:
   - since: da
     value:
-      fr: "Jeune Rouge de Mars, neveu de Lyria."
-      en: "Young Red from Mars, Lyria's nephew."
+      fr: "Jeune {term:red} de Mars, neveu de Lyria."
+      en: "Young {term:red} from Mars, Lyria's nephew."
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # da: Neveu de Lyria, client de House Telemanus.

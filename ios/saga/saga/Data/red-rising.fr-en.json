@@ -1,5 +1,5 @@
 {
- "release": 5,
+ "release": 6,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -2376,7 +2376,7 @@
      "color": "Gold",
      "facts": [
       "Howler.",
-      "Or de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis l'Institut. Marié à Pebble."
+      "Gold de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis l'Institut. Marié à Pebble."
      ],
      "groups": [
       {
@@ -2614,7 +2614,7 @@
      "name": "Dancer",
      "color": "Red",
      "facts": [
-      "Rouge calme et réfléchi, qui s'intéresse de près à Darrow."
+      "Red calme et réfléchi, qui s'intéresse de près à Darrow."
      ],
      "search_names": [
       "dancer"
@@ -2625,7 +2625,7 @@
      "name": "Dancer",
      "color": "Red",
      "facts": [
-      "Rouge calme et réfléchi, qui s'intéresse de près à Darrow."
+      "Red calme et réfléchi, qui s'intéresse de près à Darrow."
      ],
      "groups": [
       {
@@ -2643,7 +2643,7 @@
      "name": "Dancer",
      "color": "Red",
      "facts": [
-      "Rouge calme et réfléchi, qui s'intéresse de près à Darrow.",
+      "Red calme et réfléchi, qui s'intéresse de près à Darrow.",
       "Lieutenant d'Ares."
      ],
      "groups": [
@@ -2665,7 +2665,7 @@
      ],
      "color": "Red",
      "facts": [
-      "Rouge calme et réfléchi, qui s'intéresse de près à Darrow.",
+      "Red calme et réfléchi, qui s'intéresse de près à Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
      ],
      "groups": [
@@ -2691,7 +2691,7 @@
       "Senator"
      ],
      "facts": [
-      "Rouge calme et réfléchi, qui s'intéresse de près à Darrow.",
+      "Red calme et réfléchi, qui s'intéresse de près à Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
      ],
      "groups": [
@@ -2723,7 +2723,7 @@
       "Senator"
      ],
      "facts": [
-      "Rouge calme et réfléchi, qui s'intéresse de près à Darrow.",
+      "Red calme et réfléchi, qui s'intéresse de près à Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
      ],
      "groups": [
@@ -2760,9 +2760,9 @@
       "Senator"
      ],
      "facts": [
-      "Rouge calme et réfléchi, qui s'intéresse de près à Darrow.",
+      "Red calme et réfléchi, qui s'intéresse de près à Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares.",
-      "Sénateur de la République, ancien lieutenant des Fils d'Arès, à la tête du bloc rouge au Sénat."
+      "Sénateur de la République, ancien lieutenant des Fils d'Arès, à la tête du bloc Red au Sénat."
      ],
      "groups": [
       {
@@ -2798,9 +2798,9 @@
       "Senator"
      ],
      "facts": [
-      "Rouge calme et réfléchi, qui s'intéresse de près à Darrow.",
+      "Red calme et réfléchi, qui s'intéresse de près à Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares.",
-      "Sénateur de la République, ancien lieutenant des Fils d'Arès, à la tête du bloc rouge au Sénat."
+      "Sénateur de la République, ancien lieutenant des Fils d'Arès, à la tête du bloc Red au Sénat."
      ],
      "death": "Mort lors des émeutes de Luna.",
      "groups": [
@@ -3817,7 +3817,7 @@
      "color": "Gold",
      "facts": [
       "Héritier et fils de Kavax.",
-      "Fils de Kavax et de Niobe, héritier de la maison Telemanus et sénateur qui représente les Ors."
+      "Fils de Kavax et de Niobe, héritier de la maison Telemanus et sénateur qui représente les Golds."
      ],
      "groups": [
       {
@@ -3841,7 +3841,7 @@
      "color": "Gold",
      "facts": [
       "Héritier et fils de Kavax.",
-      "Fils de Kavax et de Niobe, héritier de la maison Telemanus et sénateur qui représente les Ors."
+      "Fils de Kavax et de Niobe, héritier de la maison Telemanus et sénateur qui représente les Golds."
      ],
      "death": "Tué par la foule lors des émeutes de Luna.",
      "groups": [
@@ -4053,7 +4053,7 @@
      "name": "The Duke of Hands",
      "color": "Pink",
      "facts": [
-      "Rose de Luna, lieutenant haut placé du Syndicat, le réseau criminel de la lune."
+      "Pink de Luna, lieutenant haut placé du Syndicat, le réseau criminel de la lune."
      ],
      "groups": [
       {
@@ -4074,7 +4074,7 @@
      ],
      "color": "Pink",
      "facts": [
-      "Rose de Luna, lieutenant haut placé du Syndicat, le réseau criminel de la lune."
+      "Pink de Luna, lieutenant haut placé du Syndicat, le réseau criminel de la lune."
      ],
      "groups": [
       {
@@ -4365,7 +4365,7 @@
      "name": "Felix au Daan",
      "color": "Gold",
      "facts": [
-      "Or au service de la maison Augustus, membre de la garde rapprochée de Darrow."
+      "Gold au service de la maison Augustus, membre de la garde rapprochée de Darrow."
      ],
      "groups": [
       {
@@ -4401,7 +4401,7 @@
      "name": "Figment",
      "color": "Brown",
      "facts": [
-      "Brune qui travaille à son compte comme mercenaire, sous un nom de code."
+      "Brown qui travaille à son compte comme mercenaire, sous un nom de code."
      ],
      "search_names": [
       "figment"
@@ -4415,7 +4415,7 @@
      ],
      "color": "Brown",
      "facts": [
-      "Brune qui travaille à son compte comme mercenaire, sous un nom de code."
+      "Brown qui travaille à son compte comme mercenaire, sous un nom de code."
      ],
      "search_names": [
       "figment",
@@ -4766,7 +4766,7 @@
      "name": "Harmony",
      "color": "Red",
      "facts": [
-      "Rouge au visage marqué d'une grave brulure, directe et dure dans ses manières."
+      "Red au visage marqué d'une grave brulure, directe et dure dans ses manières."
      ],
      "groups": [
       {
@@ -4784,7 +4784,7 @@
      "name": "Harmony",
      "color": "Red",
      "facts": [
-      "Rouge au visage marqué d'une grave brulure, directe et dure dans ses manières.",
+      "Red au visage marqué d'une grave brulure, directe et dure dans ses manières.",
       "Lieutenante de Dancer."
      ],
      "groups": [
@@ -4803,7 +4803,7 @@
      "name": "Harmony",
      "color": "Red",
      "facts": [
-      "Rouge au visage marqué d'une grave brulure, directe et dure dans ses manières.",
+      "Red au visage marqué d'une grave brulure, directe et dure dans ses manières.",
       "Lieutenante de Dancer."
      ],
      "former_groups": [
@@ -4822,9 +4822,9 @@
      "name": "Harmony",
      "color": "Red",
      "facts": [
-      "Rouge au visage marqué d'une grave brulure, directe et dure dans ses manières.",
+      "Red au visage marqué d'une grave brulure, directe et dure dans ses manières.",
       "Lieutenante de Dancer.",
-      "Ancienne lieutenante des Fils d'Arès, à la tête de la Main rouge, un groupe terroriste rouge."
+      "Ancienne lieutenante des Fils d'Arès, à la tête de la Main rouge, un groupe terroriste Red."
      ],
      "former_groups": [
       {
@@ -4842,9 +4842,9 @@
      "name": "Harmony",
      "color": "Red",
      "facts": [
-      "Rouge au visage marqué d'une grave brulure, directe et dure dans ses manières.",
+      "Red au visage marqué d'une grave brulure, directe et dure dans ses manières.",
       "Lieutenante de Dancer.",
-      "Ancienne lieutenante des Fils d'Arès, à la tête de la Main rouge, un groupe terroriste rouge."
+      "Ancienne lieutenante des Fils d'Arès, à la tête de la Main rouge, un groupe terroriste Red."
      ],
      "groups": [
       {
@@ -4889,7 +4889,7 @@
      "name": "Helios au Lux",
      "color": "Gold",
      "facts": [
-      "Or de Callisto, chevalier de la Vérité du Dominion de la Bordure."
+      "Gold de Callisto, chevalier de la Vérité du Dominion de la Bordure."
      ],
      "groups": [
       {
@@ -4947,7 +4947,7 @@
      "color": "Gray",
      "facts": [
       "Légionnaire, sœur de Trigg.",
-      "Grise de la Terre, sœur aînée de Trigg, membre de la garde personnelle de Virginia."
+      "Gray de la Terre, sœur aînée de Trigg, membre de la garde personnelle de Virginia."
      ],
      "groups": [
       {
@@ -5483,7 +5483,7 @@
      "name": "Liam",
      "color": "Red",
      "facts": [
-      "Jeune Rouge de Mars, neveu de Lyria."
+      "Jeune Red de Mars, neveu de Lyria."
      ],
      "search_names": [
       "liam"
@@ -5738,7 +5738,7 @@
      ],
      "facts": [
       "Une Red Gamma.",
-      "Rouge de Mars, tante de Liam, ancienne réfugiée des camps."
+      "Red de Mars, tante de Liam, ancienne réfugiée des camps."
      ],
      "search_names": [
       "lyria of lagalos"
@@ -6074,7 +6074,7 @@
      "name": "Marbles",
      "color": "Green",
      "facts": [
-      "Vert, pirate informatique de la République. Fait partie de l'équipe d'élite de Darrow."
+      "Green, pirate informatique de la République. Fait partie de l'équipe d'élite de Darrow."
      ],
      "groups": [
       {
@@ -6170,7 +6170,7 @@
      "name": "Min-Min",
      "color": "Red",
      "facts": [
-      "Rouge spécialiste des explosifs dans l'armée de la République. Fait partie de l'équipe d'élite de Darrow."
+      "Red spécialiste des explosifs dans l'armée de la République. Fait partie de l'équipe d'élite de Darrow."
      ],
      "groups": [
       {
@@ -6607,7 +6607,7 @@
      ],
      "facts": [
       "Capitaine de vaisseau.",
-      "Bleue de Phobos, l'une des grandes commandantes de la marine de la République."
+      "Blue de Phobos, l'une des grandes commandantes de la marine de la République."
      ],
      "groups": [
       {
@@ -6630,7 +6630,7 @@
      ],
      "facts": [
       "Capitaine de vaisseau.",
-      "Bleue de Phobos, l'une des grandes commandantes de la marine de la République."
+      "Blue de Phobos, l'une des grandes commandantes de la marine de la République."
      ],
      "death": "Morte pendant la bataille de Mercure.",
      "groups": [
@@ -6878,7 +6878,7 @@
      "color": "Gold",
      "facts": [
       "Howler.",
-      "Or de Mars, l'une des premières membres de l'équipe d'élite de Darrow, depuis l'Institut. Mariée à Clown."
+      "Gold de Mars, l'une des premières membres de l'équipe d'élite de Darrow, depuis l'Institut. Mariée à Clown."
      ],
      "groups": [
       {
@@ -6928,7 +6928,7 @@
      "facts": [
       "Politico en chef de House Augustus."
      ],
-     "death": "Tué par les Ors de son propre camp.",
+     "death": "Tué par les Golds de son propre camp.",
      "groups": [
       {
        "id": "velocitor",
@@ -6976,7 +6976,7 @@
      ],
      "facts": [
       "Le Copper Tribune, chef du Copper bloc.",
-      "Cuivre de Luna, avocat et sénateur qui représente les Cuivres."
+      "Copper de Luna, avocat et sénateur qui représente les Coppers."
      ],
      "groups": [
       {
@@ -7123,7 +7123,7 @@
      "color": "Obsidian",
      "facts": [
       "Nouveau Howler.",
-      "Frère de Sefi, ancien guide des Obsidiens et ami de Darrow."
+      "Frère de Sefi, ancien guide des Obsidians et ami de Darrow."
      ],
      "death": "Tué par Aja",
      "groups": [
@@ -7214,7 +7214,7 @@
      "color": "Silver",
      "facts": [
       "Homme le plus riche de la Republic.",
-      "Surnommé Quicksilver, l'Argent le plus riche de la République et cofondateur des Fils d'Arès."
+      "Surnommé Quicksilver, le Silver le plus riche de la République et cofondateur des Fils d'Arès."
      ],
      "groups": [
       {
@@ -7246,7 +7246,7 @@
      "name": "Rhone ti Flavinius",
      "color": "Gray",
      "facts": [
-      "Gris de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
+      "Gray de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
      ],
      "search_names": [
       "rhone ti flavinius"
@@ -7257,7 +7257,7 @@
      "name": "Rhone ti Flavinius",
      "color": "Gray",
      "facts": [
-      "Gris de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
+      "Gray de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
      ],
      "groups": [
       {
@@ -7278,7 +7278,7 @@
       "Dux"
      ],
      "facts": [
-      "Gris de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
+      "Gray de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
      ],
      "groups": [
       {
@@ -7300,7 +7300,7 @@
       "Dux"
      ],
      "facts": [
-      "Gris de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
+      "Gray de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
      ],
      "groups": [
       {
@@ -7322,7 +7322,7 @@
       "Dux"
      ],
      "facts": [
-      "Gris de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
+      "Gray de Luna, officier de la garde prétorienne, ancien instructeur de tir de Lysander."
      ],
      "death": "Tué sur l'ordre de Lysander.",
      "groups": [
@@ -7830,7 +7830,7 @@
      "name": "Screwface",
      "color": "Gold",
      "facts": [
-      "Or de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis l'Institut."
+      "Gold de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis l'Institut."
      ],
      "groups": [
       {
@@ -7858,7 +7858,7 @@
      ],
      "color": "Gold",
      "facts": [
-      "Or de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis l'Institut."
+      "Gold de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis l'Institut."
      ],
      "groups": [
       {
@@ -7928,7 +7928,7 @@
      "color": "Obsidian",
      "facts": [
       "Reine des Valkyrie, sœur de Ragnar.",
-      "Reine des Obsidiens, surnommée la Silencieuse, sœur de Ragnar."
+      "Reine des Obsidians, surnommée la Silencieuse, sœur de Ragnar."
      ],
      "search_names": [
       "sefi the quiet",
@@ -7948,7 +7948,7 @@
      ],
      "facts": [
       "Reine des Valkyrie, sœur de Ragnar.",
-      "Reine des Obsidiens, surnommée la Silencieuse, sœur de Ragnar."
+      "Reine des Obsidians, surnommée la Silencieuse, sœur de Ragnar."
      ],
      "search_names": [
       "sefi the quiet",
@@ -7969,7 +7969,7 @@
      ],
      "facts": [
       "Reine des Valkyrie, sœur de Ragnar.",
-      "Reine des Obsidiens, surnommée la Silencieuse, sœur de Ragnar."
+      "Reine des Obsidians, surnommée la Silencieuse, sœur de Ragnar."
      ],
      "death": "Tuée par Volsung Fá.",
      "search_names": [
@@ -8694,7 +8694,7 @@
      "name": "Theodora",
      "color": "Pink",
      "facts": [
-      "Rose de Luna, à la tête des services de renseignement de Virginia."
+      "Pink de Luna, à la tête des services de renseignement de Virginia."
      ],
      "groups": [
       {
@@ -9018,7 +9018,7 @@
      "name": "Tongueless",
      "color": "Obsidian",
      "facts": [
-      "Obsidien privé de sa langue, ancien prisonnier de Deepgrave libéré par l'équipe de Darrow."
+      "Obsidian privé de sa langue, ancien prisonnier de Deepgrave libéré par l'équipe de Darrow."
      ],
      "groups": [
       {
@@ -9036,7 +9036,7 @@
      "name": "Tongueless",
      "color": "Obsidian",
      "facts": [
-      "Obsidien privé de sa langue, ancien prisonnier de Deepgrave libéré par l'équipe de Darrow."
+      "Obsidian privé de sa langue, ancien prisonnier de Deepgrave libéré par l'équipe de Darrow."
      ],
      "death": "Tué par Ajax.",
      "groups": [
@@ -9096,7 +9096,7 @@
      "name": "Valdir the Unshorn",
      "color": "Obsidian",
      "facts": [
-      "Seigneur de guerre obsidien, compagnon de la reine Sefi."
+      "Seigneur de guerre Obsidian, compagnon de la reine Sefi."
      ],
      "search_names": [
       "valdir the unshorn"
@@ -9731,7 +9731,7 @@
      "color": "Obsidian",
      "facts": [
       "Collègue d'Ephraim.",
-      "Obsidienne, voleuse à gages et complice d'Ephraim."
+      "Obsidian, voleuse à gages et complice d'Ephraim."
      ],
      "search_names": [
       "volga fjorgan"
@@ -9797,7 +9797,7 @@
      "name": "Xenophon",
      "color": "White",
      "facts": [
-      "Blanc de Luna, conseiller de la reine Sefi."
+      "White de Luna, conseiller de la reine Sefi."
      ],
      "search_names": [
       "xenophon"
@@ -9808,7 +9808,7 @@
      "name": "Xenophon",
      "color": "White",
      "facts": [
-      "Blanc de Luna, conseiller de la reine Sefi."
+      "White de Luna, conseiller de la reine Sefi."
      ],
      "groups": [
       {
@@ -9831,7 +9831,7 @@
      "name": "Zan",
      "color": "Blue",
      "facts": [
-      "Bleue de Luna, à la tête de la flotte qui défend la lune."
+      "Blue de Luna, à la tête de la flotte qui défend la lune."
      ],
      "groups": [
       {
@@ -9852,7 +9852,7 @@
       "ArchImperator"
      ],
      "facts": [
-      "Bleue de Luna, à la tête de la flotte qui défend la lune."
+      "Blue de Luna, à la tête de la flotte qui défend la lune."
      ],
      "groups": [
       {

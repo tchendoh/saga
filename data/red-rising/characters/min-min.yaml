@@ -9,9 +9,9 @@ colors:
 facts:
   - since: da
     value:
-      fr: "Rouge spécialiste des explosifs dans l'armée de la République. Fait partie
+      fr: "{term:red} spécialiste des explosifs dans l'armée de la République. Fait partie
         de l'équipe d'élite de Darrow."
-      en: "Red explosives expert in the Republic's army and a member of Darrow's elite
+      en: "{term:red} explosives expert in the Republic's army and a member of Darrow's elite
         team."
 memberships:
   - group: republic

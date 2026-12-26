@@ -18,8 +18,8 @@ facts:
       fr: "Nouveau Howler."
   - since: da
     value:
-      fr: "Frère de Sefi, ancien guide des Obsidiens et ami de Darrow."
-      en: "Sefi's brother, former leader of the Obsidians and Darrow's friend."
+      fr: "Frère de Sefi, ancien guide des {term:obsidian-s} et ami de Darrow."
+      en: "Sefi's brother, former leader of the {term:obsidian-s} and Darrow's friend."
 memberships:
   - group: sons-of-ares
     since: ms

@@ -9,9 +9,9 @@ colors:
 facts:
   - since: da
     value:
-      fr: "Or au service de la maison Augustus, membre de la garde rapprochée de
+      fr: "{term:gold} au service de la maison Augustus, membre de la garde rapprochée de
         Darrow."
-      en: "Gold sworn to House Augustus, one of Darrow's personal bodyguards."
+      en: "{term:gold} sworn to House Augustus, one of Darrow's personal bodyguards."
 memberships:
   - group: daan
     since: da

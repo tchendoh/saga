@@ -21,8 +21,8 @@ titles:
 facts:
   - since: rr
     value:
-      fr: Rouge calme et réfléchi, qui s'intéresse de près à Darrow.
-      en: A calm, thoughtful Red who takes a close interest in Darrow.
+      fr: "{term:red} calme et réfléchi, qui s'intéresse de près à Darrow."
+      en: A calm, thoughtful {term:red} who takes a close interest in Darrow.
   - since: gs
     draft: true # à réécrire
     value:
@@ -34,8 +34,8 @@ facts:
   - since: da
     value:
       fr: "Sénateur de la République, ancien lieutenant des Fils d'Arès, à la tête du
-        bloc rouge au Sénat."
-      en: "Republic senator and former Sons of Ares lieutenant, leader of the Red bloc
+        bloc {term:red-adj} au Sénat."
+      en: "Republic senator and former Sons of Ares lieutenant, leader of the {term:red} bloc
         in the Senate."
 memberships:
   - group: sons-of-ares

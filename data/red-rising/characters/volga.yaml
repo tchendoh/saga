@@ -13,8 +13,8 @@ facts:
       fr: "Collègue d'Ephraim."
   - since: da
     value:
-      fr: "Obsidienne, voleuse à gages et complice d'Ephraim."
-      en: "Obsidian thief for hire, Ephraim's partner."
+      fr: "{term:obsidian-f}, voleuse à gages et complice d'Ephraim."
+      en: "{term:obsidian-f} thief for hire, Ephraim's partner."
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Collègue d'Ephraim.

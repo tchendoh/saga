@@ -13,9 +13,9 @@ facts:
       fr: "Légionnaire, sœur de Trigg."
   - since: da
     value:
-      fr: "Grise de la Terre, sœur aînée de Trigg, membre de la garde personnelle de
+      fr: "{term:gray-f} de la Terre, sœur aînée de Trigg, membre de la garde personnelle de
         Virginia."
-      en: "Gray from Earth, Trigg's older sister, a member of Virginia's personal
+      en: "{term:gray-f} from Earth, Trigg's older sister, a member of Virginia's personal
         guard."
 memberships:
   - group: republic

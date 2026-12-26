@@ -9,8 +9,8 @@ colors:
 death:
   since: gs:c35
   value:
-    fr: "Tué par les Ors de son propre camp."
-    en: "Killed by the Golds of his own camp."
+    fr: "Tué par les {term:gold-s} de son propre camp."
+    en: "Killed by the {term:gold-s} of his own camp."
 facts:
   - since: gs
     draft: true # à réécrire

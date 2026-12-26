@@ -10,9 +10,9 @@ colors:
 facts:
   - since: da
     value:
-      fr: "Vert, pirate informatique de la République. Fait partie de l'équipe d'élite
+      fr: "{term:green}, pirate informatique de la République. Fait partie de l'équipe d'élite
         de Darrow."
-      en: "Green hacker for the Republic and a member of Darrow's elite team."
+      en: "{term:green} hacker for the Republic and a member of Darrow's elite team."
 memberships:
   - group: republic
     since: da

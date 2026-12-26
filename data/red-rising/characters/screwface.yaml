@@ -13,9 +13,9 @@ colors:
 facts:
   - since: da
     value:
-      fr: "Or de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis
+      fr: "{term:gold} de Mars, l'un des premiers membres de l'équipe d'élite de Darrow, depuis
         l'Institut."
-      en: "Gold from Mars, one of the original members of Darrow's elite team since
+      en: "{term:gold} from Mars, one of the original members of Darrow's elite team since
         the Institute."
 memberships:
   - group: republic

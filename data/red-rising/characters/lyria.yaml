@@ -16,8 +16,8 @@ facts:
       fr: "Une Red Gamma."
   - since: da
     value:
-      fr: "Rouge de Mars, tante de Liam, ancienne réfugiée des camps."
-      en: "Red from Mars, Liam's aunt, formerly a refugee in the camps."
+      fr: "{term:red} de Mars, tante de Liam, ancienne réfugiée des camps."
+      en: "{term:red} from Mars, Liam's aunt, formerly a refugee in the camps."
 
 # Old descriptions (now draft facts above, to rewrite in your own words in fr and en).
 # ig: Une Red Gamma.

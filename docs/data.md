@@ -340,6 +340,8 @@ facts:
 - Les articles et accords restent dans la phrase : le terme est un groupe nominal. Si un article change selon l'édition, on peut l'inclure dans le terme (`l'Institut`), mais il faut alors l'écrire partout de la même façon.
 - Code : `termIds` et `resolveTerms` dans `web/src/model/text.ts`.
 
+- **Une caste s'écrit toujours avec un marqueur** (`{term:red}`), pour dire « Red » ou « Rouge » comme la pastille. Les formes accordées sont des termes à part : `gray-f` (Grise), `gold-s` (Ors), `red-adj` (rouge). Dans le YAML, un texte qui commence par un marqueur se met entre guillemets.
+
 Les termes français non vérifiés dans les livres sont signalés par un `TODO` dans `series.yaml`.
 
 ## Brouillons

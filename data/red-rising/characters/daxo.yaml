@@ -23,8 +23,8 @@ facts:
   - since: da
     value:
       fr: "Fils de Kavax et de Niobe, héritier de la maison Telemanus et sénateur qui
-        représente les Ors."
-      en: "Son of Kavax and Niobe, heir to House Telemanus and senator for the Golds."
+        représente les {term:gold-s}."
+      en: "Son of Kavax and Niobe, heir to House Telemanus and senator for the {term:gold-s}."
 memberships:
   - group: telemanus
     since: gs

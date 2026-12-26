@@ -1,5 +1,5 @@
 {
- "release": 5,
+ "release": 6,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -2376,7 +2376,7 @@
      "color": "Or",
      "facts": [
       "Howler.",
-      "Gold from Mars, one of the original members of Darrow's elite team since the Institute. Married to Pebble."
+      "Or from Mars, one of the original members of Darrow's elite team since the Institute. Married to Pebble."
      ],
      "groups": [
       {
@@ -2614,7 +2614,7 @@
      "name": "Dancer",
      "color": "Rouge",
      "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow."
+      "A calm, thoughtful Rouge who takes a close interest in Darrow."
      ],
      "search_names": [
       "dancer"
@@ -2625,7 +2625,7 @@
      "name": "Dancer",
      "color": "Rouge",
      "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow."
+      "A calm, thoughtful Rouge who takes a close interest in Darrow."
      ],
      "groups": [
       {
@@ -2643,7 +2643,7 @@
      "name": "Dancer",
      "color": "Rouge",
      "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow.",
+      "A calm, thoughtful Rouge who takes a close interest in Darrow.",
       "Lieutenant d'Ares."
      ],
      "groups": [
@@ -2665,7 +2665,7 @@
      ],
      "color": "Rouge",
      "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow.",
+      "A calm, thoughtful Rouge who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
      ],
      "groups": [
@@ -2691,7 +2691,7 @@
       "Senator"
      ],
      "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow.",
+      "A calm, thoughtful Rouge who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
      ],
      "groups": [
@@ -2723,7 +2723,7 @@
       "Senator"
      ],
      "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow.",
+      "A calm, thoughtful Rouge who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
      ],
      "groups": [
@@ -2760,9 +2760,9 @@
       "Senator"
      ],
      "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow.",
+      "A calm, thoughtful Rouge who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares.",
-      "Republic senator and former Sons of Ares lieutenant, leader of the Red bloc in the Senate."
+      "Republic senator and former Sons of Ares lieutenant, leader of the Rouge bloc in the Senate."
      ],
      "groups": [
       {
@@ -2798,9 +2798,9 @@
       "Senator"
      ],
      "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow.",
+      "A calm, thoughtful Rouge who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares.",
-      "Republic senator and former Sons of Ares lieutenant, leader of the Red bloc in the Senate."
+      "Republic senator and former Sons of Ares lieutenant, leader of the Rouge bloc in the Senate."
      ],
      "death": "Died in the riots on Luna.",
      "groups": [
@@ -3817,7 +3817,7 @@
      "color": "Or",
      "facts": [
       "Héritier et fils de Kavax.",
-      "Son of Kavax and Niobe, heir to House Telemanus and senator for the Golds."
+      "Son of Kavax and Niobe, heir to House Telemanus and senator for the Ors."
      ],
      "groups": [
       {
@@ -3841,7 +3841,7 @@
      "color": "Or",
      "facts": [
       "Héritier et fils de Kavax.",
-      "Son of Kavax and Niobe, heir to House Telemanus and senator for the Golds."
+      "Son of Kavax and Niobe, heir to House Telemanus and senator for the Ors."
      ],
      "death": "Killed by the mob in the riots on Luna.",
      "groups": [
@@ -4053,7 +4053,7 @@
      "name": "The Duke of Hands",
      "color": "Rose",
      "facts": [
-      "Pink from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
+      "Rose from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
      ],
      "groups": [
       {
@@ -4074,7 +4074,7 @@
      ],
      "color": "Rose",
      "facts": [
-      "Pink from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
+      "Rose from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
      ],
      "groups": [
       {
@@ -4365,7 +4365,7 @@
      "name": "Felix au Daan",
      "color": "Or",
      "facts": [
-      "Gold sworn to House Augustus, one of Darrow's personal bodyguards."
+      "Or sworn to House Augustus, one of Darrow's personal bodyguards."
      ],
      "groups": [
       {
@@ -4401,7 +4401,7 @@
      "name": "Figment",
      "color": "Brun",
      "facts": [
-      "Brown who works freelance as a mercenary, under a code name."
+      "Brune who works freelance as a mercenary, under a code name."
      ],
      "search_names": [
       "figment"
@@ -4415,7 +4415,7 @@
      ],
      "color": "Brun",
      "facts": [
-      "Brown who works freelance as a mercenary, under a code name."
+      "Brune who works freelance as a mercenary, under a code name."
      ],
      "search_names": [
       "figment",
@@ -4766,7 +4766,7 @@
      "name": "Harmony",
      "color": "Rouge",
      "facts": [
-      "A Red whose face bears a severe burn scar, blunt and hard in her ways."
+      "A Rouge whose face bears a severe burn scar, blunt and hard in her ways."
      ],
      "groups": [
       {
@@ -4784,7 +4784,7 @@
      "name": "Harmony",
      "color": "Rouge",
      "facts": [
-      "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
+      "A Rouge whose face bears a severe burn scar, blunt and hard in her ways.",
       "Lieutenante de Dancer."
      ],
      "groups": [
@@ -4803,7 +4803,7 @@
      "name": "Harmony",
      "color": "Rouge",
      "facts": [
-      "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
+      "A Rouge whose face bears a severe burn scar, blunt and hard in her ways.",
       "Lieutenante de Dancer."
      ],
      "former_groups": [
@@ -4822,9 +4822,9 @@
      "name": "Harmony",
      "color": "Rouge",
      "facts": [
-      "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
+      "A Rouge whose face bears a severe burn scar, blunt and hard in her ways.",
       "Lieutenante de Dancer.",
-      "Former Sons of Ares lieutenant, now leading the Red Hand, a Red terrorist group."
+      "Former Sons of Ares lieutenant, now leading the Red Hand, a Rouge terrorist group."
      ],
      "former_groups": [
       {
@@ -4842,9 +4842,9 @@
      "name": "Harmony",
      "color": "Rouge",
      "facts": [
-      "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
+      "A Rouge whose face bears a severe burn scar, blunt and hard in her ways.",
       "Lieutenante de Dancer.",
-      "Former Sons of Ares lieutenant, now leading the Red Hand, a Red terrorist group."
+      "Former Sons of Ares lieutenant, now leading the Red Hand, a Rouge terrorist group."
      ],
      "groups": [
       {
@@ -4889,7 +4889,7 @@
      "name": "Helios au Lux",
      "color": "Or",
      "facts": [
-      "Gold from Callisto, Truth Knight of the Rim Dominion."
+      "Or from Callisto, Truth Knight of the Rim Dominion."
      ],
      "groups": [
       {
@@ -4947,7 +4947,7 @@
      "color": "Gris",
      "facts": [
       "Légionnaire, sœur de Trigg.",
-      "Gray from Earth, Trigg's older sister, a member of Virginia's personal guard."
+      "Grise from Earth, Trigg's older sister, a member of Virginia's personal guard."
      ],
      "groups": [
       {
@@ -5483,7 +5483,7 @@
      "name": "Liam",
      "color": "Rouge",
      "facts": [
-      "Young Red from Mars, Lyria's nephew."
+      "Young Rouge from Mars, Lyria's nephew."
      ],
      "search_names": [
       "liam"
@@ -5738,7 +5738,7 @@
      ],
      "facts": [
       "Une Red Gamma.",
-      "Red from Mars, Liam's aunt, formerly a refugee in the camps."
+      "Rouge from Mars, Liam's aunt, formerly a refugee in the camps."
      ],
      "search_names": [
       "lyria of lagalos"
@@ -6074,7 +6074,7 @@
      "name": "Marbles",
      "color": "Vert",
      "facts": [
-      "Green hacker for the Republic and a member of Darrow's elite team."
+      "Vert hacker for the Republic and a member of Darrow's elite team."
      ],
      "groups": [
       {
@@ -6170,7 +6170,7 @@
      "name": "Min-Min",
      "color": "Rouge",
      "facts": [
-      "Red explosives expert in the Republic's army and a member of Darrow's elite team."
+      "Rouge explosives expert in the Republic's army and a member of Darrow's elite team."
      ],
      "groups": [
       {
@@ -6607,7 +6607,7 @@
      ],
      "facts": [
       "Capitaine de vaisseau.",
-      "Blue from Phobos, one of the great commanders of the Republic Navy."
+      "Bleue from Phobos, one of the great commanders of the Republic Navy."
      ],
      "groups": [
       {
@@ -6630,7 +6630,7 @@
      ],
      "facts": [
       "Capitaine de vaisseau.",
-      "Blue from Phobos, one of the great commanders of the Republic Navy."
+      "Bleue from Phobos, one of the great commanders of the Republic Navy."
      ],
      "death": "Died during the battle for Mercury.",
      "groups": [
@@ -6878,7 +6878,7 @@
      "color": "Or",
      "facts": [
       "Howler.",
-      "Gold from Mars, one of the original members of Darrow's elite team since the Institute. Married to Clown."
+      "Or from Mars, one of the original members of Darrow's elite team since the Institute. Married to Clown."
      ],
      "groups": [
       {
@@ -6928,7 +6928,7 @@
      "facts": [
       "Politico en chef de House Augustus."
      ],
-     "death": "Killed by the Golds of his own camp.",
+     "death": "Killed by the Ors of his own camp.",
      "groups": [
       {
        "id": "velocitor",
@@ -6976,7 +6976,7 @@
      ],
      "facts": [
       "Le Copper Tribune, chef du Copper bloc.",
-      "Copper from Luna, a lawyer and senator for the Coppers."
+      "Cuivre from Luna, a lawyer and senator for the Cuivres."
      ],
      "groups": [
       {
@@ -7123,7 +7123,7 @@
      "color": "Obsidienne",
      "facts": [
       "Nouveau Howler.",
-      "Sefi's brother, former leader of the Obsidians and Darrow's friend."
+      "Sefi's brother, former leader of the Obsidiens and Darrow's friend."
      ],
      "death": "Dead.",
      "groups": [
@@ -7214,7 +7214,7 @@
      "color": "Argent",
      "facts": [
       "Homme le plus riche de la Republic.",
-      "Known as Quicksilver, the richest Silver in the Republic and co-founder of the Sons of Ares."
+      "Known as Quicksilver, the richest Argent in the Republic and co-founder of the Sons of Ares."
      ],
      "groups": [
       {
@@ -7246,7 +7246,7 @@
      "name": "Rhone ti Flavinius",
      "color": "Gris",
      "facts": [
-      "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+      "Gris from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
      ],
      "search_names": [
       "rhone ti flavinius"
@@ -7257,7 +7257,7 @@
      "name": "Rhone ti Flavinius",
      "color": "Gris",
      "facts": [
-      "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+      "Gris from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
      ],
      "groups": [
       {
@@ -7278,7 +7278,7 @@
       "Dux"
      ],
      "facts": [
-      "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+      "Gris from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
      ],
      "groups": [
       {
@@ -7300,7 +7300,7 @@
       "Dux"
      ],
      "facts": [
-      "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+      "Gris from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
      ],
      "groups": [
       {
@@ -7322,7 +7322,7 @@
       "Dux"
      ],
      "facts": [
-      "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+      "Gris from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
      ],
      "death": "Killed on Lysander's orders.",
      "groups": [
@@ -7830,7 +7830,7 @@
      "name": "Screwface",
      "color": "Or",
      "facts": [
-      "Gold from Mars, one of the original members of Darrow's elite team since the Institute."
+      "Or from Mars, one of the original members of Darrow's elite team since the Institute."
      ],
      "groups": [
       {
@@ -7858,7 +7858,7 @@
      ],
      "color": "Or",
      "facts": [
-      "Gold from Mars, one of the original members of Darrow's elite team since the Institute."
+      "Or from Mars, one of the original members of Darrow's elite team since the Institute."
      ],
      "groups": [
       {
@@ -7928,7 +7928,7 @@
      "color": "Obsidienne",
      "facts": [
       "Reine des Valkyrie, sœur de Ragnar.",
-      "Queen of the Obsidians, known as the Quiet, Ragnar's sister."
+      "Queen of the Obsidiens, known as the Quiet, Ragnar's sister."
      ],
      "search_names": [
       "sefi the quiet",
@@ -7948,7 +7948,7 @@
      ],
      "facts": [
       "Reine des Valkyrie, sœur de Ragnar.",
-      "Queen of the Obsidians, known as the Quiet, Ragnar's sister."
+      "Queen of the Obsidiens, known as the Quiet, Ragnar's sister."
      ],
      "search_names": [
       "sefi the quiet",
@@ -7969,7 +7969,7 @@
      ],
      "facts": [
       "Reine des Valkyrie, sœur de Ragnar.",
-      "Queen of the Obsidians, known as the Quiet, Ragnar's sister."
+      "Queen of the Obsidiens, known as the Quiet, Ragnar's sister."
      ],
      "death": "Killed by Volsung Fá.",
      "search_names": [
@@ -8694,7 +8694,7 @@
      "name": "Theodora",
      "color": "Rose",
      "facts": [
-      "Pink from Luna, head of Virginia's intelligence services."
+      "Rose from Luna, head of Virginia's intelligence services."
      ],
      "groups": [
       {
@@ -9018,7 +9018,7 @@
      "name": "Tongueless",
      "color": "Obsidienne",
      "facts": [
-      "Obsidian whose tongue was cut out, a former Deepgrave prisoner freed by Darrow's team."
+      "Obsidien whose tongue was cut out, a former Deepgrave prisoner freed by Darrow's team."
      ],
      "groups": [
       {
@@ -9036,7 +9036,7 @@
      "name": "Tongueless",
      "color": "Obsidienne",
      "facts": [
-      "Obsidian whose tongue was cut out, a former Deepgrave prisoner freed by Darrow's team."
+      "Obsidien whose tongue was cut out, a former Deepgrave prisoner freed by Darrow's team."
      ],
      "death": "Killed by Ajax.",
      "groups": [
@@ -9096,7 +9096,7 @@
      "name": "Valdir the Unshorn",
      "color": "Obsidienne",
      "facts": [
-      "Obsidian warlord, Queen Sefi's consort."
+      "Obsidien warlord, Queen Sefi's consort."
      ],
      "search_names": [
       "valdir the unshorn"
@@ -9731,7 +9731,7 @@
      "color": "Obsidienne",
      "facts": [
       "Collègue d'Ephraim.",
-      "Obsidian thief for hire, Ephraim's partner."
+      "Obsidienne thief for hire, Ephraim's partner."
      ],
      "search_names": [
       "volga fjorgan"
@@ -9797,7 +9797,7 @@
      "name": "Xenophon",
      "color": "Blanc",
      "facts": [
-      "White from Luna, adviser to Queen Sefi."
+      "Blanc from Luna, adviser to Queen Sefi."
      ],
      "search_names": [
       "xenophon"
@@ -9808,7 +9808,7 @@
      "name": "Xenophon",
      "color": "Blanc",
      "facts": [
-      "White from Luna, adviser to Queen Sefi."
+      "Blanc from Luna, adviser to Queen Sefi."
      ],
      "groups": [
       {
@@ -9831,7 +9831,7 @@
      "name": "Zan",
      "color": "Bleu",
      "facts": [
-      "Blue from Luna, in command of the fleet that defends the moon."
+      "Bleue from Luna, in command of the fleet that defends the moon."
      ],
      "groups": [
       {
@@ -9852,7 +9852,7 @@
       "ArchImperator"
      ],
      "facts": [
-      "Blue from Luna, in command of the fleet that defends the moon."
+      "Bleue from Luna, in command of the fleet that defends the moon."
      ],
      "groups": [
       {

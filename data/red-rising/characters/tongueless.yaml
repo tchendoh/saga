@@ -14,9 +14,9 @@ death:
 facts:
   - since: da
     value:
-      fr: "Obsidien privé de sa langue, ancien prisonnier de Deepgrave libéré par
+      fr: "{term:obsidian} privé de sa langue, ancien prisonnier de Deepgrave libéré par
         l'équipe de Darrow."
-      en: "Obsidian whose tongue was cut out, a former Deepgrave prisoner freed by
+      en: "{term:obsidian} whose tongue was cut out, a former Deepgrave prisoner freed by
         Darrow's team."
 memberships:
   - group: republic
