@@ -44,6 +44,16 @@ private struct SagaView: View {
                             CharacterSheetView(character: character, content: content, position: position)
                         }
                     }
+                    .navigationDestination(for: GroupLink.self) { link in
+                        if let group = content.group(id: link.id, at: position) {
+                            GroupView(group: group, content: content, position: position)
+                        }
+                    }
+                    .navigationDestination(for: GroupKindLink.self) { link in
+                        if let kind = content.groupKind(id: link.id) {
+                            GroupKindView(kind: kind, content: content, position: position)
+                        }
+                    }
             } else {
                 PositionPickerView(content: content, current: nil) { savedPosition = $0 }
             }

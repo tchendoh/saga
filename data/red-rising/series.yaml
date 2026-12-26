@@ -56,19 +56,40 @@ terms:
   # TODO: verify French-edition names before adding entries.
   []
 # Les sortes de groupes de cette saga, dans l'ordre où la fiche les montre (voir docs/data.md).
+# TODO : les descriptions sont des ébauches de Claude, à réécrire.
 groupKinds:
   - id: family
     label: { fr: Maison, en: House }
+    plural: { fr: Maisons, en: Houses }
+    description:
+      fr: Une Maison est une famille de la plus haute caste. Ses membres en portent le nom, et son influence dépend de ses alliances.
+      en: A House is a family of the highest caste. Its members carry its name, and its influence depends on its alliances.
   - id: school-house
     label: { fr: Maison, en: House }
+    plural: { fr: Maisons, en: Houses }
     context: { fr: À l'Institut, en: At the Institute }
+    description:
+      fr: À l'Institut, les élèves sont répartis entre des Maisons nommées d'après des dieux romains. Elles s'affrontent pendant toute leur formation.
+      en: At the Institute, students are sorted into Houses named after Roman gods. The Houses compete throughout their training.
     until: rr:c44 # l'Institut se termine avec le tome 1
   - id: side
     label: { fr: Camp, en: Side }
+    plural: { fr: Camps, en: Sides }
+    description:
+      fr: Un camp est une puissance politique, avec son gouvernement, son territoire et ses forces armées.
+      en: A side is a political power, with its own government, territory and armed forces.
   - id: faction
     label: { fr: Allégeance, en: Allegiance }
+    plural: { fr: Allégeances, en: Allegiances }
+    description:
+      fr: Une allégeance est un mouvement ou une organisation que l'on sert, en dehors de sa famille et de sa caste.
+      en: An allegiance is a movement or an organization that people serve, beyond their family and caste.
   - id: institution
     label: { fr: Fonction, en: Office }
+    plural: { fr: Fonctions, en: Offices }
+    description:
+      fr: Une fonction est une charge officielle, que l'on exerce au sein d'un groupe restreint.
+      en: An office is an official position, held within a select group.
 groups:
   - { id: andromedus, name: Andromedus, kind: family }
   - { id: arcos, name: Arcos, kind: family }

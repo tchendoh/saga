@@ -1,5 +1,5 @@
 {
- "release": 4,
+ "release": 5,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -455,24 +455,34 @@
  "group_kinds": [
   {
    "id": "family",
-   "label": "House"
+   "label": "House",
+   "plural": "Houses",
+   "description": "A House is a family of the highest caste. Its members carry its name, and its influence depends on its alliances."
   },
   {
    "id": "school-house",
    "label": "House",
+   "plural": "Houses",
+   "description": "At the Institute, students are sorted into Houses named after Roman gods. The Houses compete throughout their training.",
    "context": "At the Institute"
   },
   {
    "id": "side",
-   "label": "Side"
+   "label": "Side",
+   "plural": "Sides",
+   "description": "A side is a political power, with its own government, territory and armed forces."
   },
   {
    "id": "faction",
-   "label": "Allegiance"
+   "label": "Allegiance",
+   "plural": "Allegiances",
+   "description": "An allegiance is a movement or an organization that people serve, beyond their family and caste."
   },
   {
    "id": "institution",
-   "label": "Office"
+   "label": "Office",
+   "plural": "Offices",
+   "description": "An office is an official position, held within a select group."
   }
  ],
  "colors": [

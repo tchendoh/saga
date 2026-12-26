@@ -68,6 +68,10 @@ class GroupKind(StrictModel):
 
     id: str
     label: BothLanguages
+    # Le titre de la page qui liste ces groupes.
+    plural: BothLanguages
+    # Ce que c'est, en général. Sans date : le texte doit être vrai et sans divulgâcheur dès le début de la saga.
+    description: BothLanguages | None = None
     # Le cadre de ces appartenances, par exemple « À l'Institut ».
     context: BothLanguages | None = None
     # Dernière position où elles sont actuelles. Une fiche peut préciser sa propre fin.

@@ -129,7 +129,7 @@ struct CharacterListView: View {
 }
 
 /// Une ligne : la caste, le nom, puis la dernière chose apprise ou ce qui a fait trouver le personnage.
-private struct CharacterRow: View {
+struct CharacterRow: View {
     let character: KnownCharacter
     let color: SagaContent.SheetColor?
     let detail: String?

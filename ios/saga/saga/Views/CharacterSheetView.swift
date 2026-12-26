@@ -96,17 +96,23 @@ struct CharacterSheetView: View {
     }
 
     private func groupRow(_ group: CharacterSheet.Group) -> some View {
-        LabeledContent {
-            Text(group.name)
-        } label: {
-            let kind = content.groupKind(of: group)
-            Text(kind?.label ?? "Groupe")
-            if let context = kind?.context { Text(context) }
+        NavigationLink(value: GroupLink(id: group.id)) {
+            LabeledContent {
+                Text(group.name)
+            } label: {
+                let kind = content.groupKind(of: group)
+                Text(kind?.label ?? "Groupe")
+                if let context = kind?.context { Text(context) }
+            }
         }
     }
 }
 
 /// Ce qu'on touche pour ouvrir une autre fiche.
+///
+/// `visit` rend chaque lien unique. Sinon, iOS grise la ligne d'une page déjà ouverte plus haut :
+/// dans Mars, Antonia aurait l'air sélectionnée quand on arrive de sa fiche.
 struct CharacterLink: Hashable {
     let id: String
+    private let visit = UUID()
 }

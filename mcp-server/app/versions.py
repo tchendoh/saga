@@ -40,7 +40,13 @@ def color_content(color: Color, edition: Edition) -> dict[str, Any]:
 
 def group_kind_content(kind: GroupKind, language: Language) -> dict[str, Any]:
     """Une sorte de groupe et ses libellés. L'app n'en connait aucune d'avance."""
-    content = {"id": kind.id, "label": getattr(kind.label, language)}
+    content = {
+        "id": kind.id,
+        "label": getattr(kind.label, language),
+        "plural": getattr(kind.plural, language),
+    }
+    if kind.description:
+        content["description"] = getattr(kind.description, language)
     if kind.context:
         content["context"] = getattr(kind.context, language)
     return content

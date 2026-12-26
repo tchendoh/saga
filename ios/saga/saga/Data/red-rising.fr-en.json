@@ -1,5 +1,5 @@
 {
- "release": 4,
+ "release": 5,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -455,24 +455,34 @@
  "group_kinds": [
   {
    "id": "family",
-   "label": "Maison"
+   "label": "Maison",
+   "plural": "Maisons",
+   "description": "Une Maison est une famille de la plus haute caste. Ses membres en portent le nom, et son influence dépend de ses alliances."
   },
   {
    "id": "school-house",
    "label": "Maison",
+   "plural": "Maisons",
+   "description": "À l'Institut, les élèves sont répartis entre des Maisons nommées d'après des dieux romains. Elles s'affrontent pendant toute leur formation.",
    "context": "À l'Institut"
   },
   {
    "id": "side",
-   "label": "Camp"
+   "label": "Camp",
+   "plural": "Camps",
+   "description": "Un camp est une puissance politique, avec son gouvernement, son territoire et ses forces armées."
   },
   {
    "id": "faction",
-   "label": "Allégeance"
+   "label": "Allégeance",
+   "plural": "Allégeances",
+   "description": "Une allégeance est un mouvement ou une organisation que l'on sert, en dehors de sa famille et de sa caste."
   },
   {
    "id": "institution",
-   "label": "Fonction"
+   "label": "Fonction",
+   "plural": "Fonctions",
+   "description": "Une fonction est une charge officielle, que l'on exerce au sein d'un groupe restreint."
   }
  ],
  "colors": [

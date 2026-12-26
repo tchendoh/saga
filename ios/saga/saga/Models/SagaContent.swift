@@ -33,8 +33,18 @@ nonisolated struct SagaContent: Decodable, Sendable {
         let id: String
         /// « Maison », « Camp »…
         let label: String
+        /// « Maisons » : le titre de la page qui les liste.
+        let plural: String
+        /// Ce que c'est, en général.
+        let description: String?
         /// Le cadre de ces appartenances, par exemple « À l'Institut ».
         let context: String?
+
+        /// « Maison, à l'Institut ».
+        var fullLabel: String {
+            guard let context else { return label }
+            return "\(label), \(context.prefix(1).lowercased())\(context.dropFirst())"
+        }
     }
 
     struct SheetColor: Decodable, Equatable, Sendable {

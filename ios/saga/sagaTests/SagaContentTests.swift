@@ -79,7 +79,8 @@ struct RedRisingTests {
 
         let mars = try #require(sevro.sheet.formerGroups.first)
         #expect(mars.name == "Mars")
-        #expect(content.groupKind(of: mars) == .init(id: "school-house", label: "Maison", context: "À l'Institut"))
+        #expect(content.groupKind(of: mars)?.label == "Maison")
+        #expect(content.groupKind(of: mars)?.context == "À l'Institut")
     }
 
     @Test("La maison passe avant l'allégeance, comme déclaré par la saga")
@@ -242,5 +243,43 @@ struct SoundMatchTests {
     func futureCharacterStaysHidden() {
         #expect(!names(like: "efreim", at: "gs:c21").contains { $0.hasPrefix("Ephraim") })
         #expect(names(like: "gandalf", at: "da:c57").isEmpty)
+    }
+}
+
+/// Les pages des groupes.
+struct KnownGroupTests {
+    let content: SagaContent
+
+    init() throws {
+        content = try SagaContent.bundled()
+    }
+
+    @Test("Pendant l'Institut, les membres de Mars sont actuels ; ensuite, ils sont anciens")
+    func marsBecomesThePast() throws {
+        let during = try #require(content.group(id: "mars", at: "rr:c30"))
+        #expect(during.members.contains { $0.id == "sevro" })
+        #expect(during.formerMembers.isEmpty)
+
+        let after = try #require(content.group(id: "mars", at: "gs:c21"))
+        #expect(after.members.isEmpty)
+        #expect(after.formerMembers.count == 13)
+    }
+
+    @Test("Un groupe reste inconnu tant qu'on n'en connait aucun membre")
+    func unknownGroup() {
+        #expect(content.group(id: "mars", at: "rr:c1") == nil)
+        #expect(content.group(id: "inconnu", at: "gs:c21") == nil)
+        #expect(content.groups(ofKind: "side", at: "rr:c1").isEmpty)
+    }
+
+    @Test("Les groupes les plus nombreux passent en premier")
+    func largestFirst() {
+        #expect(content.groups(ofKind: "family", at: "gs:c21").first?.group.name == "Bellona")
+        #expect(content.groups(ofKind: "school-house", at: "gs:c21").map(\.group.name) == ["Mars", "Minerva", "Pluto", "Diana"])
+    }
+
+    @Test func kindsHaveAFullLabel() {
+        #expect(content.groupKind(id: "school-house")?.fullLabel == "Maison, à l'Institut")
+        #expect(content.groupKind(id: "side")?.fullLabel == "Camp")
     }
 }

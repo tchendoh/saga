@@ -62,7 +62,9 @@ def test_only_the_metal_castes_are_metallic(content):
 
 def test_group_kinds_come_with_their_labels(content):
     kinds = {kind["id"]: kind for kind in content["group_kinds"]}
-    assert kinds["school-house"] == {"id": "school-house", "label": "Maison", "context": "À l'Institut"}
+    house = kinds["school-house"]
+    assert (house["label"], house["plural"], house["context"]) == ("Maison", "Maisons", "À l'Institut")
+    assert all(kind["description"] for kind in content["group_kinds"])
     assert (content["title"], content["medium"]) == ("Red Rising", "books")
 
 

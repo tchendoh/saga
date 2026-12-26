@@ -48,13 +48,19 @@ Chaque saga déclare **ses propres sortes** dans son `series.yaml`, dans l'ordre
 groupKinds:
   - id: family
     label: { fr: Maison, en: House }
+    plural: { fr: Maisons, en: Houses }   # le titre de la page qui liste ces groupes
+    description:                          # facultatif : ce que c'est
+      fr: Une Maison est une famille…
+      en: A House is a family…
   - id: school-house
     label: { fr: Maison, en: House }
+    plural: { fr: Maisons, en: Houses }
     context: { fr: À l'Institut, en: At the Institute }   # facultatif : le cadre de ces appartenances
     until: rr:c44                                         # facultatif : dernière position où elles sont actuelles
 ```
 
 - Après `until`, l'appartenance passe dans les anciennes (`former_groups`), pour tous les personnages à la fois. Une fiche peut préciser sa propre fin avec le `until` de l'appartenance.
+- La `description` n'a pas de date : elle reste générale, vraie et sans divulgâcheur dès le début de la saga. Elle dit ce qu'est une Maison, jamais ce qui arrive à l'une d'elles.
 - Le `kind` de chaque groupe doit être déclaré dans cette liste, sinon les données sont refusées.
 - **Red Rising seulement pour l'instant.** Game of Thrones utilise encore les sept sortes communes de l'ancien site, ci-dessous. L'ancien site n'accepte que ces `id`, mais une nouvelle saga n'a pas à s'y limiter.
 
