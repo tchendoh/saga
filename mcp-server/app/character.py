@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 
 from app.series import BothLanguages, EditionText, StrictModel
 
@@ -80,7 +80,10 @@ class Portrait(StrictModel):
 
 
 class Character(StrictModel):
+    # Lisible, pour écrire les données. Il peut changer.
     id: str
+    # Constant, pour l'app. Obligatoire dans une fiche : vérifié par find_uid_problems (loading.py).
+    uid: str = Field(default="", pattern=r"^[a-z][a-z0-9]{7}$")
     # Peut manquer dans la fiche : il est alors déduit des présences (voir loading.py).
     introduced: str = ""
     names: list[DatedText]

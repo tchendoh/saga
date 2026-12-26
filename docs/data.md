@@ -19,6 +19,7 @@ data/
 
 - Le nom du fichier n'a pas d'importance, mais on le fait correspondre à l'`id`.
 - L'`id` est en minuscules, chiffres et tirets (`pax-telemanus`). Deux personnages qui portent le même nom ont deux `id` distincts (`pax` pour le fils de Darrow, `pax-telemanus` pour l'élève de l'Institut).
+- L'`uid` (`stv4dj7w`) est l'identifiant de la fiche pour l'app : une lettre suivie de sept lettres ou chiffres au hasard. **On ne le change jamais et on ne le réutilise pas**, même si le nom ou l'`id` change. Il est obligatoire dans les fiches de personnages de Red Rising : si on l'oublie, l'erreur de chargement du serveur Python en propose un. L'ancien site l'ignore.
 - Les données sont validées au chargement : une erreur affiche la liste de tous les problèmes trouvés.
 
 ## Qui représente quoi
