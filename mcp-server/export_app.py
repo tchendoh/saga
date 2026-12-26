@@ -4,12 +4,16 @@ Un fichier par combinaison : red-rising.fr-en.json = descriptions en français, 
 """
 
 import json
+import shutil
 from typing import get_args
 
 from app.loading import SeriesData, load_red_rising
-from app.paths import EXPORT_DIR
+from app.paths import APP_DATA_DIR, EXPORT_DIR
 from app.series import Edition, Language
 from app.versions import app_content, with_release
+
+# L'app commence en français, avec les noms de l'édition anglaise.
+BUNDLED = ["red-rising.fr-en.json"]
 
 
 def main() -> None:
@@ -18,6 +22,11 @@ def main() -> None:
     for language in get_args(Language):
         for edition in get_args(Edition):
             export(data, language, edition)
+
+    APP_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    for name in BUNDLED:
+        shutil.copyfile(EXPORT_DIR / name, APP_DATA_DIR / name)
+        print(f"{name} : copié dans le projet Xcode")
 
 
 def export(data: SeriesData, language: Language, edition: Edition) -> None:

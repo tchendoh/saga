@@ -1,0 +1,90 @@
+//
+//  SagaContent.swift
+//  saga
+//
+
+import Foundation
+
+/// Une saga complète, lue dans un fichier produit par `mcp-server/export_app.py`.
+///
+/// Elle contient toute l'histoire, y compris la suite. Les fiches brutes sont donc privées :
+/// le reste de l'app passe par `characters(at:)` et `character(id:at:)`, qui exigent une position.
+nonisolated struct SagaContent: Decodable, Sendable {
+    let series: String
+    let release: Int
+    let books: [Book]
+    /// Toutes les positions, dans l'ordre de lecture.
+    let positions: [String]
+
+    private let characters: [StoredCharacter]
+
+    struct Book: Decodable, Identifiable, Sendable {
+        let id: String
+        let title: String
+    }
+
+    /// Un personnage et toutes ses fiches, de la première à la dernière.
+    private struct StoredCharacter: Decodable, Sendable {
+        let id: String
+        let gender: String?
+        let versions: [CharacterSheet]
+    }
+}
+
+/// Un personnage que le lecteur a déjà rencontré, avec ce qu'il en sait.
+nonisolated struct KnownCharacter: Identifiable, Equatable, Sendable {
+    /// Constant d'une version à l'autre. Ne jamais l'afficher : il peut trahir un nom à venir.
+    let id: String
+    let gender: String?
+    let sheet: CharacterSheet
+    /// Vrai si le personnage apparait à la position même du lecteur.
+    let isNew: Bool
+}
+
+nonisolated extension SagaContent {
+    /// Les personnages déjà rencontrés. Vide si la position n'existe pas.
+    func characters(at position: String) -> [KnownCharacter] {
+        guard let reached = reachedPositions(at: position) else { return [] }
+        return characters.compactMap { known($0, reached: reached, position: position) }
+    }
+
+    /// Un personnage, ou nil si le lecteur ne le connait pas encore (ou s'il n'existe pas).
+    func character(id: String, at position: String) -> KnownCharacter? {
+        guard let reached = reachedPositions(at: position),
+              let character = characters.first(where: { $0.id == id }) else { return nil }
+        return known(character, reached: reached, position: position)
+    }
+
+    /// Les positions que le lecteur a atteintes, la sienne comprise.
+    private func reachedPositions(at position: String) -> Set<String>? {
+        guard let index = positions.firstIndex(of: position) else { return nil }
+        return Set(positions[...index])
+    }
+
+    /// La règle de Saga : la bonne fiche est la dernière dont le point de départ est atteint.
+    private func known(_ character: StoredCharacter, reached: Set<String>, position: String) -> KnownCharacter? {
+        guard let sheet = character.versions.last(where: { reached.contains($0.from) }) else { return nil }
+        return KnownCharacter(
+            id: character.id,
+            gender: character.gender,
+            sheet: sheet,
+            isNew: character.versions.first?.from == position
+        )
+    }
+}
+
+nonisolated extension SagaContent {
+    init(json: Data) throws {
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        self = try decoder.decode(SagaContent.self, from: json)
+    }
+
+    /// Le fichier livré avec l'app.
+    static func bundled(_ name: String = "red-rising.fr-en") throws -> SagaContent {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json") else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        return try SagaContent(json: Data(contentsOf: url))
+    }
+}

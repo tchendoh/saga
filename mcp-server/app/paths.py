@@ -10,3 +10,6 @@ DATA_DIR = REPO_ROOT / "data"
 
 # Les fichiers de l'app iOS. « v1 » est le numéro du format : il change si une ancienne app ne sait plus les lire.
 EXPORT_DIR = REPO_ROOT / "mcp-server" / "export" / "v1"
+
+# Les fichiers livrés avec l'app, copiés dans le projet Xcode.
+APP_DATA_DIR = REPO_ROOT / "ios" / "saga" / "saga" / "Data"

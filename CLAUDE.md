@@ -33,6 +33,14 @@ Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute u
 
 Parcours des données dans `mcp-server/app/` : `loading.py` lit et valide les YAML, `positions.py` donne l'ordre de lecture, `visibility.py` contient les règles, `search.py` trouve un personnage parmi les noms connus du lecteur, `character_view.py` construit la fiche filtrée. `versions.py` en tire les fichiers de l'app. Rien ne sort du serveur sans passer par `character_view.py`.
 
+## App iOS
+
+Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de versions et choisit la fiche selon la position ; `Models/CharacterSheet.swift` décrit une fiche.
+
+- Le fichier contient toute la saga : ses fiches brutes restent `private`, et le reste de l'app passe par `characters(at:)` et `character(id:at:)`.
+- Ne jamais afficher un `id`.
+- `Data/red-rising.fr-en.json` est copié par `export_app.py` : ne pas le modifier à la main.
+
 ## Règles du serveur MCP
 
 - Python lit directement les YAML de `data/` et les valide avec Pydantic. Il ne dépend pas de `web/`.
