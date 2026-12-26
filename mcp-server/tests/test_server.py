@@ -5,7 +5,7 @@ import asyncio
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
-from server import mcp
+from server import data, mcp
 
 
 def call_get_character(name: str, position: str) -> dict:
@@ -42,3 +42,16 @@ def test_book_alone_places_the_reader_at_its_start():
 def test_position_is_required():
     tools = asyncio.run(mcp.list_tools())
     assert tools[0].input_schema["required"] == ["name", "position"]
+
+
+def test_unknown_position_explains_the_format():
+    message = error_message("Darrow", "chapitre 10")
+    assert "« chapitre 10 » n'existe pas" in message
+    assert "rr:c10" in message
+
+
+def test_position_description_lists_every_book():
+    tools = asyncio.run(mcp.list_tools())
+    description = tools[0].input_schema["properties"]["position"]["description"]
+    for book in data.series.books:
+        assert f"{book.id} (" in description
