@@ -8,7 +8,6 @@ from app.character import Character
 from app.paths import DATA_DIR
 from app.positions import series_positions
 from app.series import Series, StrictModel
-from app.uid import new_uid
 
 
 class SeriesData(StrictModel):
@@ -39,7 +38,7 @@ def load_series(folder: Path) -> SeriesData:
         characters[character.id] = character
 
     data = SeriesData(series=series, positions=positions, characters=characters)
-    problems = find_problems(data) + find_uid_problems(characters)
+    problems = find_problems(data)
     if problems:
         raise ValueError("Données invalides :\n- " + "\n- ".join(problems))
     return data
@@ -59,20 +58,6 @@ def find_first_mentions(appearances: dict[str, list[str]], positions: list[str])
         for character_id in appearances.get(position, []):
             first_mentions.setdefault(character_id, position)
     return first_mentions
-
-
-def find_uid_problems(characters: dict[str, Character]) -> list[str]:
-    """Fiches sans identifiant unique, ou qui partagent le même."""
-    problems = []
-    owners: dict[str, str] = {}
-    for character in characters.values():
-        if not character.uid:
-            problems.append(f"{character.id} : uid manquant, ajoutez par exemple « uid: {new_uid()} »")
-        elif character.uid in owners:
-            problems.append(f"{character.id} : même uid que « {owners[character.uid]} »")
-        else:
-            owners[character.uid] = character.id
-    return problems
 
 
 def find_problems(data: SeriesData) -> list[str]:

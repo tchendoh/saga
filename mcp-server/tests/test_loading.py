@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.character import Character
-from app.loading import find_first_mentions, find_problems, find_uid_problems
+from app.loading import find_first_mentions, find_problems
 from app.series import Book
 
 
@@ -33,23 +33,3 @@ def test_misspelled_field_is_refused():
 def test_opening_section_cannot_use_a_reserved_code():
     with pytest.raises(ValidationError):
         Book(id="da", opening=["p"])
-
-
-def test_every_sheet_has_its_own_uid(red_rising):
-    assert find_uid_problems(red_rising.characters) == []
-
-
-def test_missing_uid_is_a_problem():
-    paul = Character(id="paul", names=[])
-    assert "paul : uid manquant" in find_uid_problems({"paul": paul})[0]
-
-
-def test_shared_uid_is_a_problem():
-    paul = Character(id="paul", uid="k7m2xq9d", names=[])
-    jean = Character(id="jean", uid="k7m2xq9d", names=[])
-    assert find_uid_problems({"paul": paul, "jean": jean}) == ["jean : même uid que « paul »"]
-
-
-def test_misshapen_uid_is_refused():
-    with pytest.raises(ValidationError):
-        Character(id="paul", uid="Paul", names=[])
