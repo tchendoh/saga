@@ -128,7 +128,9 @@ def create_app(data: SeriesData, references: dict[str, dict], folder: Path, read
         body = await json_body(request)
         try:
             confirmed = body.pop("confirmed", [])
-            summary = save_summary(folder, positions, position, Summary.model_validate(body), confirmed)
+            # La page n'envoie que les textes modifiés : une traduction ajoutée au fichier entretemps est gardée.
+            texts = read_summaries(folder, positions).get(position, Summary()).texts()
+            summary = save_summary(folder, positions, position, Summary.model_validate(texts | body), confirmed)
         except ValueError as error:
             raise HTTPException(400, str(error)) from error
         return JSONResponse({"summary": summary.model_dump(by_alias=True)})

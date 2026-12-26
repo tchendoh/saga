@@ -166,6 +166,7 @@ c1:
 - `outdated` nomme les versions tirées d'un original qui a changé depuis. L'éditeur le tient à jour : modifier une version, ou cliquer sur « Encore bonne », la retire de la liste. Un changement fait à la main dans le YAML n'est pas détecté.
 
 - Un résumé sera montré une fois le chapitre terminé.
+- « Copier la demande pour Claude », dans l'éditeur, copie une demande de traduction pour tous les chapitres écrits dont une version manque ou est périmée, à coller dans Claude Code.
 - L'éditeur réécrit le fichier au complet : un commentaire ajouté à la main serait perdu.
 - Les notes de référence affichées dans l'éditeur viennent de `sources/` et n'entrent jamais dans `data/` (voir `sources.md`).
 

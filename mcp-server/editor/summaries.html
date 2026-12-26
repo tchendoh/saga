@@ -14,6 +14,8 @@
   nav header, nav footer { padding: 14px; display: grid; gap: 6px; font-size: 14px; }
   nav footer { border-top: 1px solid var(--line); }
   nav select { width: 100%; padding: 5px; }
+  #copy-request { padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--page); cursor: pointer; }
+  #copy-request:disabled { color: var(--muted); cursor: default; }
   #chapters { flex: 1; overflow: auto; list-style: none; margin: 0; padding: 0 8px 8px; }
   #chapters button { width: 100%; display: flex; gap: 8px; text-align: left; padding: 6px 8px; border: 0; border-radius: 6px; background: none; font-size: 14px; cursor: pointer; }
   #chapters button:hover:enabled { background: var(--line); }
@@ -53,6 +55,8 @@
     <label for="book">Tome</label>
     <select id="book"></select>
     <p class="note" id="progress"></p>
+    <button id="copy-request">Copier la demande pour Claude</button>
+    <p class="note" id="to-translate" role="status"></p>
   </header>
   <ul id="chapters"></ul>
   <footer>
@@ -151,6 +155,36 @@ function showList() {
     return item;
   }));
   $("progress").textContent = `${chapters.filter((c) => c.written).length} sur ${chapters.length} écrits`;
+  showRequest();
+}
+
+// Tous les tomes : les chapitres écrits dont une version manque ou n'est plus à jour.
+const toTranslate = () => library.books.flatMap((b) => b.chapters).filter((c) => c.written && (!c.complete || c.outdated));
+
+function showRequest() {
+  const { length } = toTranslate();
+  $("copy-request").disabled = !length;
+  $("to-translate").textContent = length ? `${length} chapitre${length > 1 ? "s" : ""} à traduire, tous tomes confondus` : "Aucun chapitre à traduire";
+}
+
+function request() {
+  const positions = toTranslate().map((c) => c.position).join(", ");
+  return `Traduis mes résumés de chapitres de Saga (dépôt ~/Dev/saga).
+
+Chapitres à traiter : ${positions}
+
+Contexte :
+- J'écris la version « fr-en » : en français, avec les noms de l'édition anglaise. C'est l'original : ne le modifie pas. Si tu y vois une erreur, signale-la-moi.
+- Mes textes sont dans data/red-rising/summaries/, un fichier par tome (« rr:c1 » est l'entrée c1 de rr.yaml). Le format est expliqué dans docs/data.md, section « Résumés de chapitres ».
+
+À faire, pour chaque chapitre, seulement si la version manque ou figure dans « outdated » :
+1. « fr-fr » : le même texte, avec les noms et les termes de l'édition française. Adapte les articles et les accords (« le Gold » devient « l'Or »).
+2. « en-en » : une traduction anglaise naturelle, avec les termes de l'édition anglaise.
+
+Règles :
+- Ne devine aucun terme de l'édition française. Sers-toi de ceux des données, et demande-moi les autres en une seule liste avant d'écrire les versions « fr-fr » concernées.
+- N'ajoute aucun fait absent de mon texte, et ne me révèle rien des chapitres suivants.
+- Enregistre avec save_summary (mcp-server/app/summaries.py), qui tient « outdated » à jour. Je relirai ensuite dans l'éditeur.`;
 }
 
 function count() {
@@ -162,6 +196,29 @@ function count() {
 
 function showOutdated() {
   for (const version of ["fr-fr", "en-en"]) $(`outdated-${version}`).hidden = !saved.outdated.includes(version);
+}
+
+// Après un enregistrement, une case modifiée entretemps garde ce qui vient d'y être tapé.
+function show(summary, sent = texts()) {
+  const now = texts();
+  for (const version of versions) if (now[version] === sent[version]) $(version).value = summary[version];
+  saved = summary;
+  if (summary["fr-fr"] || summary["en-en"]) $("translations").open = true;
+  showOutdated();
+  count();
+}
+
+// Au retour dans la page : montre les traductions enregistrées entretemps, sans toucher à un texte en cours.
+async function refresh() {
+  if (!current || isDirty()) return;
+  const position = current;
+  try {
+    const { summary } = await api(`chapters/${position}`);
+    await loadLibrary();
+    if (position !== current || isDirty()) return;
+    if (versions.some((version) => summary[version] !== saved[version]) || summary.outdated.join() !== saved.outdated.join()) show(summary);
+    showList();
+  } catch (error) { status(error.message, true); }
 }
 
 async function open(position) {
@@ -193,9 +250,9 @@ async function open(position) {
 async function save(confirmed = []) {
   if (!current) return false;
   const sent = texts();
+  const changed = Object.fromEntries(versions.filter((version) => sent[version] !== saved[version]).map((version) => [version, sent[version]]));
   try {
-    saved = (await api(`chapters/${current}`, { ...sent, confirmed })).summary;
-    showOutdated();
+    show((await api(`chapters/${current}`, { ...changed, confirmed })).summary, sent);
     await loadLibrary();
     showList();
     status("Enregistré.");
@@ -207,6 +264,14 @@ function firstReadable() { return book().chapters.find((c) => !c.locked && !c.wr
 
 $("save").onclick = () => save();
 for (const button of document.querySelectorAll("[data-confirm]")) button.onclick = () => save([button.dataset.confirm]);
+$("copy-request").onclick = async () => {
+  if (isDirty()) return status("Enregistrez d'abord votre texte.", true);
+  try {
+    await navigator.clipboard.writeText(request());
+    $("to-translate").textContent = "Copié : collez-le dans Claude.";
+  } catch { $("to-translate").textContent = "Le navigateur a refusé la copie."; }
+};
+addEventListener("focus", refresh);
 $("next").onclick = async () => {
   const all = library.books.flatMap((b) => b.chapters);
   const next = all[all.findIndex((c) => c.position === current) + 1];

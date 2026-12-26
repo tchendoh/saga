@@ -98,3 +98,9 @@ def test_a_translation_is_up_to_date_once_changed_or_confirmed(client):
 def test_a_missing_translation_is_not_outdated(client):
     save(client, **{"fr-fr": "", "en-en": ""})
     assert save(client, **{"fr-en": "Deux Golds.", "fr-fr": "", "en-en": ""}) == []
+
+
+def test_saving_one_text_keeps_the_others(client):
+    save(client)
+    summary = client.put("/api/chapters/rr:c1", json={"fr-en": "Deux Golds."}).json()["summary"]
+    assert summary == {"fr-en": "Deux Golds.", "fr-fr": "Un Or.", "en-en": "A Gold.", "outdated": ["fr-fr", "en-en"]}
