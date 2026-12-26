@@ -47,6 +47,11 @@ Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
 - **Retrouver son chapitre** : pour ceux qui écoutent un livre audio sans voir les chapitres. Le lecteur dit ce qui vient d'arriver, Saga propose le chapitre à partir des `events` des résumés.
   - Ne jamais afficher l'évènement trouvé, seulement le numéro du chapitre : la recherche porte sur des chapitres peut-être pas encore lus.
   - Chercher d'abord près de la dernière position connue ; en cas de doute, demander un autre détail.
+  - **Pourcentage de l'histoire** (idée du 26 décembre 2026) : le lecteur donne la partie, la piste et le temps écoulé, Saga en tire un pourcentage, donc quelques chapitres probables, et la description choisit parmi eux.
+    - Une table par version audio : le même chapitre ne tombe pas au même pourcentage dans le livre audio et dans GraphicAudio, qui n'abrège pas toutes les scènes également.
+    - Livre audio ordinaire (tome 1 : 16 h 12) : la durée de chaque chapitre est connue, la table se calcule. Source : Audnexus (`api.audnex.us/books/B00I2VWW5U/chapters`), service communautaire non officiel, dont les conditions sont à vérifier avant de publier quoi que ce soit.
+    - GraphicAudio (tome 1 : deux parties, 15 h 50) : 13 pistes, la plupart d'environ 75 minutes, sans lien avec les chapitres du roman, même celles nommées « Chapter 1 » à « Chapter 7 » dans la deuxième partie. Partir de la table du livre audio, puis la corriger avec des endroits dont on connait le chapitre.
+    - À tester : l'écart, en chapitres, sur quelques endroits connus de GraphicAudio.
   - À décider : la recherche hors ligne, y compris sur un iPhone sans Apple Intelligence, et les évènements en anglais pour ceux qui cherchent dans cette langue.
 - **Lexique** : lieux, groupes (familles, factions, institutions), grades et couleurs.
   - Allégeances : afficher leurs membres connus à la position du lecteur, à partir des fiches.
