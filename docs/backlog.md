@@ -31,6 +31,9 @@ Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
 
 - **Aider l'usager à trouver sa position**, surtout en livre audio, où les chapitres ne sont pas visibles : parties et jalons d'histoire, voir `vision.md`.
 - **Retenir la position du lecteur** pour ne pas la lui redemander. Dans l'app, elle serait gardée sur l'appareil et mise à jour par le lecteur ; le serveur ne la conserve pas.
+- **Bouton « Demander à mon IA »** (retenu le 26 décembre 2026) : prépare une question avec le personnage et la position du lecteur, à envoyer dans son app d'IA préférée, branchée au serveur MCP. C'est la façon d'utiliser son propre forfait : Anthropic interdit aux apps tierces de se servir de l'abonnement Claude de leurs usagers. Utile aussi sur les iPhone sans Apple Intelligence. Demande que le serveur soit en ligne (étape 5).
+  - À vérifier : ChatGPT (forfaits acceptés, accès mobile) et Gemini.
+  - La question ne doit contenir que ce que le lecteur connait à sa position.
 - **Questions à la voix** : reconnaitre un nom prononcé (« Sevro ») parmi les orthographes possibles : personnages, lieux, couleurs, groupes. La liste des candidats se limite à ce que le lecteur connait, sinon une correction pourrait divulgâcher.
 - **Filtrer la liste selon le tome en cours** : montrer seulement les personnages mentionnés dans le présent livre (jusqu'au chapitre du lecteur), sinon la liste devient très longue au fil des tomes. Les autres resteraient accessibles, par exemple par la recherche ou un réglage. Les fichiers de présences (`data/red-rising/appearances/`) notent déjà tout personnage nommé à chaque chapitre. Pour Game of Thrones, il faudrait l'équivalent par épisode.
 - **Lexique** : lieux, groupes (familles, factions, institutions), grades et couleurs.
