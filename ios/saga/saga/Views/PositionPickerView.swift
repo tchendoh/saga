@@ -31,8 +31,8 @@ struct PositionPickerView: View {
                 Picker("Tome", selection: book) {
                     ForEach(content.books) { Text($0.title).tag($0.id) }
                 }
-                .pickerStyle(.inline)
-                .labelsHidden()
+                // Un menu : on change rarement de tome, et une touche accidentelle ne doit rien changer.
+                .pickerStyle(.menu)
             }
 
             Section {
