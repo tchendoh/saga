@@ -19,6 +19,8 @@ data/
 
 - Le nom du fichier n'a pas d'importance, mais on le fait correspondre à l'`id`.
 - L'`id` est en minuscules, chiffres et tirets (`pax-telemanus`). Deux personnages qui portent le même nom ont deux `id` distincts (`pax` pour le fils de Darrow, `pax-telemanus` pour l'élève de l'Institut).
+- **Une fois l'app publiée, on ne renomme plus un `id`** : c'est lui qui permet à l'app de reconnaitre un personnage (favoris, liens). Un nom révélé plus tard s'ajoute dans `names`, sans toucher à l'`id`. S'il faut vraiment renommer un `id`, on ajoutera à cette seule fiche une ligne qui rappelle l'ancien (champ à créer au premier cas).
+- L'`id` n'est jamais montré au lecteur ni transmis par le serveur MCP : il peut trahir un nom à venir.
 - Les données sont validées au chargement : une erreur affiche la liste de tous les problèmes trouvés.
 
 ## Qui représente quoi
