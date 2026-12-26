@@ -27,29 +27,29 @@ def test_real_summaries_are_valid(red_rising):
 
 def test_summaries_are_saved_in_reading_order(tmp_path, red_rising):
     paragraphs = "Premier : « oui ».\n\nDeuxième."
-    save_summary(tmp_path, red_rising.positions, "rr:c10", Summary(fr=paragraphs))
-    save_summary(tmp_path, red_rising.positions, "rr:c2", Summary(fr=" Deux ", en="Two"))
+    save_summary(tmp_path, red_rising.positions, "rr:c10", Summary(fr_en=paragraphs))
+    save_summary(tmp_path, red_rising.positions, "rr:c2", Summary(fr_en=" Deux ", en_en="Two"))
     saved = read_summaries(tmp_path, red_rising.positions)
     assert list(saved) == ["rr:c2", "rr:c10"]
-    assert saved["rr:c2"] == Summary(fr="Deux", en="Two")
-    assert saved["rr:c10"].fr == paragraphs
+    assert saved["rr:c2"] == Summary(fr_en="Deux", en_en="Two")
+    assert saved["rr:c10"].fr_en == paragraphs
 
 
 def test_empty_summary_is_removed_without_touching_the_others(tmp_path, red_rising):
     for position in ("rr:c1", "rr:c2"):
-        save_summary(tmp_path, red_rising.positions, position, Summary(fr="Texte"))
-    save_summary(tmp_path, red_rising.positions, "rr:c1", Summary(fr="  "))
+        save_summary(tmp_path, red_rising.positions, position, Summary(fr_en="Texte"))
+    save_summary(tmp_path, red_rising.positions, "rr:c1", Summary(fr_en="  "))
     assert list(read_summaries(tmp_path, red_rising.positions)) == ["rr:c2"]
 
 
 def test_editor_saves_a_summary(client):
-    assert client.put("/api/chapters/rr:c1", json={"fr": "Bonjour", "en": ""}).status_code == 200
-    assert client.get("/api/chapters/rr:c1").json()["summary"] == {"fr": "Bonjour", "en": ""}
+    assert client.put("/api/chapters/rr:c1", json={"fr-en": "Bonjour"}).status_code == 200
+    assert client.get("/api/chapters/rr:c1").json()["summary"]["fr-en"] == "Bonjour"
 
 
 def test_editor_never_sends_an_unread_chapter(client):
     assert client.get("/api/chapters/rr:c3").status_code == 403
-    assert client.put("/api/chapters/rr:c3", json={"fr": "x"}).status_code == 403
+    assert client.put("/api/chapters/rr:c3", json={"fr-en": "x"}).status_code == 403
     assert "Titre rr:c2" in client.get("/api/chapters").text
     assert "Titre rr:c3" not in client.get("/api/chapters").text
 
@@ -60,7 +60,7 @@ def test_reading_further_unlocks_the_chapter(client):
 
 
 def test_another_site_cannot_write(client):
-    assert client.put("/api/chapters/rr:c1", content='{"fr": "x"}', headers={"content-type": "text/plain"}).status_code == 415
+    assert client.put("/api/chapters/rr:c1", content='{"fr-en": "x"}', headers={"content-type": "text/plain"}).status_code == 415
     assert client.get("/api/chapters", headers={"host": "example.com"}).status_code == 400
 
 
@@ -68,3 +68,33 @@ def test_chapter_number_is_not_repeated_in_the_title():
     assert clean_title("2: the Township") == "The Township"
     assert clean_title("Chapter 7: Darrow: the Calm") == "Darrow: the Calm"
     assert clean_title("Prologue") == "Prologue"
+
+
+TRANSLATED = {"fr-en": "Un Gold.", "fr-fr": "Un Or.", "en-en": "A Gold."}
+
+
+def save(client, **changes):
+    """Enregistre le résumé traduit, avec des changements, et retourne les versions périmées."""
+    response = client.put("/api/chapters/rr:c1", json=TRANSLATED | changes)
+    assert response.status_code == 200
+    return response.json()["summary"]["outdated"]
+
+
+def test_changing_the_original_makes_the_translations_outdated(client):
+    assert save(client) == []
+    assert save(client, **{"fr-en": "Deux Golds."}) == ["fr-fr", "en-en"]
+    # Toujours vrai après un nouvel enregistrement, et à la relecture du fichier.
+    assert save(client, **{"fr-en": "Deux Golds."}) == ["fr-fr", "en-en"]
+    assert client.get("/api/chapters/rr:c1").json()["summary"]["outdated"] == ["fr-fr", "en-en"]
+
+
+def test_a_translation_is_up_to_date_once_changed_or_confirmed(client):
+    save(client)
+    save(client, **{"fr-en": "Deux Golds."})
+    assert save(client, **{"fr-en": "Deux Golds.", "fr-fr": "Deux Ors."}) == ["en-en"]
+    assert save(client, **{"fr-en": "Deux Golds.", "fr-fr": "Deux Ors.", "confirmed": ["en-en"]}) == []
+
+
+def test_a_missing_translation_is_not_outdated(client):
+    save(client, **{"fr-fr": "", "en-en": ""})
+    assert save(client, **{"fr-en": "Deux Golds.", "fr-fr": "", "en-en": ""}) == []

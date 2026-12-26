@@ -1,7 +1,7 @@
 """Éditeur local des résumés de chapitres : uv run python edit_summaries.py, puis http://localhost:8765
 
 À gauche, les notes de référence, lues dans sources/ : textes de tiers, jamais commités ni publiés.
-À droite, le résumé de Saga, enregistré dans data/. Les chapitres pas encore lus ne quittent pas ce programme.
+À droite, le résumé d'Eric et les deux versions qui en sont tirées, enregistrés dans data/. Les chapitres pas encore lus ne quittent pas ce programme.
 """
 
 import json
@@ -103,8 +103,9 @@ def create_app(data: SeriesData, references: dict[str, dict], folder: Path, read
                 "position": position,
                 "locked": False,
                 "title": references.get(position, {}).get("title", ""),
-                "fr": bool(summary.fr),
-                "en": bool(summary.en),
+                "written": bool(summary.fr_en),
+                "complete": all(summary.texts().values()),
+                "outdated": bool(summary.outdated),
             }
 
         books = [
@@ -120,16 +121,17 @@ def create_app(data: SeriesData, references: dict[str, dict], folder: Path, read
     async def get_chapter(request: Request) -> JSONResponse:
         position = readable(request)
         summary = read_summaries(folder, positions).get(position, Summary())
-        return JSONResponse({"reference": references.get(position), "summary": summary.model_dump()})
+        return JSONResponse({"reference": references.get(position), "summary": summary.model_dump(by_alias=True)})
 
     async def put_chapter(request: Request) -> JSONResponse:
         position = readable(request)
         body = await json_body(request)
         try:
-            save_summary(folder, positions, position, Summary.model_validate(body))
+            confirmed = body.pop("confirmed", [])
+            summary = save_summary(folder, positions, position, Summary.model_validate(body), confirmed)
         except ValueError as error:
             raise HTTPException(400, str(error)) from error
-        return JSONResponse({"saved": True})
+        return JSONResponse({"summary": summary.model_dump(by_alias=True)})
 
     async def put_reader(request: Request) -> JSONResponse:
         position = (await json_body(request)).get("position")

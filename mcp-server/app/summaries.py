@@ -1,19 +1,39 @@
 """Les résumés de chapitres écrits pour Saga : un fichier YAML par tome, dans data/<saga>/summaries/."""
 
+from collections.abc import Collection
 from pathlib import Path
+from typing import Literal
 
 import yaml
+from pydantic import ConfigDict
 
 from app.series import StrictModel
 
 HEADER = "# Résumés écrits pour Saga, avec l'éditeur : uv run python edit_summaries.py\n"
 
 
-class Summary(StrictModel):
-    """Le résumé d'un chapitre. Il peut n'exister d'abord que dans une langue."""
+# Une version se nomme comme les fichiers de l'app : langue du texte, puis édition des noms.
+Translation = Literal["fr-fr", "en-en"]
 
-    fr: str = ""
-    en: str = ""
+
+class Summary(StrictModel):
+    """Le résumé d'un chapitre.
+
+    Eric écrit « fr-en » : en français, avec les noms de l'édition anglaise.
+    Les deux autres versions en sont tirées, puis relues.
+    """
+
+    # En Python, un nom ne peut pas contenir de trait d'union : fr_en s'écrit « fr-en » dans le YAML.
+    model_config = ConfigDict(alias_generator=lambda name: name.replace("_", "-"), populate_by_name=True)
+
+    fr_en: str = ""
+    fr_fr: str = ""
+    en_en: str = ""
+    # Les versions tirées d'un texte qui a changé depuis.
+    outdated: list[Translation] = []
+
+    def texts(self) -> dict[str, str]:
+        return {"fr-en": self.fr_en, "fr-fr": self.fr_fr, "en-en": self.en_en}
 
 
 def read_summaries(folder: Path, positions: list[str]) -> dict[str, Summary]:
@@ -28,20 +48,44 @@ def read_summaries(folder: Path, positions: list[str]) -> dict[str, Summary]:
     return summaries
 
 
-def save_summary(folder: Path, positions: list[str], position: str, summary: Summary) -> None:
-    """Enregistre un résumé. S'il est vide dans les deux langues, il est retiré du fichier."""
+def find_outdated(before: Summary, after: Summary, confirmed: Collection[str] = ()) -> list[Translation]:
+    """Les versions à mettre à jour, une fois « after » enregistré à la place de « before ».
+
+    Une version devient périmée quand le texte d'Eric change sans elle.
+    Elle ne l'est plus dès qu'on la modifie, ou qu'on confirme qu'elle est encore bonne.
+    """
+    old, new = before.texts(), after.texts()
+    original_changed = old["fr-en"] != new["fr-en"]
+    outdated: list[Translation] = []
+    for version in ("fr-fr", "en-en"):
+        untouched = new[version] and new[version] == old[version] and version not in confirmed
+        if untouched and (original_changed or version in before.outdated):
+            outdated.append(version)
+    return outdated
+
+
+def save_summary(
+    folder: Path, positions: list[str], position: str, summary: Summary, confirmed: Collection[str] = ()
+) -> Summary:
+    """Enregistre un résumé et le retourne tel qu'enregistré. Sans aucun texte, il est retiré du fichier.
+
+    « confirmed » nomme les versions encore bonnes même si le texte d'Eric a changé.
+    """
     if position not in positions or ":" not in position:
         raise ValueError(f"position inconnue « {position} »")
     book_id = position.split(":")[0]
     summaries = read_summaries(folder, positions)
-    summaries[position] = Summary(fr=summary.fr.strip(), en=summary.en.strip())
+    saved = Summary(fr_en=summary.fr_en.strip(), fr_fr=summary.fr_fr.strip(), en_en=summary.en_en.strip())
+    saved.outdated = find_outdated(summaries.get(position, Summary()), saved, confirmed)
+    summaries[position] = saved
 
     # Toujours dans l'ordre de lecture, peu importe l'ordre d'écriture.
     content = {}
     for known in positions:
-        saved = summaries.get(known)
-        if known.startswith(f"{book_id}:") and saved and (saved.fr or saved.en):
-            content[known.split(":")[1]] = {language: text for language, text in saved.model_dump().items() if text}
+        known_summary = summaries.get(known)
+        if known.startswith(f"{book_id}:") and known_summary and any(known_summary.texts().values()):
+            fields = known_summary.model_dump(by_alias=True)
+            content[known.split(":")[1]] = {name: value for name, value in fields.items() if value}
 
     path = folder / "summaries" / f"{book_id}.yaml"
     path.parent.mkdir(exist_ok=True)
@@ -50,6 +94,7 @@ def save_summary(folder: Path, positions: list[str], position: str, summary: Sum
     temporary = path.with_suffix(".tmp")
     temporary.write_text(text, encoding="utf-8")
     temporary.replace(path)
+    return saved
 
 
 class _Dumper(yaml.SafeDumper):

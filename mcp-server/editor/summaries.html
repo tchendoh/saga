@@ -30,8 +30,17 @@
   #own { display: flex; flex-direction: column; gap: 8px; }
   #own label { font-weight: 600; display: flex; justify-content: space-between; margin-top: 8px; }
   #own label span { font-weight: 400; color: var(--muted); font-size: 13px; }
-  textarea { width: 100%; flex: 1; min-height: 130px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
-  .actions { display: flex; gap: 10px; align-items: center; padding-top: 6px; }
+  #own .hint { font-size: 13px; color: var(--muted); margin: -4px 0 0; }
+  #own > textarea { flex: 1; min-height: 260px; }
+  details { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details label { margin: 14px 0 6px; }
+  details textarea { min-height: 170px; }
+  .outdated { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 0 0 6px; font-size: 14px; color: var(--accent); }
+  .outdated[hidden] { display: none; }
+  .outdated button { white-space: nowrap; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); cursor: pointer; }
+  textarea { width: 100%; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+  .actions { display: flex; gap: 10px; align-items: center; position: sticky; bottom: -22px; padding: 10px 0 14px; background: var(--page); }
   .actions button { white-space: nowrap; padding: 7px 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--soft); cursor: pointer; }
   .actions .primary { background: var(--accent); color: var(--page); border-color: var(--accent); }
   #status { font-size: 14px; color: var(--muted); } #status.error { color: var(--accent); font-weight: 600; }
@@ -59,10 +68,18 @@
     <div id="notes"></div>
   </section>
   <section id="own" aria-label="Résumé de Saga">
-    <label for="fr">Français <span id="count-fr"></span></label>
-    <textarea id="fr" lang="fr" placeholder="Votre résumé, dans vos mots."></textarea>
-    <label for="en">Anglais <span id="count-en"></span></label>
-    <textarea id="en" lang="en" placeholder="Peut attendre."></textarea>
+    <label for="fr-en">Votre résumé <span id="count-fr-en"></span></label>
+    <p class="hint">En français, avec les noms anglais : Gold, Howlers…</p>
+    <textarea id="fr-en" lang="fr"></textarea>
+    <details id="translations">
+      <summary>Les deux autres versions</summary>
+      <label for="fr-fr">Français, noms français <span id="count-fr-fr"></span></label>
+      <p class="outdated" id="outdated-fr-fr" hidden>Votre résumé a changé depuis. <button data-confirm="fr-fr">Encore bonne</button></p>
+      <textarea id="fr-fr" lang="fr" placeholder="À préparer avec Claude, à partir de votre résumé."></textarea>
+      <label for="en-en">Anglais <span id="count-en-en"></span></label>
+      <p class="outdated" id="outdated-en-en" hidden>Votre résumé a changé depuis. <button data-confirm="en-en">Encore bonne</button></p>
+      <textarea id="en-en" lang="en" placeholder="À préparer avec Claude, à partir de votre résumé."></textarea>
+    </details>
     <div class="actions">
       <button class="primary" id="save">Enregistrer</button>
       <button id="next">Chapitre suivant</button>
@@ -72,12 +89,13 @@
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
-let library, current, saved = { fr: "", en: "" };
+const versions = ["fr-en", "fr-fr", "en-en"];
+let library, current, saved = {};
 
 const element = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 const book = () => library.books.find((b) => b.id === $("book").value);
-const texts = () => ({ fr: $("fr").value.trim(), en: $("en").value.trim() });
-const isDirty = () => current && (texts().fr !== saved.fr || texts().en !== saved.en);
+const texts = () => Object.fromEntries(versions.map((version) => [version, $(version).value.trim()]));
+const isDirty = () => current && versions.some((version) => texts()[version] !== saved[version]);
 const canLeave = () => !isDirty() || confirm("Ce résumé n'est pas enregistré. Quitter sans l'enregistrer ?");
 
 function label(position) {
@@ -119,7 +137,7 @@ function showList() {
   const { chapters } = book();
   $("chapters").replaceChildren(...chapters.map((c) => {
     const button = document.createElement("button");
-    const state = c.locked ? "pas lu" : [c.fr && "FR", c.en && "EN"].filter(Boolean).join(" ");
+    const state = c.locked ? "pas lu" : c.outdated ? "à mettre à jour" : c.complete ? "complet" : c.written ? "écrit" : "";
     const name = element("span", c.title && c.title !== label(c.position) ? `${label(c.position)} · ${c.title}` : label(c.position));
     name.className = "label";
     const badge = element("span", state);
@@ -132,14 +150,18 @@ function showList() {
     item.append(button);
     return item;
   }));
-  $("progress").textContent = `${chapters.filter((c) => c.fr).length} sur ${chapters.length} écrits en français`;
+  $("progress").textContent = `${chapters.filter((c) => c.written).length} sur ${chapters.length} écrits`;
 }
 
 function count() {
-  for (const language of ["fr", "en"]) {
-    const words = $(language).value.trim().split(/\s+/).filter(Boolean).length;
-    $(`count-${language}`).textContent = words ? `${words} mot${words > 1 ? "s" : ""}` : "";
+  for (const version of versions) {
+    const words = $(version).value.trim().split(/\s+/).filter(Boolean).length;
+    $(`count-${version}`).textContent = words ? `${words} mot${words > 1 ? "s" : ""}` : "";
   }
+}
+
+function showOutdated() {
+  for (const version of ["fr-fr", "en-en"]) $(`outdated-${version}`).hidden = !saved.outdated.includes(version);
 }
 
 async function open(position) {
@@ -147,8 +169,9 @@ async function open(position) {
     const { reference, summary } = await api(`chapters/${position}`);
     current = position;
     saved = summary;
-    $("fr").value = summary.fr;
-    $("en").value = summary.en;
+    for (const version of versions) $(version).value = summary[version];
+    $("translations").open = Boolean(summary["fr-fr"] || summary["en-en"]);
+    showOutdated();
     $("title").textContent = `${book().title}, ${label(position)}`;
     const notes = [];
     if (reference) {
@@ -167,12 +190,12 @@ async function open(position) {
   } catch (error) { status(error.message, true); }
 }
 
-async function save() {
+async function save(confirmed = []) {
   if (!current) return false;
   const sent = texts();
   try {
-    await api(`chapters/${current}`, sent);
-    saved = sent;
+    saved = (await api(`chapters/${current}`, { ...sent, confirmed })).summary;
+    showOutdated();
     await loadLibrary();
     showList();
     status("Enregistré.");
@@ -180,9 +203,10 @@ async function save() {
   } catch (error) { status(error.message, true); return false; }
 }
 
-function firstReadable() { return book().chapters.find((c) => !c.locked && !c.fr) ?? book().chapters.find((c) => !c.locked); }
+function firstReadable() { return book().chapters.find((c) => !c.locked && !c.written) ?? book().chapters.find((c) => !c.locked); }
 
-$("save").onclick = save;
+$("save").onclick = () => save();
+for (const button of document.querySelectorAll("[data-confirm]")) button.onclick = () => save([button.dataset.confirm]);
 $("next").onclick = async () => {
   const all = library.books.flatMap((b) => b.chapters);
   const next = all[all.findIndex((c) => c.position === current) + 1];
@@ -205,7 +229,7 @@ $("reader").onchange = async () => {
     status("Position enregistrée.");
   } catch (error) { status(error.message, true); }
 };
-for (const language of ["fr", "en"]) $(language).oninput = () => { count(); status(isDirty() ? "Modifié, pas encore enregistré." : ""); };
+for (const version of versions) $(version).oninput = () => { count(); status(isDirty() ? "Modifié, pas encore enregistré." : ""); };
 addEventListener("keydown", (event) => { if ((event.metaKey || event.ctrlKey) && event.key === "s") { event.preventDefault(); save(); } });
 addEventListener("beforeunload", (event) => { if (isDirty()) event.preventDefault(); });
 

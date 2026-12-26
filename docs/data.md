@@ -149,9 +149,21 @@ Un fichier par tome (`data/red-rising/summaries/rr.yaml`), rempli avec l'éditeu
 
 ```yaml
 c1:
-  fr: Le résumé, dans nos propres mots.
-  en: Facultatif au début.
+  fr-en: Darrow se fait passer pour un Gold.
+  fr-fr: Darrow se fait passer pour un Or.
+  en-en: Darrow passes himself off as a Gold.
+  outdated: [en-en] # seulement s'il y a lieu
 ```
+
+| Version | Texte | Noms | Écrite par |
+|---|---|---|---|
+| `fr-en` | français | édition anglaise | Eric : c'est l'original |
+| `fr-fr` | français | édition française | Claude, à partir de l'original, puis relue par Eric |
+| `en-en` | anglais | édition anglaise | Claude, à partir de l'original, puis relue par Eric |
+
+- L'original s'écrit sans code ni marqueur : les noms anglais dans le texte français servent de repères.
+- Les termes de l'édition française ne se devinent pas : ils viennent d'une liste confirmée par Eric.
+- `outdated` nomme les versions tirées d'un original qui a changé depuis. L'éditeur le tient à jour : modifier une version, ou cliquer sur « Encore bonne », la retire de la liste. Un changement fait à la main dans le YAML n'est pas détecté.
 
 - Un résumé sera montré une fois le chapitre terminé.
 - L'éditeur réécrit le fichier au complet : un commentaire ajouté à la main serait perdu.
