@@ -12,30 +12,37 @@ La promesse porte sur le serveur, pas sur le modèle : un modèle comme Claude c
 
 ## Architecture
 
-Le serveur MCP Saga est le cœur du système : il détient les données et applique le garde-fou anti-divulgachage. Aucune des trois façons de l’utiliser ne coute de jetons d’IA au développeur.
+Le filtre Python est le cœur du système : il applique le garde-fou anti-divulgachage aux données, pour le serveur MCP comme pour le fichier livré avec l’app. Aucune des trois façons de l’utiliser ne coute de jetons d’IA au développeur.
 
 1. **Les fiches dans l’app iOS, sans IA** : consultation des personnages filtrés selon la position du lecteur. C’est le cœur du produit, du filtrage de données classique.
-2. **L’assistant dans l’app, avec Foundation Models** : le modèle d’Apple tourne sur l’iPhone de l’usager (gratuit, privé). Ses outils Swift (protocole `Tool`) interrogent le serveur par HTTP. Exige un appareil compatible avec Apple Intelligence.
+2. **L’assistant dans l’app, avec Foundation Models** : le modèle d’Apple tourne sur l’iPhone de l’usager (gratuit, privé). Ses outils Swift (protocole `Tool`) lisent les fiches gardées sur l’appareil. Exige un appareil compatible avec Apple Intelligence.
 3. **Le serveur MCP dans Claude** : les abonnés à Claude ajoutent le connecteur eux-mêmes et posent leurs questions dans Claude. Leur abonnement paie le travail du modèle.
 
 Un relais vers l’API de Claude n’est pas offert au public, faute de modèle d’affaires pour couvrir les jetons. Il pourrait servir uniquement aux démos, avec une limite très basse.
 
-Pour être utilisable par Claude et par l’app, le serveur doit être accessible sur Internet en HTTPS.
+Pour être utilisable dans l’application Claude, le serveur doit être accessible sur Internet en HTTPS. L’app n’en a pas besoin.
 
 ## Décisions (23 décembre 2026)
 
 - **On repart des données.** Le serveur est un projet neuf : il lit directement les YAML de `data/` et les valide avec Pydantic. Le site de `web/` n’est plus une référence, et le filtre Python devient la version de référence des règles de `rules.md`.
-- **L’usager indique sa position** (tome et chapitre, ou dernier épisode vu). Dans l’app, c’est le code Swift qui l’ajoute à chaque requête : le modèle d’Apple ne la fournit pas. L’app pourra aussi aider l’usager à trouver où il est rendu. Dans Claude, l’usager la donne dans la conversation et Claude la transmet à l’outil.
+- **L’usager indique sa position** (tome et chapitre, ou dernier épisode vu). Dans l’app, c’est le code Swift qui l’applique : le modèle d’Apple ne la fournit pas. L’app pourra aussi aider l’usager à trouver où il est rendu. Dans Claude, l’usager la donne dans la conversation et Claude la transmet à l’outil.
 - **La position est obligatoire**, et chaque réponse la rappelle, pour que l’usager remarque une erreur.
 - **Un personnage pas encore introduit et un nom inventé reçoivent la même réponse** : « Aucun personnage de ce nom à cette position. »
 
-## Décision (26 décembre 2026) : une copie locale déjà filtrée
+## Décisions (26 décembre 2026)
 
-L’app fonctionne hors ligne, sans filtre en Swift et sans contenir de faits futurs.
+**L’app fonctionne hors ligne, avec un fichier de versions.**
 
-- Quand le lecteur change de position, l’app demande au serveur toutes les fiches visibles à cette position et les garde sur l’appareil. La liste, la recherche et les fiches fonctionnent ensuite sans réseau.
-- **Le lecteur avance sans réseau** : l’app garde les anciennes fiches et indique à quelle position elles correspondent.
-- **Le lecteur recule** : les fiches gardées en montrent trop. L’app les cache jusqu’à ce qu’elle reçoive les nouvelles.
+- Le filtre reste en Python. Pour chaque personnage, il produit une nouvelle version de la fiche seulement quand elle change. L’app applique une seule règle : prendre la dernière version atteinte par le lecteur.
+- Mesuré avec Red Rising : 446 versions, 166 Ko (11 Ko compressés), au lieu de 31 263 fiches pour une copie complète par position. La règle redonne la bonne fiche aux 419 positions.
+- Le fichier est livré avec l’app. Internet sert seulement à recevoir les fiches corrigées, publiées comme un simple fichier sur l’hébergement du site.
+- La position du lecteur reste sur l’iPhone. L’app ne dépend pas du serveur MCP.
+- L’iPhone contient donc des faits futurs : le choix de la version doit être bien testé.
+
+**Le serveur MCP sera hébergé chez Funio** (hébergement mutualisé, cPanel), et non sur le Mac mini.
+
+- Vérifié dans cPanel : applications Python offertes, version 3.14.11, par Passenger (WSGI).
+- À tester : un adaptateur entre WSGI et le serveur MCP (ASGI), d’abord sur le Mac, puis chez Funio. Si l’essai échoue, l’hébergement est à revoir.
 
 ## Ce que le projet permet d’apprendre
 
@@ -66,9 +73,9 @@ L’app fonctionne hors ligne, sans filtre en Swift et sans contenir de faits fu
 2. Construire le serveur MCP en Python avec un ou deux outils qui lisent les données YAML existantes, puis l’utiliser soi-même avec Claude.
 3. Écrire les premiers tests d’évaluation anti-divulgachage.
 4. Ajouter le workflow GitHub Actions qui lance ces tests.
-5. Rendre le serveur accessible sur Internet en HTTPS.
+5. Rendre le serveur accessible sur Internet en HTTPS, chez Funio. L’app n’en dépend pas.
 6. Ajouter un dossier `ios/` et porter les fiches de Saga en SwiftUI.
-7. Intégrer l’assistant Foundation Models, dont les outils Swift interrogent le serveur.
+7. Intégrer l’assistant Foundation Models, dont les outils Swift lisent les fiches gardées sur l’appareil.
 8. Ajouter les App Intents (Siri, Spotlight, Raccourcis), testés avec App Intents Testing.
 
 ## Serveur public : précautions

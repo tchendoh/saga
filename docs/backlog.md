@@ -6,7 +6,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 À décider :
 
-- **Identifiant des fiches dans l'app** : la fiche filtrée n'en contient pas, car un id peut trahir un nom à venir. L'app en aura besoin pour ses listes et ses `AppEntity`. Trouver un identifiant stable qui ne révèle rien, avant d'écrire l'API.
+- **Identifiant des fiches dans l'app** : la fiche filtrée n'en contient pas, car un id peut trahir un nom à venir. L'app en aura besoin pour ses listes et ses `AppEntity`. Trouver un identifiant stable qui ne révèle rien, avant de produire le fichier de versions.
 - **Tests qui font travailler Claude** : à la main ou à chaque push ? Ils consomment des jetons, contrairement aux tests du filtre. À trancher avant l'étape 4.
 - **Avenir de l'ancien site** : tant qu'il est en ligne, le format des YAML doit rester compatible avec lui.
 
@@ -18,7 +18,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 - **Tâche VS Code** pour lancer les tests de `mcp-server/`, sans changer Cmd+Shift+B, et plus tard une tâche pour démarrer le serveur.
 - **« Nouveau personnage »** (libellé choisi le 24 décembre 2026) : la fiche filtrée le signale déjà (`is_new`) ; reste à l'écrire dans la réponse de l'outil MCP et dans l'app.
 - **Sorte de groupe dans la fiche** (maison, famille, faction) : la transmettre à Claude, qui la devine pour l'instant.
-- **Petite API pour l'app iOS** (FastAPI) : une route qui rend en JSON toutes les fiches visibles à une position, pour la copie locale de l'app (voir la décision du 26 décembre 2026 dans `plan-agentique.md`). Elle se place à côté du serveur MCP et appelle les mêmes fonctions de `app/` ; `get_character` ne passe pas par elle. À faire avant l'app.
+- **Fichier de versions pour l'app iOS** : un script Python qui produit, avec les fonctions de `app/`, le JSON des versions de chaque fiche (voir les décisions du 26 décembre 2026 dans `plan-agentique.md`). Remplace l'API FastAPI prévue. À faire avant l'app.
 - **Nom complet encore ambigu** : après Iron Gold, « Pax » trouve toujours plusieurs personnages, dont Pax au Telemanus ; choisir « Pax » redonne donc la même liste. Même chose pour « Ares ». Ne pas régler ça en montrant les id : ils peuvent trahir un nom à venir.
 - **Fautes dans un nom** : proposer des noms proches (« Vouliez-vous dire Sevro ? »), pris seulement parmi ceux que le lecteur connait. À voir après la leçon 6 du cours MCP.
 - **Séries télé** : `loading.py` les refuse pour l'instant. Il faudra les positions par épisode, la règle « visible une fois l'épisode vu » et les fiches de groupe.
