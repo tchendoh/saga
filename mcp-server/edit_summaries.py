@@ -34,6 +34,8 @@ REFERENCES = REPO_ROOT / "sources" / "chapter-summaries" / "red-rising" / "chapt
 # La position de lecture d'Eric, hors du dépôt.
 READER_FILE = REPO_ROOT / "local" / "summary-editor.json"
 DEFAULT_READER = "da:c57"
+# Les évènements proposés par Claude, hors du dépôt : ils n'entrent dans data/ qu'une fois relus.
+DRAFTS_FILE = REPO_ROOT / "local" / "summary-drafts.json"
 
 
 def read_references(path: Path, data: SeriesData) -> dict[str, dict[str, Any]]:
@@ -57,7 +59,9 @@ def clean_title(title: str) -> str:
     return title[:1].upper() + title[1:]
 
 
-def create_app(data: SeriesData, references: dict[str, dict], folder: Path, reader_file: Path) -> Starlette:
+def create_app(
+    data: SeriesData, references: dict[str, dict], folder: Path, reader_file: Path, drafts_file: Path
+) -> Starlette:
     positions = data.positions
     chapters = [position for position in positions if ":" in position]
 
@@ -67,6 +71,9 @@ def create_app(data: SeriesData, references: dict[str, dict], folder: Path, read
             if saved in chapters:
                 return saved
         return DEFAULT_READER
+
+    def read_drafts() -> dict[str, list[str]]:
+        return json.loads(drafts_file.read_text(encoding="utf-8")) if drafts_file.exists() else {}
 
     def is_read(position: str) -> bool:
         return positions.index(position) <= positions.index(reader())
@@ -94,6 +101,7 @@ def create_app(data: SeriesData, references: dict[str, dict], folder: Path, read
 
     async def list_chapters(request: Request) -> JSONResponse:
         summaries = read_summaries(folder, positions)
+        drafts = read_drafts()
 
         def chapter(position: str) -> dict[str, Any]:
             if not is_read(position):
@@ -104,6 +112,9 @@ def create_app(data: SeriesData, references: dict[str, dict], folder: Path, read
                 "locked": False,
                 "title": references.get(position, {}).get("title", ""),
                 "written": bool(summary.fr_en),
+                "started": bool(summary.fr_en or summary.events),
+                "draft": position in drafts,
+                "done": summary.done,
                 "complete": all(summary.texts().values()),
                 "outdated": bool(summary.outdated),
             }
@@ -121,18 +132,26 @@ def create_app(data: SeriesData, references: dict[str, dict], folder: Path, read
     async def get_chapter(request: Request) -> JSONResponse:
         position = readable(request)
         summary = read_summaries(folder, positions).get(position, Summary())
-        return JSONResponse({"reference": references.get(position), "summary": summary.model_dump(by_alias=True)})
+        # Une ébauche ne sert que tant qu'Eric n'a pas enregistré ses propres évènements.
+        draft = [] if summary.events else read_drafts().get(position, [])
+        return JSONResponse(
+            {"reference": references.get(position), "summary": summary.model_dump(by_alias=True), "draft": draft}
+        )
 
     async def put_chapter(request: Request) -> JSONResponse:
         position = readable(request)
         body = await json_body(request)
         try:
             confirmed = body.pop("confirmed", [])
-            # La page n'envoie que les textes modifiés : une traduction ajoutée au fichier entretemps est gardée.
-            texts = read_summaries(folder, positions).get(position, Summary()).texts()
-            summary = save_summary(folder, positions, position, Summary.model_validate(texts | body), confirmed)
+            # La page n'envoie que ce qui a été modifié : une traduction ajoutée au fichier entretemps est gardée.
+            before = read_summaries(folder, positions).get(position, Summary()).model_dump(by_alias=True)
+            summary = save_summary(folder, positions, position, Summary.model_validate(before | body), confirmed)
         except ValueError as error:
             raise HTTPException(400, str(error)) from error
+        # Les évènements d'Eric remplacent l'ébauche, même s'il a tout effacé.
+        drafts = read_drafts()
+        if "events" in body and drafts.pop(position, None):
+            drafts_file.write_text(json.dumps(drafts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return JSONResponse({"summary": summary.model_dump(by_alias=True)})
 
     async def put_reader(request: Request) -> JSONResponse:
@@ -180,7 +199,7 @@ def main() -> None:
     print(f"Éditeur des résumés : {URL} (Ctrl+C pour arrêter)")
     if open_page:
         webbrowser.open(URL)
-    app = create_app(data, references, DATA_DIR / "red-rising", READER_FILE)
+    app = create_app(data, references, DATA_DIR / "red-rising", READER_FILE, DRAFTS_FILE)
     uvicorn.Server(uvicorn.Config(app, log_level="warning")).run(sockets=[listener])
 
 

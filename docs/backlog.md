@@ -42,7 +42,12 @@ Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
   - Écrire deux ou trois chapitres de *Red Rising*, puis essayer les deux autres versions sur ces textes.
   - Dresser la liste des termes de l'édition française (Howlers, Helldiver…), confirmée par Eric, avant de produire les versions `fr-fr`.
   - Ensuite, ajouter les résumés au fichier de l'app et au serveur MCP, visibles seulement quand le chapitre est terminé.
+  - Ébauches d'évènements : chapitres 1 à 3 de *Red Rising* faits, à juger par Eric avant de continuer, sans dépasser sa position de lecture.
   - À décider : ce que montre le fichier `en-fr` (app en anglais, édition française), qui n'a pas de version prévue, et si les descriptions et les morts suivent la même méthode.
+- **Retrouver son chapitre** : pour ceux qui écoutent un livre audio sans voir les chapitres. Le lecteur dit ce qui vient d'arriver, Saga propose le chapitre à partir des `events` des résumés.
+  - Ne jamais afficher l'évènement trouvé, seulement le numéro du chapitre : la recherche porte sur des chapitres peut-être pas encore lus.
+  - Chercher d'abord près de la dernière position connue ; en cas de doute, demander un autre détail.
+  - À décider : la recherche hors ligne, y compris sur un iPhone sans Apple Intelligence, et les évènements en anglais pour ceux qui cherchent dans cette langue.
 - **Lexique** : lieux, groupes (familles, factions, institutions), grades et couleurs.
   - Allégeances : afficher leurs membres connus à la position du lecteur, à partir des fiches.
   - Données à ajouter dans `series.yaml` : un `introduced` par allégeance (la République solaire et le Dominion de la Bordure n'existent pas au tome 1, leur nom ne doit pas apparaitre avant) et des faits datés avec `since`, comme pour les personnages.

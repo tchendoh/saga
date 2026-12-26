@@ -33,7 +33,10 @@
   #own label { font-weight: 600; display: flex; justify-content: space-between; margin-top: 8px; }
   #own label span { font-weight: 400; color: var(--muted); font-size: 13px; }
   #own .hint { font-size: 13px; color: var(--muted); margin: -4px 0 0; }
-  #own > textarea { flex: 1; min-height: 260px; }
+  #own > textarea { flex: 1; min-height: 220px; }
+  #own > #events { flex: none; height: 200px; min-height: 100px; }
+  .check { display: flex; gap: 7px; align-items: center; font-size: 14px; cursor: pointer; }
+  #own .actions .check { font-weight: 400; margin: 0; justify-content: flex-start; white-space: nowrap; }
   details { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   details label { margin: 14px 0 6px; }
@@ -55,6 +58,7 @@
     <label for="book">Tome</label>
     <select id="book"></select>
     <p class="note" id="progress"></p>
+    <label class="check"><input type="checkbox" id="hide-done"> Cacher les chapitres terminés</label>
     <button id="copy-request">Copier la demande pour Claude</button>
     <p class="note" id="to-translate" role="status"></p>
   </header>
@@ -75,6 +79,10 @@
     <label for="fr-en">Votre résumé <span id="count-fr-en"></span></label>
     <p class="hint">En français, avec les noms anglais : Gold, Howlers…</p>
     <textarea id="fr-en" lang="fr"></textarea>
+    <label for="events">Pour retrouver ce chapitre <span id="count-events"></span></label>
+    <p class="hint">Ce qui arrive, un évènement par ligne. Sert à la recherche, jamais affiché.</p>
+    <p class="outdated" id="draft" hidden>Ébauche de Claude, pas encore enregistrée : à corriger. <button id="keep-draft">Garder telle quelle</button></p>
+    <textarea id="events" lang="fr"></textarea>
     <details id="translations">
       <summary>Les deux autres versions</summary>
       <label for="fr-fr">Français, noms français <span id="count-fr-fr"></span></label>
@@ -87,6 +95,7 @@
     <div class="actions">
       <button class="primary" id="save">Enregistrer</button>
       <button id="next">Chapitre suivant</button>
+      <label class="check"><input type="checkbox" id="done"> Terminé</label>
       <span id="status" role="status"></span>
     </div>
   </section>
@@ -94,12 +103,17 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const versions = ["fr-en", "fr-fr", "en-en"];
-let library, current, saved = {};
+const fields = [...versions, "events"];
+let library, current, saved = {}, draft = "";
 
 const element = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 const book = () => library.books.find((b) => b.id === $("book").value);
-const texts = () => Object.fromEntries(versions.map((version) => [version, $(version).value.trim()]));
-const isDirty = () => current && versions.some((version) => texts()[version] !== saved[version]);
+const lines = (text) => text.split("\n").map((line) => line.trim()).filter(Boolean);
+const texts = () => Object.fromEntries(fields.map((field) => [field, field === "events" ? lines($(field).value).join("\n") : $(field).value.trim()]));
+// Ce que la page affichait à l'ouverture : une ébauche intacte ne compte pas comme une modification.
+const original = (field) => field === "events" ? saved.events.join("\n") || draft : saved[field];
+const modified = () => fields.filter((field) => texts()[field] !== original(field));
+const isDirty = () => Boolean(current) && modified().length > 0;
 const canLeave = () => !isDirty() || confirm("Ce résumé n'est pas enregistré. Quitter sans l'enregistrer ?");
 
 function label(position) {
@@ -139,9 +153,10 @@ async function loadLibrary() {
 
 function showList() {
   const { chapters } = book();
-  $("chapters").replaceChildren(...chapters.map((c) => {
+  const shown = chapters.filter((c) => !($("hide-done").checked && c.done && c.position !== current));
+  $("chapters").replaceChildren(...shown.map((c) => {
     const button = document.createElement("button");
-    const state = c.locked ? "pas lu" : c.outdated ? "à mettre à jour" : c.complete ? "complet" : c.written ? "écrit" : "";
+    const state = c.locked ? "pas lu" : c.outdated ? "à mettre à jour" : c.done ? (c.complete ? "complet" : "terminé") : c.started ? "commencé" : c.draft ? "ébauche" : "";
     const name = element("span", c.title && c.title !== label(c.position) ? `${label(c.position)} · ${c.title}` : label(c.position));
     name.className = "label";
     const badge = element("span", state);
@@ -154,17 +169,17 @@ function showList() {
     item.append(button);
     return item;
   }));
-  $("progress").textContent = `${chapters.filter((c) => c.written).length} sur ${chapters.length} écrits`;
+  $("progress").textContent = `${chapters.filter((c) => c.done).length} sur ${chapters.length} terminés`;
   showRequest();
 }
 
-// Tous les tomes : les chapitres écrits dont une version manque ou n'est plus à jour.
-const toTranslate = () => library.books.flatMap((b) => b.chapters).filter((c) => c.written && (!c.complete || c.outdated));
+// Tous les tomes : les chapitres terminés dont une version manque ou n'est plus à jour.
+const toTranslate = () => library.books.flatMap((b) => b.chapters).filter((c) => c.done && c.written && (!c.complete || c.outdated));
 
 function showRequest() {
   const { length } = toTranslate();
   $("copy-request").disabled = !length;
-  $("to-translate").textContent = length ? `${length} chapitre${length > 1 ? "s" : ""} à traduire, tous tomes confondus` : "Aucun chapitre à traduire";
+  $("to-translate").textContent = length ? `${length} chapitre${length > 1 ? "s" : ""} à traduire, tous tomes confondus` : "Aucun chapitre terminé à traduire";
 }
 
 function request() {
@@ -192,6 +207,9 @@ function count() {
     const words = $(version).value.trim().split(/\s+/).filter(Boolean).length;
     $(`count-${version}`).textContent = words ? `${words} mot${words > 1 ? "s" : ""}` : "";
   }
+  const events = lines($("events").value).length;
+  $("count-events").textContent = events ? `${events} évènement${events > 1 ? "s" : ""}` : "";
+  $("draft").hidden = !draft || texts().events !== draft;
 }
 
 function showOutdated() {
@@ -201,8 +219,9 @@ function showOutdated() {
 // Après un enregistrement, une case modifiée entretemps garde ce qui vient d'y être tapé.
 function show(summary, sent = texts()) {
   const now = texts();
-  for (const version of versions) if (now[version] === sent[version]) $(version).value = summary[version];
   saved = summary;
+  for (const field of fields) if (now[field] === sent[field]) $(field).value = original(field);
+  $("done").checked = summary.done;
   if (summary["fr-fr"] || summary["en-en"]) $("translations").open = true;
   showOutdated();
   count();
@@ -213,20 +232,26 @@ async function refresh() {
   if (!current || isDirty()) return;
   const position = current;
   try {
-    const { summary } = await api(`chapters/${position}`);
+    const { summary, draft: newDraft } = await api(`chapters/${position}`);
     await loadLibrary();
     if (position !== current || isDirty()) return;
-    if (versions.some((version) => summary[version] !== saved[version]) || summary.outdated.join() !== saved.outdated.join()) show(summary);
+    if (JSON.stringify(summary) !== JSON.stringify(saved) || newDraft.join("\n") !== draft) {
+      const sent = texts();
+      draft = newDraft.join("\n");
+      show(summary, sent);
+    }
     showList();
   } catch (error) { status(error.message, true); }
 }
 
 async function open(position) {
   try {
-    const { reference, summary } = await api(`chapters/${position}`);
+    const { reference, summary, draft: newDraft } = await api(`chapters/${position}`);
     current = position;
     saved = summary;
-    for (const version of versions) $(version).value = summary[version];
+    draft = newDraft.join("\n");
+    for (const field of fields) $(field).value = original(field);
+    $("done").checked = summary.done;
     $("translations").open = Boolean(summary["fr-fr"] || summary["en-en"]);
     showOutdated();
     $("title").textContent = `${book().title}, ${label(position)}`;
@@ -247,12 +272,16 @@ async function open(position) {
   } catch (error) { status(error.message, true); }
 }
 
-async function save(confirmed = []) {
+async function save({ confirmed = [], keepDraft = false, done } = {}) {
   if (!current) return false;
   const sent = texts();
-  const changed = Object.fromEntries(versions.filter((version) => sent[version] !== saved[version]).map((version) => [version, sent[version]]));
+  const changed = Object.fromEntries(modified().map((field) => [field, sent[field]]));
+  if (keepDraft || "events" in changed) changed.events = lines(sent.events);
+  if (done !== undefined) changed.done = done;
   try {
-    show((await api(`chapters/${current}`, { ...changed, confirmed })).summary, sent);
+    const { summary } = await api(`chapters/${current}`, { ...changed, confirmed });
+    if (changed.events) draft = "";
+    show(summary, sent);
     await loadLibrary();
     showList();
     status("Enregistré.");
@@ -260,10 +289,20 @@ async function save(confirmed = []) {
   } catch (error) { status(error.message, true); return false; }
 }
 
-function firstReadable() { return book().chapters.find((c) => !c.locked && !c.written) ?? book().chapters.find((c) => !c.locked); }
+function firstReadable() { return book().chapters.find((c) => !c.locked && !c.done) ?? book().chapters.find((c) => !c.locked); }
 
 $("save").onclick = () => save();
-for (const button of document.querySelectorAll("[data-confirm]")) button.onclick = () => save([button.dataset.confirm]);
+for (const button of document.querySelectorAll("[data-confirm]")) button.onclick = () => save({ confirmed: [button.dataset.confirm] });
+$("keep-draft").onclick = () => save({ keepDraft: true });
+$("done").onchange = async () => {
+  const done = $("done").checked;
+  if (done && !$("draft").hidden) {
+    $("done").checked = false;
+    return status("Relisez d'abord l'ébauche des évènements.", true);
+  }
+  if (!(await save({ done }))) $("done").checked = saved.done;
+};
+$("hide-done").onchange = showList;
 $("copy-request").onclick = async () => {
   if (isDirty()) return status("Enregistrez d'abord votre texte.", true);
   try {
@@ -294,7 +333,7 @@ $("reader").onchange = async () => {
     status("Position enregistrée.");
   } catch (error) { status(error.message, true); }
 };
-for (const version of versions) $(version).oninput = () => { count(); status(isDirty() ? "Modifié, pas encore enregistré." : ""); };
+for (const field of fields) $(field).oninput = () => { count(); status(isDirty() ? "Modifié, pas encore enregistré." : ""); };
 addEventListener("keydown", (event) => { if ((event.metaKey || event.ctrlKey) && event.key === "s") { event.preventDefault(); save(); } });
 addEventListener("beforeunload", (event) => { if (isDirty()) event.preventDefault(); });
 

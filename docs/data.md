@@ -150,8 +150,11 @@ Un fichier par tome (`data/red-rising/summaries/rr.yaml`), rempli avec l'éditeu
 ```yaml
 c1:
   fr-en: Darrow se fait passer pour un Gold.
+  events: # une courte phrase par évènement
+    - Darrow désobéit à son oncle Narol.
   fr-fr: Darrow se fait passer pour un Or.
   en-en: Darrow passes himself off as a Gold.
+  done: true # Eric a fini ce chapitre
   outdated: [en-en] # seulement s'il y a lieu
 ```
 
@@ -163,10 +166,13 @@ c1:
 
 - L'original s'écrit sans code ni marqueur : les noms anglais dans le texte français servent de repères.
 - Les termes de l'édition française ne se devinent pas : ils viennent d'une liste confirmée par Eric.
+- `events` sert à retrouver un chapitre à partir de ce qui vient d'arriver, et n'est jamais affiché. En français, avec les noms de l'édition anglaise.
+- Les ébauches d'évènements rédigées par Claude attendent dans `local/summary-drafts.json`, hors du dépôt. Elles partent des faits, sans traduire les phrases des notes de référence, et n'entrent dans `data/` qu'une fois relues par Eric.
+- `done` marque un chapitre terminé : c'est ce qui le rend prêt à traduire.
 - `outdated` nomme les versions tirées d'un original qui a changé depuis. L'éditeur le tient à jour : modifier une version, ou cliquer sur « Encore bonne », la retire de la liste. Un changement fait à la main dans le YAML n'est pas détecté.
 
 - Un résumé sera montré une fois le chapitre terminé.
-- « Copier la demande pour Claude », dans l'éditeur, copie une demande de traduction pour tous les chapitres écrits dont une version manque ou est périmée, à coller dans Claude Code.
+- « Copier la demande pour Claude », dans l'éditeur, copie une demande de traduction pour tous les chapitres terminés dont une version manque ou est périmée, à coller dans Claude Code.
 - L'éditeur réécrit le fichier au complet : un commentaire ajouté à la main serait perdu.
 - Les notes de référence affichées dans l'éditeur viennent de `sources/` et n'entrent jamais dans `data/` (voir `sources.md`).
 

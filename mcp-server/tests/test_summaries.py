@@ -18,7 +18,7 @@ def client(red_rising, tmp_path):
         position: {"title": f"Titre {position}", "events": [], "paragraphs": ["Note."], "characters": []}
         for position in ("rr:c1", "rr:c2", "rr:c3")
     }
-    return TestClient(create_app(red_rising, references, tmp_path, reader), base_url="http://localhost")
+    return TestClient(create_app(red_rising, references, tmp_path, reader, tmp_path / "drafts.json"), base_url="http://localhost")
 
 
 def test_real_summaries_are_valid(red_rising):
@@ -103,4 +103,26 @@ def test_a_missing_translation_is_not_outdated(client):
 def test_saving_one_text_keeps_the_others(client):
     save(client)
     summary = client.put("/api/chapters/rr:c1", json={"fr-en": "Deux Golds."}).json()["summary"]
-    assert summary == {"fr-en": "Deux Golds.", "fr-fr": "Un Or.", "en-en": "A Gold.", "outdated": ["fr-fr", "en-en"]}
+    assert summary["fr-en"] == "Deux Golds."
+    assert (summary["fr-fr"], summary["en-en"]) == ("Un Or.", "A Gold.")
+
+
+def test_a_draft_stays_out_of_the_data_until_events_are_saved(client, tmp_path):
+    drafts = tmp_path / "drafts.json"
+    drafts.write_text(json.dumps({"rr:c1": ["Ébauche."], "rr:c2": ["Autre."]}))
+    client.put("/api/chapters/rr:c1", json={"fr-en": "Texte"})
+    chapter = client.get("/api/chapters/rr:c1").json()
+    assert (chapter["draft"], chapter["summary"]["events"]) == (["Ébauche."], [])
+
+    client.put("/api/chapters/rr:c1", json={"events": [" Corrigé. ", ""]})
+    chapter = client.get("/api/chapters/rr:c1").json()
+    assert (chapter["draft"], chapter["summary"]["events"]) == ([], ["Corrigé."])
+    assert json.loads(drafts.read_text()) == {"rr:c2": ["Autre."]}
+
+
+def test_a_chapter_can_be_marked_done(client):
+    save(client, done=True)
+    # Modifier le texte ensuite ne change pas le suivi.
+    client.put("/api/chapters/rr:c1", json={"fr-en": "Deux Golds."})
+    chapter = client.get("/api/chapters").json()["books"][0]["chapters"][1]
+    assert (chapter["position"], chapter["done"], chapter["outdated"]) == ("rr:c1", True, True)

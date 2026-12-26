@@ -27,8 +27,12 @@ class Summary(StrictModel):
     model_config = ConfigDict(alias_generator=lambda name: name.replace("_", "-"), populate_by_name=True)
 
     fr_en: str = ""
+    # Ce qui arrive, une courte phrase par évènement : sert à retrouver le chapitre, jamais affiché.
+    events: list[str] = []
     fr_fr: str = ""
     en_en: str = ""
+    # Eric a fini d'écrire ce chapitre : il est prêt à traduire.
+    done: bool = False
     # Les versions tirées d'un texte qui a changé depuis.
     outdated: list[Translation] = []
 
@@ -67,7 +71,7 @@ def find_outdated(before: Summary, after: Summary, confirmed: Collection[str] = 
 def save_summary(
     folder: Path, positions: list[str], position: str, summary: Summary, confirmed: Collection[str] = ()
 ) -> Summary:
-    """Enregistre un résumé et le retourne tel qu'enregistré. Sans aucun texte, il est retiré du fichier.
+    """Enregistre un résumé et le retourne tel qu'enregistré. Vide, il est retiré du fichier.
 
     « confirmed » nomme les versions encore bonnes même si le texte d'Eric a changé.
     """
@@ -75,7 +79,13 @@ def save_summary(
         raise ValueError(f"position inconnue « {position} »")
     book_id = position.split(":")[0]
     summaries = read_summaries(folder, positions)
-    saved = Summary(fr_en=summary.fr_en.strip(), fr_fr=summary.fr_fr.strip(), en_en=summary.en_en.strip())
+    saved = Summary(
+        fr_en=summary.fr_en.strip(),
+        events=[event.strip() for event in summary.events if event.strip()],
+        fr_fr=summary.fr_fr.strip(),
+        en_en=summary.en_en.strip(),
+        done=summary.done,
+    )
     saved.outdated = find_outdated(summaries.get(position, Summary()), saved, confirmed)
     summaries[position] = saved
 
@@ -83,9 +93,10 @@ def save_summary(
     content = {}
     for known in positions:
         known_summary = summaries.get(known)
-        if known.startswith(f"{book_id}:") and known_summary and any(known_summary.texts().values()):
-            fields = known_summary.model_dump(by_alias=True)
-            content[known.split(":")[1]] = {name: value for name, value in fields.items() if value}
+        if known.startswith(f"{book_id}:") and known_summary:
+            fields = {name: value for name, value in known_summary.model_dump(by_alias=True).items() if value}
+            if fields:
+                content[known.split(":")[1]] = fields
 
     path = folder / "summaries" / f"{book_id}.yaml"
     path.parent.mkdir(exist_ok=True)
