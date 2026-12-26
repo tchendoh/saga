@@ -18,11 +18,17 @@ struct CharacterListView: View {
 
     var body: some View {
         let results = isSearching ? content.search(query, at: position) : []
+        let similar = isSearching && results.isEmpty ? similarCharacters : []
 
         List {
             if isSearching {
                 ForEach(results) { result in
                     link(to: result.character, detail: result.otherName.map { "Aussi : \($0)" })
+                }
+                if !similar.isEmpty {
+                    Section("Noms proches") {
+                        ForEach(similar) { link(to: $0) }
+                    }
                 }
             } else {
                 Section { positionRow }
@@ -35,7 +41,7 @@ struct CharacterListView: View {
         }
         .overlay {
             // La même réponse pour un nom inventé et pour un personnage à venir.
-            if isSearching && results.isEmpty {
+            if isSearching && results.isEmpty && similar.isEmpty {
                 ContentUnavailableView(
                     "Aucun personnage connu à ce nom",
                     systemImage: "magnifyingglass",
@@ -54,6 +60,12 @@ struct CharacterListView: View {
                 }
             }
         }
+    }
+
+    /// Pour un nom mal écrit. Trop court, il ressemblerait à n'importe quoi.
+    private var similarCharacters: [KnownCharacter] {
+        let name = query.trimmingCharacters(in: .whitespaces)
+        return name.count < 4 ? [] : content.soundAlikes(of: name, at: position).map(\.character)
     }
 
     /// Où est rendu le lecteur, et le geste le plus fréquent : passer à la section suivante.

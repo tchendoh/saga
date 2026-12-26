@@ -218,3 +218,29 @@ struct ReadingPositionTests {
         #expect(content.distance(from: "gs", to: "gs:c1") == nil)
     }
 }
+
+/// Rapprocher un nom mal écrit d'un personnage connu.
+struct SoundMatchTests {
+    let content: SagaContent
+
+    init() throws {
+        content = try SagaContent.bundled()
+    }
+
+    private func names(like name: String, at position: String) -> [String] {
+        content.soundAlikes(of: name, at: position).map(\.character.sheet.name)
+    }
+
+    @Test("Une faute d'orthographe retrouve le personnage", arguments: [
+        ("efreim", "Ephraim"), ("sevrau", "Sevro"), ("lisandre", "Lysander"), ("cassious", "Cassius"),
+    ])
+    func misspelledNames(name: String, expected: String) {
+        #expect(names(like: name, at: "da:c57").first?.hasPrefix(expected) == true)
+    }
+
+    @Test("Un nom proche d'un personnage à venir ne le trahit pas")
+    func futureCharacterStaysHidden() {
+        #expect(!names(like: "efreim", at: "gs:c21").contains { $0.hasPrefix("Ephraim") })
+        #expect(names(like: "gandalf", at: "da:c57").isEmpty)
+    }
+}
