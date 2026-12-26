@@ -12,7 +12,7 @@ Les sources tierces sont téléchargées dans `sources/` (hors du dépôt) pour 
 
 | Source | Contenu | Licence | Publication du texte |
 |---|---|---|---|
-| [Chapter Summaries](https://chapter-summaries.com/) | Résumés par chapitre des tomes (`sources/chapter-summaries/red-rising/`), extraits par `web/scripts/extract-chapter-summaries.ts` | Aucune licence indiquée : tous droits réservés | **Interdite.** Sert seulement à repérer des faits, à confirmer dans les livres. Les résumés de l'app devront être rédigés par nous. |
+| [Chapter Summaries](https://chapter-summaries.com/) | Résumés par chapitre des tomes (`sources/chapter-summaries/red-rising/`), extraits par `web/scripts/extract-chapter-summaries.ts` | Aucune licence indiquée : tous droits réservés | **Interdite.** Sert seulement à repérer des faits, à confirmer dans les livres, et de référence dans l'éditeur local des résumés (`mcp-server/edit_summaries.py`). Vérifié de nouveau le 26 décembre 2026 : toujours ni licence ni conditions d'utilisation, et aucune adresse pour demander la permission. Les résumés de l'app devront être rédigés par nous. |
 
 Selon sa page [About](https://chapter-summaries.com/about/), le site génère ses résumés avec un modèle de langue à partir des livres, avec une révision humaine seulement ciblée : tout fait qui en vient est à confirmer dans le texte.
 

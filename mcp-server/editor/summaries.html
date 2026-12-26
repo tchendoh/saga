@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumés de Saga</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d9d9de, #3a3a40); --soft: light-dark(#f5f5f7, #1c1c1f); --muted: light-dark(#626268, #a0a0a8); --accent: light-dark(#a3231f, #ff8a80); --page: light-dark(#fff, #131315); }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 270px 1fr; font: 16px/1.55 -apple-system, sans-serif; background: var(--page); }
+  button, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  nav { background: var(--soft); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  nav header, nav footer { padding: 14px; display: grid; gap: 6px; font-size: 14px; }
+  nav footer { border-top: 1px solid var(--line); }
+  nav select { width: 100%; padding: 5px; }
+  #chapters { flex: 1; overflow: auto; list-style: none; margin: 0; padding: 0 8px 8px; }
+  #chapters button { width: 100%; display: flex; gap: 8px; text-align: left; padding: 6px 8px; border: 0; border-radius: 6px; background: none; font-size: 14px; cursor: pointer; }
+  #chapters button:hover:enabled { background: var(--line); }
+  #chapters button[aria-current] { background: var(--accent); color: var(--page); }
+  #chapters button:disabled { color: var(--muted); cursor: default; }
+  #chapters .label { flex: 1; }
+  #chapters .state { font-size: 12px; white-space: nowrap; }
+  main { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  section { overflow: auto; padding: 22px 26px; }
+  #reference { border-right: 1px solid var(--line); }
+  h1 { font-size: 21px; margin: 0 0 4px; } h2 { font-size: 15px; margin: 20px 0 6px; }
+  .note { color: var(--muted); font-size: 13px; margin: 0; }
+  #reference ul { padding-left: 20px; margin: 0; } #reference li { margin-bottom: 5px; }
+  #own { display: flex; flex-direction: column; gap: 8px; }
+  #own label { font-weight: 600; display: flex; justify-content: space-between; margin-top: 8px; }
+  #own label span { font-weight: 400; color: var(--muted); font-size: 13px; }
+  textarea { width: 100%; flex: 1; min-height: 130px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+  .actions { display: flex; gap: 10px; align-items: center; padding-top: 6px; }
+  .actions button { white-space: nowrap; padding: 7px 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--soft); cursor: pointer; }
+  .actions .primary { background: var(--accent); color: var(--page); border-color: var(--accent); }
+  #status { font-size: 14px; color: var(--muted); } #status.error { color: var(--accent); font-weight: 600; }
+  @media (max-width: 900px) { body { height: auto; grid-template-columns: 1fr; } #chapters { max-height: 220px; } main { grid-template-columns: 1fr; } #reference { border: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<nav aria-label="Chapitres">
+  <header>
+    <label for="book">Tome</label>
+    <select id="book"></select>
+    <p class="note" id="progress"></p>
+  </header>
+  <ul id="chapters"></ul>
+  <footer>
+    <label for="reader">J'ai lu jusqu'à</label>
+    <select id="reader"></select>
+    <p class="note">La suite reste verrouillée.</p>
+  </footer>
+</nav>
+<main>
+  <section id="reference" aria-label="Notes de référence">
+    <h1 id="title"></h1>
+    <p class="note">Notes de tiers, à confirmer dans le livre. Pour vous seulement : elles ne sont jamais publiées.</p>
+    <div id="notes"></div>
+  </section>
+  <section id="own" aria-label="Résumé de Saga">
+    <label for="fr">Français <span id="count-fr"></span></label>
+    <textarea id="fr" lang="fr" placeholder="Votre résumé, dans vos mots."></textarea>
+    <label for="en">Anglais <span id="count-en"></span></label>
+    <textarea id="en" lang="en" placeholder="Peut attendre."></textarea>
+    <div class="actions">
+      <button class="primary" id="save">Enregistrer</button>
+      <button id="next">Chapitre suivant</button>
+      <span id="status" role="status"></span>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let library, current, saved = { fr: "", en: "" };
+
+const element = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+const book = () => library.books.find((b) => b.id === $("book").value);
+const texts = () => ({ fr: $("fr").value.trim(), en: $("en").value.trim() });
+const isDirty = () => current && (texts().fr !== saved.fr || texts().en !== saved.en);
+const canLeave = () => !isDirty() || confirm("Ce résumé n'est pas enregistré. Quitter sans l'enregistrer ?");
+
+function label(position) {
+  const section = position.split(":")[1];
+  if (section === "p") return "Prologue";
+  if (section === "e") return "Épilogue";
+  return /^c\d+$/.test(section) ? `Chapitre ${section.slice(1)}` : "Ouverture";
+}
+
+function status(message, isError = false) {
+  $("status").textContent = message;
+  $("status").classList.toggle("error", isError);
+}
+
+async function api(path, body) {
+  const options = body && { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  let response;
+  try { response = await fetch(`/api/${path}`, options); }
+  catch { throw new Error("L'éditeur ne répond plus. Votre texte est encore dans la page : relancez-le, puis enregistrez."); }
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error ?? "Erreur de l'éditeur.");
+  return result;
+}
+
+async function loadLibrary() {
+  library = await api("chapters");
+  if (!$("book").options.length) {
+    for (const b of library.books) {
+      $("book").append(new Option(b.title, b.id));
+      const group = Object.assign(document.createElement("optgroup"), { label: b.title });
+      for (const c of b.chapters) group.append(new Option(`${b.title}, ${label(c.position)}`, c.position));
+      $("reader").append(group);
+    }
+  }
+  $("reader").value = library.reader;
+}
+
+function showList() {
+  const { chapters } = book();
+  $("chapters").replaceChildren(...chapters.map((c) => {
+    const button = document.createElement("button");
+    const state = c.locked ? "pas lu" : [c.fr && "FR", c.en && "EN"].filter(Boolean).join(" ");
+    const name = element("span", c.title && c.title !== label(c.position) ? `${label(c.position)} · ${c.title}` : label(c.position));
+    name.className = "label";
+    const badge = element("span", state);
+    badge.className = "state";
+    button.append(name, badge);
+    button.disabled = c.locked;
+    if (c.position === current) button.setAttribute("aria-current", "true");
+    button.onclick = () => canLeave() && open(c.position);
+    const item = document.createElement("li");
+    item.append(button);
+    return item;
+  }));
+  $("progress").textContent = `${chapters.filter((c) => c.fr).length} sur ${chapters.length} écrits en français`;
+}
+
+function count() {
+  for (const language of ["fr", "en"]) {
+    const words = $(language).value.trim().split(/\s+/).filter(Boolean).length;
+    $(`count-${language}`).textContent = words ? `${words} mot${words > 1 ? "s" : ""}` : "";
+  }
+}
+
+async function open(position) {
+  try {
+    const { reference, summary } = await api(`chapters/${position}`);
+    current = position;
+    saved = summary;
+    $("fr").value = summary.fr;
+    $("en").value = summary.en;
+    $("title").textContent = `${book().title}, ${label(position)}`;
+    const notes = [];
+    if (reference) {
+      const events = document.createElement("ul");
+      events.append(...reference.events.map((event) => element("li", event)));
+      notes.push(element("h2", "Faits marquants"), events, element("h2", "Personnages"), element("p", reference.characters.join(", ")),
+        element("h2", "Résumé de référence"), ...reference.paragraphs.map((text) => element("p", text)));
+    } else notes.push(element("p", "Aucune note de référence sur cette machine."));
+    $("notes").replaceChildren(...notes);
+    $("reference").scrollTop = 0;
+    status("");
+    count();
+    showList();
+    localStorage.setItem("chapter", position);
+    $("chapters").querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+  } catch (error) { status(error.message, true); }
+}
+
+async function save() {
+  if (!current) return false;
+  const sent = texts();
+  try {
+    await api(`chapters/${current}`, sent);
+    saved = sent;
+    await loadLibrary();
+    showList();
+    status("Enregistré.");
+    return true;
+  } catch (error) { status(error.message, true); return false; }
+}
+
+function firstReadable() { return book().chapters.find((c) => !c.locked && !c.fr) ?? book().chapters.find((c) => !c.locked); }
+
+$("save").onclick = save;
+$("next").onclick = async () => {
+  const all = library.books.flatMap((b) => b.chapters);
+  const next = all[all.findIndex((c) => c.position === current) + 1];
+  if (!next || next.locked) return status("Vous n'avez pas encore lu la suite.");
+  if (isDirty() && !(await save())) return;
+  $("book").value = next.position.split(":")[0];
+  open(next.position);
+};
+$("book").onchange = () => {
+  const start = firstReadable();
+  if (start && canLeave()) return open(start.position);
+  $("book").value = current.split(":")[0];
+  if (!start) status("Vous n'avez pas encore commencé ce tome.");
+};
+$("reader").onchange = async () => {
+  try {
+    await api("reader", { position: $("reader").value });
+    await loadLibrary();
+    showList();
+    status("Position enregistrée.");
+  } catch (error) { status(error.message, true); }
+};
+for (const language of ["fr", "en"]) $(language).oninput = () => { count(); status(isDirty() ? "Modifié, pas encore enregistré." : ""); };
+addEventListener("keydown", (event) => { if ((event.metaKey || event.ctrlKey) && event.key === "s") { event.preventDefault(); save(); } });
+addEventListener("beforeunload", (event) => { if (isDirty()) event.preventDefault(); });
+
+loadLibrary().then(() => {
+  const last = library.books.flatMap((b) => b.chapters).find((c) => c.position === localStorage.getItem("chapter") && !c.locked);
+  $("book").value = last ? last.position.split(":")[0] : library.books[0].id;
+  open((last ?? firstReadable()).position);
+}).catch((error) => status(error.message, true));
+</script>
+</body>
+</html>

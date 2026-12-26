@@ -29,7 +29,7 @@ Le projet actif est le **serveur MCP en Python** (`mcp-server/`), puis l'**app i
 
 ## Commandes du serveur MCP
 
-Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute une dépendance. `uv run python export_app.py` produit les quatre fichiers de l'app iOS (`export/v1/red-rising.<langue>-<édition>.json`), à relancer après une modification de `data/`.
+Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute une dépendance. `uv run python export_app.py` produit les quatre fichiers de l'app iOS (`export/v1/red-rising.<langue>-<édition>.json`), à relancer après une modification de `data/`. `uv run python edit_summaries.py` ouvre l'éditeur local des résumés de chapitres (http://localhost:8765).
 
 Parcours des données dans `mcp-server/app/` : `loading.py` lit et valide les YAML, `positions.py` donne l'ordre de lecture, `visibility.py` contient les règles, `search.py` trouve un personnage parmi les noms connus du lecteur, `character_view.py` construit la fiche filtrée. `versions.py` en tire les fichiers de l'app. Rien ne sort du serveur sans passer par `character_view.py`.
 
@@ -52,4 +52,5 @@ Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de vers
 
 ## Attention
 
+- Le dépôt GitHub est public : les résumés de `sources/` ne servent que de référence dans l'éditeur local. Ne jamais en copier le texte dans `data/`, ni les servir ailleurs.
 - Un push sur `main` déploie l'ancien site, qui valide `data/` avec Zod. L'ancien site n'est plus une contrainte pour le format des données. Après une modification du format de `data/`, lancer tout de même `npm run data` dans `web/` et signaler à Eric si le site refuse les fiches : le déploiement échouerait.

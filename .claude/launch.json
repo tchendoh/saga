@@ -4,8 +4,25 @@
     {
       "name": "saga",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "web", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "dev"
+      ],
       "port": 5173
+    },
+    {
+      "name": "summaries",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "--directory",
+        "mcp-server",
+        "run",
+        "python",
+        "edit_summaries.py"
+      ],
+      "port": 8765
     }
   ]
 }

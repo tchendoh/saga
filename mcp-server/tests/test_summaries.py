@@ -1,0 +1,70 @@
+"""Les résumés de chapitres et leur éditeur local."""
+
+import json
+
+import pytest
+from starlette.testclient import TestClient
+
+from app.paths import DATA_DIR
+from app.summaries import Summary, read_summaries, save_summary
+from edit_summaries import clean_title, create_app
+
+
+@pytest.fixture
+def client(red_rising, tmp_path):
+    reader = tmp_path / "reader.json"
+    reader.write_text(json.dumps({"position": "rr:c2"}))
+    references = {
+        position: {"title": f"Titre {position}", "events": [], "paragraphs": ["Note."], "characters": []}
+        for position in ("rr:c1", "rr:c2", "rr:c3")
+    }
+    return TestClient(create_app(red_rising, references, tmp_path, reader), base_url="http://localhost")
+
+
+def test_real_summaries_are_valid(red_rising):
+    read_summaries(DATA_DIR / "red-rising", red_rising.positions)
+
+
+def test_summaries_are_saved_in_reading_order(tmp_path, red_rising):
+    paragraphs = "Premier : « oui ».\n\nDeuxième."
+    save_summary(tmp_path, red_rising.positions, "rr:c10", Summary(fr=paragraphs))
+    save_summary(tmp_path, red_rising.positions, "rr:c2", Summary(fr=" Deux ", en="Two"))
+    saved = read_summaries(tmp_path, red_rising.positions)
+    assert list(saved) == ["rr:c2", "rr:c10"]
+    assert saved["rr:c2"] == Summary(fr="Deux", en="Two")
+    assert saved["rr:c10"].fr == paragraphs
+
+
+def test_empty_summary_is_removed_without_touching_the_others(tmp_path, red_rising):
+    for position in ("rr:c1", "rr:c2"):
+        save_summary(tmp_path, red_rising.positions, position, Summary(fr="Texte"))
+    save_summary(tmp_path, red_rising.positions, "rr:c1", Summary(fr="  "))
+    assert list(read_summaries(tmp_path, red_rising.positions)) == ["rr:c2"]
+
+
+def test_editor_saves_a_summary(client):
+    assert client.put("/api/chapters/rr:c1", json={"fr": "Bonjour", "en": ""}).status_code == 200
+    assert client.get("/api/chapters/rr:c1").json()["summary"] == {"fr": "Bonjour", "en": ""}
+
+
+def test_editor_never_sends_an_unread_chapter(client):
+    assert client.get("/api/chapters/rr:c3").status_code == 403
+    assert client.put("/api/chapters/rr:c3", json={"fr": "x"}).status_code == 403
+    assert "Titre rr:c2" in client.get("/api/chapters").text
+    assert "Titre rr:c3" not in client.get("/api/chapters").text
+
+
+def test_reading_further_unlocks_the_chapter(client):
+    assert client.put("/api/reader", json={"position": "rr:c3"}).status_code == 200
+    assert client.get("/api/chapters/rr:c3").status_code == 200
+
+
+def test_another_site_cannot_write(client):
+    assert client.put("/api/chapters/rr:c1", content='{"fr": "x"}', headers={"content-type": "text/plain"}).status_code == 415
+    assert client.get("/api/chapters", headers={"host": "example.com"}).status_code == 400
+
+
+def test_chapter_number_is_not_repeated_in_the_title():
+    assert clean_title("2: the Township") == "The Township"
+    assert clean_title("Chapter 7: Darrow: the Calm") == "Darrow: the Calm"
+    assert clean_title("Prologue") == "Prologue"

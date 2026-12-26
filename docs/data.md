@@ -143,6 +143,20 @@ seats:
     since: s01e01
 ```
 
+## Résumés de chapitres : `summaries/`
+
+Un fichier par tome (`data/red-rising/summaries/rr.yaml`), rempli avec l'éditeur local : `uv run python edit_summaries.py` dans `mcp-server/`.
+
+```yaml
+c1:
+  fr: Le résumé, dans nos propres mots.
+  en: Facultatif au début.
+```
+
+- Un résumé sera montré une fois le chapitre terminé.
+- L'éditeur réécrit le fichier au complet : un commentaire ajouté à la main serait perdu.
+- Les notes de référence affichées dans l'éditeur viennent de `sources/` et n'entrent jamais dans `data/` (voir `sources.md`).
+
 ## Page d'édition
 
 Avec `npm run dev` (lancé dans `web/`), la page <http://localhost:5173/edit> présente une file de textes à écrire dans nos propres mots : brouillons à réécrire, morts dont l'épisode est connu, descriptions manquantes (les personnages les plus présents d'abord), devises sans français. Chaque élément montre les indices tirés des commentaires de la fiche.
