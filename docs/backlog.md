@@ -17,6 +17,13 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 - **Tâche VS Code** pour lancer les tests de `mcp-server/`, sans changer Cmd+Shift+B, et plus tard une tâche pour démarrer le serveur.
 - **« Nouveau personnage »** (libellé choisi le 24 décembre 2026) : la fiche filtrée le signale déjà (`is_new`) ; reste à l'écrire dans la réponse de l'outil MCP et dans l'app.
+- **Textes de `get_character` à améliorer** (leçons 5 et 6 lues, essais dans Claude le 25 décembre 2026) :
+  - docstring : dire quand se servir de l'outil et ce qu'il ne sait pas faire (Red Rising seulement, ni lieux ni résumés) ;
+  - champs vides : préciser que les fiches sont incomplètes ; Claude a conclu que Sevro n'avait ni groupe ni relations ;
+  - `position` : donner les codes de tous les tomes ; Claude a deviné `gs` ;
+  - « Aucun personnage » : dire quoi faire ensuite (vérifier le nom ou la position), sans laisser entendre que le personnage viendra plus tard, comme Claude l'a fait ;
+  - groupes : transmettre leur sorte (maison, famille), que Claude devine pour l'instant.
+- **Petite API pour l'app iOS** (FastAPI) : une route qui rend une fiche filtrée en JSON. Elle se place à côté du serveur MCP et appelle les mêmes fonctions de `app/` ; `get_character` ne passe pas par elle. À faire avant l'app.
 - **Position mal écrite** (« chapitre 10 ») : `get_character` échoue sans expliquer le format attendu. À corriger avec la leçon 6.
 - **Nom complet encore ambigu** : après Iron Gold, « Pax » trouve toujours plusieurs personnages, dont Pax au Telemanus ; choisir « Pax » redonne donc la même liste. Même chose pour « Ares ». Ne pas régler ça en montrant les id : ils peuvent trahir un nom à venir.
 - **Fautes dans un nom** : proposer des noms proches (« Vouliez-vous dire Sevro ? »), pris seulement parmi ceux que le lecteur connait. À voir après la leçon 6 du cours MCP.
