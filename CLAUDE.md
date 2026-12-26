@@ -35,7 +35,7 @@ Parcours des données dans `mcp-server/app/` : `loading.py` lit et valide les YA
 
 ## App iOS
 
-Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de versions et choisit la fiche selon la position ; `Models/CharacterSheet.swift` décrit une fiche. `Views/CharacterSheetView.swift` l'affiche et `Views/SheetLabels.swift` accorde les libellés. Pour l'instant, `ContentView.swift` fixe le personnage et la position.
+Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de versions et choisit la fiche selon la position ; `Models/CharacterSheet.swift` décrit une fiche. `Models/CharacterSearch.swift` cherche parmi les noms connus. Dans `Views/`, `CharacterListView.swift` est l'écran d'accueil, `CharacterSheetView.swift` montre une fiche et `SheetLabels.swift` accorde les libellés. Pour l'instant, `ContentView.swift` fixe la position.
 
 - Le fichier contient toute la saga : ses fiches brutes restent `private`, et le reste de l'app passe par `characters(at:)` et `character(id:at:)`.
 - Ne jamais afficher un `id`.

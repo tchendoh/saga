@@ -139,3 +139,52 @@ struct RedRisingTests {
         }
     }
 }
+
+/// La recherche, dans le vrai fichier.
+struct SearchTests {
+    let content: SagaContent
+
+    init() throws {
+        content = try SagaContent.bundled()
+    }
+
+    private func names(_ query: String, at position: String = "gs:c20") -> [String] {
+        content.search(query, at: position).map(\.character.sheet.name)
+    }
+
+    @Test("Le début d'un mot suffit, sans égard aux accents ni aux majuscules", arguments: [
+        "sevro", "SEVRO", "Sévro", "sev bar", "goblin", " sevro ",
+    ])
+    func findsSevro(query: String) {
+        #expect(names(query) == ["Sevro au Barca"])
+    }
+
+    @Test("Le milieu d'un mot ne compte pas")
+    func matchesOnlyWordStarts() {
+        #expect(names("eo") == ["Eo of Lykos"])
+    }
+
+    @Test("Un surnom explique pourquoi le personnage est trouvé")
+    func otherNameIsShown() throws {
+        let mustang = try #require(content.search("must", at: "gs:c20").first)
+        #expect(mustang.character.sheet.name == "Virginia au Augustus")
+        #expect(mustang.otherName == "Mustang")
+        #expect(content.search("virginia", at: "gs:c20").first?.otherName == nil)
+    }
+
+    @Test("Le prénom passe avant le nom de famille")
+    func firstNameComesFirst() throws {
+        let found = names("ju")
+        let lastFirstName = try #require(found.lastIndex { $0.hasPrefix("Ju") })
+        let firstFamilyName = try #require(found.firstIndex { !$0.hasPrefix("Ju") })
+        #expect(lastFirstName < firstFamilyName)
+    }
+
+    @Test("Un personnage à venir et un nom inventé donnent la même réponse")
+    func nothingFromTheFuture() {
+        #expect(names("sevro", at: "rr:c10") == names("zorblax", at: "rr:c10"))
+        #expect(names("").isEmpty && names("  ").isEmpty)
+        // Virginia n'a pas encore de nom : son surnom seul la trouve.
+        #expect(names("augustus virginia", at: "rr:c25").isEmpty)
+    }
+}

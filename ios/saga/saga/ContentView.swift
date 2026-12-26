@@ -8,33 +8,27 @@
 import SwiftUI
 
 struct ContentView: View {
-    // Temporaire : la liste choisira le personnage, et le lecteur sa position.
-    var characterID = "sevro"
-    var position = "gs:c20"
+    // Temporaire : le lecteur choisira sa position.
+    private let position = "gs:c20"
 
     @State private var content = try? SagaContent.bundled()
 
     var body: some View {
-        NavigationStack {
-            sheet(of: characterID)
-                .navigationDestination(for: CharacterLink.self) { sheet(of: $0.id) }
-        }
-    }
-
-    @ViewBuilder
-    private func sheet(of id: String) -> some View {
-        if let content, let character = content.character(id: id, at: position) {
-            CharacterSheetView(character: character, content: content, position: position)
+        if let content {
+            NavigationStack {
+                CharacterListView(content: content, position: position)
+                    .navigationDestination(for: CharacterLink.self) { link in
+                        if let character = content.character(id: link.id, at: position) {
+                            CharacterSheetView(character: character, content: content, position: position)
+                        }
+                    }
+            }
         } else {
-            ContentUnavailableView("Fiche introuvable", systemImage: "person.slash")
+            ContentUnavailableView("Saga illisible", systemImage: "exclamationmark.triangle")
         }
     }
 }
 
-#Preview("Sevro") {
+#Preview {
     ContentView()
-}
-
-#Preview("Eo") {
-    ContentView(characterID: "eo")
 }

@@ -42,16 +42,7 @@ struct CharacterSheetView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            // Toujours visible : la fiche ne va pas plus loin que cette position.
-            ToolbarItem(placement: .topBarTrailing) {
-                Text(content.label(ofPosition: position))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize()
-            }
-            .sharedBackgroundVisibility(.hidden)
-        }
+        .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
     }
 
     private var hasPast: Bool {

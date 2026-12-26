@@ -28,6 +28,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
 
+- **Recherche à l'oreille** (retenue le 26 décembre 2026, pour plus tard) : trouver un personnage dont on a seulement entendu le nom, malgré l'orthographe (« Sevreau », « Moustang »). Hors ligne, sans IA, et toujours parmi les personnages connus : la réponse ne doit pas laisser deviner qu'un nom proche existe plus loin.
 - **Pastilles des castes** : métal pour Gold, Silver et Copper, mates pour les autres (26 décembre 2026). Eric les trouve encore un peu « cheap » : à raffiner. Pistes : un reflet qui passe une fois à l'ouverture de la fiche, ou qui suit l'inclinaison de l'iPhone. Écarté : la lueur, et une bordure en dégradé, qui donne un air bombé.
 - **Aider l'usager à trouver sa position**, surtout en livre audio, où les chapitres ne sont pas visibles : parties et jalons d'histoire, voir `vision.md`.
 - **Retenir la position du lecteur** pour ne pas la lui redemander. Dans l'app, elle serait gardée sur l'appareil et mise à jour par le lecteur ; le serveur ne la conserve pas.
