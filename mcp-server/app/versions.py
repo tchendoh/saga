@@ -24,6 +24,8 @@ def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[
         "positions": data.positions,
         # Dans l'ordre d'affichage.
         "group_kinds": [group_kind_content(kind, language) for kind in data.series.groupKinds],
+        # Les couleurs des castes, telles que nommées dans les fiches, et leur teinte à l'écran.
+        "colors": [{"name": in_edition(color.name, edition), "hex": color.hex} for color in data.series.colors],
         "characters": [character_content(character_id, data, language, edition) for character_id in data.characters],
     }
 

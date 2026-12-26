@@ -14,7 +14,7 @@ struct VersionRuleTests {
     init() throws {
         content = try SagaContent(json: Data("""
         {
-          "release": 1, "series": "test", "title": "Test", "medium": "books", "group_kinds": [], "language": "fr", "edition": "en",
+          "release": 1, "series": "test", "title": "Test", "medium": "books", "group_kinds": [], "colors": [], "language": "fr", "edition": "en",
           "books": [{ "id": "t", "title": "Test" }],
           "positions": ["t", "t:c1", "t:c2", "t:c3", "t:c4", "t:c10"],
           "characters": [{ "id": "paul", "versions": [
@@ -82,6 +82,12 @@ struct RedRisingTests {
         #expect(content.groupKind(of: mars) == .init(id: "school-house", label: "Maison", context: "À l'Institut"))
     }
 
+    @Test("La maison passe avant l'allégeance, comme déclaré par la saga")
+    func groupsInDisplayOrder() throws {
+        let darrow = try #require(content.character(id: "darrow", at: "gs:c20"))
+        #expect(content.inDisplayOrder(darrow.sheet.groups).map(\.kind) == ["family", "faction"])
+    }
+
     @Test("Chaque groupe a une sorte déclarée")
     func everyGroupHasAKind() throws {
         let last = try #require(content.positions.last)
@@ -90,6 +96,31 @@ struct RedRisingTests {
                 #expect(content.groupKind(of: group) != nil)
             }
         }
+    }
+
+    @Test("La position est lisible", arguments: [
+        ("gs", "Golden Son"), ("gs:p", "Golden Son, prologue"), ("gs:c20", "Golden Son, ch. 20"),
+        ("ig:mercury", "Iron Gold"), ("inconnu", ""),
+    ])
+    func positionLabel(position: String, label: String) {
+        #expect(content.label(ofPosition: position) == label)
+    }
+
+    @Test("Un nom complété n'est pas un ancien nom, un vrai changement en est un")
+    func formerNames() throws {
+        let sevro = try #require(content.character(id: "sevro", at: "gs:c20"))
+        #expect(sevro.sheet.previousNames == ["Sevro"])
+        #expect(sevro.sheet.formerNames.isEmpty)
+
+        let adrius = try #require(content.character(id: "adrius", at: "gs:c20"))
+        #expect(adrius.sheet.formerNames == ["The Jackal"])
+    }
+
+    @Test("Un libellé s'accorde au personnage lié", arguments: [
+        ("spouse", "m", "Mari"), ("spouse", "f", "Épouse"), ("spouse", nil, "Mariage"), ("sibling", "f", "Sœur"),
+    ])
+    func relationLabel(type: String, gender: String?, label: String) {
+        #expect(SheetLabels.relation(type, gender: gender) == label)
     }
 
     @Test func relationOpensTheOtherSheet() throws {

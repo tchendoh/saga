@@ -56,6 +56,13 @@ nonisolated struct CharacterSheet: Decodable, Equatable, Sendable {
     }
 }
 
+nonisolated extension CharacterSheet {
+    /// Les anciens noms à montrer. « Sevro » n'en est pas un pour « Sevro au Barca » : on a seulement appris la suite.
+    var formerNames: [String] {
+        previousNames.filter { !name.hasPrefix("\($0) ") }
+    }
+}
+
 extension CharacterSheet {
     nonisolated struct Group: Decodable, Hashable, Identifiable, Sendable {
         /// Pour ouvrir la page du groupe. Ne jamais l'afficher.

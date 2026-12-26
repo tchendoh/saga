@@ -20,6 +20,9 @@ nonisolated struct SagaContent: Decodable, Sendable {
     /// Les sortes de groupes de cette saga, dans l'ordre d'affichage. L'app n'en connait aucune d'avance.
     let groupKinds: [GroupKind]
 
+    /// Les couleurs des castes de cette saga, nommées comme dans les fiches.
+    let colors: [SheetColor]
+
     private let characters: [StoredCharacter]
 
     enum Medium: String, Decodable, Sendable {
@@ -32,6 +35,12 @@ nonisolated struct SagaContent: Decodable, Sendable {
         let label: String
         /// Le cadre de ces appartenances, par exemple « À l'Institut ».
         let context: String?
+    }
+
+    struct SheetColor: Decodable, Equatable, Sendable {
+        let name: String
+        /// Par exemple « #d4a72c ».
+        let hex: String
     }
 
     struct Book: Decodable, Identifiable, Sendable {
@@ -74,6 +83,30 @@ nonisolated extension SagaContent {
     /// La sorte d'un groupe, avec son libellé et son contexte.
     func groupKind(of group: CharacterSheet.Group) -> GroupKind? {
         groupKinds.first { $0.id == group.kind }
+    }
+
+    /// Les groupes d'une fiche, dans l'ordre d'affichage déclaré par la saga.
+    func inDisplayOrder(_ groups: [CharacterSheet.Group]) -> [CharacterSheet.Group] {
+        groupKinds.flatMap { kind in groups.filter { $0.kind == kind.id } }
+    }
+
+    /// La teinte d'une couleur nommée dans une fiche.
+    func hex(ofColor name: String) -> String? {
+        colors.first { $0.name == name }?.hex
+    }
+
+    /// La position telle qu'on la montre au lecteur : « gs:c20 » devient « Golden Son, ch. 20 ».
+    func label(ofPosition position: String) -> String {
+        let parts = position.split(separator: ":", maxSplits: 1)
+        guard let bookID = parts.first, let book = books.first(where: { $0.id == bookID }) else { return "" }
+        guard parts.count == 2 else { return book.title }
+
+        let section = parts[1]
+        if section == "p" { return "\(book.title), prologue" }
+        if section == "e" { return "\(book.title), épilogue" }
+        if section.first == "c", let chapter = Int(section.dropFirst()) { return "\(book.title), ch. \(chapter)" }
+        // Une section d'ouverture n'a pas de libellé dans le fichier : le tome suffit.
+        return book.title
     }
 
     /// Les positions que le lecteur a atteintes, la sienne comprise.

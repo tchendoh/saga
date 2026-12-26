@@ -35,11 +35,11 @@ Parcours des données dans `mcp-server/app/` : `loading.py` lit et valide les YA
 
 ## App iOS
 
-Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de versions et choisit la fiche selon la position ; `Models/CharacterSheet.swift` décrit une fiche.
+Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de versions et choisit la fiche selon la position ; `Models/CharacterSheet.swift` décrit une fiche. `Views/CharacterSheetView.swift` l'affiche et `Views/SheetLabels.swift` accorde les libellés. Pour l'instant, `ContentView.swift` fixe le personnage et la position.
 
 - Le fichier contient toute la saga : ses fiches brutes restent `private`, et le reste de l'app passe par `characters(at:)` et `character(id:at:)`.
 - Ne jamais afficher un `id`.
-- Rien de propre à une saga dans le code Swift : les sortes de groupes et leurs libellés viennent du fichier.
+- Rien de propre à une saga dans le code Swift : les sortes de groupes, leurs libellés et les couleurs des castes viennent du fichier.
 - `Data/red-rising.fr-en.json` est copié par `export_app.py` : ne pas le modifier à la main.
 
 ## Règles du serveur MCP

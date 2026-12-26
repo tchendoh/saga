@@ -1,5 +1,5 @@
 {
- "release": 2,
+ "release": 3,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -473,6 +473,68 @@
   {
    "id": "institution",
    "label": "Office"
+  }
+ ],
+ "colors": [
+  {
+   "name": "Gold",
+   "hex": "#d4a72c"
+  },
+  {
+   "name": "Red",
+   "hex": "#e5534b"
+  },
+  {
+   "name": "Gray",
+   "hex": "#8b949e"
+  },
+  {
+   "name": "Blue",
+   "hex": "#539bf5"
+  },
+  {
+   "name": "Orange",
+   "hex": "#e0823d"
+  },
+  {
+   "name": "Silver",
+   "hex": "#c9d1d9"
+  },
+  {
+   "name": "Copper",
+   "hex": "#c07a45"
+  },
+  {
+   "name": "Pink",
+   "hex": "#f08cb8"
+  },
+  {
+   "name": "Green",
+   "hex": "#57ab5a"
+  },
+  {
+   "name": "Obsidian",
+   "hex": "#9da7b3"
+  },
+  {
+   "name": "White",
+   "hex": "#f0f6fc"
+  },
+  {
+   "name": "Brown",
+   "hex": "#8d6748"
+  },
+  {
+   "name": "Violet",
+   "hex": "#a371f7"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#e3b341"
+  },
+  {
+   "name": "Unknown",
+   "hex": "#8b949e"
   }
  ],
  "characters": [

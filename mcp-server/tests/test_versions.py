@@ -50,6 +50,12 @@ def test_institute_house_becomes_a_former_group_after_the_institute(versions):
     assert golden_son["former_groups"] == [mars]
 
 
+def test_every_color_of_a_sheet_has_a_hex_value(content):
+    known = {color["name"] for color in content["colors"]}
+    used = {version["color"] for character in content["characters"] for version in character["versions"]}
+    assert used <= known
+
+
 def test_group_kinds_come_with_their_labels(content):
     kinds = {kind["id"]: kind for kind in content["group_kinds"]}
     assert kinds["school-house"] == {"id": "school-house", "label": "Maison", "context": "À l'Institut"}
