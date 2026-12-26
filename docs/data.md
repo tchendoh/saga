@@ -40,7 +40,23 @@ Deux autres notions restent à part, pour des raisons pratiques :
 - **Titre** (`titles`) : un rang ou un titre tel qu'écrit dans l'œuvre (« Lancer », « Lord of Winterfell »). Une fonction exercée au sein d'une institution (Small Council) est une appartenance, pas un titre.
   La recherche trouve un personnage par ses titres visibles, actuels ou anciens, comme par ses surnoms. Un poste qui porte un nom propre peut être les deux : les chevaliers olympiens de Red Rising appartiennent au groupe `olympic-knights` (`how: office`) et portent leur titre (« Storm Knight »).
 
-### Les sortes de groupes (`kind`)
+### Les sortes de groupes (`groupKinds`)
+
+Chaque saga déclare **ses propres sortes** dans son `series.yaml`, dans l'ordre où la fiche les montre. L'app et le serveur MCP n'en connaissent aucune d'avance.
+
+```yaml
+groupKinds:
+  - id: family
+    label: { fr: Maison, en: House }
+  - id: school-house
+    label: { fr: Maison, en: House }
+    context: { fr: À l'Institut, en: At the Institute }   # facultatif : le cadre de ces appartenances
+    until: rr:c44                                         # facultatif : dernière position où elles sont actuelles
+```
+
+- Après `until`, l'appartenance passe dans les anciennes (`former_groups`), pour tous les personnages à la fois. Une fiche peut préciser sa propre fin avec le `until` de l'appartenance.
+- Le `kind` de chaque groupe doit être déclaré dans cette liste, sinon les données sont refusées.
+- **Red Rising seulement pour l'instant.** Game of Thrones utilise encore les sept sortes communes de l'ancien site, ci-dessous. L'ancien site n'accepte que ces `id`, mais une nouvelle saga n'a pas à s'y limiter.
 
 | `kind` | Ce que c'est | Ligne de la fiche | Exemples |
 |---|---|---|---|
@@ -52,7 +68,7 @@ Deux autres notions restent à part, pour des raisons pratiques :
 | `caste` | un rang social | Caste | (réservé ; voir Couleur ci-dessus) |
 | `people` | un peuple, une culture, une origine | Peuple | Dothraki, Northmen, Free Folk ; les Moldus |
 
-Une série peut renommer une ligne avec `groupLabels` dans `series.yaml`, dans les deux langues de l'interface. Game of Thrones et Red Rising appellent leurs familles des maisons :
+Pour l'ancien site seulement, une série peut renommer une ligne avec `groupLabels` dans `series.yaml`, dans les deux langues de l'interface. Game of Thrones et Red Rising appellent leurs familles des maisons :
 
 ```yaml
 groupLabels:

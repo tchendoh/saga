@@ -2,10 +2,10 @@
 
 from typing import Any
 
-from app.character_view import CharacterView, RelationView, view_character
+from app.character_view import CharacterView, GroupView, RelationView, view_character
 from app.loading import SeriesData
 from app.search import known_names
-from app.series import Edition, Language, in_edition
+from app.series import Edition, GroupKind, Language, in_edition
 
 
 def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[str, Any]:
@@ -15,12 +15,25 @@ def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[
     """
     return {
         "series": data.series.id,
+        "title": in_edition(data.series.title, edition),
+        # « books » ou « tv » : l'app écrit « Chapitre 12 » ou « Épisode 3 ».
+        "medium": data.series.medium,
         "language": language,
         "edition": edition,
         "books": [{"id": book.id, "title": in_edition(book.title, edition)} for book in data.series.books],
         "positions": data.positions,
+        # Dans l'ordre d'affichage.
+        "group_kinds": [group_kind_content(kind, language) for kind in data.series.groupKinds],
         "characters": [character_content(character_id, data, language, edition) for character_id in data.characters],
     }
+
+
+def group_kind_content(kind: GroupKind, language: Language) -> dict[str, Any]:
+    """Une sorte de groupe et ses libellés. L'app n'en connait aucune d'avance."""
+    content = {"id": kind.id, "label": getattr(kind.label, language)}
+    if kind.context:
+        content["context"] = getattr(kind.context, language)
+    return content
 
 
 def character_content(character_id: str, data: SeriesData, language: Language, edition: Edition) -> dict[str, Any]:
@@ -60,7 +73,10 @@ def version_content(view: CharacterView) -> dict[str, Any]:
 
     `is_new` se déduit : le lecteur est exactement au `from` de la première version.
     """
-    content = view.model_dump(exclude={"reader_position", "is_new", "relations", "former_relations"})
+    rewritten = {"groups", "former_groups", "relations", "former_relations"}
+    content = view.model_dump(exclude={"reader_position", "is_new"} | rewritten)
+    content["groups"] = [group_content(group) for group in view.groups]
+    content["former_groups"] = [group_content(group) for group in view.former_groups]
     content["relations"] = [relation_content(relation) for relation in view.relations]
     content["former_relations"] = [relation_content(relation) for relation in view.former_relations]
     return {field: value for field, value in content.items() if value not in (None, [])}
@@ -70,6 +86,11 @@ def search_names(character_id: str, position: str, data: SeriesData) -> list[str
     """Les noms connus du lecteur, dans toutes les éditions, en minuscules et sans accents."""
     names = known_names(data.characters[character_id], position, data.positions)
     return list(dict.fromkeys(names))
+
+
+def group_content(group: GroupView) -> dict[str, Any]:
+    """Un groupe, avec l'id qui permet à l'app d'ouvrir sa page. Les libellés sont dans `group_kinds`."""
+    return {"id": group.id, "name": group.name, "kind": group.kind}
 
 
 def relation_content(relation: RelationView) -> dict[str, Any]:

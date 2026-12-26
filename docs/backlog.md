@@ -7,7 +7,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 À décider :
 
 - **Tests qui font travailler Claude** : à la main ou à chaque push ? Ils consomment des jetons, contrairement aux tests du filtre. À trancher avant l'étape 4.
-- **Avenir de l'ancien site** : tant qu'il est en ligne, le format des YAML doit rester compatible avec lui.
+- **Ancien site** : il n'est plus une contrainte pour le format des YAML (décidé le 26 décembre 2026). Si un changement le casse, son déploiement échoue et la page `/edit` peut cesser de fonctionner. Reste à décider quand le retirer, et comment réécrire les brouillons sans `/edit`.
 
 - **Révélation dans un type montré tout de suite** : un nom, un titre ou une appartenance qui serait une révélation au chapitre même où le personnage apparait demanderait un marqueur dans la fiche, par exemple `reveal: true`. À concevoir au premier cas réel, en restant compatible avec l'ancien site.
 - **Dates au tome seul** : une révélation dont le chapitre est inconnu est datée du tome suivant, ce qui contredit le principe de `rules.md` (une date dit où l'information arrive vraiment). Trouver les vrais chapitres, ou une autre façon de noter « quelque part dans ce tome ».
@@ -35,6 +35,8 @@ Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
   - La question ne doit contenir que ce que le lecteur connait à sa position.
 - **Questions à la voix** : reconnaitre un nom prononcé (« Sevro ») parmi les orthographes possibles : personnages, lieux, couleurs, groupes. La liste des candidats se limite à ce que le lecteur connait, sinon une correction pourrait divulgâcher.
 - **Filtrer la liste selon le tome en cours** : montrer seulement les personnages mentionnés dans le présent livre (jusqu'au chapitre du lecteur), sinon la liste devient très longue au fil des tomes. Les autres resteraient accessibles, par exemple par la recherche ou un réglage. Les fichiers de présences (`data/red-rising/appearances/`) notent déjà tout personnage nommé à chaque chapitre. Pour Game of Thrones, il faudrait l'équivalent par épisode.
+- **Page d'un groupe** (retenue le 26 décembre 2026) : toucher « Maison Mars » montre ses membres connus du lecteur. Chercher dans les appartenances actuelles et anciennes, sinon Mars serait vide dès Golden Son.
+- **Section « Autrefois »** dans la fiche (retenue le 26 décembre 2026) : les anciennes appartenances avec leur contexte (« À l'Institut : Maison Mars »), et peut-être les anciens titres et relations.
 - **Lexique** : lieux, groupes (familles, factions, institutions), grades et couleurs.
   - Allégeances : afficher leurs membres connus à la position du lecteur, à partir des fiches.
   - Données à ajouter dans `series.yaml` : un `introduced` par allégeance (la République solaire et le Dominion de la Bordure n'existent pas au tome 1, leur nom ne doit pas apparaitre avant) et des faits datés avec `since`, comme pour les personnages.

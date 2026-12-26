@@ -1,6 +1,8 @@
 {
- "release": 1,
+ "release": 2,
  "series": "red-rising",
+ "title": "Red Rising",
+ "medium": "books",
  "language": "en",
  "edition": "en",
  "books": [
@@ -450,6 +452,29 @@
   "lb:c88",
   "lb:c89"
  ],
+ "group_kinds": [
+  {
+   "id": "family",
+   "label": "House"
+  },
+  {
+   "id": "school-house",
+   "label": "House",
+   "context": "At the Institute"
+  },
+  {
+   "id": "side",
+   "label": "Side"
+  },
+  {
+   "id": "faction",
+   "label": "Allegiance"
+  },
+  {
+   "id": "institution",
+   "label": "Office"
+  }
+ ],
  "characters": [
   {
    "id": "adrius",
@@ -470,14 +495,15 @@
      "from": "rr:c30",
      "name": "The Jackal",
      "color": "Gold",
+     "facts": [
+      "Institute student known at first only by his unsettling reputation and ruthless tactics."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Institute student known at first only by his unsettling reputation and ruthless tactics."
      ],
      "search_names": [
       "the jackal",
@@ -488,18 +514,20 @@
      "from": "rr:c33",
      "name": "The Jackal",
      "color": "Gold",
+     "facts": [
+      "Institute student known at first only by his unsettling reputation and ruthless tactics."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       },
       {
+       "id": "pluto",
        "name": "Pluto",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Institute student known at first only by his unsettling reputation and ruthless tactics."
      ],
      "search_names": [
       "the jackal",
@@ -513,18 +541,20 @@
       "The Jackal"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student known at first only by his unsettling reputation and ruthless tactics."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       },
       {
+       "id": "pluto",
        "name": "Pluto",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Institute student known at first only by his unsettling reputation and ruthless tactics."
      ],
      "search_names": [
       "the jackal",
@@ -542,18 +572,54 @@
       "Lucian"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student known at first only by his unsettling reputation and ruthless tactics."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       },
       {
+       "id": "pluto",
        "name": "Pluto",
        "kind": "school-house"
       }
      ],
+     "search_names": [
+      "the jackal",
+      "le chacal",
+      "adrius au augustus",
+      "lucian"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Adrius au Augustus",
+     "previous_names": [
+      "The Jackal"
+     ],
+     "aliases": [
+      "Lucian"
+     ],
+     "color": "Gold",
      "facts": [
       "Institute student known at first only by his unsettling reputation and ruthless tactics."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "pluto",
+       "name": "Pluto",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "the jackal",
@@ -572,19 +638,23 @@
       "Lucian"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Augustus",
-       "kind": "family"
-      },
-      {
-       "name": "Pluto",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Institute student known at first only by his unsettling reputation and ruthless tactics.",
       "Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de Virginia."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "pluto",
+       "name": "Pluto",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "the jackal",
@@ -603,23 +673,28 @@
       "Lucian"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student known at first only by his unsettling reputation and ruthless tactics.",
+      "Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de Virginia."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       },
       {
-       "name": "Pluto",
-       "kind": "school-house"
-      },
-      {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Institute student known at first only by his unsettling reputation and ruthless tactics.",
-      "Fils de l'ArchGovernor, héritier de House Augustus, frère jumeau de Virginia."
+     "former_groups": [
+      {
+       "id": "pluto",
+       "name": "Pluto",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "the jackal",
@@ -638,23 +713,28 @@
       "Lucian"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student known at first only by his unsettling reputation and ruthless tactics.",
+      "ArchGovernor de Mars, frère jumeau de Virginia."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       },
       {
-       "name": "Pluto",
-       "kind": "school-house"
-      },
-      {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Institute student known at first only by his unsettling reputation and ruthless tactics.",
-      "ArchGovernor de Mars, frère jumeau de Virginia."
+     "former_groups": [
+      {
+       "id": "pluto",
+       "name": "Pluto",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "the jackal",
@@ -673,26 +753,31 @@
       "Lucian"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Augustus",
-       "kind": "family"
-      },
-      {
-       "name": "Pluto",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "ArchGovernor of Mars"
      ],
      "facts": [
       "Institute student known at first only by his unsettling reputation and ruthless tactics.",
       "ArchGovernor de Mars, frère jumeau de Virginia."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "pluto",
+       "name": "Pluto",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "the jackal",
@@ -712,20 +797,6 @@
       "Lucian"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Augustus",
-       "kind": "family"
-      },
-      {
-       "name": "Pluto",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "ArchGovernor of Mars"
      ],
@@ -734,6 +805,25 @@
       "ArchGovernor de Mars, frère jumeau de Virginia."
      ],
      "death": "Hanged on Luna.",
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "pluto",
+       "name": "Pluto",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "the jackal",
       "le chacal",
@@ -751,14 +841,15 @@
      "from": "gs:c15",
      "name": "Agrippina au Julii",
      "color": "Gold",
+     "facts": [
+      "Chef de House Julii, mère de Victra et d'Antonia."
+     ],
      "groups": [
       {
+       "id": "julii",
        "name": "Julii",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Chef de House Julii, mère de Victra et d'Antonia."
      ],
      "search_names": [
       "agrippina au julii"
@@ -773,14 +864,15 @@
      "from": "gs:c12",
      "name": "Aja au Grimmus",
      "color": "Gold",
+     "facts": [
+      "Garde du corps en chef de la Sovereign."
+     ],
      "groups": [
       {
+       "id": "grimmus",
        "name": "Grimmus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Garde du corps en chef de la Sovereign."
      ],
      "search_names": [
       "aja au grimmus"
@@ -790,25 +882,28 @@
      "from": "gs:c15",
      "name": "Aja au Grimmus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Protean Knight"
      ],
      "facts": [
       "Garde du corps en chef de la Sovereign."
+     ],
+     "groups": [
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "aja au grimmus",
@@ -819,20 +914,6 @@
      "from": "ms:c63",
      "name": "Aja au Grimmus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Protean Knight"
      ],
@@ -840,6 +921,23 @@
       "Garde du corps en chef de la Sovereign."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "aja au grimmus",
       "protean knight"
@@ -849,20 +947,6 @@
      "from": "da:sovereign",
      "name": "Aja au Grimmus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Protean Knight"
      ],
@@ -871,6 +955,23 @@
       "Eldest daughter of Magnus au Grimmus, Protean Knight of the Society and Octavia au Lune's bodyguard."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "aja au grimmus",
       "protean knight"
@@ -893,18 +994,20 @@
      "from": "da:sovereign",
      "name": "Ajax",
      "color": "Gold",
+     "facts": [
+      "Son of Aja au Grimmus and heir to her house. Storm Knight of the Society, he commands a legion."
+     ],
      "groups": [
       {
+       "id": "grimmus",
        "name": "Grimmus",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Son of Aja au Grimmus and heir to her house. Storm Knight of the Society, he commands a legion."
      ],
      "search_names": [
       "ajax"
@@ -914,25 +1017,28 @@
      "from": "da:c5",
      "name": "Ajax",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Storm Knight"
      ],
      "facts": [
       "Son of Aja au Grimmus and heir to her house. Storm Knight of the Society, he commands a legion."
+     ],
+     "groups": [
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "ajax",
@@ -943,20 +1049,6 @@
      "from": "lb:c32",
      "name": "Ajax",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Storm Knight"
      ],
@@ -964,6 +1056,23 @@
       "Son of Aja au Grimmus and heir to her house. Storm Knight of the Society, he commands a legion."
      ],
      "death": "Killed in battle; Victra brings back his head.",
+     "groups": [
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "ajax",
       "storm knight"
@@ -978,18 +1087,20 @@
      "from": "ig:c16",
      "name": "Alexandar au Arcos",
      "color": "Gold",
+     "facts": [
+      "Petit-fils aîné de Lorn, Howler."
+     ],
      "groups": [
       {
+       "id": "arcos",
        "name": "Arcos",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Petit-fils aîné de Lorn, Howler."
      ],
      "search_names": [
       "alexandar au arcos"
@@ -999,19 +1110,21 @@
      "from": "da:sovereign",
      "name": "Alexandar au Arcos",
      "color": "Gold",
+     "facts": [
+      "Petit-fils aîné de Lorn, Howler.",
+      "Eldest grandson of Lorn au Arcos and heir to his house. One of Darrow's lancers."
+     ],
      "groups": [
       {
+       "id": "arcos",
        "name": "Arcos",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Petit-fils aîné de Lorn, Howler.",
-      "Eldest grandson of Lorn au Arcos and heir to his house. One of Darrow's lancers."
      ],
      "search_names": [
       "alexandar au arcos"
@@ -1073,14 +1186,33 @@
      "from": "rr:c19",
      "name": "Antonia au Severus",
      "color": "Gold",
+     "facts": [
+      "Institute student, ambitious and competitive, who knows how to use her charm to get her way."
+     ],
      "groups": [
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
      ],
+     "search_names": [
+      "antonia au severus"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Antonia au Severus",
+     "color": "Gold",
      "facts": [
       "Institute student, ambitious and competitive, who knows how to use her charm to get her way."
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "antonia au severus"
@@ -1093,19 +1225,23 @@
       "Antonia au Severus"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, ambitious and competitive, who knows how to use her charm to get her way.",
+      "Ancienne de House Mars, demi-sœur de Victra, fille d'Agrippina."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "severus-julii",
        "name": "Severus-Julii",
        "kind": "family"
       }
      ],
-     "facts": [
-      "Institute student, ambitious and competitive, who knows how to use her charm to get her way.",
-      "Ancienne de House Mars, demi-sœur de Victra, fille d'Agrippina."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "antonia au severus",
@@ -1119,23 +1255,28 @@
       "Antonia au Severus"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, ambitious and competitive, who knows how to use her charm to get her way.",
+      "Ancienne de House Mars, demi-sœur de Victra, fille d'Agrippina."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "severus-julii",
        "name": "Severus-Julii",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Institute student, ambitious and competitive, who knows how to use her charm to get her way.",
-      "Ancienne de House Mars, demi-sœur de Victra, fille d'Agrippina."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "antonia au severus",
@@ -1149,23 +1290,28 @@
       "Antonia au Severus"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, ambitious and competitive, who knows how to use her charm to get her way.",
+      "Demi-sœur de Victra, fille d'Agrippina."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "severus-julii",
        "name": "Severus-Julii",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Institute student, ambitious and competitive, who knows how to use her charm to get her way.",
-      "Demi-sœur de Victra, fille d'Agrippina."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "antonia au severus",
@@ -1179,25 +1325,30 @@
       "Antonia au Severus"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "Severus-Julii",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Institute student, ambitious and competitive, who knows how to use her charm to get her way.",
       "Demi-sœur de Victra, fille d'Agrippina."
      ],
      "death": "Executed by Aja.",
+     "groups": [
+      {
+       "id": "severus-julii",
+       "name": "Severus-Julii",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "antonia au severus",
       "antonia au severus-julii"
@@ -1215,14 +1366,15 @@
       "The Minotaur"
      ],
      "color": "Gold",
+     "facts": [
+      "Héritier de House Valii-Rath."
+     ],
      "groups": [
       {
+       "id": "valii-rath",
        "name": "Valii-Rath",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Héritier de House Valii-Rath."
      ],
      "search_names": [
       "apollonius au valii-rath",
@@ -1236,15 +1388,16 @@
       "The Minotaur"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Valii-Rath",
-       "kind": "family"
-      }
-     ],
      "facts": [
       "Héritier de House Valii-Rath.",
       "Heir to House Valii-Rath, known as the Minotaur, as talkative as he is dangerous."
+     ],
+     "groups": [
+      {
+       "id": "valii-rath",
+       "name": "Valii-Rath",
+       "kind": "family"
+      }
      ],
      "search_names": [
       "apollonius au valii-rath",
@@ -1262,6 +1415,7 @@
      "color": "Unknown",
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
@@ -1274,14 +1428,15 @@
      "from": "gs:p",
      "name": "Ares",
      "color": "Unknown",
+     "facts": [
+      "Chef terroriste, couleur inconnue."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "Chef terroriste, couleur inconnue."
      ],
      "search_names": [
       "ares"
@@ -1298,6 +1453,7 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
@@ -1310,18 +1466,20 @@
      "from": "da:sovereign",
      "name": "Asmodeus au Carthii",
      "color": "Gold",
+     "facts": [
+      "Head of House Carthii, the Venusian family that builds warships."
+     ],
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       },
       {
+       "id": "carthii",
        "name": "Carthii",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Head of House Carthii, the Venusian family that builds warships."
      ],
      "search_names": [
       "asmodeus au carthii"
@@ -1331,20 +1489,22 @@
      "from": "lb:c18",
      "name": "Asmodeus au Carthii",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Carthii",
-       "kind": "family"
-      }
-     ],
      "facts": [
       "Head of House Carthii, the Venusian family that builds warships."
      ],
      "death": "Died during the war on Venus.",
+     "groups": [
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "carthii",
+       "name": "Carthii",
+       "kind": "family"
+      }
+     ],
      "search_names": [
       "asmodeus au carthii"
      ]
@@ -1358,18 +1518,20 @@
      "from": "ig:c1",
      "name": "Atalantia au Grimmus",
      "color": "Gold",
+     "facts": [
+      "Fille du Ash Lord."
+     ],
      "groups": [
       {
+       "id": "grimmus",
        "name": "Grimmus",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fille du Ash Lord."
      ],
      "search_names": [
       "atalantia au grimmus"
@@ -1379,19 +1541,21 @@
      "from": "da:sovereign",
      "name": "Atalantia au Grimmus",
      "color": "Gold",
+     "facts": [
+      "Fille du Ash Lord.",
+      "Youngest daughter of Magnus au Grimmus, sister of Aja and Moira. She now leads what remains of the Society."
+     ],
      "groups": [
       {
+       "id": "grimmus",
        "name": "Grimmus",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fille du Ash Lord.",
-      "Youngest daughter of Magnus au Grimmus, sister of Aja and Moira. She now leads what remains of the Society."
      ],
      "search_names": [
       "atalantia au grimmus"
@@ -1406,18 +1570,20 @@
      "from": "da:p",
      "name": "Atlas au Raa",
      "color": "Gold",
+     "facts": [
+      "Fear Knight of the Society and younger brother of Romulus au Raa. He leads a guerrilla campaign on Mercury."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fear Knight of the Society and younger brother of Romulus au Raa. He leads a guerrilla campaign on Mercury."
      ],
      "search_names": [
       "atlas au raa"
@@ -1427,25 +1593,28 @@
      "from": "da:c6",
      "name": "Atlas au Raa",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Raa",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Fear Knight"
      ],
      "facts": [
       "Fear Knight of the Society and younger brother of Romulus au Raa. He leads a guerrilla campaign on Mercury."
+     ],
+     "groups": [
+      {
+       "id": "raa",
+       "name": "Raa",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "atlas au raa",
@@ -1456,20 +1625,6 @@
      "from": "lb:c85",
      "name": "Atlas au Raa",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Raa",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Fear Knight"
      ],
@@ -1477,6 +1632,23 @@
       "Fear Knight of the Society and younger brother of Romulus au Raa. He leads a guerrilla campaign on Mercury."
      ],
      "death": "Killed in Lysander's hangar.",
+     "groups": [
+      {
+       "id": "raa",
+       "name": "Raa",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "atlas au raa",
       "fear knight"
@@ -1499,14 +1671,15 @@
      "from": "da:sovereign",
      "name": "Cadus Harnassus",
      "color": "Orange",
+     "facts": [
+      "Orange from Earth, one of the highest-ranking officers of the Republic's army."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Orange from Earth, one of the highest-ranking officers of the Republic's army."
      ],
      "search_names": [
       "cadus harnassus"
@@ -1521,14 +1694,15 @@
      "from": "rr:c15",
      "name": "Cassius au Bellona",
      "color": "Gold",
+     "facts": [
+      "Institute student from a powerful family. Charismatic and confident, Julian's brother."
+     ],
      "groups": [
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Institute student from a powerful family. Charismatic and confident, Julian's brother."
      ],
      "search_names": [
       "cassius au bellona"
@@ -1538,18 +1712,20 @@
      "from": "rr:c19",
      "name": "Cassius au Bellona",
      "color": "Gold",
+     "facts": [
+      "Institute student from a powerful family. Charismatic and confident, Julian's brother."
+     ],
      "groups": [
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       },
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Institute student from a powerful family. Charismatic and confident, Julian's brother."
      ],
      "search_names": [
       "cassius au bellona"
@@ -1559,21 +1735,23 @@
      "from": "rr:c35",
      "name": "Cassius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "titles": [
       "Primus of House Mars"
      ],
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      },
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1584,21 +1762,52 @@
      "from": "rr:c44",
      "name": "Cassius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars"
      ],
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      },
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "cassius au bellona",
+      "primus of house mars"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Cassius au Bellona",
+     "color": "Gold",
+     "former_titles": [
+      "Primus of House Mars"
+     ],
+     "facts": [
+      "Institute student from a powerful family. Charismatic and confident, Julian's brother."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1609,22 +1818,26 @@
      "from": "gs:p",
      "name": "Cassius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars"
      ],
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother.",
       "Héritier de House Bellona, fils de Tiberius, lancier de House Bellona."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1635,24 +1848,6 @@
      "from": "gs:c12",
      "name": "Cassius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Morning Knight"
      ],
@@ -1662,6 +1857,30 @@
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother.",
       "Héritier de House Bellona, fils de Tiberius, lancier de House Bellona."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1673,24 +1892,6 @@
      "from": "ms:p",
      "name": "Cassius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Morning Knight"
      ],
@@ -1700,6 +1901,30 @@
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother.",
       "Garde du corps de la Sovereign."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1711,26 +1936,6 @@
      "from": "ms:c58",
      "name": "Cassius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Morning Knight"
@@ -1738,6 +1943,30 @@
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother.",
       "Garde du corps de la Sovereign."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1749,26 +1978,6 @@
      "from": "ig:mercury",
      "name": "Cassius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Morning Knight"
@@ -1776,6 +1985,30 @@
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother.",
       "Ancien Morning Knight, tuteur de Lysander."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1790,26 +2023,6 @@
       "Regulus au Janus"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Morning Knight"
@@ -1817,6 +2030,30 @@
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother.",
       "Ancien Morning Knight, tuteur de Lysander."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1832,34 +2069,6 @@
       "Regulus au Janus"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Morning Knight"
      ],
@@ -1870,6 +2079,40 @@
      "facts": [
       "Institute student from a powerful family. Charismatic and confident, Julian's brother.",
       "Ancien Morning Knight, tuteur de Lysander."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "cassius au bellona",
@@ -1885,34 +2128,6 @@
       "Regulus au Janus"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Morning Knight"
      ],
@@ -1925,6 +2140,40 @@
       "Ancien Morning Knight, tuteur de Lysander."
      ],
      "death": "Died in Lysander's arms.",
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "cassius au bellona",
       "regulus au janus",
@@ -1949,18 +2198,20 @@
      "from": "da:sovereign",
      "name": "Cicero au Votum",
      "color": "Gold",
+     "facts": [
+      "Eldest son of Scorpio au Votum and heir to the great Mercurian house."
+     ],
      "groups": [
       {
+       "id": "votum",
        "name": "Votum",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Eldest son of Scorpio au Votum and heir to the great Mercurian house."
      ],
      "search_names": [
       "cicero au votum"
@@ -1977,6 +2228,22 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "clown"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Clown",
+     "color": "Gold",
+     "former_groups": [
+      {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
@@ -1989,14 +2256,15 @@
      "from": "ig:mercury",
      "name": "Clown",
      "color": "Gold",
-     "groups": [
+     "facts": [
+      "Howler."
+     ],
+     "former_groups": [
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Howler."
      ],
      "search_names": [
       "clown"
@@ -2006,18 +2274,22 @@
      "from": "ig:c17",
      "name": "Clown",
      "color": "Gold",
+     "facts": [
+      "Howler."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Howler."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "clown"
@@ -2027,19 +2299,23 @@
      "from": "da:sovereign",
      "name": "Clown",
      "color": "Gold",
+     "facts": [
+      "Howler.",
+      "Gold from Mars, one of the original members of Darrow's elite team since the Institute. Married to Pebble."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Howler.",
-      "Gold from Mars, one of the original members of Darrow's elite team since the Institute. Married to Pebble."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "clown"
@@ -2064,6 +2340,7 @@
      "color": "Blue",
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
@@ -2076,14 +2353,15 @@
      "from": "da:sovereign",
      "name": "Colloway xe Char",
      "color": "Blue",
+     "facts": [
+      "Republic Navy pilot, a former pirate turned war hero and a public darling. Member of Darrow's elite team."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Republic Navy pilot, a former pirate turned war hero and a public darling. Member of Darrow's elite team."
      ],
      "search_names": [
       "colloway xe char"
@@ -2093,17 +2371,18 @@
      "from": "lb:c21",
      "name": "Colloway xe Char",
      "color": "Blue",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Imperator"
      ],
      "facts": [
       "Republic Navy pilot, a former pirate turned war hero and a public darling. Member of Darrow's elite team."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "colloway xe char",
@@ -2149,6 +2428,22 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "thistle"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Thistle",
+     "color": "Gold",
+     "former_groups": [
+      {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
@@ -2161,14 +2456,15 @@
      "from": "ms:p",
      "name": "Thistle",
      "color": "Gold",
-     "groups": [
+     "facts": [
+      "Ancienne Howler, maintenant lieutenante des Boneriders."
+     ],
+     "former_groups": [
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Ancienne Howler, maintenant lieutenante des Boneriders."
      ],
      "search_names": [
       "thistle"
@@ -2181,18 +2477,22 @@
       "Thistle"
      ],
      "color": "Gold",
+     "facts": [
+      "Ancienne Howler, maintenant lieutenante des Boneriders."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "tanus",
        "name": "Tanus",
        "kind": "family"
       }
      ],
-     "facts": [
-      "Ancienne Howler, maintenant lieutenante des Boneriders."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "thistle",
@@ -2206,20 +2506,24 @@
       "Thistle"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "Tanus",
-       "kind": "family"
-      }
-     ],
      "facts": [
       "Ancienne Howler, maintenant lieutenante des Boneriders."
      ],
      "death": "Killed by Antonia in her cell.",
+     "groups": [
+      {
+       "id": "tanus",
+       "name": "Tanus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "thistle",
       "cyriana au tanus"
@@ -2245,14 +2549,15 @@
      "from": "rr:c9",
      "name": "Dancer",
      "color": "Red",
+     "facts": [
+      "A calm, thoughtful Red who takes a close interest in Darrow."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "A calm, thoughtful Red who takes a close interest in Darrow."
      ],
      "search_names": [
       "dancer"
@@ -2262,15 +2567,16 @@
      "from": "gs:p",
      "name": "Dancer",
      "color": "Red",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
      "facts": [
       "A calm, thoughtful Red who takes a close interest in Darrow.",
       "Lieutenant d'Ares."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
      ],
      "search_names": [
       "dancer"
@@ -2283,15 +2589,16 @@
       "Senator O'Faran"
      ],
      "color": "Red",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
      "facts": [
       "A calm, thoughtful Red who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
      ],
      "search_names": [
       "dancer",
@@ -2305,22 +2612,24 @@
       "Senator O'Faran"
      ],
      "color": "Red",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Senator"
      ],
      "facts": [
       "A calm, thoughtful Red who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "dancer",
@@ -2335,26 +2644,29 @@
       "Senator O'Faran"
      ],
      "color": "Red",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      },
-      {
-       "name": "Vox Populi",
-       "kind": "faction"
-      }
-     ],
      "titles": [
       "Senator"
      ],
      "facts": [
       "A calm, thoughtful Red who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      },
+      {
+       "id": "vox-populi",
+       "name": "Vox Populi",
+       "kind": "faction"
+      }
      ],
      "search_names": [
       "dancer",
@@ -2369,20 +2681,6 @@
       "Senator O'Faran"
      ],
      "color": "Red",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      },
-      {
-       "name": "Vox Populi",
-       "kind": "faction"
-      }
-     ],
      "titles": [
       "Senator"
      ],
@@ -2390,6 +2688,23 @@
       "A calm, thoughtful Red who takes a close interest in Darrow.",
       "Sénateur de la Republic, lieutenant d'Ares.",
       "Republic senator and former Sons of Ares lieutenant, leader of the Red bloc in the Senate."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      },
+      {
+       "id": "vox-populi",
+       "name": "Vox Populi",
+       "kind": "faction"
+      }
      ],
      "search_names": [
       "dancer",
@@ -2404,20 +2719,6 @@
       "Senator O'Faran"
      ],
      "color": "Red",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      },
-      {
-       "name": "Vox Populi",
-       "kind": "faction"
-      }
-     ],
      "titles": [
       "Senator"
      ],
@@ -2427,6 +2728,23 @@
       "Republic senator and former Sons of Ares lieutenant, leader of the Red bloc in the Senate."
      ],
      "death": "Died in the riots on Luna.",
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      },
+      {
+       "id": "vox-populi",
+       "name": "Vox Populi",
+       "kind": "faction"
+      }
+     ],
      "search_names": [
       "dancer",
       "senator o'faran",
@@ -2498,14 +2816,15 @@
       "protagonist",
       "narrator"
      ],
+     "facts": [
+      "Young miner from the Lykos colony on Mars. Narrator of the series."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "Young miner from the Lykos colony on Mars. Narrator of the series."
      ],
      "relations": [
       {
@@ -2530,18 +2849,20 @@
       "protagonist",
       "narrator"
      ],
+     "facts": [
+      "Young miner from the Lykos colony on Mars. Narrator of the series."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       },
       {
+       "id": "andromedus",
        "name": "Andromedus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Young miner from the Lykos colony on Mars. Narrator of the series."
      ],
      "relations": [
       {
@@ -2567,22 +2888,25 @@
       "protagonist",
       "narrator"
      ],
+     "facts": [
+      "Young miner from the Lykos colony on Mars. Narrator of the series."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       },
       {
+       "id": "andromedus",
        "name": "Andromedus",
        "kind": "family"
       },
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Young miner from the Lykos colony on Mars. Narrator of the series."
      ],
      "relations": [
       {
@@ -2611,22 +2935,25 @@
       "protagonist",
       "narrator"
      ],
+     "facts": [
+      "Young miner from the Lykos colony on Mars. Narrator of the series."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       },
       {
+       "id": "andromedus",
        "name": "Andromedus",
        "kind": "family"
       },
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Young miner from the Lykos colony on Mars. Narrator of the series."
      ],
      "relations": [
       {
@@ -2657,25 +2984,28 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "titles": [
       "Primus of House Mars"
      ],
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      },
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -2707,20 +3037,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "titles": [
       "Lancer of House Augustus"
      ],
@@ -2729,6 +3045,25 @@
      ],
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -2761,20 +3096,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "titles": [
       "Lancer of House Augustus"
      ],
@@ -2784,6 +3105,25 @@
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "ArchPrimus de l'Institute of Mars, lancier de House Augustus."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -2816,20 +3156,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Lancer of House Augustus"
@@ -2837,6 +3163,25 @@
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "ArchPrimus de l'Institute of Mars, lancier de House Augustus."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -2869,20 +3214,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Lancer of House Augustus"
@@ -2890,6 +3221,25 @@
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "Ancien lancier de House Augustus."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -2923,20 +3273,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Lancer of House Augustus"
@@ -2944,6 +3280,25 @@
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "Ancien lancier de House Augustus."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -2978,20 +3333,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Lancer of House Augustus"
@@ -2999,6 +3340,25 @@
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "ArchImperator de la Republic, époux de Virginia."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -3038,24 +3398,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Lancer of House Augustus"
@@ -3063,6 +3405,30 @@
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "ArchImperator de la Republic, époux de Virginia."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -3102,24 +3468,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "ArchImperator"
      ],
@@ -3130,6 +3478,30 @@
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "ArchImperator de la Republic, époux de Virginia."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -3170,24 +3542,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Lancer of House Augustus",
@@ -3196,6 +3550,30 @@
      "facts": [
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "ArchImperator de la Republic, époux de Virginia."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -3236,24 +3614,6 @@
       "protagonist",
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "Andromedus",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "former_titles": [
       "Primus of House Mars",
       "Lancer of House Augustus",
@@ -3263,6 +3623,30 @@
       "Young miner from the Lykos colony on Mars. Narrator of the series.",
       "ArchImperator de la Republic, époux de Virginia.",
       "Former supreme commander of the Republic's forces, stripped of his rank by the Senate. Husband of Virginia."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "andromedus",
+       "name": "Andromedus",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -3297,14 +3681,15 @@
      "from": "gs:c12",
      "name": "Daxo au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Héritier et fils de Kavax, frère de Pax."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Héritier et fils de Kavax, frère de Pax."
      ],
      "search_names": [
       "daxo au telemanus"
@@ -3314,14 +3699,15 @@
      "from": "ig:mercury",
      "name": "Daxo au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Héritier et fils de Kavax."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Héritier et fils de Kavax."
      ],
      "search_names": [
       "daxo au telemanus"
@@ -3331,18 +3717,20 @@
      "from": "ig:c3",
      "name": "Daxo au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Héritier et fils de Kavax."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Héritier et fils de Kavax."
      ],
      "search_names": [
       "daxo au telemanus"
@@ -3352,19 +3740,21 @@
      "from": "da:sovereign",
      "name": "Daxo au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Héritier et fils de Kavax.",
+      "Son of Kavax and Niobe, heir to House Telemanus and senator for the Golds."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Héritier et fils de Kavax.",
-      "Son of Kavax and Niobe, heir to House Telemanus and senator for the Golds."
      ],
      "search_names": [
       "daxo au telemanus"
@@ -3374,21 +3764,23 @@
      "from": "da:c32",
      "name": "Daxo au Telemanus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Telemanus",
-       "kind": "family"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Héritier et fils de Kavax.",
       "Son of Kavax and Niobe, heir to House Telemanus and senator for the Golds."
      ],
      "death": "Killed by the mob in the riots on Luna.",
+     "groups": [
+      {
+       "id": "telemanus",
+       "name": "Telemanus",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "daxo au telemanus"
      ]
@@ -3412,6 +3804,7 @@
      "color": "Red",
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
@@ -3424,14 +3817,15 @@
      "from": "da:sovereign",
      "name": "Deanna",
      "color": "Red",
+     "facts": [
+      "Mother of Darrow, Kieran and Leanna."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Mother of Darrow, Kieran and Leanna."
      ],
      "search_names": [
       "deanna"
@@ -3446,18 +3840,20 @@
      "from": "ig:c26",
      "name": "Dido au Raa",
      "color": "Gold",
+     "facts": [
+      "Épouse de Romulus, née Dido au Saud."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       },
       {
+       "id": "rim-dominion",
        "name": "The Rim Dominion",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Épouse de Romulus, née Dido au Saud."
      ],
      "search_names": [
       "dido au raa"
@@ -3467,19 +3863,21 @@
      "from": "da:sovereign",
      "name": "Dido au Raa",
      "color": "Gold",
+     "facts": [
+      "Épouse de Romulus, née Dido au Saud.",
+      "Widow of Romulus au Raa, born into a great house of Venus."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       },
       {
+       "id": "rim-dominion",
        "name": "The Rim Dominion",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Épouse de Romulus, née Dido au Saud.",
-      "Widow of Romulus au Raa, born into a great house of Venus."
      ],
      "search_names": [
       "dido au raa"
@@ -3494,25 +3892,28 @@
      "from": "ig:c20",
      "name": "Diomedes au Raa",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Raa",
-       "kind": "family"
-      },
-      {
-       "name": "The Rim Dominion",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Storm Knight"
      ],
      "facts": [
       "Fils de Romulus et de Dido."
+     ],
+     "groups": [
+      {
+       "id": "raa",
+       "name": "Raa",
+       "kind": "family"
+      },
+      {
+       "id": "rim-dominion",
+       "name": "The Rim Dominion",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "diomedes au raa",
@@ -3523,26 +3924,29 @@
      "from": "da:sovereign",
      "name": "Diomedes au Raa",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Raa",
-       "kind": "family"
-      },
-      {
-       "name": "The Rim Dominion",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Storm Knight"
      ],
      "facts": [
       "Fils de Romulus et de Dido.",
       "Son of Romulus and Dido, heir to House Raa. He commands a phalanx of the Dominion's army."
+     ],
+     "groups": [
+      {
+       "id": "raa",
+       "name": "Raa",
+       "kind": "family"
+      },
+      {
+       "id": "rim-dominion",
+       "name": "The Rim Dominion",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "diomedes au raa",
@@ -3560,6 +3964,7 @@
      "color": "Pink",
      "groups": [
       {
+       "id": "syndicate",
        "name": "The Syndicate",
        "kind": "faction"
       }
@@ -3572,14 +3977,15 @@
      "from": "da:sovereign",
      "name": "The Duke of Hands",
      "color": "Pink",
+     "facts": [
+      "Pink from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
+     ],
      "groups": [
       {
+       "id": "syndicate",
        "name": "The Syndicate",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "Pink from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
      ],
      "search_names": [
       "the duke of hands"
@@ -3592,14 +3998,15 @@
       "Faustus"
      ],
      "color": "Pink",
+     "facts": [
+      "Pink from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
+     ],
      "groups": [
       {
+       "id": "syndicate",
        "name": "The Syndicate",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "Pink from Luna, a high-ranking lieutenant of the Syndicate, the moon's criminal network."
      ],
      "search_names": [
       "the duke of hands",
@@ -3615,18 +4022,20 @@
      "from": "ig:c2",
      "name": "Electra au Barca",
      "color": "Gold",
+     "facts": [
+      "Fille de Sevro et de Victra."
+     ],
      "groups": [
       {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fille de Sevro et de Victra."
      ],
      "search_names": [
       "electra au barca"
@@ -3857,14 +4266,15 @@
      "from": "gs:p",
      "name": "Evey",
      "color": "Pink",
+     "facts": [
+      "Ancienne esclave de Mickey."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "Ancienne esclave de Mickey."
      ],
      "search_names": [
       "evey"
@@ -3879,18 +4289,20 @@
      "from": "da:c1",
      "name": "Felix au Daan",
      "color": "Gold",
+     "facts": [
+      "Gold sworn to House Augustus, one of Darrow's personal bodyguards."
+     ],
      "groups": [
       {
+       "id": "daan",
        "name": "Daan",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Gold sworn to House Augustus, one of Darrow's personal bodyguards."
      ],
      "search_names": [
       "felix au daan"
@@ -3944,17 +4356,18 @@
      "from": "rr:c17",
      "name": "Fitchner au Barca",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Barca",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "Proctor of House Mars"
      ],
      "facts": [
       "Institute Proctor. Gruff and mocking, he oversees the new recruits."
+     ],
+     "groups": [
+      {
+       "id": "barca",
+       "name": "Barca",
+       "kind": "family"
+      }
      ],
      "search_names": [
       "fitchner au barca",
@@ -3965,18 +4378,19 @@
      "from": "gs:p",
      "name": "Fitchner au Barca",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Barca",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "Proctor of House Mars"
      ],
      "facts": [
       "Institute Proctor. Gruff and mocking, he oversees the new recruits.",
       "Ancien Proctor de Mars, père de Sevro."
+     ],
+     "groups": [
+      {
+       "id": "barca",
+       "name": "Barca",
+       "kind": "family"
+      }
      ],
      "search_names": [
       "fitchner au barca",
@@ -3987,16 +4401,6 @@
      "from": "gs:c14",
      "name": "Fitchner au Barca",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Barca",
-       "kind": "family"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Rage Knight"
      ],
@@ -4006,6 +4410,18 @@
      "facts": [
       "Institute Proctor. Gruff and mocking, he oversees the new recruits.",
       "Ancien Proctor de Mars, père de Sevro."
+     ],
+     "groups": [
+      {
+       "id": "barca",
+       "name": "Barca",
+       "kind": "family"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "fitchner au barca",
@@ -4020,22 +4436,6 @@
       "Ares"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Barca",
-       "kind": "family"
-      },
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "former_titles": [
       "Proctor of House Mars",
       "Rage Knight"
@@ -4043,6 +4443,25 @@
      "facts": [
       "Institute Proctor. Gruff and mocking, he oversees the new recruits.",
       "Ancien Proctor de Mars, père de Sevro."
+     ],
+     "groups": [
+      {
+       "id": "barca",
+       "name": "Barca",
+       "kind": "family"
+      },
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "fitchner au barca",
@@ -4058,22 +4477,6 @@
       "Ares"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Barca",
-       "kind": "family"
-      },
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "former_titles": [
       "Proctor of House Mars",
       "Rage Knight"
@@ -4083,6 +4486,25 @@
       "Ancien Proctor de Mars, père de Sevro."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "barca",
+       "name": "Barca",
+       "kind": "family"
+      },
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "fitchner au barca",
       "ares",
@@ -4097,22 +4519,6 @@
       "Ares"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Barca",
-       "kind": "family"
-      },
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "former_titles": [
       "Proctor of House Mars",
       "Rage Knight"
@@ -4123,6 +4529,25 @@
       "Former leader of the Sons of Ares, Sevro's father."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "barca",
+       "name": "Barca",
+       "kind": "family"
+      },
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "fitchner au barca",
       "ares",
@@ -4175,14 +4600,15 @@
      "from": "da:sovereign",
      "name": "Glirastes",
      "color": "Orange",
+     "facts": [
+      "Orange from Mercury, the Society's most famous architect and inventor. He joined the Republic in exchange for a promise from Darrow."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Orange from Mercury, the Society's most famous architect and inventor. He joined the Republic in exchange for a promise from Darrow."
      ],
      "search_names": [
       "glirastes"
@@ -4195,14 +4621,15 @@
       "The Master Maker"
      ],
      "color": "Orange",
+     "facts": [
+      "Orange from Mercury, the Society's most famous architect and inventor. He joined the Republic in exchange for a promise from Darrow."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Orange from Mercury, the Society's most famous architect and inventor. He joined the Republic in exchange for a promise from Darrow."
      ],
      "search_names": [
       "glirastes",
@@ -4216,20 +4643,22 @@
       "The Master Maker"
      ],
      "color": "Orange",
+     "facts": [
+      "Orange from Mercury, the Society's most famous architect and inventor. He joined the Republic in exchange for a promise from Darrow."
+     ],
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
      ],
      "former_groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Orange from Mercury, the Society's most famous architect and inventor. He joined the Republic in exchange for a promise from Darrow."
      ],
      "search_names": [
       "glirastes",
@@ -4261,14 +4690,15 @@
      "from": "rr:c7",
      "name": "Harmony",
      "color": "Red",
+     "facts": [
+      "A Red whose face bears a severe burn scar, blunt and hard in her ways."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "A Red whose face bears a severe burn scar, blunt and hard in her ways."
      ],
      "search_names": [
       "harmony"
@@ -4278,15 +4708,16 @@
      "from": "gs:p",
      "name": "Harmony",
      "color": "Red",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
      "facts": [
       "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
       "Lieutenante de Dancer."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
      ],
      "search_names": [
       "harmony"
@@ -4296,15 +4727,16 @@
      "from": "gs:c47",
      "name": "Harmony",
      "color": "Red",
-     "former_groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
      "facts": [
       "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
       "Lieutenante de Dancer."
+     ],
+     "former_groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
      ],
      "search_names": [
       "harmony"
@@ -4314,16 +4746,17 @@
      "from": "da:sovereign",
      "name": "Harmony",
      "color": "Red",
-     "former_groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
      "facts": [
       "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
       "Lieutenante de Dancer.",
       "Former Sons of Ares lieutenant, now leading the Red Hand, a Red terrorist group."
+     ],
+     "former_groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
      ],
      "search_names": [
       "harmony"
@@ -4333,22 +4766,24 @@
      "from": "da:c52",
      "name": "Harmony",
      "color": "Red",
+     "facts": [
+      "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
+      "Lieutenante de Dancer.",
+      "Former Sons of Ares lieutenant, now leading the Red Hand, a Red terrorist group."
+     ],
      "groups": [
       {
+       "id": "red-hand",
        "name": "The Red Hand",
        "kind": "faction"
       }
      ],
      "former_groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "A Red whose face bears a severe burn scar, blunt and hard in her ways.",
-      "Lieutenante de Dancer.",
-      "Former Sons of Ares lieutenant, now leading the Red Hand, a Red terrorist group."
      ],
      "search_names": [
       "harmony"
@@ -4365,6 +4800,7 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "rim-dominion",
        "name": "The Rim Dominion",
        "kind": "side"
       }
@@ -4377,18 +4813,20 @@
      "from": "da:sovereign",
      "name": "Helios au Lux",
      "color": "Gold",
+     "facts": [
+      "Gold from Callisto, Truth Knight of the Rim Dominion."
+     ],
      "groups": [
       {
+       "id": "rim-dominion",
        "name": "The Rim Dominion",
        "kind": "side"
       },
       {
+       "id": "lux",
        "name": "Lux",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Gold from Callisto, Truth Knight of the Rim Dominion."
      ],
      "search_names": [
       "helios au lux"
@@ -4414,14 +4852,15 @@
      "from": "ig:c15",
      "name": "Holiday ti Nakamura",
      "color": "Gray",
+     "facts": [
+      "Légionnaire, sœur de Trigg."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Légionnaire, sœur de Trigg."
      ],
      "search_names": [
       "holiday ti nakamura"
@@ -4431,15 +4870,16 @@
      "from": "da:sovereign",
      "name": "Holiday ti Nakamura",
      "color": "Gray",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Légionnaire, sœur de Trigg.",
       "Gray from Earth, Trigg's older sister, a member of Virginia's personal guard."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "holiday ti nakamura"
@@ -4464,6 +4904,7 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
@@ -4476,18 +4917,20 @@
      "from": "da:sovereign",
      "name": "Julia au Bellona",
      "color": "Gold",
+     "facts": [
+      "Mother of Cassius and Karnus, head of House Bellona. Darrow's sworn enemy."
+     ],
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       },
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Mother of Cassius and Karnus, head of House Bellona. Darrow's sworn enemy."
      ],
      "search_names": [
       "julia au bellona"
@@ -4503,14 +4946,15 @@
      "from": "rr:c16",
      "name": "Julian au Bellona",
      "color": "Gold",
+     "facts": [
+      "Institute student, Cassius's brother. Warm and sociable, he readily welcomes others."
+     ],
      "groups": [
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Institute student, Cassius's brother. Warm and sociable, he readily welcomes others."
      ],
      "relations": [
       {
@@ -4527,18 +4971,20 @@
      "from": "rr:c19",
      "name": "Julian au Bellona",
      "color": "Gold",
+     "facts": [
+      "Institute student, Cassius's brother. Warm and sociable, he readily welcomes others."
+     ],
      "groups": [
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       },
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Institute student, Cassius's brother. Warm and sociable, he readily welcomes others."
      ],
      "relations": [
       {
@@ -4555,20 +5001,55 @@
      "from": "rr:c20",
      "name": "Julian au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Institute student, Cassius's brother. Warm and sociable, he readily welcomes others."
      ],
      "death": "Died during the Institute's entrance trial.",
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      },
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
+     "relations": [
+      {
+       "type": "sibling",
+       "id": "cassius",
+       "name": "Cassius au Bellona"
+      }
+     ],
+     "search_names": [
+      "julian au bellona"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Julian au Bellona",
+     "color": "Gold",
+     "facts": [
+      "Institute student, Cassius's brother. Warm and sociable, he readily welcomes others."
+     ],
+     "death": "Died during the Institute's entrance trial.",
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
      "relations": [
       {
        "type": "sibling",
@@ -4589,18 +5070,20 @@
      "from": "da:p",
      "name": "Kalindora au San",
      "color": "Gold",
+     "facts": [
+      "Olympic Knight of the Society, known as the Love Knight. Aunt of Alexandar au Arcos."
+     ],
      "groups": [
       {
+       "id": "san",
        "name": "San",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Olympic Knight of the Society, known as the Love Knight. Aunt of Alexandar au Arcos."
      ],
      "search_names": [
       "kalindora au san"
@@ -4610,25 +5093,28 @@
      "from": "da:c5",
      "name": "Kalindora au San",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "San",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Love Knight"
      ],
      "facts": [
       "Olympic Knight of the Society, known as the Love Knight. Aunt of Alexandar au Arcos."
+     ],
+     "groups": [
+      {
+       "id": "san",
+       "name": "San",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "kalindora au san",
@@ -4639,20 +5125,6 @@
      "from": "da:c91",
      "name": "Kalindora au San",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "San",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Love Knight"
      ],
@@ -4660,6 +5132,23 @@
       "Olympic Knight of the Society, known as the Love Knight. Aunt of Alexandar au Arcos."
      ],
      "death": "Died of her wounds.",
+     "groups": [
+      {
+       "id": "san",
+       "name": "San",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "kalindora au san",
       "love knight"
@@ -4676,6 +5165,7 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       }
@@ -4688,14 +5178,15 @@
      "from": "gs:p",
      "name": "Karnus au Bellona",
      "color": "Gold",
+     "facts": [
+      "Fils de Tiberius, frère aîné de Cassius, lancier de House Bellona."
+     ],
      "groups": [
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Fils de Tiberius, frère aîné de Cassius, lancier de House Bellona."
      ],
      "search_names": [
       "karnus au bellona"
@@ -4705,16 +5196,17 @@
      "from": "gs:c43",
      "name": "Karnus au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      }
-     ],
      "facts": [
       "Fils de Tiberius, frère aîné de Cassius, lancier de House Bellona."
      ],
      "death": "Killed by Darrow.",
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
+     ],
      "search_names": [
       "karnus au bellona"
      ]
@@ -4728,14 +5220,15 @@
      "from": "gs:c12",
      "name": "Kavax au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Chef de House Telemanus, allié de House Augustus, père de Daxo et de Pax."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Chef de House Telemanus, allié de House Augustus, père de Daxo et de Pax."
      ],
      "search_names": [
       "kavax au telemanus"
@@ -4745,14 +5238,15 @@
      "from": "ms:p",
      "name": "Kavax au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Chef de House Telemanus, père de Daxo."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Chef de House Telemanus, père de Daxo."
      ],
      "search_names": [
       "kavax au telemanus"
@@ -4762,18 +5256,20 @@
      "from": "ig:c12",
      "name": "Kavax au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Chef de House Telemanus, père de Daxo."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Chef de House Telemanus, père de Daxo."
      ],
      "search_names": [
       "kavax au telemanus"
@@ -4783,19 +5279,21 @@
      "from": "da:sovereign",
      "name": "Kavax au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Chef de House Telemanus, père de Daxo.",
+      "Head of House Telemanus, a loyal ally of House Augustus."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Chef de House Telemanus, père de Daxo.",
-      "Head of House Telemanus, a loyal ally of House Augustus."
      ],
      "search_names": [
       "kavax au telemanus"
@@ -4810,14 +5308,15 @@
      "from": "gs:c3",
      "name": "Kellan au Bellona",
      "color": "Gold",
+     "facts": [
+      "Praetor, cousin de Cassius, neveu de Tiberius."
+     ],
      "groups": [
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Praetor, cousin de Cassius, neveu de Tiberius."
      ],
      "search_names": [
       "kellan au bellona"
@@ -4842,6 +5341,7 @@
      "color": "Red",
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
@@ -4854,14 +5354,15 @@
      "from": "da:sovereign",
      "name": "Kieran of Lykos",
      "color": "Red",
+     "facts": [
+      "Darrow's older brother and a member of his elite team."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Darrow's older brother and a member of his elite team."
      ],
      "search_names": [
       "kieran of lykos"
@@ -4871,17 +5372,18 @@
      "from": "lb:c4",
      "name": "Kieran of Lykos",
      "color": "Red",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "ArchGovernor of Mars"
      ],
      "facts": [
       "Darrow's older brother and a member of his elite team."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "kieran of lykos",
@@ -4923,10 +5425,34 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "faran",
        "name": "Faran",
        "kind": "family"
       },
       {
+       "id": "pluto",
+       "name": "Pluto",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "lilath au faran"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Lilath au Faran",
+     "color": "Gold",
+     "groups": [
+      {
+       "id": "faran",
+       "name": "Faran",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "pluto",
        "name": "Pluto",
        "kind": "school-house"
       }
@@ -4939,18 +5465,22 @@
      "from": "ms:p",
      "name": "Lilath au Faran",
      "color": "Gold",
+     "facts": [
+      "Compagne du Jackal, cheffe des Boneriders."
+     ],
      "groups": [
       {
+       "id": "faran",
        "name": "Faran",
        "kind": "family"
-      },
+      }
+     ],
+     "former_groups": [
       {
+       "id": "pluto",
        "name": "Pluto",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Compagne du Jackal, cheffe des Boneriders."
      ],
      "search_names": [
       "lilath au faran"
@@ -4963,22 +5493,27 @@
       "The Syndicate Queen"
      ],
      "color": "Gold",
+     "facts": [
+      "Compagne du Jackal, cheffe des Boneriders."
+     ],
      "groups": [
       {
+       "id": "faran",
        "name": "Faran",
        "kind": "family"
       },
       {
-       "name": "Pluto",
-       "kind": "school-house"
-      },
-      {
+       "id": "syndicate",
        "name": "The Syndicate",
        "kind": "faction"
       }
      ],
-     "facts": [
-      "Compagne du Jackal, cheffe des Boneriders."
+     "former_groups": [
+      {
+       "id": "pluto",
+       "name": "Pluto",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "lilath au faran",
@@ -4994,18 +5529,20 @@
      "from": "rr:c17",
      "name": "Lorn au Arcos",
      "color": "Gold",
+     "titles": [
+      "Rage Knight"
+     ],
      "groups": [
       {
+       "id": "arcos",
        "name": "Arcos",
        "kind": "family"
       },
       {
+       "id": "olympic-knights",
        "name": "Olympic Knights",
        "kind": "institution"
       }
-     ],
-     "titles": [
-      "Rage Knight"
      ],
      "search_names": [
       "lorn au arcos",
@@ -5016,21 +5553,23 @@
      "from": "gs:p",
      "name": "Lorn au Arcos",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Arcos",
-       "kind": "family"
-      },
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "titles": [
       "Rage Knight"
      ],
      "facts": [
       "Ancien Rage Knight, chef de House Arcos."
+     ],
+     "groups": [
+      {
+       "id": "arcos",
+       "name": "Arcos",
+       "kind": "family"
+      },
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
      ],
      "search_names": [
       "lorn au arcos",
@@ -5041,23 +5580,25 @@
      "from": "gs:c14",
      "name": "Lorn au Arcos",
      "color": "Gold",
+     "former_titles": [
+      "Rage Knight"
+     ],
+     "facts": [
+      "Ancien Rage Knight, chef de House Arcos."
+     ],
      "groups": [
       {
+       "id": "arcos",
        "name": "Arcos",
        "kind": "family"
       }
      ],
      "former_groups": [
       {
+       "id": "olympic-knights",
        "name": "Olympic Knights",
        "kind": "institution"
       }
-     ],
-     "former_titles": [
-      "Rage Knight"
-     ],
-     "facts": [
-      "Ancien Rage Knight, chef de House Arcos."
      ],
      "search_names": [
       "lorn au arcos",
@@ -5068,18 +5609,6 @@
      "from": "ms",
      "name": "Lorn au Arcos",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Arcos",
-       "kind": "family"
-      }
-     ],
-     "former_groups": [
-      {
-       "name": "Olympic Knights",
-       "kind": "institution"
-      }
-     ],
      "former_titles": [
       "Rage Knight"
      ],
@@ -5087,6 +5616,20 @@
       "Ancien Rage Knight, chef de House Arcos."
      ],
      "death": "Killed by the Jackal and Lilath.",
+     "groups": [
+      {
+       "id": "arcos",
+       "name": "Arcos",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "olympic-knights",
+       "name": "Olympic Knights",
+       "kind": "institution"
+      }
+     ],
      "search_names": [
       "lorn au arcos",
       "rage knight"
@@ -5135,14 +5678,15 @@
      "from": "gs:c14",
      "name": "Lysander au Lune",
      "color": "Gold",
+     "facts": [
+      "Petit-fils d'Octavia, héritier de House Lune."
+     ],
      "groups": [
       {
+       "id": "lune",
        "name": "Lune",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Petit-fils d'Octavia, héritier de House Lune."
      ],
      "search_names": [
       "lysander au lune"
@@ -5152,14 +5696,15 @@
      "from": "ig:mercury",
      "name": "Lysander au Lune",
      "color": "Gold",
+     "facts": [
+      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
+     ],
      "groups": [
       {
+       "id": "lune",
        "name": "Lune",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
      ],
      "search_names": [
       "lysander au lune"
@@ -5172,14 +5717,15 @@
      "roles": [
       "narrator"
      ],
+     "facts": [
+      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
+     ],
      "groups": [
       {
+       "id": "lune",
        "name": "Lune",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
      ],
      "search_names": [
       "lysander au lune"
@@ -5195,14 +5741,15 @@
      "roles": [
       "narrator"
      ],
+     "facts": [
+      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
+     ],
      "groups": [
       {
+       "id": "lune",
        "name": "Lune",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
      ],
      "search_names": [
       "lysander au lune",
@@ -5219,18 +5766,20 @@
      "roles": [
       "narrator"
      ],
+     "facts": [
+      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
+     ],
      "groups": [
       {
+       "id": "lune",
        "name": "Lune",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune."
      ],
      "search_names": [
       "lysander au lune",
@@ -5247,19 +5796,21 @@
      "roles": [
       "narrator"
      ],
+     "facts": [
+      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune.",
+      "Grandson of Octavia au Lune and heir to her house. He travels as the Dominion's envoy to the Society."
+     ],
      "groups": [
       {
+       "id": "lune",
        "name": "Lune",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune.",
-      "Grandson of Octavia au Lune and heir to her house. He travels as the Dominion's envoy to the Society."
      ],
      "search_names": [
       "lysander au lune",
@@ -5277,19 +5828,21 @@
      "roles": [
       "narrator"
      ],
+     "facts": [
+      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune.",
+      "Grandson of Octavia au Lune and heir to her house. He travels as the Dominion's envoy to the Society."
+     ],
      "groups": [
       {
+       "id": "lune",
        "name": "Lune",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Petit-fils de l'ancienne Sovereign Octavia, héritier de House Lune.",
-      "Grandson of Octavia au Lune and heir to her house. He travels as the Dominion's envoy to the Society."
      ],
      "search_names": [
       "lysander au lune",
@@ -5308,6 +5861,7 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
@@ -5323,18 +5877,20 @@
       "The Ash Lord"
      ],
      "color": "Gold",
+     "facts": [
+      "ArchImperator de la Sovereign, père d'Aja."
+     ],
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       },
       {
+       "id": "grimmus",
        "name": "Grimmus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "ArchImperator de la Sovereign, père d'Aja."
      ],
      "search_names": [
       "the ash lord",
@@ -5348,18 +5904,20 @@
       "The Ash Lord"
      ],
      "color": "Gold",
+     "facts": [
+      "Ancien ArchImperator d'Octavia."
+     ],
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       },
       {
+       "id": "grimmus",
        "name": "Grimmus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Ancien ArchImperator d'Octavia."
      ],
      "search_names": [
       "the ash lord",
@@ -5373,20 +5931,22 @@
       "The Ash Lord"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      }
-     ],
      "facts": [
       "Ancien ArchImperator d'Octavia."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      }
+     ],
      "search_names": [
       "the ash lord",
       "magnus au grimmus"
@@ -5399,21 +5959,23 @@
       "The Ash Lord"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      },
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      }
-     ],
      "facts": [
       "Ancien ArchImperator d'Octavia.",
       "Known as the Ash Lord, former commander of Octavia's armies, who burned Rhea."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      },
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      }
+     ],
      "search_names": [
       "the ash lord",
       "magnus au grimmus"
@@ -5436,14 +5998,15 @@
      "from": "da:sovereign",
      "name": "Marbles",
      "color": "Green",
+     "facts": [
+      "Green hacker for the Republic and a member of Darrow's elite team."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Green hacker for the Republic and a member of Darrow's elite team."
      ],
      "search_names": [
       "marbles"
@@ -5458,14 +6021,15 @@
      "from": "ig:c25",
      "name": "Marius au Raa",
      "color": "Gold",
+     "facts": [
+      "Quaestor, fils de Romulus et de Dido."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Quaestor, fils de Romulus et de Dido."
      ],
      "search_names": [
       "marius au raa"
@@ -5491,15 +6055,16 @@
      "from": "gs:p",
      "name": "Mickey",
      "color": "Violet",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
      "facts": [
       "Flamboyant Violet, a flesh \"carver\" who treats his physical transformations as art.",
       "Carver."
+     ],
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
      ],
      "search_names": [
       "mickey"
@@ -5516,6 +6081,7 @@
      "color": "Red",
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
@@ -5528,14 +6094,15 @@
      "from": "da:sovereign",
      "name": "Min-Min",
      "color": "Red",
+     "facts": [
+      "Red explosives expert in the Republic's army and a member of Darrow's elite team."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Red explosives expert in the Republic's army and a member of Darrow's elite team."
      ],
      "search_names": [
       "min-min"
@@ -5550,21 +6117,23 @@
      "from": "gs:c35",
      "name": "Moira au Grimmus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Fury"
      ],
      "facts": [
       "Politico en chef de la Sovereign."
+     ],
+     "groups": [
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "moira au grimmus",
@@ -5575,16 +6144,6 @@
      "from": "ms:c18",
      "name": "Moira au Grimmus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Fury"
      ],
@@ -5592,6 +6151,18 @@
       "Politico en chef de la Sovereign."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "moira au grimmus",
       "fury"
@@ -5601,16 +6172,6 @@
      "from": "da:sovereign",
      "name": "Moira au Grimmus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Grimmus",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Fury"
      ],
@@ -5619,6 +6180,18 @@
       "Daughter of Magnus au Grimmus, sister of Aja and Atalantia, formerly Octavia's chief political adviser."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "grimmus",
+       "name": "Grimmus",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "moira au grimmus",
       "fury"
@@ -5633,14 +6206,15 @@
      "from": "rr:c3",
      "name": "Nero au Augustus",
      "color": "Gold",
+     "facts": [
+      "ArchGovernor of Mars. Powerful and calculating, he rules the planet on behalf of the Society."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "ArchGovernor of Mars. Powerful and calculating, he rules the planet on behalf of the Society."
      ],
      "search_names": [
       "nero au augustus"
@@ -5650,17 +6224,18 @@
      "from": "rr:c6",
      "name": "Nero au Augustus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Augustus",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "ArchGovernor of Mars"
      ],
      "facts": [
       "ArchGovernor of Mars. Powerful and calculating, he rules the planet on behalf of the Society."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      }
      ],
      "search_names": [
       "nero au augustus",
@@ -5671,18 +6246,19 @@
      "from": "gs:p",
      "name": "Nero au Augustus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Augustus",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "ArchGovernor of Mars"
      ],
      "facts": [
       "ArchGovernor of Mars. Powerful and calculating, he rules the planet on behalf of the Society.",
       "ArchGovernor de Mars, chef de House Augustus, père de Virginia et d'Adrius."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      }
      ],
      "search_names": [
       "nero au augustus",
@@ -5693,12 +6269,6 @@
      "from": "ms",
      "name": "Nero au Augustus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Augustus",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "ArchGovernor of Mars"
      ],
@@ -5707,6 +6277,13 @@
       "ArchGovernor de Mars, chef de House Augustus, père de Virginia et d'Adrius."
      ],
      "death": "Killed by his son, the Jackal.",
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      }
+     ],
      "search_names": [
       "nero au augustus",
       "archgovernor of mars"
@@ -5721,18 +6298,20 @@
      "from": "ig:c2",
      "name": "Niobe au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Épouse de Kavax."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Épouse de Kavax."
      ],
      "search_names": [
       "niobe au telemanus"
@@ -5742,19 +6321,21 @@
      "from": "da:sovereign",
      "name": "Niobe au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Épouse de Kavax.",
+      "Wife of Kavax, mother of Daxo and Thraxa."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Épouse de Kavax.",
-      "Wife of Kavax, mother of Daxo and Thraxa."
      ],
      "search_names": [
       "niobe au telemanus"
@@ -5769,18 +6350,20 @@
      "from": "rr:c2",
      "name": "Octavia au Lune",
      "color": "Gold",
+     "titles": [
+      "Sovereign"
+     ],
      "groups": [
       {
+       "id": "lune",
        "name": "Lune",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "titles": [
-      "Sovereign"
      ],
      "search_names": [
       "octavia au lune",
@@ -5791,21 +6374,23 @@
      "from": "gs:p",
      "name": "Octavia au Lune",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Lune",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Sovereign"
      ],
      "facts": [
       "Sovereign régnante de la Society."
+     ],
+     "groups": [
+      {
+       "id": "lune",
+       "name": "Lune",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "octavia au lune",
@@ -5816,16 +6401,6 @@
      "from": "ms:c63",
      "name": "Octavia au Lune",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Lune",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Sovereign"
      ],
@@ -5833,6 +6408,18 @@
       "Sovereign régnante de la Society."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "lune",
+       "name": "Lune",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "octavia au lune",
       "sovereign"
@@ -5842,16 +6429,6 @@
      "from": "da:sovereign",
      "name": "Octavia au Lune",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Lune",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Sovereign"
      ],
@@ -5860,6 +6437,18 @@
       "Former Sovereign of the Society, Lysander's grandmother."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "lune",
+       "name": "Lune",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "octavia au lune",
       "sovereign"
@@ -5916,17 +6505,18 @@
      "from": "ig:c2",
      "name": "Orion xe Aquarii",
      "color": "Blue",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "former_titles": [
       "Captain of the Pax"
      ],
      "facts": [
       "Capitaine de vaisseau."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "orion xe aquarii",
@@ -5937,18 +6527,19 @@
      "from": "da:sovereign",
      "name": "Orion xe Aquarii",
      "color": "Blue",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "former_titles": [
       "Captain of the Pax"
      ],
      "facts": [
       "Capitaine de vaisseau.",
       "Blue from Phobos, one of the great commanders of the Republic Navy."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "orion xe aquarii",
@@ -5959,12 +6550,6 @@
      "from": "da:c16",
      "name": "Orion xe Aquarii",
      "color": "Blue",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "former_titles": [
       "Captain of the Pax"
      ],
@@ -5973,6 +6558,13 @@
       "Blue from Phobos, one of the great commanders of the Republic Navy."
      ],
      "death": "Died during the battle for Mercury.",
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "orion xe aquarii",
       "captain of the pax"
@@ -6004,18 +6596,20 @@
      "from": "rr:c26",
      "name": "Pax au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Institute student of colossal size. Formidable in a fight, yet warm-hearted."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "minerva",
        "name": "Minerva",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Institute student of colossal size. Formidable in a fight, yet warm-hearted."
      ],
      "search_names": [
       "pax au telemanus"
@@ -6025,20 +6619,48 @@
      "from": "rr:c42",
      "name": "Pax au Telemanus",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Telemanus",
-       "kind": "family"
-      },
-      {
-       "name": "Minerva",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Institute student of colossal size. Formidable in a fight, yet warm-hearted."
      ],
      "death": "Died shielding Darrow with his body.",
+     "groups": [
+      {
+       "id": "telemanus",
+       "name": "Telemanus",
+       "kind": "family"
+      },
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "pax au telemanus"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Pax au Telemanus",
+     "color": "Gold",
+     "facts": [
+      "Institute student of colossal size. Formidable in a fight, yet warm-hearted."
+     ],
+     "death": "Died shielding Darrow with his body.",
+     "groups": [
+      {
+       "id": "telemanus",
+       "name": "Telemanus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "pax au telemanus"
      ]
@@ -6060,14 +6682,15 @@
      "from": "ig:mercury",
      "name": "Pax",
      "color": "Gold",
+     "facts": [
+      "Fils de Darrow et de Virginia."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Fils de Darrow et de Virginia."
      ],
      "search_names": [
       "pax"
@@ -6077,18 +6700,20 @@
      "from": "ig:c2",
      "name": "Pax",
      "color": "Gold",
+     "facts": [
+      "Fils de Darrow et de Virginia."
+     ],
      "groups": [
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fils de Darrow et de Virginia."
      ],
      "search_names": [
       "pax"
@@ -6105,6 +6730,22 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "pebble"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Pebble",
+     "color": "Gold",
+     "former_groups": [
+      {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
@@ -6117,14 +6758,15 @@
      "from": "ig:mercury",
      "name": "Pebble",
      "color": "Gold",
-     "groups": [
+     "facts": [
+      "Howler."
+     ],
+     "former_groups": [
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Howler."
      ],
      "search_names": [
       "pebble"
@@ -6134,18 +6776,22 @@
      "from": "ig:c17",
      "name": "Pebble",
      "color": "Gold",
+     "facts": [
+      "Howler."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Howler."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "pebble"
@@ -6155,19 +6801,23 @@
      "from": "da:sovereign",
      "name": "Pebble",
      "color": "Gold",
+     "facts": [
+      "Howler.",
+      "Gold from Mars, one of the original members of Darrow's elite team since the Institute. Married to Clown."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Howler.",
-      "Gold from Mars, one of the original members of Darrow's elite team since the Institute. Married to Clown."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "pebble"
@@ -6182,14 +6832,15 @@
      "from": "gs:c4",
      "name": "Pliny au Velocitor",
      "color": "Gold",
+     "facts": [
+      "Politico en chef de House Augustus."
+     ],
      "groups": [
       {
+       "id": "velocitor",
        "name": "Velocitor",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Politico en chef de House Augustus."
      ],
      "search_names": [
       "pliny au velocitor"
@@ -6199,16 +6850,17 @@
      "from": "gs:c36",
      "name": "Pliny au Velocitor",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Velocitor",
-       "kind": "family"
-      }
-     ],
      "facts": [
       "Politico en chef de House Augustus."
      ],
      "death": "Killed by the Golds of his own camp.",
+     "groups": [
+      {
+       "id": "velocitor",
+       "name": "Velocitor",
+       "kind": "family"
+      }
+     ],
      "search_names": [
       "pliny au velocitor"
      ]
@@ -6222,17 +6874,18 @@
      "from": "ig:c10",
      "name": "Publius cu Caraval",
      "color": "Copper",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Tribune"
      ],
      "facts": [
       "Le Copper Tribune, chef du Copper bloc."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "publius cu caraval",
@@ -6243,18 +6896,19 @@
      "from": "da:sovereign",
      "name": "Publius cu Caraval",
      "color": "Copper",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Tribune"
      ],
      "facts": [
       "Le Copper Tribune, chef du Copper bloc.",
       "Copper from Luna, a lawyer and senator for the Coppers."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "publius cu caraval",
@@ -6287,14 +6941,33 @@
      "from": "rr:c18",
      "name": "Quinn",
      "color": "Gold",
+     "facts": [
+      "Institute student well liked by her peers, sociable and self-assured."
+     ],
      "groups": [
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
      ],
+     "search_names": [
+      "quinn"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Quinn",
+     "color": "Gold",
      "facts": [
       "Institute student well liked by her peers, sociable and self-assured."
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "quinn"
@@ -6304,16 +6977,17 @@
      "from": "gs:c23",
      "name": "Quinn",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Institute student well liked by her peers, sociable and self-assured."
      ],
      "death": "Died of wounds dealt by Aja.",
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "quinn"
      ]
@@ -6335,14 +7009,15 @@
      "from": "ms:p",
      "name": "Ragnar Volarus",
      "color": "Obsidian",
+     "facts": [
+      "Nouveau Howler."
+     ],
      "groups": [
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
-     ],
-     "facts": [
-      "Nouveau Howler."
      ],
      "search_names": [
       "ragnar volarus"
@@ -6352,16 +7027,17 @@
      "from": "ms:c31",
      "name": "Ragnar Volarus",
      "color": "Obsidian",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
      "facts": [
       "Nouveau Howler."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
+     ],
      "search_names": [
       "ragnar volarus"
      ]
@@ -6370,17 +7046,18 @@
      "from": "da:sovereign",
      "name": "Ragnar Volarus",
      "color": "Obsidian",
-     "groups": [
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      }
-     ],
      "facts": [
       "Nouveau Howler.",
       "Sefi's brother, former leader of the Obsidians and Darrow's friend."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      }
+     ],
      "search_names": [
       "ragnar volarus"
      ]
@@ -6438,14 +7115,15 @@
       "Quicksilver"
      ],
      "color": "Silver",
+     "facts": [
+      "Homme le plus riche de la Republic."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Homme le plus riche de la Republic."
      ],
      "search_names": [
       "quicksilver",
@@ -6459,15 +7137,16 @@
       "Quicksilver"
      ],
      "color": "Silver",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Homme le plus riche de la Republic.",
       "Known as Quicksilver, the richest Silver in the Republic and co-founder of the Sons of Ares."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "quicksilver",
@@ -6502,14 +7181,15 @@
      "from": "da:c13",
      "name": "Rhone ti Flavinius",
      "color": "Gray",
+     "facts": [
+      "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+     ],
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
      ],
      "search_names": [
       "rhone ti flavinius"
@@ -6519,17 +7199,18 @@
      "from": "da:c90",
      "name": "Rhone ti Flavinius",
      "color": "Gray",
-     "groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Dux"
      ],
      "facts": [
       "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+     ],
+     "groups": [
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "rhone ti flavinius",
@@ -6540,17 +7221,18 @@
      "from": "lb:c48",
      "name": "Rhone ti Flavinius",
      "color": "Gray",
-     "groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "former_titles": [
       "Dux"
      ],
      "facts": [
       "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
+     ],
+     "groups": [
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "rhone ti flavinius",
@@ -6561,12 +7243,6 @@
      "from": "lb:c85",
      "name": "Rhone ti Flavinius",
      "color": "Gray",
-     "groups": [
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "former_titles": [
       "Dux"
      ],
@@ -6574,6 +7250,13 @@
       "Gray from Luna, a Praetorian Guard officer and Lysander's former shooting instructor."
      ],
      "death": "Killed on Lysander's orders.",
+     "groups": [
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "rhone ti flavinius",
       "dux"
@@ -6588,14 +7271,15 @@
      "from": "ig:c3",
      "name": "Rhonna",
      "color": "Red",
+     "facts": [
+      "Nièce de Darrow."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Nièce de Darrow."
      ],
      "search_names": [
       "rhonna"
@@ -6605,15 +7289,16 @@
      "from": "da:sovereign",
      "name": "Rhonna",
      "color": "Red",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Nièce de Darrow.",
       "Darrow's niece, Kieran's eldest daughter. A pilot and one of Darrow's lancers."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "rhonna"
@@ -6628,14 +7313,15 @@
      "from": "ms:c40",
      "name": "Romulus au Raa",
      "color": "Gold",
+     "facts": [
+      "Chef de House Raa, ArchGovernor d'Io."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Chef de House Raa, ArchGovernor d'Io."
      ],
      "search_names": [
       "romulus au raa"
@@ -6648,14 +7334,15 @@
       "The Lord of the Dust"
      ],
      "color": "Gold",
+     "facts": [
+      "Chef de House Raa, Sovereign du Rim Dominion."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Chef de House Raa, Sovereign du Rim Dominion."
      ],
      "search_names": [
       "romulus au raa",
@@ -6669,18 +7356,20 @@
       "The Lord of the Dust"
      ],
      "color": "Gold",
+     "facts": [
+      "Chef de House Raa, Sovereign du Rim Dominion."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       },
       {
+       "id": "rim-dominion",
        "name": "The Rim Dominion",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Chef de House Raa, Sovereign du Rim Dominion."
      ],
      "search_names": [
       "romulus au raa",
@@ -6694,20 +7383,22 @@
       "The Lord of the Dust"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Raa",
-       "kind": "family"
-      },
-      {
-       "name": "The Rim Dominion",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Chef de House Raa, Sovereign du Rim Dominion."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "raa",
+       "name": "Raa",
+       "kind": "family"
+      },
+      {
+       "id": "rim-dominion",
+       "name": "The Rim Dominion",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "romulus au raa",
       "the lord of the dust"
@@ -6720,21 +7411,23 @@
       "The Lord of the Dust"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Raa",
-       "kind": "family"
-      },
-      {
-       "name": "The Rim Dominion",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Chef de House Raa, Sovereign du Rim Dominion.",
       "Former Sovereign of the Rim Dominion, who died walking to his ancestors' tomb."
      ],
      "death": "Dead.",
+     "groups": [
+      {
+       "id": "raa",
+       "name": "Raa",
+       "kind": "family"
+      },
+      {
+       "id": "rim-dominion",
+       "name": "The Rim Dominion",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "romulus au raa",
       "the lord of the dust"
@@ -6749,18 +7442,45 @@
      "from": "rr:c18",
      "name": "Roque au Fabii",
      "color": "Gold",
+     "facts": [
+      "Institute student, thoughtful and well-read, fond of poetry and a well-turned phrase."
+     ],
      "groups": [
       {
+       "id": "fabii",
        "name": "Fabii",
        "kind": "family"
       },
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
      ],
+     "search_names": [
+      "roque au fabii"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Roque au Fabii",
+     "color": "Gold",
      "facts": [
       "Institute student, thoughtful and well-read, fond of poetry and a well-turned phrase."
+     ],
+     "groups": [
+      {
+       "id": "fabii",
+       "name": "Fabii",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "roque au fabii"
@@ -6770,19 +7490,23 @@
      "from": "gs:p",
      "name": "Roque au Fabii",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Fabii",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Institute student, thoughtful and well-read, fond of poetry and a well-turned phrase.",
       "Lancier de House Augustus."
+     ],
+     "groups": [
+      {
+       "id": "fabii",
+       "name": "Fabii",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "roque au fabii"
@@ -6792,22 +7516,26 @@
      "from": "gs:c38",
      "name": "Roque au Fabii",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Fabii",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "titles": [
       "Imperator"
      ],
      "facts": [
       "Institute student, thoughtful and well-read, fond of poetry and a well-turned phrase.",
       "Lancier de House Augustus."
+     ],
+     "groups": [
+      {
+       "id": "fabii",
+       "name": "Fabii",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "roque au fabii",
@@ -6818,26 +7546,31 @@
      "from": "ms",
      "name": "Roque au Fabii",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Fabii",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Imperator"
      ],
      "facts": [
       "Institute student, thoughtful and well-read, fond of poetry and a well-turned phrase.",
       "Lancier de House Augustus."
+     ],
+     "groups": [
+      {
+       "id": "fabii",
+       "name": "Fabii",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "roque au fabii",
@@ -6848,26 +7581,31 @@
      "from": "ms:p",
      "name": "Roque au Fabii",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Fabii",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Imperator"
      ],
      "facts": [
       "Institute student, thoughtful and well-read, fond of poetry and a well-turned phrase.",
       "Imperator de la Sword Armada."
+     ],
+     "groups": [
+      {
+       "id": "fabii",
+       "name": "Fabii",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "roque au fabii",
@@ -6878,20 +7616,6 @@
      "from": "ms:c49",
      "name": "Roque au Fabii",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Fabii",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Imperator"
      ],
@@ -6900,6 +7624,25 @@
       "Imperator de la Sword Armada."
      ],
      "death": "Took his own life after his defeat.",
+     "groups": [
+      {
+       "id": "fabii",
+       "name": "Fabii",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "roque au fabii",
       "imperator"
@@ -6916,6 +7659,7 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "votum",
        "name": "Votum",
        "kind": "family"
       }
@@ -6928,18 +7672,20 @@
      "from": "da:sovereign",
      "name": "Scorpio au Votum",
      "color": "Gold",
+     "facts": [
+      "Head of House Votum and governor of Mercury. His family runs the metal mines and builds the planet's cities."
+     ],
      "groups": [
       {
+       "id": "votum",
        "name": "Votum",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Head of House Votum and governor of Mercury. His family runs the metal mines and builds the planet's cities."
      ],
      "search_names": [
       "scorpio au votum"
@@ -6949,20 +7695,22 @@
      "from": "da:c14",
      "name": "Scorpio au Votum",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Votum",
-       "kind": "family"
-      },
-      {
-       "name": "The Society",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Head of House Votum and governor of Mercury. His family runs the metal mines and builds the planet's cities."
      ],
      "death": "Executed by Darrow.",
+     "groups": [
+      {
+       "id": "votum",
+       "name": "Votum",
+       "kind": "family"
+      },
+      {
+       "id": "society",
+       "name": "The Society",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "scorpio au votum"
      ]
@@ -6978,6 +7726,22 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "screwface"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Screwface",
+     "color": "Gold",
+     "former_groups": [
+      {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
@@ -6990,18 +7754,22 @@
      "from": "da:sovereign",
      "name": "Screwface",
      "color": "Gold",
+     "facts": [
+      "Gold from Mars, one of the original members of Darrow's elite team since the Institute."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Gold from Mars, one of the original members of Darrow's elite team since the Institute."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "screwface"
@@ -7014,18 +7782,22 @@
       "Horatius au Savag"
      ],
      "color": "Gold",
+     "facts": [
+      "Gold from Mars, one of the original members of Darrow's elite team since the Institute."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Gold from Mars, one of the original members of Darrow's elite team since the Institute."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "screwface",
@@ -7140,18 +7912,20 @@
      "from": "da:c8",
      "name": "Seneca au Cern",
      "color": "Gold",
+     "facts": [
+      "Society officer, Ajax's second-in-command in his legion."
+     ],
      "groups": [
       {
+       "id": "cern",
        "name": "Cern",
        "kind": "family"
       },
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Society officer, Ajax's second-in-command in his legion."
      ],
      "search_names": [
       "seneca au cern"
@@ -7181,14 +7955,15 @@
       "Sera"
      ],
      "color": "Gold",
+     "facts": [
+      "Fille de Romulus et de Dido."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Fille de Romulus et de Dido."
      ],
      "search_names": [
       "seraphina au raa",
@@ -7202,18 +7977,20 @@
       "Sera"
      ],
      "color": "Gold",
+     "facts": [
+      "Fille de Romulus et de Dido."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       },
       {
+       "id": "rim-dominion",
        "name": "The Rim Dominion",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fille de Romulus et de Dido."
      ],
      "search_names": [
       "seraphina au raa",
@@ -7227,19 +8004,21 @@
       "Sera"
      ],
      "color": "Gold",
+     "facts": [
+      "Fille de Romulus et de Dido.",
+      "Daughter of Romulus and Dido, an officer in the Dominion's army."
+     ],
      "groups": [
       {
+       "id": "raa",
        "name": "Raa",
        "kind": "family"
       },
       {
+       "id": "rim-dominion",
        "name": "The Rim Dominion",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fille de Romulus et de Dido.",
-      "Daughter of Romulus and Dido, an officer in the Dominion's army."
      ],
      "search_names": [
       "seraphina au raa",
@@ -7253,21 +8032,23 @@
       "Sera"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Raa",
-       "kind": "family"
-      },
-      {
-       "name": "The Rim Dominion",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Fille de Romulus et de Dido.",
       "Daughter of Romulus and Dido, an officer in the Dominion's army."
      ],
      "death": "Killed in battle during the assault on the Storm God.",
+     "groups": [
+      {
+       "id": "raa",
+       "name": "Raa",
+       "kind": "family"
+      },
+      {
+       "id": "rim-dominion",
+       "name": "The Rim Dominion",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "seraphina au raa",
       "sera"
@@ -7301,14 +8082,37 @@
       "Goblin"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, small, feral and unpredictable."
+     ],
      "groups": [
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
      ],
+     "search_names": [
+      "sevro",
+      "goblin"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Sevro",
+     "aliases": [
+      "Goblin"
+     ],
+     "color": "Gold",
      "facts": [
       "Institute student, small, feral and unpredictable."
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7325,19 +8129,23 @@
       "Goblin"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, small, feral and unpredictable.",
+      "Chef des Howlers, fils de Fitchner."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       }
      ],
-     "facts": [
-      "Institute student, small, feral and unpredictable.",
-      "Chef des Howlers, fils de Fitchner."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7355,23 +8163,28 @@
       "Goblin"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, small, feral and unpredictable.",
+      "Chef des Howlers, fils de Fitchner."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       },
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
      ],
-     "facts": [
-      "Institute student, small, feral and unpredictable.",
-      "Chef des Howlers, fils de Fitchner."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7389,23 +8202,28 @@
       "Goblin"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, small, feral and unpredictable.",
+      "Howler."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       },
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
      ],
-     "facts": [
-      "Institute student, small, feral and unpredictable.",
-      "Howler."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7424,23 +8242,28 @@
       "Ares"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, small, feral and unpredictable.",
+      "Howler."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       },
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
      ],
-     "facts": [
-      "Institute student, small, feral and unpredictable.",
-      "Howler."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7460,23 +8283,28 @@
       "Ares"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, small, feral and unpredictable.",
+      "Howler, époux de Victra."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       },
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       }
      ],
-     "facts": [
-      "Institute student, small, feral and unpredictable.",
-      "Howler, époux de Victra."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7496,27 +8324,33 @@
       "Ares"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, small, feral and unpredictable.",
+      "Howler, époux de Victra."
+     ],
      "groups": [
       {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       },
       {
+       "id": "sons-of-ares",
        "name": "Sons of Ares",
        "kind": "faction"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
      ],
-     "facts": [
-      "Institute student, small, feral and unpredictable.",
-      "Howler, époux de Victra."
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7536,28 +8370,34 @@
       "Ares"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "Barca",
-       "kind": "family"
-      },
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Institute student, small, feral and unpredictable.",
       "Howler, époux de Victra.",
       "Darrow's best friend and leader of his elite team, a high-ranking Republic officer. Husband of Victra."
+     ],
+     "groups": [
+      {
+       "id": "barca",
+       "name": "Barca",
+       "kind": "family"
+      },
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7577,24 +8417,6 @@
       "Ares"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      },
-      {
-       "name": "Barca",
-       "kind": "family"
-      },
-      {
-       "name": "Sons of Ares",
-       "kind": "faction"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Imperator"
      ],
@@ -7602,6 +8424,30 @@
       "Institute student, small, feral and unpredictable.",
       "Howler, époux de Victra.",
       "Darrow's best friend and leader of his elite team, a high-ranking Republic officer. Husband of Victra."
+     ],
+     "groups": [
+      {
+       "id": "barca",
+       "name": "Barca",
+       "kind": "family"
+      },
+      {
+       "id": "sons-of-ares",
+       "name": "Sons of Ares",
+       "kind": "faction"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "sevro",
@@ -7622,10 +8468,34 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "rath",
        "name": "Rath",
        "kind": "family"
       },
       {
+       "id": "diana",
+       "name": "Diana",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "tactus au rath"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Tactus au Rath",
+     "color": "Gold",
+     "groups": [
+      {
+       "id": "rath",
+       "name": "Rath",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "diana",
        "name": "Diana",
        "kind": "school-house"
       }
@@ -7638,18 +8508,22 @@
      "from": "gs:p",
      "name": "Tactus au Rath",
      "color": "Gold",
+     "facts": [
+      "Lancier de House Augustus."
+     ],
      "groups": [
       {
+       "id": "rath",
        "name": "Rath",
        "kind": "family"
-      },
+      }
+     ],
+     "former_groups": [
       {
+       "id": "diana",
        "name": "Diana",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Lancier de House Augustus."
      ],
      "search_names": [
       "tactus au rath"
@@ -7659,20 +8533,24 @@
      "from": "gs:c30",
      "name": "Tactus au Rath",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Rath",
-       "kind": "family"
-      },
-      {
-       "name": "Diana",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Lancier de House Augustus."
      ],
      "death": "Killed by Lorn.",
+     "groups": [
+      {
+       "id": "rath",
+       "name": "Rath",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "diana",
+       "name": "Diana",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "tactus au rath"
      ]
@@ -7694,14 +8572,15 @@
      "from": "ig:mercury",
      "name": "Tharsus au Valii-Rath",
      "color": "Gold",
+     "facts": [
+      "Frère d'Apollonius."
+     ],
      "groups": [
       {
+       "id": "valii-rath",
        "name": "Valii-Rath",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Frère d'Apollonius."
      ],
      "search_names": [
       "tharsus au valii-rath"
@@ -7726,6 +8605,7 @@
      "color": "Pink",
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
@@ -7738,14 +8618,15 @@
      "from": "da:sovereign",
      "name": "Theodora",
      "color": "Pink",
+     "facts": [
+      "Pink from Luna, head of Virginia's intelligence services."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Pink from Luna, head of Virginia's intelligence services."
      ],
      "search_names": [
       "theodora"
@@ -7768,14 +8649,15 @@
      "from": "ig:mercury",
      "name": "Thraxa au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Fille de Kavax et de Niobe."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Fille de Kavax et de Niobe."
      ],
      "search_names": [
       "thraxa au telemanus"
@@ -7785,18 +8667,20 @@
      "from": "ig:c2",
      "name": "Thraxa au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Fille de Kavax et de Niobe."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fille de Kavax et de Niobe."
      ],
      "search_names": [
       "thraxa au telemanus"
@@ -7806,19 +8690,21 @@
      "from": "da:sovereign",
      "name": "Thraxa au Telemanus",
      "color": "Gold",
+     "facts": [
+      "Fille de Kavax et de Niobe.",
+      "Daughter of Kavax and Niobe, known as the Hammer. She commands a Republic legion and is a member of Darrow's elite team."
+     ],
      "groups": [
       {
+       "id": "telemanus",
        "name": "Telemanus",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Fille de Kavax et de Niobe.",
-      "Daughter of Kavax and Niobe, known as the Hammer. She commands a Republic legion and is a member of Darrow's elite team."
      ],
      "search_names": [
       "thraxa au telemanus"
@@ -7833,14 +8719,15 @@
      "from": "rr:c15",
      "name": "Tiberius au Bellona",
      "color": "Gold",
+     "titles": [
+      "Praetor"
+     ],
      "groups": [
       {
+       "id": "bellona",
        "name": "Bellona",
        "kind": "family"
       }
-     ],
-     "titles": [
-      "Praetor"
      ],
      "search_names": [
       "tiberius au bellona",
@@ -7851,17 +8738,18 @@
      "from": "gs:p",
      "name": "Tiberius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "Praetor"
      ],
      "facts": [
       "Chef de House Bellona."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
      ],
      "search_names": [
       "tiberius au bellona",
@@ -7872,12 +8760,6 @@
      "from": "gs:c37",
      "name": "Tiberius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "Imperator"
      ],
@@ -7886,6 +8768,13 @@
      ],
      "facts": [
       "Chef de House Bellona."
+     ],
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
      ],
      "search_names": [
       "tiberius au bellona",
@@ -7897,12 +8786,6 @@
      "from": "gs:c44",
      "name": "Tiberius au Bellona",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Bellona",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "Imperator"
      ],
@@ -7913,6 +8796,13 @@
       "Chef de House Bellona."
      ],
      "death": "Killed along with much of his family.",
+     "groups": [
+      {
+       "id": "bellona",
+       "name": "Bellona",
+       "kind": "family"
+      }
+     ],
      "search_names": [
       "tiberius au bellona",
       "praetor",
@@ -7929,18 +8819,20 @@
      "from": "rr:c18",
      "name": "Titus au Ladros",
      "color": "Gold",
+     "facts": [
+      "Institute student, brutal and domineering, who rules by force."
+     ],
      "groups": [
       {
+       "id": "ladros",
        "name": "Ladros",
        "kind": "family"
       },
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Institute student, brutal and domineering, who rules by force."
      ],
      "search_names": [
       "titus au ladros"
@@ -7950,20 +8842,48 @@
      "from": "rr:c30",
      "name": "Titus au Ladros",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Ladros",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Institute student, brutal and domineering, who rules by force."
      ],
      "death": "Died at the Institute.",
+     "groups": [
+      {
+       "id": "ladros",
+       "name": "Ladros",
+       "kind": "family"
+      },
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "titus au ladros"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Titus au Ladros",
+     "color": "Gold",
+     "facts": [
+      "Institute student, brutal and domineering, who rules by force."
+     ],
+     "death": "Died at the Institute.",
+     "groups": [
+      {
+       "id": "ladros",
+       "name": "Ladros",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "titus au ladros"
      ]
@@ -7975,20 +8895,24 @@
       "Arlus"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Ladros",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Institute student, brutal and domineering, who rules by force."
      ],
      "death": "Died at the Institute.",
+     "groups": [
+      {
+       "id": "ladros",
+       "name": "Ladros",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "titus au ladros",
       "arlus"
@@ -8005,6 +8929,7 @@
      "color": "Obsidian",
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
@@ -8017,14 +8942,15 @@
      "from": "da:sovereign",
      "name": "Tongueless",
      "color": "Obsidian",
+     "facts": [
+      "Obsidian whose tongue was cut out, a former Deepgrave prisoner freed by Darrow's team."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Obsidian whose tongue was cut out, a former Deepgrave prisoner freed by Darrow's team."
      ],
      "search_names": [
       "tongueless"
@@ -8034,16 +8960,17 @@
      "from": "da:c1",
      "name": "Tongueless",
      "color": "Obsidian",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "facts": [
       "Obsidian whose tongue was cut out, a former Deepgrave prisoner freed by Darrow's team."
      ],
      "death": "Killed by Ajax.",
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "tongueless"
      ]
@@ -8125,14 +9052,15 @@
      "from": "gs:c1",
      "name": "Victra au Julii",
      "color": "Gold",
+     "facts": [
+      "Lancière de House Augustus, demi-sœur d'Antonia, fille d'Agrippina."
+     ],
      "groups": [
       {
+       "id": "julii",
        "name": "Julii",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Lancière de House Augustus, demi-sœur d'Antonia, fille d'Agrippina."
      ],
      "search_names": [
       "victra au julii"
@@ -8142,14 +9070,15 @@
      "from": "ms:p",
      "name": "Victra au Julii",
      "color": "Gold",
+     "facts": [
+      "Demi-sœur d'Antonia, fille d'Agrippina."
+     ],
      "groups": [
       {
+       "id": "julii",
        "name": "Julii",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Demi-sœur d'Antonia, fille d'Agrippina."
      ],
      "search_names": [
       "victra au julii"
@@ -8162,18 +9091,20 @@
       "Victra au Julii"
      ],
      "color": "Gold",
+     "facts": [
+      "Demi-sœur d'Antonia, fille d'Agrippina."
+     ],
      "groups": [
       {
+       "id": "julii",
        "name": "Julii",
        "kind": "family"
       },
       {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Demi-sœur d'Antonia, fille d'Agrippina."
      ],
      "search_names": [
       "victra au julii",
@@ -8187,18 +9118,20 @@
       "Victra au Julii"
      ],
      "color": "Gold",
+     "facts": [
+      "Épouse de Sevro, née Victra au Julii."
+     ],
      "groups": [
       {
+       "id": "julii",
        "name": "Julii",
        "kind": "family"
       },
       {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       }
-     ],
-     "facts": [
-      "Épouse de Sevro, née Victra au Julii."
      ],
      "search_names": [
       "victra au julii",
@@ -8212,22 +9145,25 @@
       "Victra au Julii"
      ],
      "color": "Gold",
+     "facts": [
+      "Épouse de Sevro, née Victra au Julii."
+     ],
      "groups": [
       {
+       "id": "julii",
        "name": "Julii",
        "kind": "family"
       },
       {
+       "id": "barca",
        "name": "Barca",
        "kind": "family"
       },
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Épouse de Sevro, née Victra au Julii."
      ],
      "search_names": [
       "victra au julii",
@@ -8247,14 +9183,15 @@
       "Mustang"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill."
+     ],
      "groups": [
       {
+       "id": "minerva",
        "name": "Minerva",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill."
      ],
      "search_names": [
       "virginia",
@@ -8271,19 +9208,55 @@
       "Mustang"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
+      "Fille de Nero, sœur jumelle d'Adrius."
+     ],
      "groups": [
       {
+       "id": "minerva",
        "name": "Minerva",
        "kind": "school-house"
       },
       {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       }
      ],
+     "search_names": [
+      "virginia",
+      "virginia au augustus",
+      "mustang"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Virginia au Augustus",
+     "previous_names": [
+      "Virginia"
+     ],
+     "aliases": [
+      "Mustang"
+     ],
+     "color": "Gold",
      "facts": [
       "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
       "Fille de Nero, sœur jumelle d'Adrius."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "virginia",
@@ -8301,19 +9274,23 @@
       "Mustang"
      ],
      "color": "Gold",
+     "facts": [
+      "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
+      "Sœur jumelle d'Adrius."
+     ],
      "groups": [
       {
-       "name": "Minerva",
-       "kind": "school-house"
-      },
-      {
+       "id": "augustus",
        "name": "Augustus",
        "kind": "family"
       }
      ],
-     "facts": [
-      "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
-      "Sœur jumelle d'Adrius."
+     "former_groups": [
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "virginia",
@@ -8331,22 +9308,26 @@
       "Mustang"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Minerva",
-       "kind": "school-house"
-      },
-      {
-       "name": "Augustus",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "Sovereign"
      ],
      "facts": [
       "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
       "Sœur jumelle d'Adrius."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
      ],
      "search_names": [
       "virginia",
@@ -8365,22 +9346,26 @@
       "Mustang"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Minerva",
-       "kind": "school-house"
-      },
-      {
-       "name": "Augustus",
-       "kind": "family"
-      }
-     ],
      "titles": [
       "Sovereign"
      ],
      "facts": [
       "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
       "Sovereign régnante de la Republic, épouse de Darrow, mère de Pax."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -8406,26 +9391,31 @@
       "Mustang"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Minerva",
-       "kind": "school-house"
-      },
-      {
-       "name": "Augustus",
-       "kind": "family"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Sovereign"
      ],
      "facts": [
       "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
       "Sovereign régnante de la Republic, épouse de Darrow, mère de Pax."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -8451,20 +9441,6 @@
       "Mustang"
      ],
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Minerva",
-       "kind": "school-house"
-      },
-      {
-       "name": "Augustus",
-       "kind": "family"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Sovereign"
      ],
@@ -8472,6 +9448,25 @@
       "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
       "Sovereign régnante de la Republic, épouse de Darrow, mère de Pax.",
       "Sovereign of the Solar Republic and head of House Augustus. Darrow's wife."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -8500,20 +9495,6 @@
      "roles": [
       "narrator"
      ],
-     "groups": [
-      {
-       "name": "Minerva",
-       "kind": "school-house"
-      },
-      {
-       "name": "Augustus",
-       "kind": "family"
-      },
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "Sovereign"
      ],
@@ -8521,6 +9502,25 @@
       "Institute student, quick-witted, independent and self-assured. She soon stands out for her skill.",
       "Sovereign régnante de la Republic, épouse de Darrow, mère de Pax.",
       "Sovereign of the Solar Republic and head of House Augustus. Darrow's wife."
+     ],
+     "groups": [
+      {
+       "id": "augustus",
+       "name": "Augustus",
+       "kind": "family"
+      },
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "minerva",
+       "name": "Minerva",
+       "kind": "school-house"
+      }
      ],
      "relations": [
       {
@@ -8547,10 +9547,34 @@
      "color": "Gold",
      "groups": [
       {
+       "id": "sarna",
        "name": "Sarna",
        "kind": "family"
       },
       {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
+     "search_names": [
+      "vixus au sarna"
+     ]
+    },
+    {
+     "from": "gs",
+     "name": "Vixus au Sarna",
+     "color": "Gold",
+     "groups": [
+      {
+       "id": "sarna",
+       "name": "Sarna",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
@@ -8563,18 +9587,22 @@
      "from": "ms:p",
      "name": "Vixus au Sarna",
      "color": "Gold",
+     "facts": [
+      "Ancien de House Mars, lieutenant des Boneriders."
+     ],
      "groups": [
       {
+       "id": "sarna",
        "name": "Sarna",
        "kind": "family"
-      },
+      }
+     ],
+     "former_groups": [
       {
+       "id": "mars",
        "name": "Mars",
        "kind": "school-house"
       }
-     ],
-     "facts": [
-      "Ancien de House Mars, lieutenant des Boneriders."
      ],
      "search_names": [
       "vixus au sarna"
@@ -8584,20 +9612,24 @@
      "from": "ms:c5",
      "name": "Vixus au Sarna",
      "color": "Gold",
-     "groups": [
-      {
-       "name": "Sarna",
-       "kind": "family"
-      },
-      {
-       "name": "Mars",
-       "kind": "school-house"
-      }
-     ],
      "facts": [
       "Ancien de House Mars, lieutenant des Boneriders."
      ],
      "death": "Killed during Darrow's escape.",
+     "groups": [
+      {
+       "id": "sarna",
+       "name": "Sarna",
+       "kind": "family"
+      }
+     ],
+     "former_groups": [
+      {
+       "id": "mars",
+       "name": "Mars",
+       "kind": "school-house"
+      }
+     ],
      "search_names": [
       "vixus au sarna"
      ]
@@ -8639,17 +9671,18 @@
      "from": "ig:c1",
      "name": "Wulfgar the Whitetooth",
      "color": "Obsidian",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "ArchWarden"
      ],
      "facts": [
       "ArchWarden de la Republic."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "wulfgar the whitetooth",
@@ -8660,12 +9693,6 @@
      "from": "ig:c22",
      "name": "Wulfgar the Whitetooth",
      "color": "Obsidian",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "ArchWarden"
      ],
@@ -8673,6 +9700,13 @@
       "ArchWarden de la Republic."
      ],
      "death": "Killed by accident during his arrest.",
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
+     ],
      "search_names": [
       "wulfgar the whitetooth",
       "archwarden"
@@ -8698,14 +9732,15 @@
      "from": "da:c76",
      "name": "Xenophon",
      "color": "White",
+     "facts": [
+      "White from Luna, adviser to Queen Sefi."
+     ],
      "groups": [
       {
+       "id": "society",
        "name": "The Society",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "White from Luna, adviser to Queen Sefi."
      ],
      "search_names": [
       "xenophon"
@@ -8720,14 +9755,15 @@
      "from": "da:c19",
      "name": "Zan",
      "color": "Blue",
+     "facts": [
+      "Blue from Luna, in command of the fleet that defends the moon."
+     ],
      "groups": [
       {
+       "id": "republic",
        "name": "The Solar Republic",
        "kind": "side"
       }
-     ],
-     "facts": [
-      "Blue from Luna, in command of the fleet that defends the moon."
      ],
      "search_names": [
       "zan"
@@ -8737,17 +9773,18 @@
      "from": "da:c27",
      "name": "Zan",
      "color": "Blue",
-     "groups": [
-      {
-       "name": "The Solar Republic",
-       "kind": "side"
-      }
-     ],
      "titles": [
       "ArchImperator"
      ],
      "facts": [
       "Blue from Luna, in command of the fleet that defends the moon."
+     ],
+     "groups": [
+      {
+       "id": "republic",
+       "name": "The Solar Republic",
+       "kind": "side"
+      }
      ],
      "search_names": [
       "zan",

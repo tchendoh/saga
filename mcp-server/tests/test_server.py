@@ -61,3 +61,9 @@ def test_related_character_id_is_never_sent():
     assert call_get_character("Darrow", "rr:c5")["relations"] == [
         {"type": "spouse", "name": "Eo of Lykos", "disproved": False}
     ]
+
+
+def test_group_is_described_in_words_without_its_id():
+    assert call_get_character("Sevro", "rr:c30")["groups"] == [
+        {"name": "Mars", "label": "Maison", "context": "À l'Institut"}
+    ]

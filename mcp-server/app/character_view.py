@@ -4,7 +4,7 @@ import re
 
 from pydantic import Field
 
-from app.character import Character, Dated, Ranged
+from app.character import Character, Dated, Membership, Ranged
 from app.loading import SeriesData
 from app.series import Edition, Language, StrictModel, in_edition
 from app.visibility import can_show_now, is_passed, is_reached, is_visible
@@ -12,8 +12,12 @@ from app.visibility import can_show_now, is_passed, is_reached, is_visible
 
 class GroupView(StrictModel):
     name: str
-    # family, school-house, side, faction, institution, caste ou people.
-    kind: str
+    # La sorte en mots, pour Claude : « Maison », « À l'Institut ».
+    label: str
+    context: str | None
+    # Pour le fichier de l'app seulement. Exclus des réponses.
+    id: str = Field(exclude=True)
+    kind: str = Field(exclude=True)
 
 
 class RelationView(StrictModel):
@@ -64,9 +68,25 @@ def view_character(
     titles = [t for t in visible("titles", character.titles) if t.until != "unknown"]
     relations = [r for r in visible("relations", character.relations) if r.until != "unknown"]
 
-    group_views = {
-        group.id: GroupView(name=in_edition(group.name, edition), kind=group.kind) for group in data.series.groups
-    }
+    groups = {group.id: group for group in data.series.groups}
+    kinds = {kind.id: kind for kind in data.series.groupKinds}
+
+    def group_view(membership: Membership) -> GroupView:
+        group = groups[membership.group]
+        kind = kinds[group.kind]
+        return GroupView(
+            name=in_edition(group.name, edition),
+            label=getattr(kind.label, language),
+            context=getattr(kind.context, language) if kind.context else None,
+            id=group.id,
+            kind=kind.id,
+        )
+
+    def membership_ended(membership: Membership) -> bool:
+        """La fin notée dans la fiche ou, à défaut, celle de la sorte : l'Institut se termine pour tous en même temps."""
+        until = membership.until or kinds[groups[membership.group].kind].until
+        return until is not None and is_passed(until, reader_position, data.positions)
+
     color_names = {color.id: in_edition(color.name, edition) for color in data.series.colors}
 
     def relation_views(entries: list) -> list[RelationView]:
@@ -107,8 +127,8 @@ def view_character(
         aliases=[in_edition(alias.value, edition) for alias in visible("aliases", character.aliases)],
         color=color_names[colors[-1].value] if colors else None,
         roles=roles,
-        groups=[group_views[m.group] for m in memberships if not ended(m)],
-        former_groups=[group_views[m.group] for m in memberships if ended(m)],
+        groups=[group_view(m) for m in memberships if not membership_ended(m)],
+        former_groups=[group_view(m) for m in memberships if membership_ended(m)],
         titles=[in_edition(t.value, edition) for t in titles if not ended(t)],
         former_titles=[in_edition(t.value, edition) for t in titles if ended(t)],
         relations=relation_views([r for r in relations if not ended(r)]),

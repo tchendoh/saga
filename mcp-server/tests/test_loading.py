@@ -33,3 +33,9 @@ def test_misspelled_field_is_refused():
 def test_opening_section_cannot_use_a_reserved_code():
     with pytest.raises(ValidationError):
         Book(id="da", opening=["p"])
+
+
+def test_undeclared_group_kind_is_a_problem(red_rising):
+    series = red_rising.series.model_copy(update={"groupKinds": []})
+    data = red_rising.model_copy(update={"series": series, "characters": {}})
+    assert "groupe mars : sorte inconnue « school-house »" in find_problems(data)

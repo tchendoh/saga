@@ -61,6 +61,17 @@ class Color(StrictModel):
     particle: EditionText | None = None
 
 
+class GroupKind(StrictModel):
+    """Une sorte de groupe, propre à la saga : Maison, Camp, Peuple…"""
+
+    id: str
+    label: BothLanguages
+    # Le cadre de ces appartenances, par exemple « À l'Institut ».
+    context: BothLanguages | None = None
+    # Dernière position où elles sont actuelles. Une fiche peut préciser sa propre fin.
+    until: str | None = None
+
+
 class Group(StrictModel):
     id: str
     name: EditionText
@@ -83,5 +94,7 @@ class Series(StrictModel):
     books: list[Book]
     colors: list[Color] = []
     groups: list[Group] = []
+    groupKinds: list[GroupKind] = []
+    # Pour l'ancien site seulement.
     groupLabels: dict[str, BothLanguages] = {}
     terms: list[Term] = []

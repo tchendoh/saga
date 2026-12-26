@@ -39,8 +39,21 @@ def test_first_version_is_where_the_character_appears(red_rising, versions):
 
 
 def test_sevro_changes_only_when_the_reader_learns_something(versions):
-    assert [version["from"] for version in versions["sevro"]][:3] == ["rr:c16", "rr:c22", "gs:p"]
-    assert versions["sevro"][1]["groups"] == [{"name": "Mars", "kind": "school-house"}]
+    assert [version["from"] for version in versions["sevro"]][:4] == ["rr:c16", "rr:c22", "gs", "gs:p"]
+    assert versions["sevro"][1]["groups"] == [{"id": "mars", "name": "Mars", "kind": "school-house"}]
+
+
+def test_institute_house_becomes_a_former_group_after_the_institute(versions):
+    mars = {"id": "mars", "name": "Mars", "kind": "school-house"}
+    golden_son = next(version for version in versions["sevro"] if version["from"] == "gs:p")
+    assert [group["name"] for group in golden_son["groups"]] == ["Barca"]
+    assert golden_son["former_groups"] == [mars]
+
+
+def test_group_kinds_come_with_their_labels(content):
+    kinds = {kind["id"]: kind for kind in content["group_kinds"]}
+    assert kinds["school-house"] == {"id": "school-house", "label": "Maison", "context": "À l'Institut"}
+    assert (content["title"], content["medium"]) == ("Red Rising", "books")
 
 
 def test_relation_gives_the_id_and_the_known_name(versions):

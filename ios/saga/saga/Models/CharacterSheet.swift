@@ -57,9 +57,11 @@ nonisolated struct CharacterSheet: Decodable, Equatable, Sendable {
 }
 
 extension CharacterSheet {
-    nonisolated struct Group: Decodable, Hashable, Sendable {
+    nonisolated struct Group: Decodable, Hashable, Identifiable, Sendable {
+        /// Pour ouvrir la page du groupe. Ne jamais l'afficher.
+        let id: String
         let name: String
-        /// family, school-house, side, faction, institution, caste ou people.
+        /// L'id de sa sorte : voir `SagaContent.groupKind(of:)` pour le libellé.
         let kind: String
     }
 

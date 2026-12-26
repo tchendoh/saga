@@ -39,6 +39,7 @@ Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de vers
 
 - Le fichier contient toute la saga : ses fiches brutes restent `private`, et le reste de l'app passe par `characters(at:)` et `character(id:at:)`.
 - Ne jamais afficher un `id`.
+- Rien de propre à une saga dans le code Swift : les sortes de groupes et leurs libellés viennent du fichier.
 - `Data/red-rising.fr-en.json` est copié par `export_app.py` : ne pas le modifier à la main.
 
 ## Règles du serveur MCP
@@ -51,4 +52,4 @@ Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de vers
 
 ## Attention
 
-- Un push sur `main` déploie l'ancien site, qui valide `data/` avec Zod. Après une modification de `data/`, lancer `npm run data` dans `web/` pour vérifier que le site accepte encore les fiches.
+- Un push sur `main` déploie l'ancien site, qui valide `data/` avec Zod. L'ancien site n'est plus une contrainte pour le format des données. Après une modification du format de `data/`, lancer tout de même `npm run data` dans `web/` et signaler à Eric si le site refuse les fiches : le déploiement échouerait.

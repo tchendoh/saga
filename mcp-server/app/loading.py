@@ -65,7 +65,7 @@ def find_problems(data: SeriesData) -> list[str]:
     positions = set(data.positions)
     colors = {color.id for color in data.series.colors}
     groups = {group.id for group in data.series.groups}
-    problems = []
+    problems = find_group_problems(data)
     for character in data.characters.values():
         for label in _labels(character):
             if label not in positions:
@@ -79,6 +79,18 @@ def find_problems(data: SeriesData) -> list[str]:
         for relation in character.relations:
             if relation.value.target not in data.characters:
                 problems.append(f"{character.id} : personnage inconnu « {relation.value.target} »")
+    return problems
+
+
+def find_group_problems(data: SeriesData) -> list[str]:
+    """Sortes de groupes non déclarées, ou qui se terminent à une position qui n'existe pas."""
+    kinds = {kind.id for kind in data.series.groupKinds}
+    problems = [
+        f"groupe {group.id} : sorte inconnue « {group.kind} »" for group in data.series.groups if group.kind not in kinds
+    ]
+    for kind in data.series.groupKinds:
+        if kind.until and kind.until not in data.positions:
+            problems.append(f"sorte {kind.id} : position inconnue « {kind.until} »")
     return problems
 
 

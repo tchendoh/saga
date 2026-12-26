@@ -14,7 +14,7 @@ struct VersionRuleTests {
     init() throws {
         content = try SagaContent(json: Data("""
         {
-          "release": 1, "series": "test", "language": "fr", "edition": "en",
+          "release": 1, "series": "test", "title": "Test", "medium": "books", "group_kinds": [], "language": "fr", "edition": "en",
           "books": [{ "id": "t", "title": "Test" }],
           "positions": ["t", "t:c1", "t:c2", "t:c3", "t:c4", "t:c10"],
           "characters": [{ "id": "paul", "versions": [
@@ -69,7 +69,27 @@ struct RedRisingTests {
 
         let later = try #require(content.character(id: "sevro", at: "rr:c30"))
         #expect(later.sheet.name == "Sevro")
-        #expect(later.sheet.groups == [.init(name: "Mars", kind: "school-house")])
+        #expect(later.sheet.groups == [.init(id: "mars", name: "Mars", kind: "school-house")])
+    }
+
+    @Test("Après l'Institut, Mars devient une ancienne appartenance")
+    func instituteHouseBelongsToThePast() throws {
+        let sevro = try #require(content.character(id: "sevro", at: "gs:p"))
+        #expect(sevro.sheet.groups.map(\.name) == ["Barca"])
+
+        let mars = try #require(sevro.sheet.formerGroups.first)
+        #expect(mars.name == "Mars")
+        #expect(content.groupKind(of: mars) == .init(id: "school-house", label: "Maison", context: "À l'Institut"))
+    }
+
+    @Test("Chaque groupe a une sorte déclarée")
+    func everyGroupHasAKind() throws {
+        let last = try #require(content.positions.last)
+        for character in content.characters(at: last) {
+            for group in character.sheet.groups + character.sheet.formerGroups {
+                #expect(content.groupKind(of: group) != nil)
+            }
+        }
     }
 
     @Test func relationOpensTheOtherSheet() throws {

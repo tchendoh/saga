@@ -11,12 +11,28 @@ import Foundation
 /// le reste de l'app passe par `characters(at:)` et `character(id:at:)`, qui exigent une position.
 nonisolated struct SagaContent: Decodable, Sendable {
     let series: String
+    let title: String
+    let medium: Medium
     let release: Int
     let books: [Book]
     /// Toutes les positions, dans l'ordre de lecture.
     let positions: [String]
+    /// Les sortes de groupes de cette saga, dans l'ordre d'affichage. L'app n'en connait aucune d'avance.
+    let groupKinds: [GroupKind]
 
     private let characters: [StoredCharacter]
+
+    enum Medium: String, Decodable, Sendable {
+        case books, tv
+    }
+
+    struct GroupKind: Decodable, Identifiable, Equatable, Sendable {
+        let id: String
+        /// « Maison », « Camp »…
+        let label: String
+        /// Le cadre de ces appartenances, par exemple « À l'Institut ».
+        let context: String?
+    }
 
     struct Book: Decodable, Identifiable, Sendable {
         let id: String
@@ -53,6 +69,11 @@ nonisolated extension SagaContent {
         guard let reached = reachedPositions(at: position),
               let character = characters.first(where: { $0.id == id }) else { return nil }
         return known(character, reached: reached, position: position)
+    }
+
+    /// La sorte d'un groupe, avec son libellé et son contexte.
+    func groupKind(of group: CharacterSheet.Group) -> GroupKind? {
+        groupKinds.first { $0.id == group.kind }
     }
 
     /// Les positions que le lecteur a atteintes, la sienne comprise.

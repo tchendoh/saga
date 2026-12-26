@@ -49,6 +49,26 @@ def test_title_that_ended_becomes_a_former_title(with_paul):
     assert (view.titles, view.former_titles) == ([], ["Lancer"])
 
 
+def test_membership_ends_with_its_kind_unless_the_sheet_says_otherwise(red_rising):
+    """La sorte « school-house » se termine avec rr:c44. Jean, lui, a quitté sa maison au chapitre 25."""
+
+    def former_groups(membership, position):
+        jean = Character.model_validate(
+            {
+                "id": "jean",
+                "introduced": "rr:c20",
+                "names": [{"value": "Jean", "since": "rr:c20"}],
+                "memberships": [{"group": "mars", "since": "rr:c20", **membership}],
+            }
+        )
+        data = red_rising.model_copy(update={"characters": {"jean": jean}})
+        return [group.name for group in view_character("jean", position, data).former_groups]
+
+    assert former_groups({}, "rr:c44") == []
+    assert former_groups({}, "gs") == ["Mars"]
+    assert former_groups({"until": "rr:c25"}, "rr:c26") == ["Mars"]
+
+
 def test_character_not_introduced_looks_like_an_invented_one(with_paul):
     assert view_character("paul", "rr:p", with_paul) is None
     assert view_character("nobody", "rr:p", with_paul) is None
