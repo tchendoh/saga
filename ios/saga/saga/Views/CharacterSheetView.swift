@@ -45,7 +45,7 @@ struct CharacterSheetView: View {
         .background(Color(.systemGroupedBackground))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
-        .overlay { if let caste { ScreenFrame(color: Color(of: caste)) } }
+        .overlay { if let caste { ScreenFrame(color: Color(of: caste), isMetallic: caste.metallic == true) } }
     }
 
     private var hasPast: Bool {
@@ -202,16 +202,80 @@ struct CharacterSheetView: View {
 }
 
 /// Un contour au bord de l'écran, qui suit la courbe des coins de chaque appareil.
+/// Une caste nommée d'après un métal a des reflets qui suivent l'inclinaison du téléphone, les autres sont mates.
 private struct ScreenFrame: View {
     let color: Color
+    let isMetallic: Bool
+
+    @State private var tilt = Tilt()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// Ce qu'on en voit, en points.
+    private static let width: CGFloat = 6
 
     var body: some View {
-        // Le trait est centré sur le bord de l'écran : on n'en voit que la moitié, soit 6 points.
-        ConcentricRectangle()
-            .stroke(color.contrasting(atLeast: 1.4), lineWidth: 12)
-            .ignoresSafeArea()
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
+        ZStack {
+            if isMetallic {
+                // Une arête sombre à l'intérieur, puis des reflets francs qui tournent autour de l'écran.
+                ring(dark(0.45))
+                // Le dégradé est dessiné une seule fois : seule sa rotation change, derrière un anneau fixe.
+                RotatingGradient(gradient: polish, tilt: tilt)
+                    .mask { ring(.black, width: Self.width - 0.75) }
+            } else {
+                ring(color.contrasting(atLeast: 1.4))
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .task(id: reduceMotion) {
+            if isMetallic, !reduceMotion { await tilt.follow() }
+        }
+    }
+
+    /// Le trait est centré sur le bord de l'écran : on n'en voit que la moitié, d'où l'épaisseur doublée.
+    private func ring(_ style: some ShapeStyle, width: CGFloat = Self.width) -> some View {
+        ConcentricRectangle().stroke(style, lineWidth: width * 2)
+    }
+
+    private var polish: AngularGradient {
+        AngularGradient(
+            stops: [
+                .init(color: color, location: 0),
+                .init(color: dark(0.25), location: 0.1),
+                .init(color: light(0.75), location: 0.17),
+                .init(color: color, location: 0.24),
+                .init(color: dark(0.2), location: 0.4),
+                .init(color: light(0.4), location: 0.5),
+                .init(color: dark(0.25), location: 0.6),
+                .init(color: light(0.8), location: 0.68),
+                .init(color: color, location: 0.76),
+                .init(color: dark(0.15), location: 0.9),
+                .init(color: color, location: 1),
+            ],
+            center: .center
+        )
+    }
+
+    private func light(_ amount: Double) -> Color { color.mix(with: .white, by: amount) }
+    private func dark(_ amount: Double) -> Color { color.mix(with: .black, by: amount) }
+}
+
+/// À part, pour que le reste du contour ne soit pas recalculé à chaque mouvement.
+private struct RotatingGradient: View {
+    let gradient: AngularGradient
+    let tilt: Tilt
+
+    var body: some View {
+        GeometryReader { geometry in
+            // Assez grand pour couvrir les coins de l'écran, peu importe l'angle.
+            let side = hypot(geometry.size.width, geometry.size.height)
+            Rectangle()
+                .fill(gradient)
+                .frame(width: side, height: side)
+                .rotationEffect(.degrees(tilt.degrees))
+                .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
+        }
     }
 }
 
