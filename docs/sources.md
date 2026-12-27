@@ -25,6 +25,12 @@ Selon sa page [About](https://chapter-summaries.com/about/), le site génère se
 | [TVmaze](https://www.tvmaze.com/) | Liste des épisodes (`episodes.json`), par l'[API TVmaze](https://www.tvmaze.com/api) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | « Données d'épisodes fournies par TVmaze », avec un lien vers tvmaze.com |
 | [An API of Ice and Fire](https://anapioficeandfire.com/) | Faits de départ des fiches (nom, saison d'introduction, genre, maisons), par `web/scripts/import-got.ts` | [BSD 3-Clause](https://github.com/joakimskoog/AnApiOfIceAndFire/blob/master/LICENSE.md) pour le code de l'API. Les données elles-mêmes sont déclarées propriété de George R. R. Martin, utilisées sans revendication de propriété : aucune licence ne nous est accordée sur elles | Aucune requise : on n'en tire que des faits, jamais de texte |
 
+## Polices de l'app
+
+| Police | Usage | Licence | Attribution |
+|---|---|---|---|
+| [Alegreya](https://github.com/huertatipografica/Alegreya) | Noms des personnages (`ios/saga/saga/Fonts/`) | [SIL Open Font License 1.1](https://openfontlicense.org/), dont le texte est livré avec la police | « Alegreya, © 2011 The Alegreya Project Authors, sous licence SIL OFL 1.1 » |
+
 ## Conditions CC BY-SA
 
 Pour tout texte publié qui vient d'une source CC BY-SA, même modifié :

@@ -52,9 +52,8 @@ struct CharacterSheetView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(sheet.name)
-                .font(.title.bold())
-                .foregroundStyle(.primary)
+            CharacterName(name: sheet.name, caste: sheet.color.flatMap(content.color(named:)), font: .characterTitle)
+                .foregroundStyle(Color.primary)
                 .accessibilityAddTraits(.isHeader)
 
             ForEach(sheet.titles, id: \.self) { Text($0) }

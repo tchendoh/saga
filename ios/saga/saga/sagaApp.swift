@@ -9,6 +9,8 @@ import SwiftUI
 
 @main
 struct sagaApp: App {
+    init() { AppFonts.register() }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

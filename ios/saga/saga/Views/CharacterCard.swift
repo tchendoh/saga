@@ -54,22 +54,6 @@ struct CharacterCard: View {
     }
 }
 
-/// Le nom d'un personnage. La particule de sa caste (« au », « of ») en prend la couleur.
-struct CharacterName: View {
-    let name: String
-    let caste: SagaContent.SheetColor?
-
-    var body: some View {
-        text.font(.system(.title3, design: .serif, weight: .semibold))
-    }
-
-    private var text: Text {
-        guard let particle = caste?.particle, let range = name.range(of: " \(particle) ") else { return Text(name) }
-        let styled = Text(particle).italic().fontWeight(.regular).foregroundStyle(Color(of: caste).contrasting(atLeast: 4.5))
-        return Text("\(name[..<range.lowerBound]) \(styled) \(name[range.upperBound...])")
-    }
-}
-
 extension View {
     /// Une liste dont chaque rangée est une carte séparée.
     func cardList() -> some View { listRowSpacing(8) }

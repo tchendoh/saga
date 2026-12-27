@@ -366,3 +366,11 @@ struct CasteColorTests {
         }
     }
 }
+
+/// Sans la police, iOS la remplace en silence : seul un test le remarque.
+struct AppFontTests {
+    @Test func alegreyaIsAvailable() {
+        AppFonts.register()
+        #expect(!UIFont.fontNames(forFamilyName: "Alegreya").isEmpty)
+    }
+}
