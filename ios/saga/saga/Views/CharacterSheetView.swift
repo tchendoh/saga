@@ -12,6 +12,7 @@ struct CharacterSheetView: View {
     let position: String
 
     private var sheet: CharacterSheet { character.sheet }
+    private var caste: SagaContent.SheetColor? { sheet.color.flatMap(content.color(named:)) }
 
     var body: some View {
         List {
@@ -43,6 +44,7 @@ struct CharacterSheetView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
+        .overlay { if let caste { ScreenFrame(color: Color(of: caste)) } }
     }
 
     private var hasPast: Bool {
@@ -52,7 +54,7 @@ struct CharacterSheetView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            CharacterName(name: sheet.name, caste: sheet.color.flatMap(content.color(named:)), font: .characterTitle)
+            CharacterName(name: sheet.name, caste: caste, font: .characterTitle)
                 .foregroundStyle(Color.primary)
                 .accessibilityAddTraits(.isHeader)
 
@@ -64,7 +66,7 @@ struct CharacterSheetView: View {
 
             HStack {
                 if let color = sheet.color {
-                    Tag(text: color, color: Color(of: content.color(named: color)))
+                    Tag(text: color, color: Color(of: caste))
                 }
                 StatusTags(character: character)
             }
@@ -100,6 +102,20 @@ struct CharacterSheetView: View {
                 if let context = kind?.context { Text(context) }
             }
         }
+    }
+}
+
+/// Un contour au bord de l'écran, qui suit la courbe des coins de chaque appareil.
+private struct ScreenFrame: View {
+    let color: Color
+
+    var body: some View {
+        // Le trait est centré sur le bord de l'écran : on n'en voit que la moitié, soit 6 points.
+        ConcentricRectangle()
+            .stroke(color.contrasting(atLeast: 1.4), lineWidth: 12)
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }
 
