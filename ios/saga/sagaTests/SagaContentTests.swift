@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import SwiftUI
 import Testing
 @testable import saga
 
@@ -348,5 +349,20 @@ struct SpokenQuestionTests {
         #expect(content.answer(toSpoken: "C'est qui Ragnar ?", at: "rr:c5") == .nobody)
         #expect(content.answer(toSpoken: "C'est qui Gandalf ?", at: "rr:c5") == .nobody)
         #expect(content.answer(toSpoken: "C'est qui ?", at: "gs:c51") == .nobody)
+    }
+}
+
+/// Les couleurs des castes doivent rester visibles sur une carte, en clair comme en sombre.
+struct CasteColorTests {
+    @Test(arguments: [(ColorScheme.light, 1.0), (.dark, 0.0116)])
+    func everyCasteIsLegible(scheme: ColorScheme, card: Double) throws {
+        var environment = EnvironmentValues()
+        environment.colorScheme = scheme
+        for color in try SagaContent.bundled().colors {
+            for minimum in [1.4, 4.5] {
+                let shown = Color(of: color).contrasting(atLeast: minimum).resolve(in: environment)
+                #expect(ContrastingStyle.contrast(shown.luminance, card) >= minimum, "\(color.name)")
+            }
+        }
     }
 }

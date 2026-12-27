@@ -6,21 +6,16 @@
 #if DEBUG
 import SwiftUI
 
-/// Pour comparer des styles avec les vraies cartes avant d'en choisir un. Absent de l'app publiée.
+/// Pour juger un style avec les vraies cartes, en clair et en sombre, et en essayer d'autres. Absent de l'app publiée.
 struct StyleLabView: View {
     let content: SagaContent
     let position: String
 
-    @State private var tagStyle = TagStyle.tinted
     @State private var isDark = false
 
     var body: some View {
         List {
             Section {
-                Picker("Étiquettes", selection: $tagStyle) {
-                    ForEach(TagStyle.allCases) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
                 Toggle("Mode sombre", isOn: $isDark)
             }
             Section("Étiquettes") {
@@ -37,7 +32,6 @@ struct StyleLabView: View {
             }
         }
         .cardList()
-        .environment(\.tagStyle, tagStyle)
         .preferredColorScheme(isDark ? .dark : .light)
         .navigationTitle("Lab de style")
         .navigationBarTitleDisplayMode(.inline)

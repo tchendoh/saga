@@ -46,7 +46,8 @@ struct CharacterCard: View {
         .navigationLinkIndicatorVisibility(.hidden)
         .listRowBackground(
             HStack(spacing: 0) {
-                Color(of: caste).frame(width: Self.spineWidth)
+                // Le minimum évite qu'une bande blanche disparaisse sur une carte blanche.
+                Rectangle().fill(Color(of: caste).contrasting(atLeast: 1.4)).frame(width: Self.spineWidth)
                 Color(.secondarySystemGroupedBackground)
             }
         )
@@ -64,7 +65,7 @@ struct CharacterName: View {
 
     private var text: Text {
         guard let particle = caste?.particle, let range = name.range(of: " \(particle) ") else { return Text(name) }
-        let styled = Text(particle).italic().fontWeight(.regular).foregroundStyle(Color(of: caste).legible)
+        let styled = Text(particle).italic().fontWeight(.regular).foregroundStyle(Color(of: caste).contrasting(atLeast: 4.5))
         return Text("\(name[..<range.lowerBound]) \(styled) \(name[range.upperBound...])")
     }
 }

@@ -11,51 +11,18 @@ struct Tag: View {
     /// Sans couleur, l'étiquette est neutre. La couleur est réservée aux castes.
     var color: Color?
 
-    @Environment(\.tagStyle) private var style
-
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 6)
-        let label = Text(text)
+        let ink = color.map { AnyShapeStyle($0.contrasting(atLeast: 4.5)) } ?? AnyShapeStyle(.secondary)
+        Text(text)
             .font(.caption.weight(.medium))
+            .foregroundStyle(ink)
             .padding(.horizontal, 7)
             .padding(.vertical, 3)
+            .background((color ?? .gray).opacity(0.12), in: shape)
+            .overlay { shape.strokeBorder(ink.opacity(0.4)) }
             .fixedSize()
-
-        switch (style, color) {
-        case (.tinted, _):
-            label
-                .foregroundStyle(color?.legible ?? AnyShapeStyle(.secondary))
-                .background((color ?? .gray).opacity(0.12), in: shape)
-                .overlay { shape.strokeBorder((color ?? .gray).opacity(0.5)) }
-        case (.solid, let color?):
-            label
-                .foregroundStyle(color.mix(with: .black, by: 0.85))
-                .background(color, in: shape)
-        case (.solid, nil):
-            label
-                .foregroundStyle(.secondary)
-                .overlay { shape.strokeBorder(.gray.opacity(0.5)) }
-        case (.glass, let color?):
-            label
-                .foregroundStyle(color.mix(with: .black, by: 0.85))
-                .glassEffect(.regular.tint(color), in: shape)
-        case (.glass, nil):
-            label.glassEffect(.regular, in: shape)
-        }
     }
-}
-
-/// À l'essai dans `StyleLabView`. Une fois le style choisi, retirer les autres et ce réglage.
-enum TagStyle: String, CaseIterable, Identifiable {
-    case tinted = "Fond léger"
-    case solid = "Caste pleine"
-    case glass = "Verre"
-
-    var id: Self { self }
-}
-
-extension EnvironmentValues {
-    @Entry var tagStyle = TagStyle.tinted
 }
 
 /// Les étiquettes d'un personnage qui ne sont pas sa caste.
@@ -75,15 +42,36 @@ struct StatusTags: View {
 }
 
 extension Color {
-    /// La même teinte, foncée en mode clair et pâlie en mode sombre, pour écrire avec.
-    var legible: AnyShapeStyle { AnyShapeStyle(LegibleStyle(color: self)) }
+    /// La même teinte, foncée en mode clair ou pâlie en mode sombre, juste assez pour se détacher de la carte.
+    /// Il faut 4,5 pour du texte (règle d'accessibilité WCAG).
+    func contrasting(atLeast minimum: Double) -> ContrastingStyle {
+        ContrastingStyle(color: self, minimum: minimum)
+    }
 }
 
-private struct LegibleStyle: ShapeStyle {
+nonisolated struct ContrastingStyle: ShapeStyle {
     let color: Color
+    let minimum: Double
 
-    func resolve(in environment: EnvironmentValues) -> Color {
-        environment.colorScheme == .dark ? color.mix(with: .white, by: 0.15) : color.mix(with: .black, by: 0.28)
+    func resolve(in environment: EnvironmentValues) -> Color.Resolved {
+        let isDark = environment.colorScheme == .dark
+        // Le fond d'une carte : #1c1c1e en mode sombre, blanc en mode clair.
+        let card = isDark ? 0.0116 : 1.0
+        for amount in stride(from: 0, to: 1, by: 0.04) {
+            let candidate = color.mix(with: isDark ? .white : .black, by: amount).resolve(in: environment)
+            if Self.contrast(candidate.luminance, card) >= minimum { return candidate }
+        }
+        return (isDark ? Color.white : .black).resolve(in: environment)
+    }
+
+    static func contrast(_ first: Double, _ second: Double) -> Double {
+        (max(first, second) + 0.05) / (min(first, second) + 0.05)
+    }
+}
+
+nonisolated extension Color.Resolved {
+    var luminance: Double {
+        0.2126 * Double(linearRed) + 0.7152 * Double(linearGreen) + 0.0722 * Double(linearBlue)
     }
 }
 
