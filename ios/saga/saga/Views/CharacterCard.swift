@@ -6,14 +6,12 @@
 import SwiftUI
 
 /// Un personnage dans une liste. Sa caste colore le bord gauche, comme le dos d'un livre.
-/// À placer directement dans une `List`, avec `cardList()`.
+/// À placer directement dans une `CardList`.
 struct CharacterCard: View {
     let character: KnownCharacter
     let content: SagaContent
     /// La dernière chose apprise, ou ce qui a fait trouver le personnage.
     let detail: String?
-
-    private static let spineWidth: CGFloat = 12
 
     private var sheet: CharacterSheet { character.sheet }
     private var caste: SagaContent.SheetColor? { sheet.color.flatMap(content.color(named:)) }
@@ -40,21 +38,49 @@ struct CharacterCard: View {
                     StatusTags(character: character).padding(.top, 4)
                 }
             }
-            .padding(.leading, Self.spineWidth)
             .accessibilityElement(children: .combine)
+            .card(spine: Color(of: caste))
         }
         .navigationLinkIndicatorVisibility(.hidden)
-        .listRowBackground(
-            HStack(spacing: 0) {
-                // Le minimum évite qu'une bande blanche disparaisse sur une carte blanche.
-                Rectangle().fill(Color(of: caste).contrasting(atLeast: 1.4)).frame(width: Self.spineWidth)
-                Color(.secondarySystemGroupedBackground)
-            }
-        )
+        .cardRow()
+    }
+}
+
+/// Une liste de cartes. Les sections vont d'un bord à l'autre de l'écran : sinon, iOS couperait
+/// chaque rangée avec son propre arrondi, qu'on ne peut pas régler.
+struct CardList<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        List {
+            Group { content }
+                .listSectionMargins(.horizontal, 0)
+        }
     }
 }
 
 extension View {
-    /// Une liste dont chaque rangée est une carte séparée.
-    func cardList() -> some View { listRowSpacing(8) }
+    /// Le fond et la forme d'une carte, avec une bande de couleur à gauche au besoin.
+    func card(spine: Color? = nil) -> some View {
+        padding(.vertical, 14)
+            .padding(.horizontal, 20)
+            .padding(.leading, spine == nil ? 0 : 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                HStack(spacing: 0) {
+                    // Le minimum évite qu'une bande blanche disparaisse sur une carte blanche.
+                    if let spine { Rectangle().fill(spine.contrasting(atLeast: 1.4)).frame(width: 12) }
+                    Color(.secondarySystemGroupedBackground)
+                }
+            }
+            .clipShape(.rect(cornerRadius: 16))
+    }
+
+    /// La rangée d'une `CardList` qui contient une carte.
+    func cardRow() -> some View {
+        padding(.horizontal, 16)
+            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+    }
 }

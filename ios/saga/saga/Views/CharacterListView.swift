@@ -22,10 +22,12 @@ struct CharacterListView: View {
         let results = isSearching ? content.search(query, at: position) : []
         let similar = isSearching && results.isEmpty ? similarCharacters : []
 
-        List {
+        CardList {
             if isSearching {
-                ForEach(results) { result in
-                    link(to: result.character, detail: result.otherName.map { "Aussi : \($0)" })
+                Section {
+                    ForEach(results) { result in
+                        link(to: result.character, detail: result.otherName.map { "Aussi : \($0)" })
+                    }
                 }
                 if !similar.isEmpty {
                     Section("Noms proches") {
@@ -33,7 +35,7 @@ struct CharacterListView: View {
                     }
                 }
             } else {
-                Section { positionRow }
+                Section { positionRow.card().cardRow() }
                 ForEach(letters, id: \.letter) { group in
                     Section(group.letter) {
                         ForEach(group.characters) { link(to: $0) }
@@ -41,7 +43,6 @@ struct CharacterListView: View {
                 }
             }
         }
-        .cardList()
         .overlay {
             // La même réponse pour un nom inventé et pour un personnage à venir.
             if isSearching && results.isEmpty && similar.isEmpty {

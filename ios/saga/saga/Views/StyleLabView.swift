@@ -14,9 +14,9 @@ struct StyleLabView: View {
     @State private var isDark = false
 
     var body: some View {
-        List {
+        CardList {
             Section {
-                Toggle("Mode sombre", isOn: $isDark)
+                Toggle("Mode sombre", isOn: $isDark).card().cardRow()
             }
             Section("Étiquettes") {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 80), alignment: .leading)], alignment: .leading, spacing: 10) {
@@ -24,6 +24,8 @@ struct StyleLabView: View {
                     Tag(text: SheetLabels.dead(gender: "m"))
                     ForEach(content.colors, id: \.name) { Tag(text: $0.name, color: Color(of: $0)) }
                 }
+                .card()
+                .cardRow()
             }
             Section("Cartes") {
                 ForEach(samples) {
@@ -31,7 +33,6 @@ struct StyleLabView: View {
                 }
             }
         }
-        .cardList()
         .preferredColorScheme(isDark ? .dark : .light)
         .navigationTitle("Lab de style")
         .navigationBarTitleDisplayMode(.inline)

@@ -12,7 +12,7 @@ struct GroupView: View {
     let position: String
 
     var body: some View {
-        List {
+        CardList {
             Section {
             } header: {
                 VStack(alignment: .leading, spacing: 4) {
@@ -29,7 +29,6 @@ struct GroupView: View {
             memberSection("Membres", group.members)
             memberSection("Autrefois", group.formerMembers)
         }
-        .cardList()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
     }
