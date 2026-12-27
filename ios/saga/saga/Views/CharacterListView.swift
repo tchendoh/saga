@@ -10,8 +10,10 @@ struct CharacterListView: View {
     let content: SagaContent
     let position: String
     let onChangePosition: (String) -> Void
+    let onOpen: (KnownCharacter) -> Void
 
     @State private var isChoosingPosition = false
+    @State private var isListening = false
     @State private var query = ""
 
     private var isSearching: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty }
@@ -52,6 +54,19 @@ struct CharacterListView: View {
         .navigationTitle("Personnages")
         .searchable(text: $query, prompt: "Nom ou surnom")
         .autocorrectionDisabled()
+        .toolbar {
+            DefaultToolbarItem(kind: .search, placement: .bottomBar)
+            ToolbarSpacer(.fixed, placement: .bottomBar)
+            ToolbarItem(placement: .bottomBar) {
+                Button("Parler", systemImage: "microphone") { isListening = true }
+            }
+        }
+        .sheet(isPresented: $isListening) {
+            VoiceQuestionView(content: content, position: position) { character in
+                isListening = false
+                onOpen(character)
+            }
+        }
         #if DEBUG
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

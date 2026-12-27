@@ -23,6 +23,7 @@ struct ContentView: View {
 private struct SagaView: View {
     let content: SagaContent
     @AppStorage private var savedPosition: String?
+    @State private var path = NavigationPath()
 
     init(content: SagaContent) {
         self.content = content
@@ -36,9 +37,14 @@ private struct SagaView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             if let position {
-                CharacterListView(content: content, position: position) { savedPosition = $0 }
+                CharacterListView(
+                    content: content,
+                    position: position,
+                    onChangePosition: { savedPosition = $0 },
+                    onOpen: { path.append(CharacterLink(id: $0.id)) }
+                )
                     .navigationDestination(for: CharacterLink.self) { link in
                         if let character = content.character(id: link.id, at: position) {
                             CharacterSheetView(character: character, content: content, position: position)
