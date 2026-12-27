@@ -6,7 +6,7 @@
 import CoreText
 import SwiftUI
 
-/// Le nom d'un personnage, en Alegreya. La particule de sa caste (« au », « of ») en prend la couleur.
+/// Le nom d'un personnage, en Alegreya. La particule de sa caste (« au », « of ») est en italique et en prend la couleur.
 struct CharacterName: View {
     let name: String
     let caste: SagaContent.SheetColor?
@@ -18,7 +18,7 @@ struct CharacterName: View {
 
     private var text: Text {
         guard let particle = caste?.particle, let range = name.range(of: " \(particle) ") else { return Text(name) }
-        let styled = Text(particle).fontWeight(.regular).foregroundStyle(Color(of: caste).contrasting(atLeast: 4.5))
+        let styled = Text(particle).italic().foregroundStyle(Color(of: caste).contrasting(atLeast: 4.5))
         return Text("\(name[..<range.lowerBound]) \(styled) \(name[range.upperBound...])")
     }
 }

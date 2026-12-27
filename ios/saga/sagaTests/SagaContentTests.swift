@@ -371,6 +371,8 @@ struct CasteColorTests {
 struct AppFontTests {
     @Test func alegreyaIsAvailable() {
         AppFonts.register()
-        #expect(!UIFont.fontNames(forFamilyName: "Alegreya").isEmpty)
+        let names = UIFont.fontNames(forFamilyName: "Alegreya")
+        #expect(names.contains("Alegreya-Regular"))
+        #expect(names.contains("Alegreya-Italic"))
     }
 }
