@@ -41,6 +41,7 @@ struct CharacterListView: View {
                 }
             }
         }
+        .cardList()
         .overlay {
             // La même réponse pour un nom inventé et pour un personnage à venir.
             if isSearching && results.isEmpty && similar.isEmpty {
@@ -69,6 +70,13 @@ struct CharacterListView: View {
         }
         #if DEBUG
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink {
+                    StyleLabView(content: content, position: position)
+                } label: {
+                    Label("Lab de style", systemImage: "paintpalette")
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink {
                     NameTestView(content: content, position: position)
@@ -146,42 +154,7 @@ struct CharacterListView: View {
     }
 
     private func link(to character: KnownCharacter, detail: String? = nil) -> some View {
-        NavigationLink(value: CharacterLink(id: character.id)) {
-            CharacterRow(
-                character: character,
-                color: character.sheet.color.flatMap(content.color(named:)),
-                detail: detail ?? character.sheet.facts.last
-            )
-        }
-    }
-}
-
-/// Une ligne : la caste, le nom, puis la dernière chose apprise ou ce qui a fait trouver le personnage.
-struct CharacterRow: View {
-    let character: KnownCharacter
-    let color: SagaContent.SheetColor?
-    let detail: String?
-
-    var body: some View {
-        HStack(spacing: 12) {
-            CasteSwatch(color: color)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(character.sheet.name)
-                if let detail {
-                    Text(detail)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-            }
-            if character.sheet.death != nil {
-                Spacer()
-                Text(SheetLabels.dead(gender: character.gender))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .accessibilityElement(children: .combine)
+        CharacterCard(character: character, content: content, detail: detail ?? character.sheet.facts.last)
     }
 }
 

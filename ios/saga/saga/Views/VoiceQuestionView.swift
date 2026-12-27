@@ -101,7 +101,7 @@ struct VoiceQuestionView: View {
     /// Un exemple tiré de ce que le lecteur connait déjà, pour ne rien divulguer.
     private var example: String {
         let known = content.characters(at: position)
-        let character = known.first { $0.sheet.roles.contains("narrator") } ?? known.first
+        let character = known.first { $0.sheet.isNarrator } ?? known.first
         let firstName = character?.sheet.name.split(separator: " ").first.map(String.init) ?? "…"
         return "Dites : « C'est qui, \(firstName) ? »"
     }

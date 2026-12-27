@@ -29,6 +29,7 @@ struct GroupView: View {
             memberSection("Membres", group.members)
             memberSection("Autrefois", group.formerMembers)
         }
+        .cardList()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
     }
@@ -37,13 +38,7 @@ struct GroupView: View {
         if !members.isEmpty {
             Section(title) {
                 ForEach(members) { character in
-                    NavigationLink(value: CharacterLink(id: character.id)) {
-                        CharacterRow(
-                            character: character,
-                            color: character.sheet.color.flatMap(content.color(named:)),
-                            detail: nil
-                        )
-                    }
+                    CharacterCard(character: character, content: content, detail: nil)
                 }
             }
         }

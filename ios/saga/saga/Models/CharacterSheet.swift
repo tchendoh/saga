@@ -57,6 +57,8 @@ nonisolated struct CharacterSheet: Decodable, Equatable, Sendable {
 }
 
 nonisolated extension CharacterSheet {
+    var isNarrator: Bool { roles.contains("narrator") }
+
     /// Les anciens noms à montrer. « Sevro » n'en est pas un pour « Sevro au Barca » : on a seulement appris la suite.
     var formerNames: [String] {
         previousNames.filter { !name.hasPrefix("\($0) ") }

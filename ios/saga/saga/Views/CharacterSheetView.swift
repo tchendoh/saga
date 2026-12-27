@@ -65,13 +65,9 @@ struct CharacterSheetView: View {
 
             HStack {
                 if let color = sheet.color {
-                    CasteTag(name: color, color: content.color(named: color))
+                    Tag(text: color, color: Color(of: content.color(named: color)))
                 }
-                if sheet.death != nil {
-                    TagLabel(SheetLabels.dead(gender: character.gender))
-                        .foregroundStyle(.primary)
-                        .background(.gray.opacity(0.35), in: TagLabel.shape)
-                }
+                StatusTags(character: character)
             }
             .padding(.top, 6)
         }

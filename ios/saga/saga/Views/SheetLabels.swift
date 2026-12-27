@@ -22,6 +22,10 @@ nonisolated enum SheetLabels {
         agree(gender, "Mort", "Morte", "Décès")
     }
 
+    static func narrator(gender: String?) -> String {
+        agree(gender, "Narrateur", "Narratrice", "Narration")
+    }
+
     private static func agree(_ gender: String?, _ masculine: String, _ feminine: String, _ neutral: String) -> String {
         switch gender {
         case "m": masculine

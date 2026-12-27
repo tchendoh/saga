@@ -60,6 +60,11 @@ def test_only_the_metal_castes_are_metallic(content):
     assert [color["name"] for color in content["colors"] if color.get("metallic")] == ["Gold", "Silver", "Copper"]
 
 
+def test_colors_carry_the_particle_of_their_names(content):
+    particles = {color["name"]: color["particle"] for color in content["colors"] if "particle" in color}
+    assert particles == {"Gold": "au", "Red": "of", "Silver": "ag", "Copper": "cu"}
+
+
 def test_group_kinds_come_with_their_labels(content):
     kinds = {kind["id"]: kind for kind in content["group_kinds"]}
     house = kinds["school-house"]

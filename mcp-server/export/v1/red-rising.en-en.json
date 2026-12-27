@@ -1,5 +1,5 @@
 {
- "release": 5,
+ "release": 6,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -489,11 +489,13 @@
   {
    "name": "Gold",
    "hex": "#d4a72c",
-   "metallic": true
+   "metallic": true,
+   "particle": "au"
   },
   {
    "name": "Red",
-   "hex": "#e5534b"
+   "hex": "#e5534b",
+   "particle": "of"
   },
   {
    "name": "Gray",
@@ -510,12 +512,14 @@
   {
    "name": "Silver",
    "hex": "#c9d1d9",
-   "metallic": true
+   "metallic": true,
+   "particle": "ag"
   },
   {
    "name": "Copper",
    "hex": "#c07a45",
-   "metallic": true
+   "metallic": true,
+   "particle": "cu"
   },
   {
    "name": "Pink",

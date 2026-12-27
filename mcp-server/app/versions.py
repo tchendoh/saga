@@ -31,10 +31,12 @@ def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[
 
 
 def color_content(color: Color, edition: Edition) -> dict[str, Any]:
-    """La couleur d'une caste. `metallic` est omis quand il est faux."""
+    """La couleur d'une caste et la particule de ses noms (« au »). Ce qui ne s'applique pas est omis."""
     content = {"name": in_edition(color.name, edition), "hex": color.hex}
     if color.metallic:
         content["metallic"] = True
+    if color.particle:
+        content["particle"] = in_edition(color.particle, edition)
     return content
 
 
