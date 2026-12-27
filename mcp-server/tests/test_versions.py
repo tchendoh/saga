@@ -56,8 +56,9 @@ def test_every_color_of_a_sheet_has_a_hex_value(content):
     assert used <= known
 
 
-def test_only_the_metal_castes_are_metallic(content):
-    assert [color["name"] for color in content["colors"] if color.get("metallic")] == ["Gold", "Silver", "Copper"]
+def test_castes_named_after_a_material_have_its_finish(content):
+    finishes = {color["name"]: color["finish"] for color in content["colors"] if "finish" in color}
+    assert finishes == {"Gold": "metal", "Silver": "metal", "Copper": "metal", "Obsidian": "glass"}
 
 
 def test_colors_carry_the_particle_of_their_names(content):

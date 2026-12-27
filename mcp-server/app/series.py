@@ -58,8 +58,8 @@ class Color(StrictModel):
     id: str
     name: EditionText
     hex: str
-    # Vrai pour une caste nommée d'après un métal : l'app lui donne un reflet.
-    metallic: bool = False
+    # Ce que la caste évoque : l'app donne des reflets au métal, et des éclats et une ombre au verre noir. Mate sinon.
+    finish: Literal["metal", "glass"] | None = None
     particle: EditionText | None = None
 
 

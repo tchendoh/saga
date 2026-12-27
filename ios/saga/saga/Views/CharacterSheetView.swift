@@ -45,7 +45,7 @@ struct CharacterSheetView: View {
         .background(Color(.systemGroupedBackground))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
-        .overlay { if let caste { ScreenFrame(color: Color(of: caste), isMetallic: caste.metallic == true) } }
+        .overlay { if let caste { ScreenFrame(color: Color(of: caste), finish: caste.finish) } }
     }
 
     private var hasPast: Bool {
@@ -202,26 +202,36 @@ struct CharacterSheetView: View {
 }
 
 /// Un contour au bord de l'écran, qui suit la courbe des coins de chaque appareil.
-/// Une caste nommée d'après un métal a des reflets qui suivent l'inclinaison du téléphone, les autres sont mates.
+/// Le métal et le verre noir ont des reflets qui suivent l'inclinaison du téléphone, les autres castes sont mates.
 private struct ScreenFrame: View {
     let color: Color
-    let isMetallic: Bool
+    let finish: SagaContent.SheetColor.Finish?
 
     @State private var tilt = Tilt()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
 
     /// Ce qu'on en voit, en points.
     private static let width: CGFloat = 6
 
     var body: some View {
         ZStack {
-            if isMetallic {
+            switch finish {
+            case .metal:
                 // Une arête sombre à l'intérieur, puis des reflets francs qui tournent autour de l'écran.
                 ring(dark(0.45))
                 // Le dégradé est dessiné une seule fois : seule sa rotation change, derrière un anneau fixe.
                 RotatingGradient(gradient: polish, tilt: tilt)
                     .mask { ring(.black, width: Self.width - 0.75) }
-            } else {
+            case .glass:
+                // L'ombre déborde sur la page et glisse à l'inverse des éclats. Sur fond noir, elle devient une brume froide.
+                RotatingGradient(gradient: smoke, tilt: tilt, speed: -1.6)
+                    .mask { ring(.black, width: 20).blur(radius: 14) }
+                // Une arête claire, pour que le verre noir se détache aussi d'un fond noir.
+                ring(dark(0.45))
+                RotatingGradient(gradient: glints, tilt: tilt)
+                    .mask { ring(.black, width: Self.width - 0.75) }
+            case nil:
                 ring(color.contrasting(atLeast: 1.4))
             }
         }
@@ -229,7 +239,7 @@ private struct ScreenFrame: View {
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .task(id: reduceMotion) {
-            if isMetallic, !reduceMotion { await tilt.follow() }
+            if finish != nil, !reduceMotion { await tilt.follow() }
         }
     }
 
@@ -257,6 +267,38 @@ private struct ScreenFrame: View {
         )
     }
 
+    /// Du verre noir : presque partout sombre, avec quelques éclats froids et étroits.
+    private var glints: AngularGradient {
+        let black = dark(0.9)
+        return AngularGradient(
+            stops: [
+                .init(color: black, location: 0),
+                .init(color: dark(0.7), location: 0.09),
+                .init(color: light(0.5), location: 0.13),
+                .init(color: black, location: 0.145),
+                .init(color: black, location: 0.33),
+                .init(color: dark(0.5), location: 0.39),
+                .init(color: black, location: 0.4),
+                .init(color: black, location: 0.56),
+                .init(color: dark(0.6), location: 0.6),
+                .init(color: light(0.7), location: 0.645),
+                .init(color: black, location: 0.66),
+                .init(color: dark(0.65), location: 0.84),
+                .init(color: black, location: 0.86),
+                .init(color: black, location: 1),
+            ],
+            center: .center
+        )
+    }
+
+    /// Des masses d'ombre inégales, séparées par des trouées.
+    private var smoke: AngularGradient {
+        let shade = colorScheme == .dark ? color : .black
+        let strength = colorScheme == .dark ? 0.55 : 0.6
+        let amounts = [0.2, 1, 0.35, 0.05, 0.7, 1, 0.15, 0.5, 0.9, 0.1, 0.2]
+        return AngularGradient(colors: amounts.map { shade.opacity($0 * strength) }, center: .center)
+    }
+
     private func light(_ amount: Double) -> Color { color.mix(with: .white, by: amount) }
     private func dark(_ amount: Double) -> Color { color.mix(with: .black, by: amount) }
 }
@@ -265,6 +307,7 @@ private struct ScreenFrame: View {
 private struct RotatingGradient: View {
     let gradient: AngularGradient
     let tilt: Tilt
+    var speed = 1.0
 
     var body: some View {
         GeometryReader { geometry in
@@ -273,7 +316,7 @@ private struct RotatingGradient: View {
             Rectangle()
                 .fill(gradient)
                 .frame(width: side, height: side)
-                .rotationEffect(.degrees(tilt.degrees))
+                .rotationEffect(.degrees(tilt.degrees * speed))
                 .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
         }
     }

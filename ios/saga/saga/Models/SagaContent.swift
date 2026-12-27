@@ -56,10 +56,16 @@ nonisolated struct SagaContent: Decodable, Sendable {
         let name: String
         /// Par exemple « #d4a72c ».
         let hex: String
-        /// Vrai pour une caste nommée d'après un métal. Absent du fichier quand elle ne l'est pas.
-        let metallic: Bool?
+        /// La matière que la caste évoque. Absente du fichier quand elle est mate.
+        let finish: Finish?
         /// « au » pour les Golds : le mot qui annonce la caste dans un nom. Absent si elle n'en a pas.
         let particle: String?
+
+        enum Finish: String, Decodable, Sendable {
+            case metal
+            /// Un verre noir, comme l'obsidienne.
+            case glass
+        }
     }
 
     struct Book: Decodable, Identifiable, Sendable {

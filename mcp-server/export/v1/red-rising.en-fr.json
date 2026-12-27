@@ -1,5 +1,5 @@
 {
- "release": 7,
+ "release": 8,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -489,7 +489,7 @@
   {
    "name": "Or",
    "hex": "#d4a72c",
-   "metallic": true,
+   "finish": "metal",
    "particle": "au"
   },
   {
@@ -512,13 +512,13 @@
   {
    "name": "Argent",
    "hex": "#c9d1d9",
-   "metallic": true,
+   "finish": "metal",
    "particle": "ag"
   },
   {
    "name": "Cuivre",
    "hex": "#c07a45",
-   "metallic": true,
+   "finish": "metal",
    "particle": "cu"
   },
   {
@@ -531,7 +531,8 @@
   },
   {
    "name": "Obsidienne",
-   "hex": "#9da7b3"
+   "hex": "#9da7b3",
+   "finish": "glass"
   },
   {
    "name": "Blanc",
