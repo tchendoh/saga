@@ -41,9 +41,14 @@ nonisolated struct SagaContent: Decodable, Sendable {
         let context: String?
 
         /// « Maison, à l'Institut ».
-        var fullLabel: String {
-            guard let context else { return label }
-            return "\(label), \(context.prefix(1).lowercased())\(context.dropFirst())"
+        var fullLabel: String { label + contextSuffix }
+
+        /// « Maison : Mars, à l'Institut ».
+        func fullLabel(withName name: String) -> String { "\(label) : \(name)\(contextSuffix)" }
+
+        private var contextSuffix: String {
+            guard let context else { return "" }
+            return ", \(context.prefix(1).lowercased())\(context.dropFirst())"
         }
     }
 

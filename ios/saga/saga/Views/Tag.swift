@@ -10,18 +10,27 @@ struct Tag: View {
     let text: String
     /// Sans couleur, l'étiquette est neutre. La couleur est réservée aux castes.
     var color: Color?
+    /// Un chevron annonce que l'étiquette ouvre une page.
+    var opensPage = false
+    /// Pour un lien que l'histoire a démenti.
+    var isStruck = false
+    /// Pour un texte qui peut dépasser la largeur de l'écran.
+    var canWrap = false
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 6)
         let ink = color.map { AnyShapeStyle($0.contrasting(atLeast: 4.5)) } ?? AnyShapeStyle(.secondary)
-        Text(text)
-            .font(.caption.weight(.medium))
-            .foregroundStyle(ink)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 3)
-            .background((color ?? .gray).opacity(0.12), in: shape)
-            .overlay { shape.strokeBorder(ink.opacity(0.4)) }
-            .fixedSize()
+        HStack(spacing: 4) {
+            Text(text).strikethrough(isStruck)
+            if opensPage { Image(systemName: "chevron.right").imageScale(.small).accessibilityHidden(true) }
+        }
+        .font(.caption.weight(.medium))
+        .foregroundStyle(ink)
+        .padding(.horizontal, 7)
+        .padding(.vertical, 3)
+        .background((color ?? .gray).opacity(0.12), in: shape)
+        .overlay { shape.strokeBorder(ink.opacity(0.4)) }
+        .fixedSize(horizontal: !canWrap, vertical: true)
     }
 }
 

@@ -28,6 +28,10 @@ extension Font {
     static let characterName = custom("Alegreya", size: 23, relativeTo: .title3).weight(.bold)
     /// En haut d'une fiche.
     static let characterTitle = custom("Alegreya", size: 34, relativeTo: .title).weight(.bold)
+    /// Dans les liens d'une fiche.
+    static let characterLink = custom("Alegreya", size: 20, relativeTo: .body).weight(.bold)
+    /// Le texte d'une fiche.
+    static let sheetText = custom("Alegreya", size: 20, relativeTo: .body)
 }
 
 nonisolated enum AppFonts {
