@@ -39,31 +39,52 @@ private struct SagaView: View {
     var body: some View {
         NavigationStack(path: $path) {
             if let position {
-                CharacterListView(
-                    content: content,
-                    position: position,
-                    onChangePosition: { savedPosition = $0 },
-                    onOpen: { path.append(CharacterLink(id: $0.id)) }
-                )
+                let current = Binding { position } set: { savedPosition = $0 }
+                CharacterListView(content: content, position: current) { path.append(CharacterLink(id: $0.id)) }
                     .navigationDestination(for: CharacterLink.self) { link in
-                        if let character = content.character(id: link.id, at: position) {
-                            CharacterSheetView(character: character, content: content, position: position)
+                        page(at: current) {
+                            if let character = content.character(id: link.id, at: position) {
+                                CharacterSheetView(character: character, content: content, position: position)
+                            } else {
+                                notYetKnown("Personnage pas encore rencontré", at: position)
+                            }
                         }
                     }
                     .navigationDestination(for: GroupLink.self) { link in
-                        if let group = content.group(id: link.id, at: position) {
-                            GroupView(group: group, content: content, position: position)
+                        page(at: current) {
+                            if let group = content.group(id: link.id, at: position) {
+                                GroupView(group: group, content: content, position: position)
+                            } else {
+                                notYetKnown("Groupe pas encore rencontré", at: position)
+                            }
                         }
                     }
                     .navigationDestination(for: GroupKindLink.self) { link in
-                        if let kind = content.groupKind(id: link.id) {
-                            GroupKindView(kind: kind, content: content, position: position)
+                        page(at: current) {
+                            if let kind = content.groupKind(id: link.id) {
+                                GroupKindView(kind: kind, content: content, position: position)
+                            }
                         }
                     }
             } else {
                 PositionPickerView(content: content, current: nil) { savedPosition = $0 }
             }
         }
+    }
+
+    /// Un écran ouvert depuis la liste, avec la position au bas.
+    private func page(at position: Binding<String>, @ViewBuilder _ screen: () -> some View) -> some View {
+        Group(content: screen)
+            .toolbar { PositionIslandItem(content: content, position: position) }
+    }
+
+    /// Le lecteur a reculé avant la première apparition de ce qu'il regardait.
+    private func notYetKnown(_ title: String, at position: String) -> some View {
+        ContentUnavailableView(
+            title,
+            systemImage: "book.closed",
+            description: Text("Position : \(content.label(ofPosition: position))")
+        )
     }
 }
 

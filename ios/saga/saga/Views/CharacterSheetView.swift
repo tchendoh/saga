@@ -44,7 +44,6 @@ struct CharacterSheetView: View {
         }
         .background(Color(.systemGroupedBackground))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
         .overlay { if let caste { ScreenFrame(color: Color(of: caste), finish: caste.finish) } }
     }
 

@@ -8,11 +8,9 @@ import SwiftUI
 /// Les personnages déjà rencontrés, en ordre alphabétique, et la recherche.
 struct CharacterListView: View {
     let content: SagaContent
-    let position: String
-    let onChangePosition: (String) -> Void
+    @Binding var position: String
     let onOpen: (KnownCharacter) -> Void
 
-    @State private var isChoosingPosition = false
     @State private var isListening = false
     @State private var query = ""
 
@@ -35,7 +33,6 @@ struct CharacterListView: View {
                     }
                 }
             } else {
-                Section { positionRow.card().cardRow() }
                 ForEach(letters, id: \.letter) { group in
                     Section(group.letter) {
                         ForEach(group.characters) { link(to: $0) }
@@ -55,10 +52,14 @@ struct CharacterListView: View {
         }
         .navigationTitle("Personnages")
         .searchable(text: $query, prompt: "Nom ou surnom")
+        // Une loupe, pour laisser la place à la position.
+        .searchToolbarBehavior(.minimize)
         .autocorrectionDisabled()
         .toolbar {
             DefaultToolbarItem(kind: .search, placement: .bottomBar)
-            ToolbarSpacer(.fixed, placement: .bottomBar)
+            ToolbarSpacer(.flexible, placement: .bottomBar)
+            PositionIslandItem(content: content, position: $position)
+            ToolbarSpacer(.flexible, placement: .bottomBar)
             ToolbarItem(placement: .bottomBar) {
                 Button("Parler", systemImage: "microphone") { isListening = true }
             }
@@ -87,64 +88,12 @@ struct CharacterListView: View {
             }
         }
         #endif
-        .sheet(isPresented: $isChoosingPosition) {
-            NavigationStack {
-                PositionPickerView(content: content, current: position) { newPosition in
-                    onChangePosition(newPosition)
-                    isChoosingPosition = false
-                }
-            }
-            // On peut l'agrandir, pour les grandes tailles de texte.
-            .presentationDetents([.medium, .large])
-        }
     }
 
     /// Pour un nom mal écrit. Trop court, il ressemblerait à n'importe quoi.
     private var similarCharacters: [KnownCharacter] {
         let name = query.trimmingCharacters(in: .whitespaces)
         return name.count < 4 ? [] : content.soundAlikes(of: name, at: position).map(\.character)
-    }
-
-    /// Où est rendu le lecteur, et le geste le plus fréquent : passer à la section suivante.
-    private var positionRow: some View {
-        HStack {
-            Button {
-                isChoosingPosition = true
-            } label: {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(content.book(ofPosition: position)?.title ?? "")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text(content.sectionLabel(ofPosition: position))
-                        .font(.headline)
-                        .foregroundStyle(.primary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .accessibilityHint("Changer de position")
-
-            if let next = content.section(after: position) {
-                Button {
-                    onChangePosition(next)
-                } label: {
-                    HStack(spacing: 4) {
-                        Text(nextLabel(next))
-                        Image(systemName: "arrow.right")
-                    }
-                }
-                .buttonStyle(.bordered)
-                .accessibilityLabel("Passer à : \(content.label(ofPosition: next))")
-            }
-        }
-    }
-
-    /// Le tome suivant s'annonce par son titre, puisque « Prologue » ne dirait pas lequel.
-    private func nextLabel(_ next: String) -> String {
-        let book = content.book(ofPosition: next)
-        if let book, book.id != content.book(ofPosition: position)?.id { return book.title }
-        return content.sectionLabel(ofPosition: next)
     }
 
     private var letters: [(letter: String, characters: [KnownCharacter])] {
@@ -156,20 +105,5 @@ struct CharacterListView: View {
 
     private func link(to character: KnownCharacter, detail: String? = nil) -> some View {
         CharacterCard(character: character, content: content, detail: detail ?? character.sheet.facts.last)
-    }
-}
-
-/// La position du lecteur, toujours visible : rien à l'écran ne va plus loin.
-struct PositionToolbarItem: ToolbarContent {
-    let label: String
-
-    var body: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            Text(label)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .fixedSize()
-        }
-        .sharedBackgroundVisibility(.hidden)
     }
 }

@@ -80,4 +80,19 @@ struct NameTestView: View {
         return score >= SoundMatch.possible ? .orange : .gray
     }
 }
+
+/// La position du lecteur, puisque les noms testés en dépendent.
+private struct PositionToolbarItem: ToolbarContent {
+    let label: String
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            Text(label)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize()
+        }
+        .sharedBackgroundVisibility(.hidden)
+    }
+}
 #endif

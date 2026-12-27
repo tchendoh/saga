@@ -30,7 +30,6 @@ struct GroupView: View {
             memberSection("Autrefois", group.formerMembers)
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
     }
 
     @ViewBuilder private func memberSection(_ title: String, _ members: [KnownCharacter]) -> some View {
@@ -74,7 +73,6 @@ struct GroupKindView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { PositionToolbarItem(label: content.label(ofPosition: position)) }
     }
 
     private func countLabel(_ count: Int) -> String {
