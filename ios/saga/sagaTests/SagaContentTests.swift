@@ -322,6 +322,16 @@ struct SpokenQuestionTests {
         #expect(names(for: question).first == expected)
     }
 
+    /// Le début de la question se perd souvent à l'ouverture du micro.
+    @Test("Un début mal compris n'empêche pas de trouver le nom", arguments: [
+        ("Il est Ragnar", "Ragnar Volarus"), ("Et renard", "Ragnar Volarus"), ("Elle est Mustang", "Virginia au Augustus"),
+    ])
+    func misheardOpenings(question: String, expected: String) {
+        #expect(names(for: question).first == expected)
+        #expect(content.answer(toSpoken: "Il est Ragnar", at: "rr:c5") == .nobody)
+        #expect(content.answer(toSpoken: "Il est Gandalf", at: "gs:c51") == .nobody)
+    }
+
     @Test func opensOnlyWhenTheNameIsClear() {
         guard case .character = content.answer(toSpoken: "C'est qui Sevro ?", at: "gs:c51") else {
             Issue.record("Un nom exact doit ouvrir la fiche")
