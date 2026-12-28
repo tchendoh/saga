@@ -24,6 +24,7 @@ private struct SagaView: View {
     let content: SagaContent
     @AppStorage private var savedPosition: String?
     @State private var path = NavigationPath()
+    @State private var screenWidth: CGFloat = 0
 
     init(content: SagaContent) {
         self.content = content
@@ -70,6 +71,8 @@ private struct SagaView: View {
                 PositionPickerView(content: content, current: nil) { savedPosition = $0 }
             }
         }
+        .environment(\.screenWidth, screenWidth)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { screenWidth = $0 }
     }
 
     /// Un écran ouvert depuis la liste, avec la position au bas.
