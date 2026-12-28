@@ -26,13 +26,15 @@ struct BookMenu: ToolbarContent {
 
     private var book: SagaContent.Book? { content.book(ofPosition: position) }
 
-    /// Changer de tome amène à son début, le choix le plus prudent.
+    /// Changer de tome ramène au chapitre où on l'avait laissé, ou à son début.
     private var bookID: Binding<String> {
         Binding {
             book?.id ?? ""
         } set: { newBook in
-            guard newBook != book?.id, let start = content.sections(ofBook: newBook).first else { return }
-            withAnimation { position = start }
+            guard newBook != book?.id,
+                  let newPosition = Bookmarks(content: content).position(inBook: newBook, leaving: position)
+            else { return }
+            withAnimation { position = newPosition }
         }
     }
 }

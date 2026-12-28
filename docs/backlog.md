@@ -6,6 +6,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 À décider :
 
+- **Plusieurs sagas en parallèle** (décidé le 28 décembre 2026) : un lecteur peut suivre Game of Thrones et Red Rising en même temps. L'app retient déjà la position et le chapitre de chaque tome par saga ; reste à ajouter Game of Thrones à l'app et à décider où choisir la saga. « RR » désigne déjà le premier tome sur le bouton du haut : ne pas confondre les deux.
 - **Tests qui font travailler Claude** : à la main ou à chaque push ? Ils consomment des jetons, contrairement aux tests du filtre. À trancher avant l'étape 4.
 - **Ancien site** : il n'est plus une contrainte pour le format des YAML (décidé le 26 décembre 2026). Si un changement le casse, son déploiement échoue et la page `/edit` peut cesser de fonctionner. Reste à décider quand le retirer, et comment réécrire les brouillons sans `/edit`.
 
