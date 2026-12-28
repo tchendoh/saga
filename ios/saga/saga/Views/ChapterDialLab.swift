@@ -13,17 +13,23 @@ struct ChapterDialSample: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            VStack(spacing: 2) {
-                Text(content.sectionLabel(ofPosition: position))
-                    .font(.title2.weight(.semibold))
+            HStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 2) {
+                    // Sans titre connu, « Prologue » ou « Chapitre 4 » en tient lieu.
+                    Text(chapter?.title ?? content.sectionLabel(ofPosition: position))
+                        .font(.title3.weight(.semibold))
+                        .minimumScaleFactor(0.7)
+                    // Une ligne vide garde sa place : la règle ne doit pas bouger sous le pouce.
+                    Text(chapter?.narrator.map { "Raconté par \($0)" } ?? " ")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                Text(content.chapterNumber(ofPosition: position).map(String.init) ?? " ")
+                    .font(.system(.largeTitle, weight: .bold))
                     .monospacedDigit()
-                // Une ligne vide garde sa place : la règle ne doit pas bouger sous le pouce.
-                Text(chapter?.title ?? " ")
-                    .font(.body)
-                    .minimumScaleFactor(0.7)
-                Text(chapter?.narrator.map { "Raconté par \($0)" } ?? " ")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
             }
             .lineLimit(1)
 

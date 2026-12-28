@@ -36,12 +36,18 @@ nonisolated extension SagaContent {
         return sections[index + offset]
     }
 
+    /// 20 pour « gs:c20 ». Nil pour un prologue, un épilogue ou une ouverture.
+    func chapterNumber(ofPosition position: String) -> Int? {
+        let section = position.drop { $0 != ":" }.dropFirst()
+        return section.first == "c" ? Int(section.dropFirst()) : nil
+    }
+
     /// « Chapitre 20 », sans le tome.
     func sectionLabel(ofPosition position: String) -> String {
         let section = position.drop { $0 != ":" }.dropFirst()
         if section == "p" { return "Prologue" }
         if section == "e" { return "Épilogue" }
-        if section.first == "c", let chapter = Int(section.dropFirst()) { return "Chapitre \(chapter)" }
+        if let chapter = chapterNumber(ofPosition: position) { return "Chapitre \(chapter)" }
         // Le vrai titre d'une ouverture pourrait trahir l'histoire : on ne le montre pas.
         return section.isEmpty ? "" : "Ouverture"
     }
