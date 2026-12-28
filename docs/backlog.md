@@ -6,6 +6,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 À décider :
 
+- **Changer de tome dans l'app** : depuis le 28 décembre 2026, l'ile ne change que de chapitre, et le tome se choisit seulement au premier lancement. À placer avant de publier l'app. Un essai existe dans le Lab : un menu des tomes, par un appui long sur l'ile (pas retenu pour l'app).
 - **Tests qui font travailler Claude** : à la main ou à chaque push ? Ils consomment des jetons, contrairement aux tests du filtre. À trancher avant l'étape 4.
 - **Ancien site** : il n'est plus une contrainte pour le format des YAML (décidé le 26 décembre 2026). Si un changement le casse, son déploiement échoue et la page `/edit` peut cesser de fonctionner. Reste à décider quand le retirer, et comment réécrire les brouillons sans `/edit`.
 

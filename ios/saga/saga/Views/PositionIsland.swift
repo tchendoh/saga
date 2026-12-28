@@ -5,30 +5,56 @@
 
 import SwiftUI
 
-/// Le chapitre du lecteur, au bas de l'écran : son titre, son narrateur et son numéro. Le toucher change de position.
+/// Le chapitre du lecteur, au bas de l'écran : son titre, son narrateur et son numéro. Le toucher l'ouvre en carte pour changer de chapitre.
 struct PositionIsland: View {
     let content: SagaContent
     @Binding var position: String
 
-    @State private var isChoosing = false
+    /// La section sous le repère de la règle. Nil quand la carte est fermée.
+    @State private var picked: String?
+    @Environment(\.screenWidth) private var screenWidth
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Button {
-            isChoosing = true
+            picked = position
         } label: {
-            ChapterLabel(content: content, position: position)
+            ChapterLabel(content: content, position: picked ?? position)
         }
         .buttonStyle(.plain)
-        .accessibilityHint("Changer de position")
-        .sensoryFeedback(.selection, trigger: position)
-        .sheet(isPresented: $isChoosing) {
-            NavigationStack {
-                PositionPickerView(content: content, current: position) { newPosition in
-                    position = newPosition
-                    isChoosing = false
-                }
-            }
-            .presentationDetents([.medium, .large])
+        .accessibilityHint("Changer de chapitre")
+        .sensoryFeedback(.selection, trigger: picked ?? position)
+        // La transition est celle d'iOS : l'ile de verre devient la carte.
+        .popover(isPresented: isOpen) {
+            ChapterDial(content: content, position: pickedInCard)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 18)
+                .frame(width: min(screenWidth - 48, 360))
+                .presentationCompactAdaptation(.popover)
+        }
+        // On peut quitter l'app sans refermer la carte : le choix ne doit pas se perdre.
+        .onChange(of: scenePhase) {
+            if scenePhase == .background, let picked { position = picked }
+        }
+    }
+
+    /// L'écran change seulement quand la carte se ferme : un geste trop long ne dévoile rien.
+    private var isOpen: Binding<Bool> {
+        Binding {
+            picked != nil
+        } set: { isOpen in
+            guard !isOpen, let picked else { return }
+            withAnimation { position = picked }
+            self.picked = nil
+        }
+    }
+
+    private var pickedInCard: Binding<String> {
+        Binding {
+            picked ?? position
+        } set: { newPosition in
+            // L'élan peut durer pendant que la carte se ferme : elle ne doit pas se rouvrir.
+            if picked != nil { picked = newPosition }
         }
     }
 }

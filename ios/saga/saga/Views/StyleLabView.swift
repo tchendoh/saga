@@ -55,4 +55,15 @@ struct StyleLabView: View {
         return (special + castes).filter { seen.insert($0.id).inserted }
     }
 }
+
+/// La carte seule, dans le Lab. La position est à part : la vraie ne change pas.
+private struct ChapterDialSample: View {
+    let content: SagaContent
+    @State var position: String
+
+    var body: some View {
+        ChapterDial(content: content, position: $position)
+            .sensoryFeedback(.selection, trigger: position)
+    }
+}
 #endif

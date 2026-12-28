@@ -1,21 +1,9 @@
 //
-//  ChapterDialLab.swift
+//  ChapterDial.swift
 //  saga
 //
 
-#if DEBUG
 import SwiftUI
-
-/// La carte seule, dans le Lab. La position est à part : la vraie ne change pas.
-struct ChapterDialSample: View {
-    let content: SagaContent
-    @State var position: String
-
-    var body: some View {
-        ChapterDial(content: content, position: $position)
-            .sensoryFeedback(.selection, trigger: position)
-    }
-}
 
 /// Le chapitre et la règle pour en changer, dans le tome en cours.
 struct ChapterDial: View {
@@ -129,4 +117,3 @@ private struct SnapToTick: ScrollTargetBehavior {
         target.rect.origin.x = (target.rect.origin.x / spacing).rounded() * spacing
     }
 }
-#endif
