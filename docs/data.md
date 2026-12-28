@@ -213,6 +213,8 @@ Avec `npm run dev` (lancé dans `web/`), la page <http://localhost:5173/edit> pr
 
 ## Les tomes et le marqueur `since`
 
+Chaque saga donne son `title` et son abréviation (`short`, deux ou trois lettres : `RR`, `GOT`). Les deux forment, avec celle du tome, le bouton de l'app : « GOT | S1 ».
+
 Les tomes sont déclarés dans `series.yaml`, dans l'ordre de lecture, avec un identifiant court (`rr`, `gs`, `ms`, `ig`, `da`, `lb`) : lettres minuscules et chiffres, en commençant par une lettre. Pour une série télé, chaque saison joue le rôle d’un tome (`s01`, `s02`…) et déclare son nombre d’épisodes (`episodes: 10`). Les `since` et `introduced` d’une série télé désignent l’épisode où l’information apparait (`s03e09`) ; une saison seule (`s03`) vaut son dernier épisode, mais Python la refuse encore : écrire l'épisode (`s03e10`). Voir `rules.md`.
 
 Presque chaque information d'une fiche est **datée** : elle porte un `since` qui indique à partir de quel tome le lecteur la connait.

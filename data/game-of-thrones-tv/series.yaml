@@ -6,6 +6,7 @@
 # TODO: add French dub names for houses.
 id: game-of-thrones-tv
 title: Game of Thrones
+short: GOT
 author: HBO
 medium: tv
 # Pour l'ancien site seulement : l'app et le serveur MCP utilisent groupKinds.

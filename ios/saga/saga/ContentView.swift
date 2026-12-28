@@ -8,11 +8,15 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var content = try? SagaContent.bundled()
+    @State private var sagas = SagaContent.allBundled()
+    /// La dernière saga ouverte. Au premier lancement, celle dont les fiches sont les plus complètes.
+    @AppStorage("saga") private var sagaID = "red-rising"
 
     var body: some View {
-        if let content {
-            SagaView(content: content)
+        if let content = sagas.first(where: { $0.series == sagaID }) ?? sagas.first {
+            SagaView(content: content, sagas: sagas, sagaID: $sagaID)
+                // Une autre saga repart de sa liste : une fiche ouverte n'y existe pas.
+                .id(content.series)
         } else {
             ContentUnavailableView("Saga illisible", systemImage: "exclamationmark.triangle")
         }
@@ -22,12 +26,16 @@ struct ContentView: View {
 /// Une saga, à la position du lecteur, que l'app retient.
 private struct SagaView: View {
     let content: SagaContent
+    let sagas: [SagaContent]
+    @Binding var sagaID: String
     @AppStorage private var savedPosition: String?
     @State private var path = NavigationPath()
     @State private var screenWidth: CGFloat = 0
 
-    init(content: SagaContent) {
+    init(content: SagaContent, sagas: [SagaContent], sagaID: Binding<String>) {
         self.content = content
+        self.sagas = sagas
+        _sagaID = sagaID
         // Une position par saga.
         _savedPosition = AppStorage("position.\(content.series)")
     }
@@ -43,7 +51,7 @@ private struct SagaView: View {
             let current = Binding { position } set: { savedPosition = $0 }
             CharacterListView(content: content, position: position)
                 .bottomBar(content: content, position: current, depth: path.count, keepsSearch: true, onOpen: open)
-                .toolbar { BookMenu(content: content, position: current) }
+                .toolbar { BookMenu(content: content, position: current, sagas: sagas, sagaID: $sagaID) }
                 .navigationDestination(for: CharacterLink.self) { link in
                     page(at: current) {
                         if let character = content.character(id: link.id, at: position) {
@@ -82,7 +90,7 @@ private struct SagaView: View {
     private func page(at position: Binding<String>, @ViewBuilder _ screen: () -> some View) -> some View {
         Group(content: screen)
             .bottomBar(content: content, position: position, depth: path.count, onOpen: open)
-            .toolbar { BookMenu(content: content, position: position) }
+            .toolbar { BookMenu(content: content, position: position, sagas: sagas, sagaID: $sagaID) }
     }
 
     /// Le lecteur a reculé avant la première apparition de ce qu'il regardait.

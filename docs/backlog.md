@@ -6,7 +6,6 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 
 À décider :
 
-- **Plusieurs sagas en parallèle** (décidé le 28 décembre 2026) : un lecteur peut suivre Game of Thrones et Red Rising en même temps. L'app retient déjà la position et le chapitre de chaque tome par saga ; reste à ajouter Game of Thrones à l'app et à décider où choisir la saga. « RR » désigne déjà le premier tome sur le bouton du haut : ne pas confondre les deux.
 - **Tests qui font travailler Claude** : à la main ou à chaque push ? Ils consomment des jetons, contrairement aux tests du filtre. À trancher avant l'étape 4.
 - **Ancien site** : il n'est plus une contrainte pour le format des YAML (décidé le 26 décembre 2026). Si un changement le casse, son déploiement échoue et la page `/edit` peut cesser de fonctionner. Reste à décider quand le retirer, et comment réécrire les brouillons sans `/edit`.
 
@@ -21,7 +20,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 - **Genre des personnages** : 91 des 99 fiches de Red Rising n'ont pas de `gender`. L'app doit prévoir un libellé neutre (« Conjoint(e) ») ou les fiches doivent être complétées.
 - **Nom complet encore ambigu** : après Iron Gold, « Pax » trouve toujours plusieurs personnages, dont Pax au Telemanus ; choisir « Pax » redonne donc la même liste. Même chose pour « Ares ». Ne pas régler ça en montrant les id : ils peuvent trahir un nom à venir.
 - **Fautes dans un nom** : proposer des noms proches (« Vouliez-vous dire Sevro ? »), pris seulement parmi ceux que le lecteur connait. À voir après la leçon 6 du cours MCP.
-- **Séries télé** : `export_app.py` produit les fichiers de Game of Thrones depuis le 28 décembre 2026. L'app sait lire ses épisodes ; reste à choisir la saga (voir « Plusieurs sagas en parallèle »). Les photos (`portrait`) et ce que disent les fiches de groupe (devise, siège, région) ne sont pas encore dans le fichier de l'app. Aucun fait n'est écrit, et les présences manquent pour les saisons 2 à 8.
+- **Séries télé** : `export_app.py` produit les fichiers de Game of Thrones depuis le 28 décembre 2026. L'app sait lire ses épisodes et passer d'une saga à l'autre. Les photos (`portrait`) et ce que disent les fiches de groupe (devise, siège, région) ne sont pas encore dans le fichier de l'app. Aucun fait n'est écrit, et les présences manquent pour les saisons 2 à 8.
 - **Photos de Game of Thrones** : 47 photos notées « usage privé » sont dans le dépôt public (`web/public/portraits/`). Décider quoi en faire ; les supprimer ne les efface pas de l'historique de git.
 - **README** : présenter le serveur MCP quand un premier outil fonctionnera ; le texte actuel décrit l'ancien site.
 - **Avertissement des README** : ajouter HBO et George R. R. Martin.

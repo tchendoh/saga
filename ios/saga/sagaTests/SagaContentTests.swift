@@ -15,7 +15,7 @@ struct VersionRuleTests {
     init() throws {
         content = try SagaContent(json: Data("""
         {
-          "release": 1, "series": "test", "title": "Test", "medium": "books", "group_kinds": [], "colors": [], "language": "fr", "edition": "en",
+          "release": 1, "series": "test", "title": "Test", "short": "TST", "medium": "books", "group_kinds": [], "colors": [], "language": "fr", "edition": "en",
           "books": [{ "id": "t", "title": "Test", "short": "T" }],
           "positions": ["t", "t:c1", "t:c2", "t:c3", "t:c4", "t:c10"],
           "characters": [{ "id": "paul", "versions": [

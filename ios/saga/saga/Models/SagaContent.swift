@@ -12,6 +12,8 @@ import Foundation
 nonisolated struct SagaContent: Decodable, Sendable {
     let series: String
     let title: String
+    /// Deux ou trois lettres : « RR », « GOT ».
+    let short: String
     let medium: Medium
     let release: Int
     let books: [Book]
@@ -172,5 +174,13 @@ nonisolated extension SagaContent {
             throw CocoaError(.fileNoSuchFile)
         }
         return try SagaContent(json: Data(contentsOf: url))
+    }
+
+    /// Toutes les sagas livrées avec l'app, par ordre alphabétique. Un fichier illisible n'empêche pas d'ouvrir les autres.
+    static func allBundled() -> [SagaContent] {
+        let files = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []
+        return files
+            .compactMap { try? SagaContent(json: Data(contentsOf: $0)) }
+            .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
     }
 }

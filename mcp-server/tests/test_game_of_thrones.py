@@ -108,6 +108,11 @@ def test_episode_in_the_wrong_season_file_is_refused(tmp_path):
         read_episodes(tmp_path, ["s01e01", "s02e01"])
 
 
+def test_saga_has_a_short_name(red_rising, game_of_thrones):
+    assert app_content(red_rising, "fr", "en")["short"] == "RR"
+    assert app_content(game_of_thrones, "fr", "en")["short"] == "GOT"
+
+
 def test_season_title_follows_the_language_of_the_texts(game_of_thrones):
     """« Saison 1 » dans une app en français, même si on regarde la version originale."""
     assert app_content(game_of_thrones, "fr", "en")["books"][0]["title"] == "Saison 1"

@@ -17,6 +17,7 @@ def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[
     return {
         "series": data.series.id,
         "title": in_edition(data.series.title, edition),
+        "short": in_edition(data.series.short, edition),
         # « books » ou « tv » : l'app écrit « Chapitre 12 » ou « Épisode 3 ».
         "medium": data.series.medium,
         "language": language,

@@ -2,6 +2,7 @@
 # TODO: verify every French-edition value (titles, color names) against the French books.
 id: red-rising
 title: Red Rising
+short: RR
 author: Pierce Brown
 # Pour l'ancien site seulement : l'app et le serveur MCP utilisent groupKinds.
 groupLabels:

@@ -1,7 +1,8 @@
 {
- "release": 1,
+ "release": 2,
  "series": "game-of-thrones-tv",
  "title": "Game of Thrones",
+ "short": "GOT",
  "medium": "tv",
  "language": "en",
  "edition": "en",

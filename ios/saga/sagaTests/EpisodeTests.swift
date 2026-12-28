@@ -56,3 +56,10 @@ struct EpisodeTests {
         #expect(bookmarks.position(inBook: "s01", leaving: "s02e01") == "s01e04")
     }
 }
+
+struct SagaChoiceTests {
+    @Test("Les deux sagas sont livrées, par ordre alphabétique")
+    func bundledSagas() {
+        #expect(SagaContent.allBundled().map(\.short) == ["GOT", "RR"])
+    }
+}

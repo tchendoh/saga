@@ -97,6 +97,8 @@ class Series(StrictModel):
 
     id: str
     title: EditionText
+    # Deux ou trois lettres pour le bouton de l'app : « GOT ».
+    short: EditionText
     author: str
     medium: Literal["books", "tv"] = "books"
     books: list[Book]
