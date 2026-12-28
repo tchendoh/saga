@@ -18,11 +18,6 @@ struct StyleLabView: View {
             Section {
                 Toggle("Mode sombre", isOn: $isDark).card().cardRow()
             }
-            NavigationLink("Essayer la roue des chapitres") {
-                ChapterWheelLab(content: content, position: position)
-            }
-            .card()
-            .cardRow()
             Section("Choix du chapitre") {
                 ChapterDialSample(content: content, position: position).card().cardRow()
             }
