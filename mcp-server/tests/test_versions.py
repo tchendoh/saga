@@ -105,3 +105,31 @@ def test_search_finds_the_names_of_both_editions(red_rising):
 
 def test_gender_is_given_once_per_character(red_rising):
     assert character_content("sevro", red_rising, "fr", "en")["gender"] == "m"
+
+
+def test_chapters_carry_their_title_and_narrator(content):
+    assert content["chapters"]["gs:c21"] == {"title": "Stains", "narrator": "Darrow"}
+    assert content["chapters"]["ig:c4"] == {"narrator": "Lyria"}
+
+
+def test_an_unknown_french_title_is_left_out(red_rising):
+    french = app_content(red_rising, "fr", "fr")["chapters"]
+    assert french["gs:c21"] == {"narrator": "Darrow"}
+
+
+def test_narrators_match_the_character_sheets(red_rising):
+    """Le rôle « narrateur » d'une fiche commence au premier chapitre que le personnage raconte."""
+    firsts = {}
+    for position in red_rising.positions:
+        chapter = red_rising.chapters.get(position)
+        if chapter and chapter.narrator:
+            firsts.setdefault(chapter.narrator, position)
+    roles = {
+        role.since: character.id
+        for character in red_rising.characters.values()
+        for role in character.roles
+        if role.value == "narrator"
+    }
+    for narrator, position in firsts.items():
+        if narrator != "Darrow":
+            assert roles.get(position) == narrator.lower()

@@ -1,0 +1,69 @@
+# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Le titre de l'édition française reste à ajouter (`fr`).
+p: { narrator: Darrow }
+c1: { title: { en: "Only the Dark" }, narrator: Darrow }
+c2: { title: { en: "Prisoner L17L6363" }, narrator: Darrow }
+c3: { title: { en: "Snakebite" }, narrator: Darrow }
+c4: { title: { en: "Cell 2187" }, narrator: Darrow }
+c5: { title: { en: "Plan C" }, narrator: Darrow }
+c6: { title: { en: "Victims" }, narrator: Darrow }
+c7: { title: { en: "Bumblebees" }, narrator: Darrow }
+c8: { title: { en: "Home" }, narrator: Darrow }
+c9: { title: { en: "The City of Ares" }, narrator: Darrow }
+c10: { title: { en: "The War" }, narrator: Darrow }
+c11: { title: { en: "My People" }, narrator: Darrow }
+c12: { title: { en: "The Julii" }, narrator: Darrow }
+c13: { title: { en: "Howlers" }, narrator: Darrow }
+c14: { title: { en: "The Vampire Moon" }, narrator: Darrow }
+c15: { title: { en: "The Hunt" }, narrator: Darrow }
+c16: { title: { en: "Paramour" }, narrator: Darrow }
+c17: { title: { en: "Killing Golds" }, narrator: Darrow }
+c18: { title: { en: "Abyss" }, narrator: Darrow }
+c19: { title: { en: "Pressure" }, narrator: Darrow }
+c20: { title: { en: "Dissent" }, narrator: Darrow }
+c21: { title: { en: "Quicksilver" }, narrator: Darrow }
+c22: { title: { en: "The Weight of Ares" }, narrator: Darrow }
+c23: { title: { en: "The Tide" }, narrator: Darrow }
+c24: { title: { en: "Hic Sunt Leones" }, narrator: Darrow }
+c25: { title: { en: "Exodus" }, narrator: Darrow }
+c26: { title: { en: "The Ice" }, narrator: Darrow }
+c27: { title: { en: "Bay of Laughter" }, narrator: Darrow }
+c28: { title: { en: "Feast" }, narrator: Darrow }
+c29: { title: { en: "Hunters" }, narrator: Darrow }
+c30: { title: { en: "The Quiet" }, narrator: Darrow }
+c31: { title: { en: "The Pale Queen" }, narrator: Darrow }
+c32: { title: { en: "No Man's Land" }, narrator: Darrow }
+c33: { title: { en: "Gods and Men" }, narrator: Darrow }
+c34: { title: { en: "Godkillers" }, narrator: Darrow }
+c35: { title: { en: "The Light" }, narrator: Darrow }
+c36: { title: { en: "Swill" }, narrator: Darrow }
+c37: { title: { en: "The Last Eagle" }, narrator: Darrow }
+c38: { title: { en: "The Bill" }, narrator: Darrow }
+c39: { title: { en: "The Heart" }, narrator: Darrow }
+c40: { title: { en: "Yellow Sea" }, narrator: Darrow }
+c41: { title: { en: "The Moon Lord" }, narrator: Darrow }
+c42: { title: { en: "The Poet" }, narrator: Darrow }
+c43: { title: { en: "Here Again" }, narrator: Darrow }
+c44: { title: { en: "The Lucky Ones" }, narrator: Darrow }
+c45: { title: { en: "The Battle of Ilium" }, narrator: Darrow }
+c46: { title: { en: "Helldiver" }, narrator: Darrow }
+c47: { title: { en: "Hell" }, narrator: Darrow }
+c48: { title: { en: "Imperator" }, narrator: Darrow }
+c49: { title: { en: "Colossus" }, narrator: Darrow }
+c50: { title: { en: "Thunder and Lightning" }, narrator: Darrow }
+c51: { title: { en: "Pandora" }, narrator: Darrow }
+c52: { title: { en: "Teeth" }, narrator: Darrow }
+c53: { title: { en: "Silence" }, narrator: Darrow }
+c54: { title: { en: "The Goblin and the Gold" }, narrator: Darrow }
+c55: { title: { en: "The Ignoble House Barca" }, narrator: Darrow }
+c56: { title: { en: "In Time" }, narrator: Darrow }
+c57: { title: { en: "Luna" }, narrator: Darrow }
+c58: { title: { en: "Fading Light" }, narrator: Darrow }
+c59: { title: { en: "The Lion of Mars" }, narrator: Darrow }
+c60: { title: { en: "Dragon's Maw" }, narrator: Darrow }
+c61: { title: { en: "The Red" }, narrator: Darrow }
+c62: { title: { en: "Omnis Vir Lupus" }, narrator: Darrow }
+c63: { title: { en: "Silence" }, narrator: Darrow }
+c64: { title: { en: "Hail" }, narrator: Darrow }
+c65: { title: { en: "The Vale" }, narrator: Darrow }
+e: { narrator: Darrow }

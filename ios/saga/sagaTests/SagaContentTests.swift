@@ -47,6 +47,11 @@ struct VersionRuleTests {
         #expect(content.character(id: "paul", at: "") == nil)
     }
 
+    @Test("Un fichier sans titres de chapitres se lit quand même")
+    func missingChapters() {
+        #expect(content.chapterForPicking(at: "t:c1") == nil)
+    }
+
     @Test("Les listes omises dans le fichier sont vides")
     func missingLists() {
         #expect(content.character(id: "paul", at: "t:c2")?.sheet.groups == [])
@@ -71,6 +76,13 @@ struct RedRisingTests {
         let later = try #require(content.character(id: "sevro", at: "rr:c30"))
         #expect(later.sheet.name == "Sevro")
         #expect(later.sheet.groups == [.init(id: "mars", name: "Mars", kind: "school-house")])
+    }
+
+    @Test("Une section annonce son titre et son narrateur")
+    func chapterTitlesAndNarrators() {
+        #expect(content.chapterForPicking(at: "gs:c21") == .init(title: "Stains", narrator: "Darrow"))
+        #expect(content.chapterForPicking(at: "ig:c4") == .init(title: nil, narrator: "Lyria"))
+        #expect(content.chapterForPicking(at: "lb:c1") == nil)
     }
 
     @Test("Après l'Institut, Mars devient une ancienne appartenance")

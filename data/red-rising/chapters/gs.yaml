@@ -1,0 +1,54 @@
+# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Le titre de l'édition française reste à ajouter (`fr`).
+p: { narrator: Darrow }
+c1: { title: { en: "Warlords" }, narrator: Darrow }
+c2: { title: { en: "The Breach" }, narrator: Darrow }
+c3: { title: { en: "Blood and Piss" }, narrator: Darrow }
+c4: { title: { en: "Fallen" }, narrator: Darrow }
+c5: { title: { en: "Abandoned" }, narrator: Darrow }
+c6: { title: { en: "Icarus" }, narrator: Darrow }
+c7: { title: { en: "The Afterbirth" }, narrator: Darrow }
+c8: { title: { en: "Scepter & Sword" }, narrator: Darrow }
+c9: { title: { en: "The Darkness" }, narrator: Darrow }
+c10: { title: { en: "Broken" }, narrator: Darrow }
+c11: { title: { en: "Red" }, narrator: Darrow }
+c12: { title: { en: "Blood for Blood" }, narrator: Darrow }
+c13: { title: { en: "Mad Dogs" }, narrator: Darrow }
+c14: { title: { en: "The Sovereign" }, narrator: Darrow }
+c15: { title: { en: "Truth" }, narrator: Darrow }
+c16: { title: { en: "The Game" }, narrator: Darrow }
+c17: { title: { en: "What the Storm Brings" }, narrator: Darrow }
+c18: { title: { en: "Bloodstains" }, narrator: Darrow }
+c19: { title: { en: "Stork" }, narrator: Darrow }
+c20: { title: { en: "Helldiver" }, narrator: Darrow }
+c21: { title: { en: "Stains" }, narrator: Darrow }
+c22: { title: { en: "Fire Blossom" }, narrator: Darrow }
+c23: { title: { en: "Trust" }, narrator: Darrow }
+c24: { title: { en: "Bacon and Eggs" }, narrator: Darrow }
+c25: { title: { en: "Praetors" }, narrator: Darrow }
+c26: { title: { en: "Puppet Master" }, narrator: Darrow }
+c27: { title: { en: "Jelly Beans" }, narrator: Darrow }
+c28: { title: { en: "The Stormsons" }, narrator: Darrow }
+c29: { title: { en: "Old Man's Wrath" }, narrator: Darrow }
+c30: { title: { en: "Gathering Storm" }, narrator: Darrow }
+c31: { title: { en: "Coup" }, narrator: Darrow }
+c32: { title: { en: "Die Young" }, narrator: Darrow }
+c33: { title: { en: "A Dance" }, narrator: Darrow }
+c34: { title: { en: "Blood Brothers" }, narrator: Darrow }
+c35: { title: { en: "Teatime" }, narrator: Darrow }
+c36: { title: { en: "Lord of War" }, narrator: Darrow }
+c37: { title: { en: "War" }, narrator: Darrow }
+c38: { title: { en: "The Iron Rain" }, narrator: Darrow }
+c39: { title: { en: "At the Wall" }, narrator: Darrow }
+c40: { title: { en: "Mud" }, narrator: Darrow }
+c41: { title: { en: "Achilles" }, narrator: Darrow }
+c42: { title: { en: "Death of a Gold" }, narrator: Darrow }
+c43: { title: { en: "The Sea" }, narrator: Darrow }
+c44: { title: { en: "The Poet" }, narrator: Darrow }
+c45: { title: { en: "Gifts" }, narrator: Darrow }
+c46: { title: { en: "Brotherhood" }, narrator: Darrow }
+c47: { title: { en: "Free" }, narrator: Darrow }
+c48: { title: { en: "The Magistrate" }, narrator: Darrow }
+c49: { title: { en: "Why We Sing" }, narrator: Darrow }
+c50: { title: { en: "The Deep" }, narrator: Darrow }
+c51: { title: { en: "Golden Son" }, narrator: Darrow }

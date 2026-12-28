@@ -5,7 +5,7 @@ from typing import Any
 from app.character_view import CharacterView, GroupView, RelationView, view_character
 from app.loading import SeriesData
 from app.search import known_names
-from app.series import Color, Edition, GroupKind, Language, in_edition
+from app.series import Chapter, Color, Edition, GroupKind, Language, in_edition
 
 
 def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[str, Any]:
@@ -22,12 +22,25 @@ def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[
         "edition": edition,
         "books": [{"id": book.id, "title": in_edition(book.title, edition)} for book in data.series.books],
         "positions": data.positions,
+        # Le titre et le narrateur des sections, pour choisir sa position.
+        "chapters": {position: chapter_content(chapter, edition) for position, chapter in data.chapters.items()},
         # Dans l'ordre d'affichage.
         "group_kinds": [group_kind_content(kind, language) for kind in data.series.groupKinds],
         # Les couleurs des castes, telles que nommées dans les fiches, et leur teinte à l'écran.
         "colors": [color_content(color, edition) for color in data.series.colors],
         "characters": [character_content(character_id, data, language, edition) for character_id in data.characters],
     }
+
+
+def chapter_content(chapter: Chapter, edition: Edition) -> dict[str, Any]:
+    """Un titre inconnu dans l'édition lue est omis, plutôt que montré dans l'autre langue."""
+    content = {}
+    title = getattr(chapter.title, edition) if chapter.title else None
+    if title:
+        content["title"] = title
+    if chapter.narrator:
+        content["narrator"] = in_edition(chapter.narrator, edition)
+    return content
 
 
 def color_content(color: Color, edition: Edition) -> dict[str, Any]:

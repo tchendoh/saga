@@ -24,6 +24,8 @@ nonisolated struct SagaContent: Decodable, Sendable {
     let colors: [SheetColor]
 
     private let characters: [StoredCharacter]
+    /// Absent d'un fichier qui n'annonce ni titres ni narrateurs.
+    private let chapters: [String: Chapter]?
 
     enum Medium: String, Decodable, Sendable {
         case books, tv
@@ -78,6 +80,12 @@ nonisolated struct SagaContent: Decodable, Sendable {
         let title: String
     }
 
+    /// Ce que le livre annonce en tête d'une section. Nil : on ne le connait pas.
+    struct Chapter: Decodable, Equatable, Sendable {
+        let title: String?
+        let narrator: String?
+    }
+
     /// Un personnage et toutes ses fiches, de la première à la dernière.
     private struct StoredCharacter: Decodable, Sendable {
         let id: String
@@ -108,6 +116,12 @@ nonisolated extension SagaContent {
         guard let reached = reachedPositions(at: position),
               let character = characters.first(where: { $0.id == id }) else { return nil }
         return known(character, reached: reached, position: position)
+    }
+
+    /// Le titre et le narrateur d'une section, même à venir. Pour le choix de la position seulement :
+    /// ailleurs, un titre plus loin que le lecteur serait un divulgâcheur.
+    func chapterForPicking(at position: String) -> Chapter? {
+        chapters?[position]
     }
 
     /// La sorte d'un groupe, avec son libellé et son contexte.

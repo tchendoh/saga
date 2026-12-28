@@ -48,6 +48,7 @@ Pour les livres, deux exceptions :
 
   Un type absent de ce tableau attend le chapitre suivant. L'ancien site, lui, montre encore tout sauf la mort.
 - **Le narrateur** : ce rôle est visible dès le chapitre où il est daté, puisque le titre du chapitre l'annonce.
+- **Le choix de la position** montre le numéro, le titre et le narrateur de chaque chapitre, même plus loin que le lecteur (décidé par Eric le 28 décembre 2026). C'est la seule exception : ailleurs, le titre d'un chapitre à venir reste caché.
 
 Une date dit toujours où l'information arrive vraiment, jamais un chapitre plus tard pour la cacher : c'est le filtre qui la cache. Reste une exception à corriger (voir le backlog) : un tome seul est visible dès son début : une révélation dont on ne connait pas le chapitre est donc datée du tome **suivant**.
 

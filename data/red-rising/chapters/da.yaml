@@ -1,0 +1,60 @@
+# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Le titre de l'édition française reste à ajouter (`fr`).
+# S'arrête au chapitre 57, où Eric est rendu dans sa lecture (décembre 2026).
+c1: { title: { en: "Till the Vale" }, narrator: Darrow }
+c2: { title: { en: "Annihilo" }, narrator: Lysander }
+c3: { title: { en: "Storm God" }, narrator: Darrow }
+c4: { title: { en: "Ajax, Son of Aja" }, narrator: Lysander }
+c5: { title: { en: "Voyager Cloak" }, narrator: Darrow }
+c6: { title: { en: "Carnivores" }, narrator: Lysander }
+c7: { title: { en: "The Calm" }, narrator: Darrow }
+c8: { title: { en: "The Machine" }, narrator: Lysander }
+c9: { title: { en: "Angelia" }, narrator: Darrow }
+c10: { title: { en: "The Ash Rain" }, narrator: Lysander }
+c11: { title: { en: "Red Reach" }, narrator: Darrow }
+c12: { title: { en: "White Golems" }, narrator: Lysander }
+c13: { title: { en: "Plains of Caduceus" }, narrator: Darrow }
+c14: { title: { en: "Into the Storm" }, narrator: Lysander }
+c15: { title: { en: "Tyche" }, narrator: Darrow }
+c16: { title: { en: "Rider of the Storm" }, narrator: Lysander }
+c17: { title: { en: "Heliopolis" }, narrator: Darrow }
+c18: { title: { en: "Sovereign" }, narrator: Virginia }
+c19: { title: { en: "Stiletto" }, narrator: Virginia }
+c20: { title: { en: "Politicos" }, narrator: Virginia }
+c21: { title: { en: "Mauler, Brawler, Legacy Hauler" }, narrator: Ephraim }
+c22: { title: { en: "Unshorn" }, narrator: Ephraim }
+c23: { title: { en: "Queen" }, narrator: Ephraim }
+c24: { title: { en: "Skuggi" }, narrator: Ephraim }
+c25: { title: { en: "Oligarchs" }, narrator: Virginia }
+c26: { title: { en: "The Goblin's Prey" }, narrator: Virginia }
+c27: { title: { en: "Pack" }, narrator: Virginia }
+c28: { title: { en: "Karachi" }, narrator: Ephraim }
+c29: { title: { en: "The Dust of Reverie" }, narrator: Virginia }
+c30: { title: { en: "Ocular Sphere" }, narrator: Virginia }
+c31: { title: { en: "Day of Red Doves" }, narrator: Virginia }
+c32: { title: { en: "In Wake" }, narrator: Darrow }
+c33: { title: { en: "The Devil's Deal" }, narrator: Darrow }
+c34: { title: { en: "Shadows of War" }, narrator: Lysander }
+c35: { title: { en: "Endure" }, narrator: Darrow }
+c36: { title: { en: "Victim" }, narrator: Lyria }
+c37: { title: { en: "Heart of Venus" }, narrator: Ephraim }
+c38: { title: { en: "The Horizon" }, narrator: Lysander }
+c39: { title: { en: "The Mind's Eye" }, narrator: Lysander }
+c40: { title: { en: "Kjrdakan" }, narrator: Ephraim }
+c41: { title: { en: "Obsidian Rising" }, narrator: Ephraim }
+c42: { title: { en: "A Chorus Upon the Pale" }, narrator: Lysander }
+c43: { title: { en: "The Enemy" }, narrator: Lysander }
+c44: { title: { en: "Hunt of the Last Light" }, narrator: Ephraim }
+c45: { title: { en: "Nightgaze" }, narrator: Ephraim }
+c46: { title: { en: "Whirlpool" }, narrator: Ephraim }
+c47: { title: { en: "They Are Sleeping" }, narrator: Lyria }
+c48: { title: { en: "Monsters" }, narrator: Lyria }
+c49: { title: { en: "Run" }, narrator: Lyria }
+c50: { title: { en: "Parasite" }, narrator: Lyria }
+c51: { title: { en: "Jade Witch" }, narrator: Lyria }
+c52: { title: { en: "Pale Rain" }, narrator: Ephraim }
+c53: { title: { en: "Pandemonium" }, narrator: Virginia }
+c54: { title: { en: "Justice of the Meek" }, narrator: Virginia }
+c55: { title: { en: "The Wolf and the Mother" }, narrator: Virginia }
+c56: { title: { en: "A Maze With No Center" }, narrator: Virginia }
+c57: { title: { en: "Black Cathedral" }, narrator: Virginia }

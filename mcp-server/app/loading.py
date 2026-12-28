@@ -1,13 +1,14 @@
 """Lecture des fiches YAML d'une série."""
 
 from pathlib import Path
+from typing import Any
 
 import yaml
 
 from app.character import Character
 from app.paths import DATA_DIR
 from app.positions import series_positions
-from app.series import Series, StrictModel
+from app.series import Chapter, Series, StrictModel
 
 
 class SeriesData(StrictModel):
@@ -16,6 +17,8 @@ class SeriesData(StrictModel):
     series: Series
     positions: list[str]
     characters: dict[str, Character]
+    # « rr:c1 » -> son titre et son narrateur. Une section absente n'a ni l'un ni l'autre.
+    chapters: dict[str, Chapter] = {}
 
 
 def load_series(folder: Path) -> SeriesData:
@@ -25,7 +28,7 @@ def load_series(folder: Path) -> SeriesData:
         raise NotImplementedError("les séries télé ne sont pas encore prises en charge")
     positions = series_positions(series.books)
 
-    first_mentions = find_first_mentions(_read_appearances(folder), positions)
+    first_mentions = find_first_mentions(_read_sections(folder / "appearances"), positions)
     characters: dict[str, Character] = {}
     for path in sorted((folder / "characters").glob("*.yaml")):
         character = Character.model_validate(_read_yaml(path))
@@ -37,7 +40,8 @@ def load_series(folder: Path) -> SeriesData:
             raise ValueError(f"{path.name} : l'id « {character.id} » existe déjà")
         characters[character.id] = character
 
-    data = SeriesData(series=series, positions=positions, characters=characters)
+    chapters = {position: Chapter.model_validate(chapter) for position, chapter in _read_sections(folder / "chapters").items()}
+    data = SeriesData(series=series, positions=positions, characters=characters, chapters=chapters)
     problems = find_problems(data)
     if problems:
         raise ValueError("Données invalides :\n- " + "\n- ".join(problems))
@@ -66,6 +70,7 @@ def find_problems(data: SeriesData) -> list[str]:
     colors = {color.id for color in data.series.colors}
     groups = {group.id for group in data.series.groups}
     problems = find_group_problems(data)
+    problems += [f"chapitres : position inconnue « {label} »" for label in data.chapters if label not in positions]
     for character in data.characters.values():
         for label in _labels(character):
             if label not in positions:
@@ -120,10 +125,10 @@ def _read_yaml(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
-def _read_appearances(folder: Path) -> dict[str, list[str]]:
-    """Les présences de tous les tomes : « rr:c1 » -> ids des personnages nommés."""
-    appearances = {}
-    for path in sorted((folder / "appearances").glob("*.yaml")):
-        for section, character_ids in _read_yaml(path).items():
-            appearances[f"{path.stem}:{section}"] = character_ids
-    return appearances
+def _read_sections(folder: Path) -> dict[str, Any]:
+    """Un dossier qui a un fichier par tome, organisé par section : « rr:c1 » -> ce que le fichier en dit."""
+    sections = {}
+    for path in sorted(folder.glob("*.yaml")):
+        for section, content in _read_yaml(path).items():
+            sections[f"{path.stem}:{section}"] = content
+    return sections

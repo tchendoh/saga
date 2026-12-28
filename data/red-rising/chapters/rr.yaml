@@ -1,0 +1,47 @@
+# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Le titre de l'édition française reste à ajouter (`fr`).
+p: { narrator: Darrow }
+c1: { title: { en: "Helldiver" }, narrator: Darrow }
+c2: { title: { en: "The Township" }, narrator: Darrow }
+c3: { title: { en: "The Laurel" }, narrator: Darrow }
+c4: { title: { en: "The Gift" }, narrator: Darrow }
+c5: { title: { en: "The First Song" }, narrator: Darrow }
+c6: { title: { en: "The Martyr" }, narrator: Darrow }
+c7: { title: { en: "Lazarus" }, narrator: Darrow }
+c8: { title: { en: "Dancer" }, narrator: Darrow }
+c9: { title: { en: "The Lie" }, narrator: Darrow }
+c10: { title: { en: "The Carver" }, narrator: Darrow }
+c11: { title: { en: "Mad" }, narrator: Darrow }
+c12: { title: { en: "The Carving" }, narrator: Darrow }
+c13: { title: { en: "Bad Things" }, narrator: Darrow }
+c14: { title: { en: "Andromedus" }, narrator: Darrow }
+c15: { title: { en: "The Testing" }, narrator: Darrow }
+c16: { title: { en: "The Institute" }, narrator: Darrow }
+c17: { title: { en: "The Draft" }, narrator: Darrow }
+c18: { title: { en: "Classmates" }, narrator: Darrow }
+c19: { title: { en: "The Passage" }, narrator: Darrow }
+c20: { title: { en: "The House Mars" }, narrator: Darrow }
+c21: { title: { en: "Our Dominion" }, narrator: Darrow }
+c22: { title: { en: "The Tribes" }, narrator: Darrow }
+c23: { title: { en: "Fracture" }, narrator: Darrow }
+c24: { title: { en: "Titus's War" }, narrator: Darrow }
+c25: { title: { en: "Tribal War" }, narrator: Darrow }
+c26: { title: { en: "Mustang" }, narrator: Darrow }
+c27: { title: { en: "The House of Rage" }, narrator: Darrow }
+c28: { title: { en: "My Brother" }, narrator: Darrow }
+c29: { title: { en: "Unity" }, narrator: Darrow }
+c30: { title: { en: "House Diana" }, narrator: Darrow }
+c31: { title: { en: "The Fall of Mustang" }, narrator: Darrow }
+c32: { title: { en: "Antonia" }, narrator: Darrow }
+c33: { title: { en: "Apologies" }, narrator: Darrow }
+c34: { title: { en: "The Northwoods" }, narrator: Darrow }
+c35: { title: { en: "Oathbreakers" }, narrator: Darrow }
+c36: { title: { en: "A Second Test" }, narrator: Darrow }
+c37: { title: { en: "South" }, narrator: Darrow }
+c38: { title: { en: "The Fall of Apollo" }, narrator: Darrow }
+c39: { title: { en: "The Proctor's Bounty" }, narrator: Darrow }
+c40: { title: { en: "Paradigm" }, narrator: Darrow }
+c41: { title: { en: "The Jackal" }, narrator: Darrow }
+c42: { title: { en: "War on Heaven" }, narrator: Darrow }
+c43: { title: { en: "The Last Test" }, narrator: Darrow }
+c44: { title: { en: "Rise" }, narrator: Darrow }

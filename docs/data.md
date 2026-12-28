@@ -237,6 +237,17 @@ books:
 - `gs` seul reste valable partout : les données sans chapitre n'ont pas à changer, on les précise au fil du travail.
 - Dans l'app, le lecteur choisit son tome, puis son chapitre ; un tome commence à sa première section (ouverture, prologue ou chapitre 1). Un ancien réglage qui ne donnait que le tome devient sa première section.
 
+## Titres et narrateurs des chapitres : `chapters/`
+
+Un fichier par tome, `data/<série>/chapters/<tome>.yaml`, donne ce que le livre annonce en tête de chaque section :
+
+```yaml
+# data/red-rising/chapters/da.yaml
+c1: { title: { en: "Till the Vale" }, narrator: Darrow }
+```
+
+Les deux sont facultatifs. Un titre inconnu dans l'édition lue est omis : l'app ne montre jamais le titre de l'autre édition. Les titres viennent de chapter-summaries.com et restent à vérifier dans les livres. Dark Age s'arrête au chapitre 57 et Light Bringer manque : Eric n'y est pas rendu.
+
 ## Présences par chapitre ou par épisode
 
 Un fichier par tome, `data/<série>/appearances/<tome>.yaml`, liste les personnages nommés ou présents dans chaque section :

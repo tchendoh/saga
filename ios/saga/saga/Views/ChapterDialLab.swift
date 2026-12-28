@@ -6,63 +6,42 @@
 #if DEBUG
 import SwiftUI
 
-/// Un essai du choix du chapitre. La position est à part : la vraie ne change pas.
+/// Un essai du choix du chapitre, dans le tome en cours. La position est à part : la vraie ne change pas.
 struct ChapterDialSample: View {
-    enum Control { case ruler, slider }
-
     let content: SagaContent
-    let control: Control
     @State var position: String
 
     var body: some View {
-        VStack(spacing: 10) {
-            Picker("Tome", selection: book) {
-                ForEach(content.books) { Text($0.title).tag($0.id) }
+        VStack(spacing: 12) {
+            VStack(spacing: 2) {
+                Text(content.sectionLabel(ofPosition: position))
+                    .font(.title2.weight(.semibold))
+                    .monospacedDigit()
+                // Une ligne vide garde sa place : la règle ne doit pas bouger sous le pouce.
+                Text(chapter?.title ?? " ")
+                    .font(.body)
+                    .minimumScaleFactor(0.7)
+                Text(chapter?.narrator.map { "Raconté par \($0)" } ?? " ")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
-            .pickerStyle(.menu)
-            .labelsHidden()
-            .tint(.secondary)
-
-            Text(content.sectionLabel(ofPosition: position))
-                .font(.title2.weight(.semibold))
-                .monospacedDigit()
+            .lineLimit(1)
 
             if sections.count > 1 {
-                switch control {
-                case .ruler:
-                    ChapterRuler(labels: sections.map(content.sectionLabel(ofPosition:)), index: index)
-                        // Un autre tome a d'autres crans : on repart d'une règle neuve.
-                        .id(bookID)
-                case .slider:
-                    // Avec un pas, iOS dessine lui-même les crans.
-                    Slider(value: sliderValue, in: 0...Double(sections.count - 1), step: 1) { Text("Section") }
-                        .tint(.primary)
-                        .accessibilityValue(content.sectionLabel(ofPosition: position))
-                }
+                ChapterRuler(labels: sections.map(content.sectionLabel(ofPosition:)), index: index)
             }
         }
         .frame(maxWidth: .infinity)
         .sensoryFeedback(.selection, trigger: position)
     }
 
-    private var bookID: String { content.book(ofPosition: position)?.id ?? "" }
-    private var sections: [String] { content.sections(ofBook: bookID) }
-
-    private var book: Binding<String> {
-        Binding { bookID } set: { newBook in
-            guard newBook != bookID, let first = content.sections(ofBook: newBook).first else { return }
-            position = first
-        }
-    }
+    private var chapter: SagaContent.Chapter? { content.chapterForPicking(at: position) }
+    private var sections: [String] { content.sections(ofBook: content.book(ofPosition: position)?.id ?? "") }
 
     private var index: Binding<Int> {
         Binding { sections.firstIndex(of: position) ?? 0 } set: { newIndex in
             if sections.indices.contains(newIndex) { position = sections[newIndex] }
         }
-    }
-
-    private var sliderValue: Binding<Double> {
-        Binding { Double(index.wrappedValue) } set: { index.wrappedValue = Int($0.rounded()) }
     }
 }
 
