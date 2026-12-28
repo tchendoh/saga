@@ -1,60 +1,377 @@
-# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Chaque section de Dark Age : titre, narrateur, personnages nommés et résumé (voir docs/data.md).
+# Écrit aussi par l'éditeur de résumés : un commentaire placé entre deux chapitres serait perdu.
+# Personnages : Pré-rempli le 29 novembre 2026 à partir de résumés de chapitres générés par un modèle de langue : à vérifier au fil des lectures.
+# Titres et narrateurs : d'après chapter-summaries.com. TODO : vérifier dans le livre.
 # Le titre de l'édition française reste à ajouter (`fr`).
-# S'arrête au chapitre 57, où Eric est rendu dans sa lecture (décembre 2026).
-c1: { title: { en: "Till the Vale" }, narrator: Darrow }
-c2: { title: { en: "Annihilo" }, narrator: Lysander }
-c3: { title: { en: "Storm God" }, narrator: Darrow }
-c4: { title: { en: "Ajax, Son of Aja" }, narrator: Lysander }
-c5: { title: { en: "Voyager Cloak" }, narrator: Darrow }
-c6: { title: { en: "Carnivores" }, narrator: Lysander }
-c7: { title: { en: "The Calm" }, narrator: Darrow }
-c8: { title: { en: "The Machine" }, narrator: Lysander }
-c9: { title: { en: "Angelia" }, narrator: Darrow }
-c10: { title: { en: "The Ash Rain" }, narrator: Lysander }
-c11: { title: { en: "Red Reach" }, narrator: Darrow }
-c12: { title: { en: "White Golems" }, narrator: Lysander }
-c13: { title: { en: "Plains of Caduceus" }, narrator: Darrow }
-c14: { title: { en: "Into the Storm" }, narrator: Lysander }
-c15: { title: { en: "Tyche" }, narrator: Darrow }
-c16: { title: { en: "Rider of the Storm" }, narrator: Lysander }
-c17: { title: { en: "Heliopolis" }, narrator: Darrow }
-c18: { title: { en: "Sovereign" }, narrator: Virginia }
-c19: { title: { en: "Stiletto" }, narrator: Virginia }
-c20: { title: { en: "Politicos" }, narrator: Virginia }
-c21: { title: { en: "Mauler, Brawler, Legacy Hauler" }, narrator: Ephraim }
-c22: { title: { en: "Unshorn" }, narrator: Ephraim }
-c23: { title: { en: "Queen" }, narrator: Ephraim }
-c24: { title: { en: "Skuggi" }, narrator: Ephraim }
-c25: { title: { en: "Oligarchs" }, narrator: Virginia }
-c26: { title: { en: "The Goblin's Prey" }, narrator: Virginia }
-c27: { title: { en: "Pack" }, narrator: Virginia }
-c28: { title: { en: "Karachi" }, narrator: Ephraim }
-c29: { title: { en: "The Dust of Reverie" }, narrator: Virginia }
-c30: { title: { en: "Ocular Sphere" }, narrator: Virginia }
-c31: { title: { en: "Day of Red Doves" }, narrator: Virginia }
-c32: { title: { en: "In Wake" }, narrator: Darrow }
-c33: { title: { en: "The Devil's Deal" }, narrator: Darrow }
-c34: { title: { en: "Shadows of War" }, narrator: Lysander }
-c35: { title: { en: "Endure" }, narrator: Darrow }
-c36: { title: { en: "Victim" }, narrator: Lyria }
-c37: { title: { en: "Heart of Venus" }, narrator: Ephraim }
-c38: { title: { en: "The Horizon" }, narrator: Lysander }
-c39: { title: { en: "The Mind's Eye" }, narrator: Lysander }
-c40: { title: { en: "Kjrdakan" }, narrator: Ephraim }
-c41: { title: { en: "Obsidian Rising" }, narrator: Ephraim }
-c42: { title: { en: "A Chorus Upon the Pale" }, narrator: Lysander }
-c43: { title: { en: "The Enemy" }, narrator: Lysander }
-c44: { title: { en: "Hunt of the Last Light" }, narrator: Ephraim }
-c45: { title: { en: "Nightgaze" }, narrator: Ephraim }
-c46: { title: { en: "Whirlpool" }, narrator: Ephraim }
-c47: { title: { en: "They Are Sleeping" }, narrator: Lyria }
-c48: { title: { en: "Monsters" }, narrator: Lyria }
-c49: { title: { en: "Run" }, narrator: Lyria }
-c50: { title: { en: "Parasite" }, narrator: Lyria }
-c51: { title: { en: "Jade Witch" }, narrator: Lyria }
-c52: { title: { en: "Pale Rain" }, narrator: Ephraim }
-c53: { title: { en: "Pandemonium" }, narrator: Virginia }
-c54: { title: { en: "Justice of the Meek" }, narrator: Virginia }
-c55: { title: { en: "The Wolf and the Mother" }, narrator: Virginia }
-c56: { title: { en: "A Maze With No Center" }, narrator: Virginia }
-c57: { title: { en: "Black Cathedral" }, narrator: Virginia }
+# Les titres et les narrateurs s'arrêtent au chapitre 57, où Eric est rendu dans sa lecture (décembre 2026).
+sovereign:
+  characters: [atalantia, darrow, orion, virginia]
+p:
+  characters: [ajax, alexandar, atalantia, atlas, colloway, darrow, kalindora, orion, rhonna, thraxa,
+    tongueless, valdir]
+c1:
+  title:
+    en: Till the Vale
+  narrator: Darrow
+  characters: [atalantia, atlas, colloway, darrow, felix, glirastes, kieran, orion, rhonna, virginia]
+c2:
+  title:
+    en: Annihilo
+  narrator: Lysander
+  characters: [ajax, atalantia, atlas, cassius, darrow, dido, diomedes, lysander, octavia, seraphina]
+c3:
+  title:
+    en: Storm God
+  narrator: Darrow
+  characters: [atalantia, cadus, darrow, glirastes, orion]
+c4:
+  title:
+    en: Ajax, Son of Aja
+  narrator: Lysander
+  characters: [aja, ajax, atalantia, atlas, cassius, diomedes, kalindora, lysander, seraphina]
+c5:
+  title:
+    en: Voyager Cloak
+  narrator: Darrow
+  characters: [alexandar, atalantia, atlas, darrow, orion, rhonna, thraxa]
+c6:
+  title:
+    en: Carnivores
+  narrator: Lysander
+  characters: [ajax, apollonius, asmodeus, atalantia, cassius, dido, diomedes, helios, kalindora, lysander,
+    magnus, scorpio, seraphina]
+c7:
+  title:
+    en: The Calm
+  narrator: Darrow
+  characters: [alexandar, atlas, darrow, orion, thraxa]
+c8:
+  title:
+    en: The Machine
+  narrator: Lysander
+  characters: [ajax, atalantia, cassius, darrow, dido, kalindora, lysander, pytha, scorpio, seneca, seraphina]
+c9:
+  title:
+    en: Angelia
+  narrator: Darrow
+  characters: [alexandar, atalantia, atlas, darrow, marbles, orion, thraxa]
+c10:
+  title:
+    en: The Ash Rain
+  narrator: Lysander
+  characters: [ajax, kalindora, lysander, octavia, seraphina]
+c11:
+  title:
+    en: Red Reach
+  narrator: Darrow
+  characters: [alexandar, atalantia, colloway, darrow, rhonna, thraxa]
+c12:
+  title:
+    en: White Golems
+  narrator: Lysander
+  characters: [ajax, atalantia, darrow, helios, julia, kalindora, lysander, rhone, seraphina]
+c13:
+  title:
+    en: Plains of Caduceus
+  narrator: Darrow
+  characters: [alexandar, atalantia, darrow, felix, orion, rhonna, scorpio]
+c14:
+  title:
+    en: Into the Storm
+  narrator: Lysander
+  characters: [ajax, atalantia, cicero, darrow, kalindora, lysander, scorpio, seraphina]
+c15:
+  title:
+    en: Tyche
+  narrator: Darrow
+  characters: [ajax, alexandar, atalantia, darrow, freihild, orion, rhonna, screwface, thraxa]
+c16:
+  title:
+    en: Rider of the Storm
+  narrator: Lysander
+  characters: [ajax, atalantia, cicero, darrow, kalindora, lysander, rhone, seraphina]
+c17:
+  title:
+    en: Heliopolis
+  narrator: Darrow
+  characters: [ajax, atlas, colloway, darrow, rhonna, screwface, thraxa, virginia]
+c18:
+  title:
+    en: Sovereign
+  narrator: Virginia
+  characters: [ares, atalantia, atlas, darrow, orion, virginia]
+c19:
+  title:
+    en: Stiletto
+  narrator: Virginia
+  characters: [atalantia, dancer, darrow, electra, ephraim, holiday, orion, pax, regulus, sevro, virginia,
+    zan]
+c20:
+  title:
+    en: Politicos
+  narrator: Virginia
+  characters: [darrow, daxo, publius, regulus, sefi, sevro, theodora, virginia]
+c21:
+  title:
+    en: Mauler, Brawler, Legacy Hauler
+  narrator: Ephraim
+  characters: [aja, ares, cyra, dano, ephraim, holiday, pax, trigg, volga]
+c22:
+  title:
+    en: Unshorn
+  narrator: Ephraim
+  characters: [ephraim, freihild, sefi, valdir, virginia, volga]
+c23:
+  title:
+    en: Queen
+  narrator: Ephraim
+  characters: [darrow, electra, ephraim, figment, freihild, lyria, ozgard, pax, sefi, valdir, victra,
+    virginia, volga, xenophon]
+c24:
+  title:
+    en: Skuggi
+  narrator: Ephraim
+  characters: [electra, ephraim, freihild, ozgard, pax, sefi]
+c25:
+  title:
+    en: Oligarchs
+  narrator: Virginia
+  characters: [dancer, holiday, regulus, sevro, virginia]
+c26:
+  title:
+    en: The Goblin's Prey
+  narrator: Virginia
+  characters: [atalantia, darrow, holiday, octavia, sefi, sevro, theodora, virginia, zan]
+c27:
+  title:
+    en: Pack
+  narrator: Virginia
+  characters: [dancer, darrow, duke-of-hands, electra, ephraim, holiday, kieran, niobe, pax, pebble, sefi,
+    sevro, theodora, victra, virginia]
+c28:
+  title:
+    en: Karachi
+  narrator: Ephraim
+  characters: [atlas, darrow, ephraim, freihild, gudkind, lyria, ozgard, pax, sefi, valdir, volga, xenophon]
+c29:
+  title:
+    en: The Dust of Reverie
+  narrator: Virginia
+  characters: [ares, dancer, deanna, electra, fitchner, pax, publius, sefi, sevro, victra, virginia]
+c30:
+  title:
+    en: Ocular Sphere
+  narrator: Virginia
+  characters: [dancer, darrow, daxo, kavax, niobe, octavia, pax, publius, sevro, victra, virginia]
+c31:
+  title:
+    en: Day of Red Doves
+  narrator: Virginia
+  characters: [adrius, dancer, daxo, eo, holiday, liam, lilath, lyria, publius, sevro, virginia, zan]
+c32:
+  title:
+    en: In Wake
+  narrator: Darrow
+  characters: [alexandar, atalantia, colloway, darrow, helios, orion, rhonna, screwface, thraxa, virginia]
+c33:
+  title:
+    en: The Devil's Deal
+  narrator: Darrow
+  characters: [atalantia, colloway, dancer, darrow, daxo, pax, publius, screwface, sevro, thraxa, virginia]
+c34:
+  title:
+    en: Shadows of War
+  narrator: Lysander
+  characters: [ajax, cicero, darrow, kalindora, lysander, nero, octavia, rhone, scorpio]
+c35:
+  title:
+    en: Endure
+  narrator: Darrow
+  characters: [atalantia, darrow, glirastes, pax, publius, screwface, sefi, sevro, victra, virginia]
+c36:
+  title:
+    en: Victim
+  narrator: Lyria
+  characters: [darrow, electra, ephraim, kavax, liam, lyria, pax, victra, virginia, volga]
+c37:
+  title:
+    en: Heart of Venus
+  narrator: Ephraim
+  characters: [atalantia, atlas, electra, ephraim, freihild, ozgard, pax, publius, sefi, valdir, victra,
+    virginia, xenophon, zan]
+c38:
+  title:
+    en: The Horizon
+  narrator: Lysander
+  characters: [cassius, cicero, kalindora, lysander, octavia]
+c39:
+  title:
+    en: The Mind's Eye
+  narrator: Lysander
+  characters: [ajax, apollonius, atalantia, atlas, cassius, darrow, kalindora, lysander, seneca, seraphina]
+c40:
+  title:
+    en: Kjrdakan
+  narrator: Ephraim
+  characters: [atalantia, darrow, ephraim, freihild, ozgard, pax, sefi, valdir, virginia]
+c41:
+  title:
+    en: Obsidian Rising
+  narrator: Ephraim
+  characters: [ephraim, freihild, ozgard, regulus, sefi, valdir]
+c42:
+  title:
+    en: A Chorus Upon the Pale
+  narrator: Lysander
+  characters: [ajax, apollonius, atalantia, atlas, darrow, dido, kalindora, lysander, octavia, rhone,
+    seneca]
+c43:
+  title:
+    en: The Enemy
+  narrator: Lysander
+  characters: [ajax, alexandar, darrow, glirastes, lysander]
+c44:
+  title:
+    en: Hunt of the Last Light
+  narrator: Ephraim
+  characters: [ephraim, freihild, ozgard, pax, regulus, sefi, valdir, xenophon]
+c45:
+  title:
+    en: Nightgaze
+  narrator: Ephraim
+  characters: [ephraim, freihild, ozgard, sefi, valdir]
+c46:
+  title:
+    en: Whirlpool
+  narrator: Ephraim
+  characters: [atalantia, ephraim, freihild, ozgard, pax, ragnar, sefi, valdir, volga, xenophon]
+c47:
+  title:
+    en: They Are Sleeping
+  narrator: Lyria
+  characters: [ephraim, figment, lyria, victra, virginia, volga]
+c48:
+  title:
+    en: Monsters
+  narrator: Lyria
+  characters: [lyria, volga]
+c49:
+  title:
+    en: Run
+  narrator: Lyria
+  characters: [lyria, victra, volga]
+c50:
+  title:
+    en: Parasite
+  narrator: Lyria
+  characters: [figment, lyria, sevro, victra, volga]
+c51:
+  title:
+    en: Jade Witch
+  narrator: Lyria
+  characters: [ares, electra, fitchner, harmony, lyria, regulus, victra, volga]
+c52:
+  title:
+    en: Pale Rain
+  narrator: Ephraim
+  characters: [electra, ephraim, gudkind, pax, sefi, valdir, volga]
+c53:
+  title:
+    en: Pandemonium
+  narrator: Virginia
+  characters: [ares, atalantia, atlas, lilath, octavia, publius, theodora, virginia, zan]
+c54:
+  title:
+    en: Justice of the Meek
+  narrator: Virginia
+  characters: [dancer, daxo, lilath, pax, publius, virginia]
+c55:
+  title:
+    en: The Wolf and the Mother
+  narrator: Virginia
+  characters: [adrius, atalantia, atlas, clown, electra, julia, lilath, min-min, octavia, pax, pebble,
+    sefi, sevro, victra, virginia]
+c56:
+  title:
+    en: A Maze With No Center
+  narrator: Virginia
+  characters: [adrius, lilath, virginia]
+c57:
+  title:
+    en: Black Cathedral
+  narrator: Virginia
+  characters: [clown, darrow, deanna, electra, ephraim, holiday, kavax, kieran, lilath, niobe, pax, pebble,
+    sevro, victra, virginia]
+c58:
+  characters: [atalantia, darrow, glirastes, pax, sevro, thraxa, victra, virginia]
+c59:
+  characters: [ajax, alexandar, atalantia, atlas, darrow, glirastes, lysander]
+c60:
+  characters: [alexandar, atlas, colloway, darrow, lysander]
+c61:
+  characters: [alexandar, atlas, colloway, darrow, glirastes, rhonna, screwface, thraxa, virginia]
+c62:
+  characters: [alexandar, atlas, darrow, glirastes, lysander, octavia]
+c63:
+  characters: [alexandar, darrow, glirastes, screwface, thraxa]
+c64:
+  characters: [atalantia, darrow, glirastes, lysander, regulus]
+c65:
+  characters: [lyria, victra, volga]
+c66:
+  characters: [lyria, victra, volga]
+c67:
+  characters: [figment, harmony, lyria, victra, volga]
+c68:
+  characters: [harmony, lyria]
+c69:
+  characters: [harmony, lyria, victra, volga]
+c70:
+  characters: [harmony, lyria, victra]
+c71:
+  characters: [electra, ephraim, lyria, pax, volga]
+c72:
+  characters: [harmony, lyria, victra, volga]
+c73:
+  characters: [harmony, lyria, victra, volga]
+c74:
+  characters: [darrow, ephraim, lyria, ozgard, pax, ragnar, sefi, trigg, victra, virginia, volga, xenophon]
+c75:
+  characters: [atlas, ephraim, gudkind, ozgard, ragnar, sefi, valdir, xenophon]
+c76:
+  characters: [aja, alia, ephraim, ozgard, pax, ragnar, sefi]
+c77:
+  characters: [ephraim, pax, trigg, volga, xenophon]
+c78:
+  characters: [alexandar, atalantia, darrow, glirastes, helios, lysander, rhonna]
+c79:
+  characters: [alexandar, atlas, darrow, glirastes, lysander, rhonna, screwface, sevro, thraxa, virginia]
+c80:
+  characters: [alexandar, darrow, glirastes, lysander, rhonna]
+c81:
+  characters: [alexandar, darrow, glirastes, lysander, rhonna, screwface, thraxa]
+c82:
+  characters: [alexandar, atalantia, cicero, glirastes, helios, kalindora, lysander, rhone]
+c83:
+  characters: [darrow, lysander, screwface, thraxa]
+c84:
+  characters: [darrow, kalindora, lysander, thraxa]
+c85:
+  characters: [alexandar, darrow, kalindora, lysander, rhone, thraxa]
+c86:
+  characters: [atalantia, cassius, clown, darrow, glirastes, kalindora, kavax, lysander, pax, pebble,
+    screwface, sevro, thraxa, virginia]
+c87:
+  characters: [ajax, cassius, cicero, darrow, diomedes, helios, kalindora, lysander]
+c88:
+  characters: [cassius, darrow, electra, ephraim, figment, kieran, liam, lyria, pax, ragnar, victra, virginia,
+    volga]
+c89:
+  characters: [atalantia, cassius, glirastes, lysander, rhone]
+c90:
+  characters: [aja, ajax, atalantia, atlas, darrow, kalindora, lysander, nero, octavia, rhone]
+c91:
+  characters: [cassius, darrow, electra, kavax, lyria, lysander, pax, ragnar, romulus, sevro, victra,
+    virginia]
+c92:
+  characters: [ajax, apollonius, atalantia, atlas, darrow, diomedes, kalindora, lysander, pytha, rhone]

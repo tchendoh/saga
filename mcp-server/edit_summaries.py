@@ -21,11 +21,12 @@ from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Route
 
+from app.chapters import Summary
 from app.loading import SeriesData, load_red_rising
 from app.paths import DATA_DIR, REPO_ROOT
 from app.positions import book_positions
 from app.series import in_edition
-from app.summaries import Summary, read_summaries, save_summary
+from app.summaries import read_summaries, save_summary
 
 PORT = 8765
 URL = f"http://localhost:{PORT}"

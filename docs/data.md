@@ -149,19 +149,40 @@ seats:
     since: s01e01
 ```
 
-## Résumés de chapitres : `summaries/`
+## Chapitres : `chapters/`
 
-Un fichier par tome (`data/red-rising/summaries/rr.yaml`), rempli avec l'éditeur local : `uv run python edit_summaries.py` dans `mcp-server/`.
+Un fichier par tome, `data/<série>/chapters/<tome>.yaml`, réunit tout ce qui décrit un chapitre. Un seul endroit par chapitre : on n'a rien à garder synchronisé.
+
+```yaml
+# data/red-rising/chapters/gs.yaml
+c21:
+  title:
+    en: Stains
+  narrator: Darrow
+  characters: [darrow, sevro] # les ids des personnages nommés (voir « Présences »)
+  summary: # rempli avec l'éditeur (voir « Résumés »)
+    fr-en: …
+```
+
+- Tout est facultatif. Un titre inconnu dans l'édition lue est omis : l'app ne montre jamais le titre de l'autre édition.
+- Les titres et les narrateurs viennent de chapter-summaries.com et restent à vérifier dans les livres. Ceux de Dark Age s'arrêtent au chapitre 57 et ceux de Light Bringer manquent : Eric n'y est pas rendu.
+- Le chargement refuse un chapitre écrit deux fois, un chapitre qui n'existe pas, un personnage inconnu et un personnage inscrit deux fois.
+- Le fichier est relu et comparé avant d'être remplacé par l'éditeur : s'il manque quelque chose, rien n'est enregistré.
+
+## Résumés de chapitres : `summary`
+
+Le champ `summary` d'un chapitre, rempli avec l'éditeur local : `uv run python edit_summaries.py` dans `mcp-server/`.
 
 ```yaml
 c1:
-  fr-en: Darrow se fait passer pour un Gold.
-  events: # une courte phrase par évènement
-    - Darrow désobéit à son oncle Narol.
-  fr-fr: Darrow se fait passer pour un Or.
-  en-en: Darrow passes himself off as a Gold.
-  done: true # Eric a fini ce chapitre
-  outdated: [en-en] # seulement s'il y a lieu
+  summary:
+    fr-en: Darrow se fait passer pour un Gold.
+    events: # une courte phrase par évènement
+      - Darrow désobéit à son oncle Narol.
+    fr-fr: Darrow se fait passer pour un Or.
+    en-en: Darrow passes himself off as a Gold.
+    done: true # Eric a fini ce chapitre
+    outdated: [en-en] # seulement s'il y a lieu
 ```
 
 | Version | Texte | Noms | Écrite par |
@@ -179,7 +200,7 @@ c1:
 
 - Un résumé sera montré une fois le chapitre terminé.
 - « Copier la demande pour Claude », dans l'éditeur, copie une demande de traduction pour tous les chapitres terminés dont une version manque ou est périmée, à coller dans Claude Code.
-- L'éditeur réécrit le fichier au complet : un commentaire ajouté à la main serait perdu.
+- L'éditeur réécrit le fichier du tome : les commentaires du haut sont gardés, un commentaire placé entre deux chapitres serait perdu.
 - Les notes de référence affichées dans l'éditeur viennent de `sources/` et n'entrent jamais dans `data/` (voir `sources.md`).
 
 ## Page d'édition
@@ -237,29 +258,17 @@ books:
 - `gs` seul reste valable partout : les données sans chapitre n'ont pas à changer, on les précise au fil du travail.
 - Dans l'app, le lecteur choisit son tome, puis son chapitre ; un tome commence à sa première section (ouverture, prologue ou chapitre 1). Un ancien réglage qui ne donnait que le tome devient sa première section.
 
-## Titres et narrateurs des chapitres : `chapters/`
-
-Un fichier par tome, `data/<série>/chapters/<tome>.yaml`, donne ce que le livre annonce en tête de chaque section :
-
-```yaml
-# data/red-rising/chapters/da.yaml
-c1: { title: { en: "Till the Vale" }, narrator: Darrow }
-```
-
-Les deux sont facultatifs. Un titre inconnu dans l'édition lue est omis : l'app ne montre jamais le titre de l'autre édition. Les titres viennent de chapter-summaries.com et restent à vérifier dans les livres. Dark Age s'arrête au chapitre 57 et Light Bringer manque : Eric n'y est pas rendu.
-
 ## Présences par chapitre ou par épisode
 
-Un fichier par tome, `data/<série>/appearances/<tome>.yaml`, liste les personnages nommés ou présents dans chaque section :
+Pour un livre, le champ `characters` de chaque chapitre liste les personnages nommés (voir « Chapitres ») :
 
 ```yaml
-# data/red-rising/appearances/rr.yaml
-p: [darrow]
-c1: [darrow, eo, kieran, leanna, narol]
-c26: [darrow, cassius, virginia, sevro]
+# data/red-rising/chapters/rr.yaml
+c1:
+  characters: [darrow, eo, kieran, leanna, narol]
 ```
 
-Pour une série télé, un fichier par saison, dont les clés sont les codes d'épisode (les mêmes que dans `since` et `introduced`) :
+Pour une série télé, un fichier par saison dans `appearances/`, dont les clés sont les codes d'épisode (les mêmes que dans `since` et `introduced`) :
 
 ```yaml
 # data/game-of-thrones-tv/appearances/s01.yaml

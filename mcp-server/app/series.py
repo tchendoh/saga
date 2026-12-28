@@ -54,20 +54,6 @@ class Book(StrictModel):
         return opening
 
 
-class ChapterTitle(StrictModel):
-    """Le titre d'un chapitre. Celui de l'édition française est souvent encore inconnu."""
-
-    en: str | None = None
-    fr: str | None = None
-
-
-class Chapter(StrictModel):
-    """Ce que le livre annonce en tête d'une section : son titre et la personne qui raconte."""
-
-    title: ChapterTitle | None = None
-    narrator: EditionText | None = None
-
-
 class Color(StrictModel):
     id: str
     name: EditionText

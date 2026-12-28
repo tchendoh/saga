@@ -1,68 +1,205 @@
-# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Chaque section d'Iron Gold : titre, narrateur, personnages nommés et résumé (voir docs/data.md).
+# Écrit aussi par l'éditeur de résumés : un commentaire placé entre deux chapitres serait perdu.
+# Personnages : Pré-rempli le 29 novembre 2026 à partir de résumés de chapitres générés par un modèle de langue : à vérifier au fil des lectures.
+# Titres et narrateurs : d'après chapter-summaries.com. TODO : vérifier dans le livre.
 # Le titre de l'édition française reste à ajouter (`fr`).
 # Le site ne donne que les narrateurs. TODO : vérifier si les chapitres ont aussi un titre.
-c1: { narrator: Darrow }
-c2: { narrator: Darrow }
-c3: { narrator: Darrow }
-c4: { narrator: Lyria }
-c5: { narrator: Lyria }
-c6: { narrator: Ephraim }
-c7: { narrator: Ephraim }
-c8: { narrator: Lysander }
-c9: { narrator: Lysander }
-c10: { narrator: Darrow }
-c11: { narrator: Darrow }
-c12: { narrator: Lyria }
-c13: { narrator: Lyria }
-c14: { narrator: Ephraim }
-c15: { narrator: Lysander }
-c16: { narrator: Darrow }
-c17: { narrator: Lyria }
-c18: { narrator: Ephraim }
-c19: { narrator: Ephraim }
-c20: { narrator: Lysander }
-c21: { narrator: Darrow }
-c22: { narrator: Lysander }
-c23: { narrator: Lyria }
-c24: { narrator: Ephraim }
-c25: { narrator: Lysander }
-c26: { narrator: Lysander }
-c27: { narrator: Darrow }
-c28: { narrator: Darrow }
-c29: { narrator: Lyria }
-c30: { narrator: Darrow }
-c31: { narrator: Ephraim }
-c32: { narrator: Lysander }
-c33: { narrator: Lysander }
-c34: { narrator: Darrow }
-c35: { narrator: Lyria }
-c36: { narrator: Lysander }
-c37: { narrator: Lysander }
-c38: { narrator: Lysander }
-c39: { narrator: Ephraim }
-c40: { narrator: Lysander }
-c41: { narrator: Lysander }
-c42: { narrator: Ephraim }
-c43: { narrator: Lyria }
-c44: { narrator: Lyria }
-c45: { narrator: Darrow }
-c46: { narrator: Darrow }
-c47: { narrator: Lysander }
-c48: { narrator: Lysander }
-c49: { narrator: Lyria }
-c50: { narrator: Lyria }
-c51: { narrator: Ephraim }
-c52: { narrator: Darrow }
-c53: { narrator: Darrow }
-c54: { narrator: Darrow }
-c55: { narrator: Lysander }
-c56: { narrator: Lysander }
-c57: { narrator: Ephraim }
-c58: { narrator: Ephraim }
-c59: { narrator: Lyria }
-c60: { narrator: Darrow }
-c61: { narrator: Lysander }
-c62: { narrator: Lysander }
-c63: { narrator: Lysander }
-c64: { narrator: Ephraim }
-c65: { narrator: Darrow }
+mercury:
+  characters: [darrow, eo]
+c1:
+  narrator: Darrow
+  characters: [atalantia, dancer, darrow, orion, pax, sevro, thraxa, virginia, wulfgar]
+c2:
+  narrator: Darrow
+  characters: [dancer, darrow, daxo, deanna, electra, lysander, niobe, pax, sevro, thraxa, virginia]
+c3:
+  narrator: Darrow
+  characters: [dancer, darrow, daxo, kieran, orion, pax, rhonna, sefi, sevro, victra, virginia]
+c4:
+  narrator: Lyria
+  characters: [lyria, virginia]
+c5:
+  narrator: Lyria
+  characters: [darrow, lyria]
+c6:
+  narrator: Ephraim
+  characters: [cyra, dano, ephraim, volga]
+c7:
+  narrator: Ephraim
+  characters: [cyra, dano, ephraim, volga]
+c8:
+  narrator: Lysander
+  characters: [cassius, lorn, lysander, pytha]
+c9:
+  narrator: Lysander
+  characters: [cassius, lysander]
+c10:
+  narrator: Darrow
+  characters: [dancer, darrow, daxo, julia, publius, virginia]
+c11:
+  narrator: Darrow
+  characters: [asmodeus, dancer, darrow, julia, kavax, orion, publius, sevro, virginia, wulfgar]
+c12:
+  narrator: Lyria
+  characters: [liam, lyria]
+c13:
+  narrator: Lyria
+  characters: [liam, lyria]
+c14:
+  narrator: Ephraim
+  characters: [aja, ephraim, holiday, trigg, volga]
+c15:
+  narrator: Lysander
+  characters: [cassius, karnus, lysander, pax]
+c16:
+  narrator: Darrow
+  characters: [alexandar, clown, colloway, darrow, holiday, min-min, pebble, regulus, rhonna, sefi, sevro]
+c17:
+  narrator: Lyria
+  characters: [kavax, liam, lyria]
+c18:
+  narrator: Ephraim
+  characters: [cyra, dano, duke-of-hands, ephraim, volga]
+c19:
+  narrator: Ephraim
+  characters: [cyra, dano, darrow, ephraim, volga]
+c20:
+  narrator: Lysander
+  characters: [diomedes, lysander, romulus, seraphina]
+c21:
+  narrator: Darrow
+  characters: [darrow, pax, sevro, virginia, wulfgar]
+c22:
+  narrator: Lysander
+  characters: [cassius, diomedes, lysander, seraphina]
+c23:
+  narrator: Lyria
+  characters: [ares, darrow, kavax, liam, lyria, virginia, wulfgar]
+c24:
+  narrator: Ephraim
+  characters: [cyra, darrow, ephraim, volga, wulfgar]
+c25:
+  narrator: Lysander
+  characters: [cassius, diomedes, lysander, marius, pax, regulus, romulus, seraphina]
+c26:
+  narrator: Lysander
+  characters: [cassius, dido, diomedes, lysander, marius, romulus, seraphina]
+c27:
+  narrator: Darrow
+  characters: [darrow, theodora, wulfgar]
+c28:
+  narrator: Darrow
+  characters: [alexandar, apollonius, darrow, sevro, tharsus, thraxa]
+c29:
+  narrator: Lyria
+  characters: [ares, dancer, darrow, lyria, virginia]
+c30:
+  narrator: Darrow
+  characters: [alexandar, apollonius, darrow, kieran, pax, regulus, rhonna, sevro, tongueless, virginia]
+c31:
+  narrator: Ephraim
+  characters: [dancer, ephraim, lyria, volga]
+c32:
+  narrator: Lysander
+  characters: [cassius, dido, lysander, octavia, pytha, romulus, seraphina]
+c33:
+  narrator: Lysander
+  characters: [cassius, dido, lysander, marius, romulus, seraphina]
+c34:
+  narrator: Darrow
+  characters: [alexandar, apollonius, clown, colloway, darrow, magnus, rhonna, sevro, tharsus, thraxa]
+c35:
+  narrator: Lyria
+  characters: [dancer, darrow, daxo, ephraim, kavax, lyria, niobe, pax, regulus, sefi, victra, virginia]
+c36:
+  narrator: Lysander
+  characters: [cassius, darrow, dido, diomedes, lorn, lysander, regulus, romulus, seraphina]
+c37:
+  narrator: Lysander
+  characters: [cassius, dido, diomedes, lysander, pytha, regulus, seraphina]
+c38:
+  narrator: Lysander
+  characters: [cassius, darrow, dido, diomedes, lysander, octavia, seraphina]
+c39:
+  narrator: Ephraim
+  characters: [dano, ephraim, lyria, pax, volga]
+c40:
+  narrator: Lysander
+  characters: [cassius, dido, diomedes, helios, julia, lysander, seraphina, tiberius]
+c41:
+  narrator: Lysander
+  characters: [cassius, darrow, dido, lorn, lysander, octavia, seraphina]
+c42:
+  narrator: Ephraim
+  characters: [cyra, ephraim, lyria, pax, volga]
+c43:
+  narrator: Lyria
+  characters: [kavax, liam, lyria, pax]
+c44:
+  narrator: Lyria
+  characters: [holiday, lyria, niobe, victra, virginia]
+c45:
+  narrator: Darrow
+  characters: [alexandar, apollonius, darrow, rhonna, sevro, tharsus, tongueless]
+c46:
+  narrator: Darrow
+  characters: [apollonius, atalantia, darrow, sevro, tharsus, victra]
+c47:
+  narrator: Lysander
+  characters: [cassius, darrow, dido, diomedes, helios, julian, karnus, lysander, octavia, pax, roque,
+    sefi, seraphina, victra]
+c48:
+  narrator: Lysander
+  characters: [cassius, darrow, dido, diomedes, lysander, virginia]
+c49:
+  narrator: Lyria
+  characters: [darrow, daxo, electra, holiday, kavax, lyria, niobe, pax, theodora, virginia]
+c50:
+  narrator: Lyria
+  characters: [electra, ephraim, holiday, kavax, liam, lyria, pax, virginia]
+c51:
+  narrator: Ephraim
+  characters: [cyra, dano, ephraim, holiday, lyria, pax, trigg, virginia, volga]
+c52:
+  narrator: Darrow
+  characters: [apollonius, ares, darrow, rhonna, sevro, thraxa]
+c53:
+  narrator: Darrow
+  characters: [alexandar, apollonius, darrow, sevro, thraxa, tongueless, vandros]
+c54:
+  narrator: Darrow
+  characters: [alexandar, apollonius, clown, darrow, pebble, sevro, thraxa]
+c55:
+  narrator: Lysander
+  characters: [dido, lysander, pytha, romulus]
+c56:
+  narrator: Lysander
+  characters: [darrow, dido, lysander, pytha, romulus, seraphina]
+c57:
+  narrator: Ephraim
+  characters: [electra, ephraim, holiday, pax]
+c58:
+  narrator: Ephraim
+  characters: [electra, ephraim, holiday, pax, virginia, volga]
+c59:
+  narrator: Lyria
+  characters: [ares, daxo, electra, ephraim, holiday, kavax, liam, lyria, pax, theodora, virginia]
+c60:
+  narrator: Darrow
+  characters: [apollonius, atalantia, darrow, magnus, pax, sevro]
+c61:
+  narrator: Lysander
+  characters: [darrow, dido, diomedes, romulus, seraphina]
+c62:
+  narrator: Lysander
+  characters: [dido, diomedes, lysander, marius, pax, romulus, seraphina]
+c63:
+  narrator: Lysander
+  characters: [aja, cassius, darrow, dido, lysander, octavia, romulus, seraphina]
+c64:
+  narrator: Ephraim
+  characters: [electra, ephraim, pax]
+c65:
+  narrator: Darrow
+  characters: [alexandar, apollonius, atalantia, clown, colloway, darrow, electra, pax, pebble, rhonna,
+    sevro, thraxa, tongueless, victra, virginia]

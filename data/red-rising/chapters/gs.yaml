@@ -1,54 +1,272 @@
-# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Chaque section de Golden Son : titre, narrateur, personnages nommés et résumé (voir docs/data.md).
+# Écrit aussi par l'éditeur de résumés : un commentaire placé entre deux chapitres serait perdu.
+# Personnages : Pré-rempli le 29 novembre 2026 à partir de résumés de chapitres générés par un modèle de langue : à vérifier au fil des lectures.
+# Titres et narrateurs : d'après chapter-summaries.com. TODO : vérifier dans le livre.
 # Le titre de l'édition française reste à ajouter (`fr`).
-p: { narrator: Darrow }
-c1: { title: { en: "Warlords" }, narrator: Darrow }
-c2: { title: { en: "The Breach" }, narrator: Darrow }
-c3: { title: { en: "Blood and Piss" }, narrator: Darrow }
-c4: { title: { en: "Fallen" }, narrator: Darrow }
-c5: { title: { en: "Abandoned" }, narrator: Darrow }
-c6: { title: { en: "Icarus" }, narrator: Darrow }
-c7: { title: { en: "The Afterbirth" }, narrator: Darrow }
-c8: { title: { en: "Scepter & Sword" }, narrator: Darrow }
-c9: { title: { en: "The Darkness" }, narrator: Darrow }
-c10: { title: { en: "Broken" }, narrator: Darrow }
-c11: { title: { en: "Red" }, narrator: Darrow }
-c12: { title: { en: "Blood for Blood" }, narrator: Darrow }
-c13: { title: { en: "Mad Dogs" }, narrator: Darrow }
-c14: { title: { en: "The Sovereign" }, narrator: Darrow }
-c15: { title: { en: "Truth" }, narrator: Darrow }
-c16: { title: { en: "The Game" }, narrator: Darrow }
-c17: { title: { en: "What the Storm Brings" }, narrator: Darrow }
-c18: { title: { en: "Bloodstains" }, narrator: Darrow }
-c19: { title: { en: "Stork" }, narrator: Darrow }
-c20: { title: { en: "Helldiver" }, narrator: Darrow }
-c21: { title: { en: "Stains" }, narrator: Darrow }
-c22: { title: { en: "Fire Blossom" }, narrator: Darrow }
-c23: { title: { en: "Trust" }, narrator: Darrow }
-c24: { title: { en: "Bacon and Eggs" }, narrator: Darrow }
-c25: { title: { en: "Praetors" }, narrator: Darrow }
-c26: { title: { en: "Puppet Master" }, narrator: Darrow }
-c27: { title: { en: "Jelly Beans" }, narrator: Darrow }
-c28: { title: { en: "The Stormsons" }, narrator: Darrow }
-c29: { title: { en: "Old Man's Wrath" }, narrator: Darrow }
-c30: { title: { en: "Gathering Storm" }, narrator: Darrow }
-c31: { title: { en: "Coup" }, narrator: Darrow }
-c32: { title: { en: "Die Young" }, narrator: Darrow }
-c33: { title: { en: "A Dance" }, narrator: Darrow }
-c34: { title: { en: "Blood Brothers" }, narrator: Darrow }
-c35: { title: { en: "Teatime" }, narrator: Darrow }
-c36: { title: { en: "Lord of War" }, narrator: Darrow }
-c37: { title: { en: "War" }, narrator: Darrow }
-c38: { title: { en: "The Iron Rain" }, narrator: Darrow }
-c39: { title: { en: "At the Wall" }, narrator: Darrow }
-c40: { title: { en: "Mud" }, narrator: Darrow }
-c41: { title: { en: "Achilles" }, narrator: Darrow }
-c42: { title: { en: "Death of a Gold" }, narrator: Darrow }
-c43: { title: { en: "The Sea" }, narrator: Darrow }
-c44: { title: { en: "The Poet" }, narrator: Darrow }
-c45: { title: { en: "Gifts" }, narrator: Darrow }
-c46: { title: { en: "Brotherhood" }, narrator: Darrow }
-c47: { title: { en: "Free" }, narrator: Darrow }
-c48: { title: { en: "The Magistrate" }, narrator: Darrow }
-c49: { title: { en: "Why We Sing" }, narrator: Darrow }
-c50: { title: { en: "The Deep" }, narrator: Darrow }
-c51: { title: { en: "Golden Son" }, narrator: Darrow }
+p:
+  narrator: Darrow
+  characters: [cassius, darrow, julian, nero, virginia]
+c1:
+  title:
+    en: Warlords
+  narrator: Darrow
+  characters: [ares, cassius, dancer, darrow, julian, karnus, nero, roque, tactus, victra, virginia]
+c2:
+  title:
+    en: The Breach
+  narrator: Darrow
+  characters: [ares, darrow, karnus, theodora]
+c3:
+  title:
+    en: Blood and Piss
+  narrator: Darrow
+  characters: [ares, darrow, eo, karnus, kellan, nero, roque, sevro, virginia]
+c4:
+  title:
+    en: Fallen
+  narrator: Darrow
+  characters: [ares, cassius, dancer, darrow, julian, karnus, nero, pliny]
+c5:
+  title:
+    en: Abandoned
+  narrator: Darrow
+  characters: [cassius, darrow, julia, julian, pliny, roque, sevro, tactus, virginia]
+c6:
+  title:
+    en: Icarus
+  narrator: Darrow
+  characters: [darrow, pliny, roque, tactus, theodora, victra]
+c7:
+  title:
+    en: The Afterbirth
+  narrator: Darrow
+  characters: [adrius, ares, darrow, eo, nero, pliny, victra]
+c8:
+  title:
+    en: Scepter & Sword
+  narrator: Darrow
+  characters: [adrius, ares, darrow, evey, mickey, pax-telemanus, sevro, virginia]
+c9:
+  title:
+    en: The Darkness
+  narrator: Darrow
+  characters: [adrius, ares, cassius, dancer, darrow, eo, evey, harmony, julian, mickey, titus]
+c10:
+  title:
+    en: Broken
+  narrator: Darrow
+  characters: [adrius, ares, darrow, eo, harmony, mickey, nero, pliny, quinn, roque, theodora, victra]
+c11:
+  title:
+    en: Red
+  narrator: Darrow
+  characters: [adrius, antonia, ares, cassius, darrow, eo, julian, karnus, nero, pliny, virginia]
+c12:
+  title:
+    en: Blood for Blood
+  narrator: Darrow
+  characters: [adrius, aja, cassius, darrow, daxo, julia, karnus, kavax, lorn, nero, octavia, tactus,
+    virginia]
+c13:
+  title:
+    en: Mad Dogs
+  narrator: Darrow
+  characters: [adrius, darrow, daxo, fitchner, kavax, lilath, nero, tactus, virginia]
+c14:
+  title:
+    en: The Sovereign
+  narrator: Darrow
+  characters: [aja, cassius, darrow, lorn, lysander, nero, octavia, virginia]
+c15:
+  title:
+    en: Truth
+  narrator: Darrow
+  characters: [agrippina, ares, cassius, darrow, fitchner, karnus, lorn, lysander, nero, octavia, victra,
+    virginia]
+c16:
+  title:
+    en: The Game
+  narrator: Darrow
+  characters: [ares, fitchner, nero, octavia, virginia]
+c17:
+  title:
+    en: What the Storm Brings
+  narrator: Darrow
+  characters: [darrow, eo, fitchner, quinn, sevro, virginia]
+c18:
+  title:
+    en: Bloodstains
+  narrator: Darrow
+  characters: [aja, darrow, lysander, nero, octavia, pliny, quinn, roque, tactus, theodora, victra, virginia]
+c19:
+  title:
+    en: Stork
+  narrator: Darrow
+  characters: [adrius, aja, clown, darrow, fitchner, karnus, kavax, lysander, nero, octavia, pliny, quinn,
+    roque, sevro, tactus, victra, virginia]
+c20:
+  title:
+    en: Helldiver
+  narrator: Darrow
+  characters: [darrow, lysander, nero, octavia, sevro, tactus, victra, virginia]
+c21:
+  title:
+    en: Stains
+  narrator: Darrow
+  characters: [alia, darrow, pax-telemanus, ragnar, sefi, sevro]
+c22:
+  title:
+    en: Fire Blossom
+  narrator: Darrow
+  characters: [adrius, aja, darrow, nero, octavia, orion, pax-telemanus, quinn, ragnar, roque, sevro,
+    virginia]
+c23:
+  title:
+    en: Trust
+  narrator: Darrow
+  characters: [ares, dancer, darrow, fitchner, harmony, nero, pax-telemanus, quinn, sevro, victra, virginia]
+c24:
+  title:
+    en: Bacon and Eggs
+  narrator: Darrow
+  characters: [adrius, cassius, darrow, nero, pax-telemanus, pliny, virginia]
+c25:
+  title:
+    en: Praetors
+  narrator: Darrow
+  characters: [darrow, daxo, kavax, lorn, lysander, nero, octavia, pliny, virginia]
+c26:
+  title:
+    en: Puppet Master
+  narrator: Darrow
+  characters: [cassius, darrow, kavax, lorn, nero, octavia, pax-telemanus, pliny, virginia]
+c27:
+  title:
+    en: Jelly Beans
+  narrator: Darrow
+  characters: [adrius, darrow, daxo, kavax, lorn, nero, orion, pax-telemanus, quinn, roque]
+c28:
+  title:
+    en: The Stormsons
+  narrator: Darrow
+  characters: [aja, darrow, kellan, lorn, lysander, nero, octavia, pax-telemanus, pliny]
+c29:
+  title:
+    en: Old Man's Wrath
+  narrator: Darrow
+  characters: [aja, darrow, kellan, lorn, octavia, pax-telemanus, pliny, quinn, roque, tactus, titus]
+c30:
+  title:
+    en: Gathering Storm
+  narrator: Darrow
+  characters: [darrow, daxo, kavax, kellan, orion, pax-telemanus, ragnar, virginia]
+c31:
+  title:
+    en: Coup
+  narrator: Darrow
+  characters: [adrius, darrow, karnus, nero, orion, pax-telemanus, pliny, sevro, virginia]
+c32:
+  title:
+    en: Die Young
+  narrator: Darrow
+  characters: [cassius, darrow, daxo, kavax, pliny, quinn, roque, tactus, theodora, victra, virginia]
+c33:
+  title:
+    en: A Dance
+  narrator: Darrow
+  characters: [darrow, eo, ragnar, virginia]
+c34:
+  title:
+    en: Blood Brothers
+  narrator: Darrow
+  characters: [ares, dancer, darrow, eo, lorn, pliny, ragnar, tactus, virginia]
+c35:
+  title:
+    en: Teatime
+  narrator: Darrow
+  characters: [adrius, darrow, lorn, moira, nero, pebble, pliny, ragnar, roque, sevro, victra, virginia]
+c36:
+  title:
+    en: Lord of War
+  narrator: Darrow
+  characters: [adrius, agrippina, aja, ares, cassius, darrow, fitchner, karnus, lorn, magnus, nero, octavia,
+    orion, pax-telemanus, pliny, quinn, ragnar, roque, sevro, tactus, theodora, victra]
+c37:
+  title:
+    en: War
+  narrator: Darrow
+  characters: [ares, darrow, roque, sevro, virginia]
+c38:
+  title:
+    en: The Iron Rain
+  narrator: Darrow
+  characters: [agrippina, darrow, eo, kavax, octavia, orion, pax-telemanus, ragnar, roque, sevro, victra,
+    virginia]
+c39:
+  title:
+    en: At the Wall
+  narrator: Darrow
+  characters: [aja, ares, cassius, darrow, karnus, lorn, nero, octavia, ragnar, roque, sevro, virginia]
+c40:
+  title:
+    en: Mud
+  narrator: Darrow
+  characters: [clown, cyriana, darrow, pebble, ragnar, screwface, sevro]
+c41:
+  title:
+    en: Achilles
+  narrator: Darrow
+  characters: [aja, cassius, clown, cyriana, darrow, fitchner, karnus, octavia, pebble, ragnar, screwface,
+    sevro, virginia]
+c42:
+  title:
+    en: Death of a Gold
+  narrator: Darrow
+  characters: [aja, ares, darrow, eo, fitchner, karnus, octavia, sevro, virginia]
+c43:
+  title:
+    en: The Sea
+  narrator: Darrow
+  characters: [adrius, agrippina, ares, cassius, darrow, eo, fitchner, julia, julian, lorn, nero, octavia,
+    roque, sevro, victra, virginia]
+c44:
+  title:
+    en: The Poet
+  narrator: Darrow
+  characters: [ares, clown, cyriana, darrow, daxo, pebble, quinn, roque, sevro, tactus, virginia]
+c45:
+  title:
+    en: Gifts
+  narrator: Darrow
+  characters: [adrius, ares, darrow, evey, fitchner, harmony, mickey, octavia, ragnar, sevro, victra]
+c46:
+  title:
+    en: Brotherhood
+  narrator: Darrow
+  characters: [ares, dancer, darrow, fitchner, harmony, mickey, nero, octavia, sevro, titus, virginia]
+c47:
+  title:
+    en: Free
+  narrator: Darrow
+  characters: [darrow, eo, ragnar]
+c48:
+  title:
+    en: The Magistrate
+  narrator: Darrow
+  characters: [darrow, eo, kieran, ragnar, virginia]
+c49:
+  title:
+    en: Why We Sing
+  narrator: Darrow
+  characters: [darrow, eo, kieran, nero, sevro, virginia]
+c50:
+  title:
+    en: The Deep
+  narrator: Darrow
+  characters: [alia, ares, darrow, eo, nero, ragnar, sevro, titus, virginia]
+c51:
+  title:
+    en: Golden Son
+  narrator: Darrow
+  characters: [adrius, agrippina, aja, antonia, ares, cassius, darrow, eo, fitchner, karnus, lilath, lorn,
+    nero, octavia, ragnar, roque, sevro, victra, virginia, vixus]

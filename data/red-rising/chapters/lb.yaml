@@ -1,0 +1,193 @@
+# Chaque section de Light Bringer : titre, narrateur, personnages nommés et résumé (voir docs/data.md).
+# Écrit aussi par l'éditeur de résumés : un commentaire placé entre deux chapitres serait perdu.
+# Personnages : Pré-rempli le 29 novembre 2026 à partir de résumés de chapitres générés par un modèle de langue : à vérifier au fil des lectures.
+# Titres et narrateurs : à ajouter quand Eric y sera rendu dans sa lecture.
+c1:
+  characters: [ares, atalantia, atlas, cassius, darrow, lysander, pax, sevro, thraxa, victra, virginia]
+c2:
+  characters: [ares, atlas, cassius, darrow, diomedes, lysander, pax, screwface, sevro, virginia]
+c3:
+  characters: [atlas, cassius, colloway, darrow, dido, helios, kieran, pax, ragnar, regulus, rhonna, screwface,
+    sefi, sevro, thraxa, virginia]
+c4:
+  characters: [apollonius, ares, atalantia, cassius, colloway, darrow, fitchner, screwface, sevro, thraxa,
+    virginia]
+c5:
+  characters: [apollonius, atalantia, cicero, darrow, glirastes, kalindora, lysander, pytha, rhone, tharsus]
+c6:
+  characters: [apollonius, cassius, darrow, sevro]
+c7:
+  characters: [ajax, apollonius, atalantia, atlas, cassius, cicero, darrow, diomedes, glirastes, helios,
+    julia, lysander, tharsus]
+c8:
+  characters: [apollonius, cassius, darrow, lysander, sevro]
+c9:
+  characters: [apollonius, asmodeus, cassius, darrow, julia, lysander, sevro]
+c10:
+  characters: [apollonius, atalantia, atlas, glirastes, julia, lysander, pytha, rhone, tharsus]
+c11:
+  characters: [apollonius, ares, cassius, clown, darrow, fitchner, lilath, pebble, sevro, victra, virginia]
+c12:
+  characters: [lyria, pax, volga]
+c13:
+  characters: [darrow, liam, lyria, pax, regulus, virginia]
+c14:
+  characters: [darrow, kavax, lyria, lysander, orion, pax, regulus, victra, virginia]
+c15:
+  characters: [ajax, apollonius, atalantia, atlas, glirastes, lysander, tharsus]
+c16:
+  characters: [ajax, apollonius, atalantia, atlas, dido, diomedes, helios, lysander]
+c17:
+  characters: [ajax, apollonius, asmodeus, atalantia, cicero, darrow, glirastes, julia, kalindora, lysander]
+c18:
+  characters: [colloway, darrow, lysander, screwface, sevro, thraxa, victra, virginia]
+c19:
+  characters: [apollonius, darrow, deanna, eo, holiday, kavax, lysander, sevro, thraxa, victra, virginia]
+c20:
+  characters: [apollonius, atalantia, cicero, colloway, dido, diomedes, helios, holiday, julia, kavax,
+    niobe, victra, virginia]
+c21:
+  characters: [colloway, diomedes, lysander, niobe, victra, virginia]
+c22:
+  characters: [ajax, apollonius, atalantia, helios, julia, lysander, rhone]
+c23:
+  characters: [holiday, kavax, lysander, virginia]
+c24:
+  characters: [ajax, lysander, rhone]
+c25:
+  characters: [ajax, apollonius, cicero, diomedes, holiday, kavax, lysander, virginia]
+c26:
+  characters: [apollonius, cicero, holiday, kavax, lysander, virginia]
+c27:
+  characters: [apollonius, cicero, darrow, holiday, valdir, virginia]
+c28:
+  characters: [ajax, apollonius, atalantia, cicero, diomedes, lysander, rhone, victra, virginia]
+c29:
+  characters: [colloway, holiday, niobe, screwface, valdir, victra, virginia]
+c30:
+  characters: [ajax, apollonius, cicero, diomedes, glirastes, lysander, rhone, thraxa, victra]
+c31:
+  characters: [ajax, cicero, darrow, holiday, kavax, lysander, sevro, thraxa, victra, virginia]
+c32:
+  characters: [ajax, apollonius, atalantia, atlas, cicero, holiday, kavax, lysander, niobe, thraxa, victra,
+    virginia]
+c33:
+  characters: [apollonius, atalantia, darrow, dido, diomedes, julia, lysander, pytha, victra]
+c34:
+  characters: [cassius, colloway, darrow, kavax, pax, screwface, sevro, thraxa, victra, virginia]
+c35:
+  characters: [cassius, darrow, electra, lyria, pax, regulus, sevro, victra, virginia]
+c36:
+  characters: [atalantia, cicero, dido, diomedes, helios, julia, lysander, pytha, rhone]
+c37:
+  characters: [apollonius, atlas, cassius, darrow, ephraim, lilath, lyria, lysander, pax, regulus, sevro,
+    virginia, volga]
+c38:
+  characters: [alexandar, dancer, darrow, orion, regulus, sevro, theodora, virginia]
+c39:
+  characters: [ares, darrow, fitchner, lyria, regulus, romulus, sevro]
+c40:
+  characters: [darrow, figment, lyria, ragnar, sevro, virginia, volga]
+c41:
+  characters: [ares, cassius, darrow, fitchner, lysander, regulus, sevro]
+c42:
+  characters: [ares, cassius, darrow, lyria, lysander, octavia, sevro, volga]
+c43:
+  characters: [atlas, diomedes, helios, lysander]
+c44:
+  characters: [diomedes, helios, lysander]
+c45:
+  characters: [atalantia, atlas, dido, diomedes, helios, lysander, rhone]
+c46:
+  characters: [cassius, darrow, diomedes, sevro]
+c47:
+  characters: [atalantia, atlas, darrow, dido, diomedes, helios, lysander, octavia, ragnar, rhone, sefi,
+    xenophon]
+c48:
+  characters: [ares, cassius, darrow, diomedes, fitchner, harmony, julian, karnus, lyria, lysander, octavia,
+    quinn, ragnar, sevro, victra, virginia]
+c49:
+  characters: [atlas, darrow, diomedes, lysander, ragnar, sefi, volga]
+c50:
+  characters: [atalantia, atlas, diomedes, lysander, volga]
+c51:
+  characters: [cassius, darrow, diomedes, lyria, sevro]
+c52:
+  characters: [cassius, darrow, diomedes, sevro]
+c53:
+  characters: [cassius, darrow, diomedes, lyria, marius, sefi, sevro]
+c54:
+  characters: [cassius, darrow, diomedes, sevro]
+c55:
+  characters: [cassius, darrow, ragnar, sefi]
+c56:
+  characters: [darrow, diomedes, lyria, ragnar, sefi, sevro]
+c57:
+  characters: [ares, fitchner, lyria, sevro, victra, volga]
+c58:
+  characters: [ares, cassius, darrow, diomedes, lyria, sevro, volga]
+c59:
+  characters: [ares, darrow, diomedes, eo, lyria, pax, romulus, sevro]
+c60:
+  characters: [ares, darrow, diomedes, eo, fitchner, ragnar, romulus]
+c61:
+  characters: [atalantia, atlas, cassius, darrow, dido, diomedes, helios, lysander, octavia]
+c62:
+  characters: [ares, atlas, cassius, dancer, darrow, diomedes, fitchner, pax, sevro]
+c63:
+  characters: [atlas, darrow, lyria, ragnar, rhonna, sevro, victra, volga]
+c64:
+  characters: [ajax, atlas, cicero, glirastes, julia, lysander, pytha, rhone]
+c65:
+  characters: [cassius, darrow, diomedes, lyria, sevro, volga]
+c66:
+  characters: [cassius, darrow, lyria, ragnar, volga]
+c67:
+  characters: [atlas, darrow, ephraim, figment, harmony, lyria, ragnar, sevro, victra, volga]
+c68:
+  characters: [atlas, darrow, lyria, sevro, volga]
+c69:
+  characters: [lyria, ragnar, volga]
+c70:
+  characters: [atlas, darrow, ephraim, lyria, volga]
+c71:
+  characters: [cassius, darrow, ragnar, sefi, sevro]
+c72:
+  characters: [cassius, darrow, sevro]
+c73:
+  characters: [atlas, cassius, darrow, diomedes, eo, lorn, sevro, volga]
+c74:
+  characters: [cassius, darrow, diomedes, sevro]
+c75:
+  characters: [darrow, lyria, volga]
+c76:
+  characters: [atalantia, atlas, cassius, darrow, diomedes, ragnar, sevro, volga]
+c77:
+  characters: [alexandar, cassius, colloway, darrow, diomedes, fitchner, lorn, lyria, lysander, orion,
+    ragnar, sefi, sevro, tactus, volga]
+c78:
+  characters: [cassius, darrow, diomedes, julian, ragnar, sevro, volga]
+c79:
+  characters: [atlas, cicero, diomedes, lysander, rhone]
+c80:
+  characters: [atlas, cassius, darrow, diomedes, lysander, octavia, sevro]
+c81:
+  characters: [atalantia, atlas, cassius, darrow, diomedes, lysander]
+c82:
+  characters: [alexandar, atalantia, atlas, cassius, darrow, diomedes, lorn, lysander, octavia, romulus,
+    virginia]
+c83:
+  characters: [atlas, cassius, darrow, diomedes, julian, lysander, octavia, pytha, rhone]
+c84:
+  characters: [atalantia, atlas, cassius, darrow, diomedes, lysander, pytha, rhone]
+c85:
+  characters: [atlas, cassius, darrow, diomedes, lysander]
+c86:
+  characters: [atalantia, atlas, cassius, darrow, diomedes, lysander]
+c87:
+  characters: [atlas, cassius, darrow, diomedes, lysander]
+c88:
+  characters: [ares, atlas, cassius, cicero, julia, lysander, pytha]
+c89:
+  characters: [ares, cassius, darrow, diomedes, fitchner, lyria, lysander, pax, pytha, sevro, virginia,
+    volga]

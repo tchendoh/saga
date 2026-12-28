@@ -1,47 +1,229 @@
-# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Chaque section de Red Rising : titre, narrateur, personnages nommés et résumé (voir docs/data.md).
+# Écrit aussi par l'éditeur de résumés : un commentaire placé entre deux chapitres serait perdu.
+# Personnages : Pré-rempli le 29 novembre 2026 à partir de résumés de chapitres générés par un modèle de langue : à vérifier au fil des lectures.
+# Titres et narrateurs : d'après chapter-summaries.com. TODO : vérifier dans le livre.
 # Le titre de l'édition française reste à ajouter (`fr`).
-p: { narrator: Darrow }
-c1: { title: { en: "Helldiver" }, narrator: Darrow }
-c2: { title: { en: "The Township" }, narrator: Darrow }
-c3: { title: { en: "The Laurel" }, narrator: Darrow }
-c4: { title: { en: "The Gift" }, narrator: Darrow }
-c5: { title: { en: "The First Song" }, narrator: Darrow }
-c6: { title: { en: "The Martyr" }, narrator: Darrow }
-c7: { title: { en: "Lazarus" }, narrator: Darrow }
-c8: { title: { en: "Dancer" }, narrator: Darrow }
-c9: { title: { en: "The Lie" }, narrator: Darrow }
-c10: { title: { en: "The Carver" }, narrator: Darrow }
-c11: { title: { en: "Mad" }, narrator: Darrow }
-c12: { title: { en: "The Carving" }, narrator: Darrow }
-c13: { title: { en: "Bad Things" }, narrator: Darrow }
-c14: { title: { en: "Andromedus" }, narrator: Darrow }
-c15: { title: { en: "The Testing" }, narrator: Darrow }
-c16: { title: { en: "The Institute" }, narrator: Darrow }
-c17: { title: { en: "The Draft" }, narrator: Darrow }
-c18: { title: { en: "Classmates" }, narrator: Darrow }
-c19: { title: { en: "The Passage" }, narrator: Darrow }
-c20: { title: { en: "The House Mars" }, narrator: Darrow }
-c21: { title: { en: "Our Dominion" }, narrator: Darrow }
-c22: { title: { en: "The Tribes" }, narrator: Darrow }
-c23: { title: { en: "Fracture" }, narrator: Darrow }
-c24: { title: { en: "Titus's War" }, narrator: Darrow }
-c25: { title: { en: "Tribal War" }, narrator: Darrow }
-c26: { title: { en: "Mustang" }, narrator: Darrow }
-c27: { title: { en: "The House of Rage" }, narrator: Darrow }
-c28: { title: { en: "My Brother" }, narrator: Darrow }
-c29: { title: { en: "Unity" }, narrator: Darrow }
-c30: { title: { en: "House Diana" }, narrator: Darrow }
-c31: { title: { en: "The Fall of Mustang" }, narrator: Darrow }
-c32: { title: { en: "Antonia" }, narrator: Darrow }
-c33: { title: { en: "Apologies" }, narrator: Darrow }
-c34: { title: { en: "The Northwoods" }, narrator: Darrow }
-c35: { title: { en: "Oathbreakers" }, narrator: Darrow }
-c36: { title: { en: "A Second Test" }, narrator: Darrow }
-c37: { title: { en: "South" }, narrator: Darrow }
-c38: { title: { en: "The Fall of Apollo" }, narrator: Darrow }
-c39: { title: { en: "The Proctor's Bounty" }, narrator: Darrow }
-c40: { title: { en: "Paradigm" }, narrator: Darrow }
-c41: { title: { en: "The Jackal" }, narrator: Darrow }
-c42: { title: { en: "War on Heaven" }, narrator: Darrow }
-c43: { title: { en: "The Last Test" }, narrator: Darrow }
-c44: { title: { en: "Rise" }, narrator: Darrow }
+p:
+  narrator: Darrow
+c1:
+  title:
+    en: Helldiver
+  narrator: Darrow
+  characters: [darrow, eo, kieran]
+c2:
+  title:
+    en: The Township
+  narrator: Darrow
+  characters: [darrow, eo, kieran, octavia]
+c3:
+  title:
+    en: The Laurel
+  narrator: Darrow
+  characters: [ares, dancer, darrow, eo, nero]
+c4:
+  title:
+    en: The Gift
+  narrator: Darrow
+  characters: [darrow, eo]
+c5:
+  title:
+    en: The First Song
+  narrator: Darrow
+  characters: [darrow, eo, nero]
+c6:
+  title:
+    en: The Martyr
+  narrator: Darrow
+  characters: [darrow, eo, kieran]
+c7:
+  title:
+    en: Lazarus
+  narrator: Darrow
+  characters: [ares, dancer, darrow, eo, harmony]
+c8:
+  title:
+    en: Dancer
+  narrator: Darrow
+  characters: [ares, dancer, darrow, eo, harmony]
+c9:
+  title:
+    en: The Lie
+  narrator: Darrow
+  characters: [dancer, darrow, eo]
+c10:
+  title:
+    en: The Carver
+  narrator: Darrow
+  characters: [ares, dancer, darrow, eo, harmony, mickey]
+c11:
+  title:
+    en: Mad
+  narrator: Darrow
+  characters: [ares, dancer, darrow, eo, mickey]
+c12:
+  title:
+    en: The Carving
+  narrator: Darrow
+  characters: [dancer, darrow, evey, harmony, mickey]
+c13:
+  title:
+    en: Bad Things
+  narrator: Darrow
+  characters: [ares, dancer, darrow, eo]
+c14:
+  title:
+    en: Andromedus
+  narrator: Darrow
+  characters: [dancer, darrow]
+c15:
+  title:
+    en: The Testing
+  narrator: Darrow
+  characters: [antonia, cassius, dancer, darrow, eo, tiberius]
+c16:
+  title:
+    en: The Institute
+  narrator: Darrow
+  characters: [dancer, darrow, eo, evey, harmony, julian, nero, sevro]
+c17:
+  title:
+    en: The Draft
+  narrator: Darrow
+  characters: [darrow, fitchner, lorn]
+c18:
+  title:
+    en: Classmates
+  narrator: Darrow
+  characters: [antonia, cassius, clown, cyriana, darrow, eo, julian, pebble, quinn, roque, screwface,
+    titus]
+c19:
+  title:
+    en: The Passage
+  narrator: Darrow
+  characters: [darrow, eo, fitchner, julian]
+c20:
+  title:
+    en: The House Mars
+  narrator: Darrow
+  characters: [antonia, cassius, darrow, fitchner, julian, roque, titus]
+c21:
+  title:
+    en: Our Dominion
+  narrator: Darrow
+  characters: [cassius, darrow, fitchner, sevro, titus]
+c22:
+  title:
+    en: The Tribes
+  narrator: Darrow
+  characters: [antonia, cassius, darrow, fitchner, quinn, roque, sevro, titus, vixus]
+c23:
+  title:
+    en: Fracture
+  narrator: Darrow
+  characters: [antonia, cassius, cyriana, darrow, quinn, roque, sevro, titus, vixus]
+c24:
+  title:
+    en: Titus's War
+  narrator: Darrow
+  characters: [cassius, darrow, julian, quinn, roque, titus, vixus]
+c25:
+  title:
+    en: Tribal War
+  narrator: Darrow
+  characters: [antonia, cassius, darrow, eo, fitchner, quinn, roque, titus, vixus]
+c26:
+  title:
+    en: Mustang
+  narrator: Darrow
+  characters: [cassius, darrow, pax-telemanus, quinn, roque, sevro, titus, virginia]
+c27:
+  title:
+    en: The House of Rage
+  narrator: Darrow
+  characters: [adrius, antonia, cassius, darrow, pax-telemanus, roque, sevro, titus, virginia]
+c28:
+  title:
+    en: My Brother
+  narrator: Darrow
+  characters: [antonia, dancer, darrow, roque, titus]
+c29:
+  title:
+    en: Unity
+  narrator: Darrow
+  characters: [cassius, darrow, eo, fitchner, julian, nero, quinn, roque, titus]
+c30:
+  title:
+    en: House Diana
+  narrator: Darrow
+  characters: [antonia, cassius, clown, cyriana, darrow, julian, pebble, screwface, sevro, tactus, titus]
+c31:
+  title:
+    en: The Fall of Mustang
+  narrator: Darrow
+  characters: [darrow, pax-telemanus, quinn, sevro, virginia, vixus]
+c32:
+  title:
+    en: Antonia
+  narrator: Darrow
+  characters: [antonia, cassius, darrow, fitchner, julian, lilath, roque, sevro, tactus, vixus]
+c33:
+  title:
+    en: Apologies
+  narrator: Darrow
+  characters: [cassius, dancer, darrow, eo, julian, lilath, nero, roque, sevro, titus]
+c34:
+  title:
+    en: The Northwoods
+  narrator: Darrow
+  characters: [adrius, cassius, darrow, eo, fitchner, lorn, nero, virginia]
+c35:
+  title:
+    en: Oathbreakers
+  narrator: Darrow
+  characters: [cassius, darrow, pax-telemanus, sevro, virginia]
+c36:
+  title:
+    en: A Second Test
+  narrator: Darrow
+  characters: [darrow, pax-telemanus, tactus, virginia]
+c37:
+  title:
+    en: South
+  narrator: Darrow
+  characters: [cassius, darrow, julian, tactus, virginia]
+c38:
+  title:
+    en: The Fall of Apollo
+  narrator: Darrow
+  characters: [cassius, darrow, pax-telemanus, sevro, tactus, virginia]
+c39:
+  title:
+    en: The Proctor's Bounty
+  narrator: Darrow
+  characters: [dancer, darrow, fitchner, sevro]
+c40:
+  title:
+    en: Paradigm
+  narrator: Darrow
+  characters: [cassius, darrow, fitchner, pax-telemanus, virginia]
+c41:
+  title:
+    en: The Jackal
+  narrator: Darrow
+  characters: [adrius, darrow, fitchner, nero, pax-telemanus, virginia]
+c42:
+  title:
+    en: War on Heaven
+  narrator: Darrow
+  characters: [cassius, cyriana, darrow, fitchner, lilath, sevro, virginia]
+c43:
+  title:
+    en: The Last Test
+  narrator: Darrow
+  characters: [antonia, cassius, darrow, eo, fitchner, julian, lilath, nero, quinn, roque, sevro, tactus,
+    virginia, vixus]
+c44:
+  title:
+    en: Rise
+  narrator: Darrow
+  characters: [cassius, dancer, darrow, eo, karnus, lorn, nero, sevro, tactus, virginia]

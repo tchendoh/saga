@@ -73,9 +73,9 @@ Reprises de l'ancien site, à reconsidérer au moment de concevoir l'app.
   2. Lieux : aucun modèle pour l'instant ; un lieu n'existe que comme siège ou région d'une fiche de groupe. À concevoir avec l'onglet Lexique.
   3. Personnages manquants : Weed, Harnassus, Gorgo, les élèves de l'Institut (Lea, Tamara, Milia…).
   4. Faits marquants pour se rappeler d'un personnage.
-- **Présences par chapitre** : un fichier par tome, organisé par chapitre (`data/red-rising/appearances/gs.yaml` : `c1: [darrow, sevro]`), que le build inverse pour chaque fiche. Pré-rempli à partir des résumés de chapitres, puis vérifié.
+- **Présences par chapitre** : le champ `characters` de chaque chapitre (`data/red-rising/chapters/gs.yaml`), que le build inverse pour chaque fiche. Pré-rempli à partir des résumés de chapitres, puis vérifié.
   - Les fichiers notent tout personnage nommé, présent ou non (décidé le 29 novembre 2026). « Vu pour la dernière fois » demanderait de distinguer les présents des simples mentions (Eo, morte au chapitre 6, est nommée jusqu'au chapitre 44) : à décider si on le construit.
-  - Les six tomes sont pré-remplis (`appearances/rr.yaml` à `lb.yaml`). À partir d’Iron Gold, « Pax » désigne le fils de Darrow. Attention : « the Pax » est aussi un vaisseau, que le pré-remplissage a pu confondre avec Pax au Telemanus.
+  - Les six tomes sont pré-remplis (`chapters/rr.yaml` à `lb.yaml`). À partir d’Iron Gold, « Pax » désigne le fils de Darrow. Attention : « the Pax » est aussi un vaisseau, que le pré-remplissage a pu confondre avec Pax au Telemanus.
   - Recherche : les personnages présents au chapitre en cours passent en tête, puis ceux vus récemment.
   - Une présence au chapitre 42 est visible dès le chapitre 42. Rien d'après la position du lecteur n'est utilisé, ni pour l'affichage ni pour le classement, et le nombre total d'apparitions n'est jamais montré, pour ne pas laisser deviner une mort.
   - Un personnage déguisé ou à l'identité cachée est noté sous l'identité que le lecteur perçoit, sinon sa présence révèlerait le secret.

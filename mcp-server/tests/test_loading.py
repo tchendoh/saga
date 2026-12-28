@@ -3,6 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
+from app.chapters import Chapter
 from app.character import Character
 from app.loading import find_first_mentions, find_problems
 from app.series import Book
@@ -21,7 +22,7 @@ def test_introduction_is_deduced_from_the_first_mention():
 
 def test_unknown_position_is_a_problem(red_rising):
     paul = Character(id="paul", introduced="rr:c999", names=[{"value": "Paul", "since": "rr"}])
-    data = red_rising.model_copy(update={"characters": {"paul": paul}})
+    data = red_rising.model_copy(update={"characters": {"paul": paul}, "chapters": {}})
     assert find_problems(data) == ["paul : position inconnue « rr:c999 »"]
 
 
@@ -37,5 +38,10 @@ def test_opening_section_cannot_use_a_reserved_code():
 
 def test_undeclared_group_kind_is_a_problem(red_rising):
     series = red_rising.series.model_copy(update={"groupKinds": []})
-    data = red_rising.model_copy(update={"series": series, "characters": {}})
+    data = red_rising.model_copy(update={"series": series, "characters": {}, "chapters": {}})
     assert "groupe mars : sorte inconnue « school-house »" in find_problems(data)
+
+
+def test_unknown_character_in_a_chapter_is_a_problem(red_rising):
+    data = red_rising.model_copy(update={"chapters": {"rr:c1": Chapter(characters=["darow"])}})
+    assert find_problems(data) == ["chapitre rr:c1 : personnage inconnu « darow »"]

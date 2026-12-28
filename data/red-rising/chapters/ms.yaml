@@ -1,69 +1,352 @@
-# Titre et narrateur de chaque section, d'après chapter-summaries.com. TODO : vérifier dans le livre.
+# Chaque section de Morning Star : titre, narrateur, personnages nommés et résumé (voir docs/data.md).
+# Écrit aussi par l'éditeur de résumés : un commentaire placé entre deux chapitres serait perdu.
+# Personnages : Pré-rempli le 29 novembre 2026 à partir de résumés de chapitres générés par un modèle de langue : à vérifier au fil des lectures.
+# Titres et narrateurs : d'après chapter-summaries.com. TODO : vérifier dans le livre.
 # Le titre de l'édition française reste à ajouter (`fr`).
-p: { narrator: Darrow }
-c1: { title: { en: "Only the Dark" }, narrator: Darrow }
-c2: { title: { en: "Prisoner L17L6363" }, narrator: Darrow }
-c3: { title: { en: "Snakebite" }, narrator: Darrow }
-c4: { title: { en: "Cell 2187" }, narrator: Darrow }
-c5: { title: { en: "Plan C" }, narrator: Darrow }
-c6: { title: { en: "Victims" }, narrator: Darrow }
-c7: { title: { en: "Bumblebees" }, narrator: Darrow }
-c8: { title: { en: "Home" }, narrator: Darrow }
-c9: { title: { en: "The City of Ares" }, narrator: Darrow }
-c10: { title: { en: "The War" }, narrator: Darrow }
-c11: { title: { en: "My People" }, narrator: Darrow }
-c12: { title: { en: "The Julii" }, narrator: Darrow }
-c13: { title: { en: "Howlers" }, narrator: Darrow }
-c14: { title: { en: "The Vampire Moon" }, narrator: Darrow }
-c15: { title: { en: "The Hunt" }, narrator: Darrow }
-c16: { title: { en: "Paramour" }, narrator: Darrow }
-c17: { title: { en: "Killing Golds" }, narrator: Darrow }
-c18: { title: { en: "Abyss" }, narrator: Darrow }
-c19: { title: { en: "Pressure" }, narrator: Darrow }
-c20: { title: { en: "Dissent" }, narrator: Darrow }
-c21: { title: { en: "Quicksilver" }, narrator: Darrow }
-c22: { title: { en: "The Weight of Ares" }, narrator: Darrow }
-c23: { title: { en: "The Tide" }, narrator: Darrow }
-c24: { title: { en: "Hic Sunt Leones" }, narrator: Darrow }
-c25: { title: { en: "Exodus" }, narrator: Darrow }
-c26: { title: { en: "The Ice" }, narrator: Darrow }
-c27: { title: { en: "Bay of Laughter" }, narrator: Darrow }
-c28: { title: { en: "Feast" }, narrator: Darrow }
-c29: { title: { en: "Hunters" }, narrator: Darrow }
-c30: { title: { en: "The Quiet" }, narrator: Darrow }
-c31: { title: { en: "The Pale Queen" }, narrator: Darrow }
-c32: { title: { en: "No Man's Land" }, narrator: Darrow }
-c33: { title: { en: "Gods and Men" }, narrator: Darrow }
-c34: { title: { en: "Godkillers" }, narrator: Darrow }
-c35: { title: { en: "The Light" }, narrator: Darrow }
-c36: { title: { en: "Swill" }, narrator: Darrow }
-c37: { title: { en: "The Last Eagle" }, narrator: Darrow }
-c38: { title: { en: "The Bill" }, narrator: Darrow }
-c39: { title: { en: "The Heart" }, narrator: Darrow }
-c40: { title: { en: "Yellow Sea" }, narrator: Darrow }
-c41: { title: { en: "The Moon Lord" }, narrator: Darrow }
-c42: { title: { en: "The Poet" }, narrator: Darrow }
-c43: { title: { en: "Here Again" }, narrator: Darrow }
-c44: { title: { en: "The Lucky Ones" }, narrator: Darrow }
-c45: { title: { en: "The Battle of Ilium" }, narrator: Darrow }
-c46: { title: { en: "Helldiver" }, narrator: Darrow }
-c47: { title: { en: "Hell" }, narrator: Darrow }
-c48: { title: { en: "Imperator" }, narrator: Darrow }
-c49: { title: { en: "Colossus" }, narrator: Darrow }
-c50: { title: { en: "Thunder and Lightning" }, narrator: Darrow }
-c51: { title: { en: "Pandora" }, narrator: Darrow }
-c52: { title: { en: "Teeth" }, narrator: Darrow }
-c53: { title: { en: "Silence" }, narrator: Darrow }
-c54: { title: { en: "The Goblin and the Gold" }, narrator: Darrow }
-c55: { title: { en: "The Ignoble House Barca" }, narrator: Darrow }
-c56: { title: { en: "In Time" }, narrator: Darrow }
-c57: { title: { en: "Luna" }, narrator: Darrow }
-c58: { title: { en: "Fading Light" }, narrator: Darrow }
-c59: { title: { en: "The Lion of Mars" }, narrator: Darrow }
-c60: { title: { en: "Dragon's Maw" }, narrator: Darrow }
-c61: { title: { en: "The Red" }, narrator: Darrow }
-c62: { title: { en: "Omnis Vir Lupus" }, narrator: Darrow }
-c63: { title: { en: "Silence" }, narrator: Darrow }
-c64: { title: { en: "Hail" }, narrator: Darrow }
-c65: { title: { en: "The Vale" }, narrator: Darrow }
-e: { narrator: Darrow }
+p:
+  narrator: Darrow
+  characters: [adrius, ares, dancer, darrow, ragnar, roque, sevro, virginia]
+c1:
+  title:
+    en: Only the Dark
+  narrator: Darrow
+  characters: [adrius, ares, darrow, julian, lorn, octavia, pax-telemanus, quinn, ragnar, sevro, tactus,
+    virginia]
+c2:
+  title:
+    en: Prisoner L17L6363
+  narrator: Darrow
+  characters: [adrius, aja, antonia, ares, cassius, darrow, mickey]
+c3:
+  title:
+    en: Snakebite
+  narrator: Darrow
+  characters: [ares, darrow, eo, holiday, sevro, trigg]
+c4:
+  title:
+    en: Cell 2187
+  narrator: Darrow
+  characters: [darrow, holiday, sevro, titus, trigg, victra, vixus]
+c5:
+  title:
+    en: Plan C
+  narrator: Darrow
+  characters: [darrow, holiday, trigg, victra, vixus]
+c6:
+  title:
+    en: Victims
+  narrator: Darrow
+  characters: [adrius, aja, cassius, darrow, holiday, trigg, victra]
+c7:
+  title:
+    en: Bumblebees
+  narrator: Darrow
+  characters: [ares, darrow, holiday, ragnar, sevro, victra]
+c8:
+  title:
+    en: Home
+  narrator: Darrow
+  characters: [dancer, darrow, eo, fitchner, harmony, holiday, kieran, ragnar, sevro, theodora, victra]
+c9:
+  title:
+    en: The City of Ares
+  narrator: Darrow
+  characters: [cassius, clown, darrow, eo, fitchner, kieran, mickey, pebble, ragnar, sevro]
+c10:
+  title:
+    en: The War
+  narrator: Darrow
+  characters: [adrius, dancer, darrow, harmony, mickey, roque, sevro, theodora, virginia]
+c11:
+  title:
+    en: My People
+  narrator: Darrow
+  characters: [dancer, darrow, eo, evey, fitchner, lorn, mickey, ragnar, sevro, theodora, virginia]
+c12:
+  title:
+    en: The Julii
+  narrator: Darrow
+  characters: [adrius, antonia, ares, darrow, eo, mickey, roque, trigg, victra, virginia]
+c13:
+  title:
+    en: Howlers
+  narrator: Darrow
+  characters: [adrius, dancer, darrow, harmony, holiday, mickey, ragnar, regulus, sevro, victra]
+c14:
+  title:
+    en: The Vampire Moon
+  narrator: Darrow
+  characters: [clown, darrow, nero, pebble, ragnar, regulus, sevro, victra, virginia]
+c15:
+  title:
+    en: The Hunt
+  narrator: Darrow
+  characters: [darrow, harmony, pebble, ragnar, regulus, sevro, victra, virginia]
+c16:
+  title:
+    en: Paramour
+  narrator: Darrow
+  characters: [ares, cassius, clown, darrow, daxo, fitchner, kavax, moira, ragnar, regulus, sevro, victra,
+    virginia]
+c17:
+  title:
+    en: Killing Golds
+  narrator: Darrow
+  characters: [cassius, clown, darrow, daxo, kavax, moira, orion, pax-telemanus, pebble, ragnar, regulus,
+    sevro, victra, virginia]
+c18:
+  title:
+    en: Abyss
+  narrator: Darrow
+  characters: [cassius, clown, darrow, holiday, kavax, orion, pax-telemanus, pebble, ragnar, regulus,
+    sevro, victra, virginia]
+c19:
+  title:
+    en: Pressure
+  narrator: Darrow
+  characters: [clown, darrow, holiday, pebble, ragnar, roque, sevro, tactus, victra]
+c20:
+  title:
+    en: Dissent
+  narrator: Darrow
+  characters: [adrius, ares, darrow, holiday, kavax, nero, orion, pax-telemanus, ragnar, regulus, roque,
+    sevro, victra, virginia]
+c21:
+  title:
+    en: Quicksilver
+  narrator: Darrow
+  characters: [adrius, ares, darrow, fitchner, mickey, orion, pax-telemanus, quinn, regulus, sevro, virginia]
+c22:
+  title:
+    en: The Weight of Ares
+  narrator: Darrow
+  characters: [darrow, eo, regulus, sevro]
+c23:
+  title:
+    en: The Tide
+  narrator: Darrow
+  characters: [adrius, cassius, darrow, eo, holiday, kavax, nero, ragnar, regulus, screwface, sevro, victra,
+    virginia]
+c24:
+  title:
+    en: Hic Sunt Leones
+  narrator: Darrow
+  characters: [adrius, darrow, eo, holiday, kavax, orion, ragnar, regulus, virginia]
+c25:
+  title:
+    en: Exodus
+  narrator: Darrow
+  characters: [darrow, holiday, kavax, ragnar, regulus, sevro, victra, virginia]
+c26:
+  title:
+    en: The Ice
+  narrator: Darrow
+  characters: [darrow, holiday, ragnar, trigg, virginia]
+c27:
+  title:
+    en: Bay of Laughter
+  narrator: Darrow
+  characters: [aja, cassius, darrow, holiday, ragnar, virginia]
+c28:
+  title:
+    en: Feast
+  narrator: Darrow
+  characters: [cassius, darrow, holiday, ragnar, virginia]
+c29:
+  title:
+    en: Hunters
+  narrator: Darrow
+  characters: [aja, cassius, darrow, holiday, octavia, ragnar, sefi, sevro, trigg, virginia]
+c30:
+  title:
+    en: The Quiet
+  narrator: Darrow
+  characters: [aja, alia, darrow, ragnar, sefi]
+c31:
+  title:
+    en: The Pale Queen
+  narrator: Darrow
+  characters: [aja, alia, cassius, darrow, holiday, ragnar, sefi, virginia]
+c32:
+  title:
+    en: No Man's Land
+  narrator: Darrow
+  characters: [alia, darrow, holiday, ragnar, regulus, sefi, virginia]
+c33:
+  title:
+    en: Gods and Men
+  narrator: Darrow
+  characters: [darrow, holiday, regulus, sefi, virginia]
+c34:
+  title:
+    en: Godkillers
+  narrator: Darrow
+  characters: [alia, darrow, nero, regulus, sefi, sevro, virginia]
+c35:
+  title:
+    en: The Light
+  narrator: Darrow
+  characters: [aja, ares, cassius, darrow, eo, holiday, ragnar, regulus, sefi, sevro, virginia]
+c36:
+  title:
+    en: Swill
+  narrator: Darrow
+  characters: [adrius, cassius, dancer, darrow, daxo, deanna, holiday, kavax, kieran, orion, pax-telemanus,
+    ragnar, sefi, sevro, victra, virginia]
+c37:
+  title:
+    en: The Last Eagle
+  narrator: Darrow
+  characters: [adrius, aja, ares, cassius, dancer, darrow, moira, octavia, virginia]
+c38:
+  title:
+    en: The Bill
+  narrator: Darrow
+  characters: [adrius, cassius, dancer, darrow, holiday, octavia, orion, regulus, roque, sevro, theodora,
+    victra, virginia]
+c39:
+  title:
+    en: The Heart
+  narrator: Darrow
+  characters: [ares, dancer, darrow, deanna, eo, fitchner, regulus, sevro, victra, virginia]
+c40:
+  title:
+    en: Yellow Sea
+  narrator: Darrow
+  characters: [darrow, holiday, orion, romulus, sefi, sevro, virginia]
+c41:
+  title:
+    en: The Moon Lord
+  narrator: Darrow
+  characters: [antonia, darrow, octavia, ragnar, romulus, seraphina, virginia]
+c42:
+  title:
+    en: The Poet
+  narrator: Darrow
+  characters: [antonia, ares, cassius, darrow, octavia, quinn, romulus, roque, virginia]
+c43:
+  title:
+    en: Here Again
+  narrator: Darrow
+  characters: [antonia, cyriana, darrow, kavax, pax-telemanus, romulus, roque, sefi, thraxa, virginia]
+c44:
+  title:
+    en: The Lucky Ones
+  narrator: Darrow
+  characters: [antonia, clown, darrow, holiday, orion, pax-telemanus, pebble, roque, sefi, sevro, victra,
+    virginia]
+c45:
+  title:
+    en: The Battle of Ilium
+  narrator: Darrow
+  characters: [antonia, darrow, orion, pax-telemanus, romulus, roque, victra, virginia]
+c46:
+  title:
+    en: Helldiver
+  narrator: Darrow
+  characters: [dancer, darrow, holiday, orion, pax-telemanus, ragnar, roque, sefi, victra]
+c47:
+  title:
+    en: Hell
+  narrator: Darrow
+  characters: [darrow, holiday, pax-telemanus, roque, sefi, victra, virginia]
+c48:
+  title:
+    en: Imperator
+  narrator: Darrow
+  characters: [darrow, holiday, orion, pax-telemanus, romulus, roque, sefi, sevro, victra, virginia]
+c49:
+  title:
+    en: Colossus
+  narrator: Darrow
+  characters: [antonia, darrow, daxo, holiday, kavax, orion, romulus, roque, sefi, sevro, victra, virginia]
+c50:
+  title:
+    en: Thunder and Lightning
+  narrator: Darrow
+  characters: [antonia, ares, cassius, darrow, eo, fitchner, julian, kavax, quinn, romulus, roque, sevro,
+    thraxa, victra, virginia]
+c51:
+  title:
+    en: Pandora
+  narrator: Darrow
+  characters: [agrippina, antonia, cyriana, darrow, holiday, kavax, octavia, sefi, sevro, victra, virginia]
+c52:
+  title:
+    en: Teeth
+  narrator: Darrow
+  characters: [antonia, cyriana, darrow, octavia, sevro, victra, virginia]
+c53:
+  title:
+    en: Silence
+  narrator: Darrow
+  characters: [adrius, antonia, cassius, darrow, ephraim, holiday, orion, regulus, sefi, trigg, victra,
+    virginia]
+c54:
+  title:
+    en: The Goblin and the Gold
+  narrator: Darrow
+  characters: [ares, cassius, darrow, daxo, eo, fitchner, holiday, kavax, ragnar, sefi, sevro, theodora,
+    thraxa, victra, virginia]
+c55:
+  title:
+    en: The Ignoble House Barca
+  narrator: Darrow
+  characters: [cassius, darrow, fitchner, holiday, kavax, mickey, sefi, sevro, victra, virginia]
+c56:
+  title:
+    en: In Time
+  narrator: Darrow
+  characters: [adrius, darrow, nero, quinn, roque, sevro, tactus, victra, virginia]
+c57:
+  title:
+    en: Luna
+  narrator: Darrow
+  characters: [adrius, cassius, darrow, fitchner, julian, octavia, orion, sefi, sevro, virginia]
+c58:
+  title:
+    en: Fading Light
+  narrator: Darrow
+  characters: [aja, antonia, ares, cassius, darrow, octavia, orion, sevro, virginia]
+c59:
+  title:
+    en: The Lion of Mars
+  narrator: Darrow
+  characters: [adrius, antonia, ares, cassius, darrow, fitchner, lilath, magnus, octavia, sevro, tactus,
+    tharsus, virginia]
+c60:
+  title:
+    en: Dragon's Maw
+  narrator: Darrow
+  characters: [adrius, aja, antonia, cassius, darrow, daxo, kavax, lysander, magnus, moira, octavia, roque,
+    sefi, sevro, victra, virginia]
+c61:
+  title:
+    en: The Red
+  narrator: Darrow
+  characters: [adrius, aja, cassius, darrow, eo, holiday, lysander, octavia, pax-telemanus, quinn, ragnar,
+    sevro, virginia]
+c62:
+  title:
+    en: Omnis Vir Lupus
+  narrator: Darrow
+  characters: [adrius, aja, cassius, darrow, lysander, octavia, sevro, virginia]
+c63:
+  title:
+    en: Silence
+  narrator: Darrow
+  characters: [adrius, cassius, darrow, lilath, lysander, nero, octavia, sevro, victra, virginia]
+c64:
+  title:
+    en: Hail
+  narrator: Darrow
+  characters: [adrius, cassius, darrow, lysander, octavia, sevro, tharsus, virginia]
+c65:
+  title:
+    en: The Vale
+  narrator: Darrow
+  characters: [cassius, dancer, darrow, fitchner, holiday, julian, kavax, kieran, lorn, lysander, magnus,
+    mickey, orion, pax-telemanus, regulus, romulus, sefi, sevro, victra, virginia]
+e:
+  narrator: Darrow
+  characters: [ares, cassius, darrow, eo, fitchner, kavax, octavia, pax, ragnar, sevro, victra, virginia]

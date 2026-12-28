@@ -5,8 +5,9 @@ import json
 import pytest
 from starlette.testclient import TestClient
 
+from app.chapters import Chapter, ChapterTitle, Summary, read_chapters, write_book
 from app.paths import DATA_DIR
-from app.summaries import Summary, read_summaries, save_summary
+from app.summaries import read_summaries, save_summary
 from edit_summaries import clean_title, create_app
 
 
@@ -40,6 +41,31 @@ def test_empty_summary_is_removed_without_touching_the_others(tmp_path, red_risi
         save_summary(tmp_path, red_rising.positions, position, Summary(fr_en="Texte"))
     save_summary(tmp_path, red_rising.positions, "rr:c1", Summary(fr_en="  "))
     assert list(read_summaries(tmp_path, red_rising.positions)) == ["rr:c2"]
+
+
+def test_saving_a_summary_keeps_the_rest_of_the_chapter(tmp_path, red_rising):
+    chapter = Chapter(title=ChapterTitle(en="Helldiver"), narrator="Darrow", characters=["darrow", "eo"])
+    write_book(tmp_path, "rr", {"rr:c1": chapter, "rr:c2": chapter})
+    save_summary(tmp_path, red_rising.positions, "rr:c1", Summary(fr_en="Texte"))
+    save_summary(tmp_path, red_rising.positions, "rr:c1", Summary())
+    assert read_chapters(tmp_path, red_rising.positions) == {"rr:c1": chapter, "rr:c2": chapter}
+
+
+def test_the_real_files_survive_the_editor(tmp_path, red_rising):
+    """Réécrire un vrai fichier redonne exactement le même texte, commentaires du haut compris."""
+    (tmp_path / "chapters").mkdir()
+    for path in (DATA_DIR / "red-rising" / "chapters").glob("*.yaml"):
+        copy = tmp_path / "chapters" / path.name
+        copy.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+        write_book(tmp_path, path.stem, read_chapters(tmp_path, red_rising.positions))
+        assert copy.read_text(encoding="utf-8") == path.read_text(encoding="utf-8")
+
+
+def test_a_chapter_written_twice_is_refused(tmp_path, red_rising):
+    (tmp_path / "chapters").mkdir()
+    (tmp_path / "chapters" / "rr.yaml").write_text("c1:\n  narrator: Darrow\nc1:\n  narrator: Eo\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="deux fois"):
+        read_chapters(tmp_path, red_rising.positions)
 
 
 def test_editor_saves_a_summary(client):
