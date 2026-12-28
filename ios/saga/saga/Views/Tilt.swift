@@ -35,15 +35,9 @@ final class Tilt {
     }
 
     private func target(from motion: CMMotionManager) -> Double? {
-        if let gravity = motion.deviceMotion?.gravity {
-            // On tient un téléphone un peu penché vers l'arrière : y vaut alors environ -0,7.
-            return gravity.x * 80 + (gravity.y + 0.7) * 60
-        }
-        #if targetEnvironment(simulator)
-        // Le simulateur n'a pas de capteur : une main qui balance lentement le téléphone.
-        return sin(Date.now.timeIntervalSinceReferenceDate * 1.2) * 45
-        #else
-        return nil
-        #endif
+        // Sans capteur, comme dans le simulateur, rien ne bouge.
+        guard let gravity = motion.deviceMotion?.gravity else { return nil }
+        // On tient un téléphone un peu penché vers l'arrière : y vaut alors environ -0,7.
+        return gravity.x * 80 + (gravity.y + 0.7) * 60
     }
 }
