@@ -225,12 +225,6 @@ struct ReadingPositionTests {
         #expect(content.section(before: "rr:p") == nil)
         #expect(content.section(after: content.positions.last ?? "") == nil)
     }
-
-    @Test func distanceIsSigned() {
-        #expect(content.distance(from: "gs:c20", to: "gs:c25") == 5)
-        #expect(content.distance(from: "gs:p", to: "rr:c43") == -2)
-        #expect(content.distance(from: "gs", to: "gs:c1") == nil)
-    }
 }
 
 /// Rapprocher un nom mal écrit d'un personnage connu.

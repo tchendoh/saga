@@ -32,13 +32,6 @@ nonisolated extension SagaContent {
     func section(after position: String) -> String? { section(1, from: position) }
     func section(before position: String) -> String? { section(-1, from: position) }
 
-    /// Le nombre de sections entre deux positions : négatif si on recule.
-    func distance(from start: String, to end: String) -> Int? {
-        let sections = sections
-        guard let start = sections.firstIndex(of: start), let end = sections.firstIndex(of: end) else { return nil }
-        return end - start
-    }
-
     private func section(_ offset: Int, from position: String) -> String? {
         let sections = sections
         guard let index = sections.firstIndex(of: position), sections.indices.contains(index + offset) else { return nil }
