@@ -13,6 +13,8 @@ struct ChapterWheelLab: View {
 
     /// La section sous le repère de la roue. Nil quand la roue est rangée.
     @State private var picked: String?
+    @State private var style = ChapterWheel.Style.ruler
+    @State private var isClear = false
 
     var body: some View {
         CardList {
@@ -31,12 +33,28 @@ struct ChapterWheelLab: View {
         }
         .overlay(alignment: .bottomTrailing) {
             if picked != nil {
-                ChapterWheel(labels: sections.map(content.sectionLabel(ofPosition:)), index: index)
+                ChapterWheel(
+                    labels: sections.map(content.sectionLabel(ofPosition:)),
+                    numbers: sections.map(content.chapterNumber(ofPosition:)),
+                    style: style, glass: isClear ? .clear : .regular, index: index
+                )
+                    // Les crans n'ont pas le même espacement : on repart d'une roue neuve.
+                    .id(style)
                     .padding(.bottom, 24)
                     .transition(.move(edge: .trailing))
             }
         }
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu("Réglages de l'essai", systemImage: "slider.horizontal.3") {
+                    Picker("Crans", selection: $style) {
+                        Text("Règle verticale").tag(ChapterWheel.Style.ruler)
+                        Text("Roue, chiffres aux gros crans").tag(ChapterWheel.Style.numberedNotches)
+                        Text("Roue, chiffres seulement").tag(ChapterWheel.Style.numbers)
+                    }
+                    Toggle("Verre plus transparent", isOn: $isClear)
+                }
+            }
             ToolbarItem(placement: .bottomBar) {
                 Button(action: toggle) {
                     ChapterLabel(content: content, position: picked ?? position)
@@ -76,86 +94,136 @@ struct ChapterWheelLab: View {
     }
 }
 
-/// Une roue qui dépasse du bord droit : un cran par section. L'élan et le défilement sont ceux d'iOS, seul le dessin est à nous.
+/// Une roue qui dépasse du bord droit, ou une règle droite le long de ce bord : un cran par section. L'élan et le défilement sont ceux d'iOS, seul le dessin est à nous.
 private struct ChapterWheel: View {
+    enum Style {
+        /// Une règle droite, comme le minuteur d'Apple mis à la verticale.
+        case ruler
+        /// Une ligne par section, et le numéro tous les cinq chapitres.
+        case numberedNotches
+        /// Le numéro de chaque chapitre, sans lignes.
+        case numbers
+
+        /// La distance entre deux crans, le long du bord : la roue suit exactement le doigt.
+        var spacing: CGFloat { self == .numbers ? 28 : 15 }
+        var height: CGFloat { self == .ruler ? 320 : ChapterWheel.radius * 2 }
+    }
+
     let labels: [String]
+    /// Nil pour un prologue, un épilogue ou une ouverture.
+    let numbers: [Int?]
+    let style: Style
+    let glass: Glass
     @Binding var index: Int
 
     @State private var scroll: ScrollPosition
     @State private var offset: CGFloat
 
-    private static let radius: CGFloat = 120
-    private static let visibleWidth: CGFloat = 68
-    /// La distance entre deux crans, le long du bord : la roue suit exactement le doigt.
-    private static let spacing: CGFloat = 15
+    fileprivate static let radius: CGFloat = 120
+    private static let visibleWidth: CGFloat = 72
 
-    init(labels: [String], index: Binding<Int>) {
+    init(labels: [String], numbers: [Int?], style: Style, glass: Glass, index: Binding<Int>) {
         self.labels = labels
+        self.numbers = numbers
+        self.style = style
+        self.glass = glass
         _index = index
-        let start = CGFloat(index.wrappedValue) * Self.spacing
+        let start = CGFloat(index.wrappedValue) * style.spacing
         _scroll = State(initialValue: ScrollPosition(y: start))
         _offset = State(initialValue: start)
     }
 
     var body: some View {
-        ScrollView {
-            // Rien à voir ici : le contenu ne sert qu'à défiler.
-            Color.clear.frame(height: CGFloat(labels.count - 1) * Self.spacing + Self.radius * 2)
-        }
-        .scrollIndicators(.hidden)
-        .scrollPosition($scroll)
-        .scrollTargetBehavior(SnapToNotch(spacing: Self.spacing))
-        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, newOffset in
-            offset = newOffset
-            // Le rebond dépasse les bouts de la roue.
-            index = min(max(Int((newOffset / Self.spacing).rounded()), 0), labels.count - 1)
-        }
-        .frame(width: Self.visibleWidth, height: Self.radius * 2)
-        .background(alignment: .leading) {
-            Canvas(renderer: drawNotches)
-                .frame(width: Self.radius * 2, height: Self.radius * 2)
-                .glassEffect(.regular, in: .circle)
-                // Le reste du cercle est hors de l'écran.
-                .fixedSize()
-        }
+        Canvas(renderer: drawNotches)
+            .frame(width: style == .ruler ? Self.visibleWidth : Self.radius * 2, height: style.height)
+            .overlay(alignment: .leading) { scroller.frame(width: Self.visibleWidth) }
+            // « interactive » : le verre d'iOS réagit sous le doigt.
+            .glassEffect(glass.interactive(), in: style == .ruler ? AnyShape(.rect(cornerRadius: 28)) : AnyShape(.circle))
+            // Le reste du cercle est hors de l'écran.
+            .frame(width: Self.visibleWidth, alignment: .leading)
+            .padding(.trailing, style == .ruler ? 8 : 0)
         .accessibilityElement()
         .accessibilityLabel("Chapitre")
         .accessibilityValue(labels[index])
         .accessibilityAdjustableAction { direction in
             let next = direction == .increment ? index + 1 : index - 1
-            if labels.indices.contains(next) { scroll.scrollTo(y: CGFloat(next) * Self.spacing) }
+            if labels.indices.contains(next) { scroll.scrollTo(y: CGFloat(next) * style.spacing) }
+        }
+    }
+
+    /// Rien à voir ici : le contenu ne sert qu'à défiler.
+    private var scroller: some View {
+        ScrollView {
+            Color.clear.frame(height: CGFloat(labels.count - 1) * style.spacing + style.height)
+        }
+        .scrollIndicators(.hidden)
+        .scrollPosition($scroll)
+        .scrollTargetBehavior(SnapToNotch(spacing: style.spacing))
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, newOffset in
+            offset = newOffset
+            // Le rebond dépasse les bouts de la roue.
+            index = min(max(Int((newOffset / style.spacing).rounded()), 0), labels.count - 1)
         }
     }
 
     private func drawNotches(in context: inout GraphicsContext, size: CGSize) {
-        let center = CGPoint(x: Self.radius, y: Self.radius)
-
-        func line(at angle: CGFloat, from outer: CGFloat, length: CGFloat) -> Path {
-            func point(_ distance: CGFloat) -> CGPoint {
-                CGPoint(x: center.x - distance * cos(angle), y: center.y + distance * sin(angle))
-            }
-            return Path { path in
-                path.move(to: point(outer))
-                path.addLine(to: point(outer - length))
-            }
-        }
-
         for notch in labels.indices {
-            let angle = (CGFloat(notch) * Self.spacing - offset) / Self.radius
-            guard abs(angle) < 1.2 else { continue }
-            let isLong = notch.isMultiple(of: 5)
-            context.stroke(
-                line(at: angle, from: Self.radius - 8, length: isLong ? 20 : 12),
-                with: .style(isLong ? .secondary : .tertiary),
-                style: StrokeStyle(lineWidth: 2, lineCap: .round)
-            )
+            let distance = CGFloat(notch) * style.spacing - offset
+            let reach = style == .ruler ? style.height / 2 : Self.radius * 1.2
+            guard abs(distance) < reach else { continue }
+            var context = context
+            // Les crans de la règle s'effacent vers ses bouts.
+            if style == .ruler { context.opacity = min(1, (reach - abs(distance)) / 50) }
+            let number = numbers[notch]
+
+            switch style {
+            case .ruler, .numberedNotches:
+                let isLong = number?.isMultiple(of: 5) ?? false
+                drawLine(at: distance, from: 8, length: isLong ? 16 : 10, width: 2, shading: .style(isLong ? .secondary : .tertiary), in: context)
+                if isLong, let number { draw(number, at: distance, depth: 40, size: 14, isPicked: notch == index, in: context) }
+            case .numbers:
+                // Le numéro grossit en approchant du repère.
+                let closeness = max(0, 1 - abs(distance) / style.spacing)
+                if let number {
+                    draw(number, at: distance, depth: 36, size: 15 + 8 * closeness, isPicked: notch == index, in: context)
+                } else {
+                    drawLine(at: distance, from: 28, length: 16, width: 2, shading: .style(.secondary), in: context)
+                }
+            }
         }
         // Le repère, qui ne bouge pas.
-        context.stroke(
-            line(at: 0, from: Self.radius - 6, length: 30),
-            with: .style(.primary),
-            style: StrokeStyle(lineWidth: 3, lineCap: .round)
-        )
+        drawLine(at: 0, from: 5, length: style == .numbers ? 10 : 21, width: 3.5, shading: .style(.primary), in: context)
+    }
+
+    /// Un point à une certaine distance du repère, le long du bord, et à une certaine profondeur sous ce bord.
+    private func point(at distance: CGFloat, depth: CGFloat) -> CGPoint {
+        if style == .ruler { return CGPoint(x: depth, y: style.height / 2 + distance) }
+        let angle = distance / Self.radius
+        let arm = Self.radius - depth
+        return CGPoint(x: Self.radius - arm * cos(angle), y: Self.radius + arm * sin(angle))
+    }
+
+    private func drawLine(
+        at distance: CGFloat, from depth: CGFloat, length: CGFloat, width: CGFloat,
+        shading: GraphicsContext.Shading, in context: GraphicsContext
+    ) {
+        let line = Path { path in
+            path.move(to: point(at: distance, depth: depth))
+            path.addLine(to: point(at: distance, depth: depth + length))
+        }
+        context.stroke(line, with: shading, style: StrokeStyle(lineWidth: width, lineCap: .round))
+    }
+
+    private func draw(_ number: Int, at distance: CGFloat, depth: CGFloat, size: CGFloat, isPicked: Bool, in context: GraphicsContext) {
+        var context = context
+        let center = point(at: distance, depth: depth)
+        context.translateBy(x: center.x, y: center.y)
+        // Le numéro tourne avec la roue.
+        if style != .ruler { context.rotate(by: .radians(-distance / Self.radius)) }
+        let text = Text(String(number))
+            .font(.system(size: size, weight: isPicked ? .bold : .medium))
+            .foregroundStyle(isPicked ? .primary : .secondary)
+        context.draw(text, at: .zero)
     }
 }
 
