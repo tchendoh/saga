@@ -14,27 +14,35 @@ groupLabels:
 books:
   - id: s01
     title: { en: Season 1, fr: Saison 1 }
+    short: S1
     episodes: 10
   - id: s02
     title: { en: Season 2, fr: Saison 2 }
+    short: S2
     episodes: 10
   - id: s03
     title: { en: Season 3, fr: Saison 3 }
+    short: S3
     episodes: 10
   - id: s04
     title: { en: Season 4, fr: Saison 4 }
+    short: S4
     episodes: 10
   - id: s05
     title: { en: Season 5, fr: Saison 5 }
+    short: S5
     episodes: 10
   - id: s06
     title: { en: Season 6, fr: Saison 6 }
+    short: S6
     episodes: 10
   - id: s07
     title: { en: Season 7, fr: Saison 7 }
+    short: S7
     episodes: 7
   - id: s08
     title: { en: Season 8, fr: Saison 8 }
+    short: S8
     episodes: 6
 colors: []
 groups:

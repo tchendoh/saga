@@ -21,7 +21,10 @@ def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[
         "medium": data.series.medium,
         "language": language,
         "edition": edition,
-        "books": [{"id": book.id, "title": in_edition(book.title, edition)} for book in data.series.books],
+        "books": [
+            {"id": book.id, "title": in_edition(book.title, edition), "short": in_edition(book.short, edition)}
+            for book in data.series.books
+        ],
         "positions": data.positions,
         # Le titre et le narrateur des sections, pour choisir sa position.
         "chapters": {

@@ -1,5 +1,5 @@
 {
- "release": 9,
+ "release": 10,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -8,27 +8,33 @@
  "books": [
   {
    "id": "rr",
-   "title": "Red Rising"
+   "title": "Red Rising",
+   "short": "RR"
   },
   {
    "id": "gs",
-   "title": "Golden Son"
+   "title": "Golden Son",
+   "short": "GS"
   },
   {
    "id": "ms",
-   "title": "Morning Star"
+   "title": "Morning Star",
+   "short": "MS"
   },
   {
    "id": "ig",
-   "title": "Iron Gold"
+   "title": "Iron Gold",
+   "short": "IG"
   },
   {
    "id": "da",
-   "title": "Dark Age"
+   "title": "Dark Age",
+   "short": "DA"
   },
   {
    "id": "lb",
-   "title": "Light Bringer"
+   "title": "Light Bringer",
+   "short": "LB"
   }
  ],
  "positions": [
@@ -453,233 +459,184 @@
   "lb:c89"
  ],
  "chapters": {
-  "da:c1": {
-   "title": "Till the Vale",
+  "rr:p": {
    "narrator": "Darrow"
   },
-  "da:c2": {
-   "title": "Annihilo",
-   "narrator": "Lysander"
-  },
-  "da:c3": {
-   "title": "Storm God",
+  "rr:c1": {
+   "title": "Helldiver",
    "narrator": "Darrow"
   },
-  "da:c4": {
-   "title": "Ajax, Son of Aja",
-   "narrator": "Lysander"
-  },
-  "da:c5": {
-   "title": "Voyager Cloak",
+  "rr:c2": {
+   "title": "The Township",
    "narrator": "Darrow"
   },
-  "da:c6": {
-   "title": "Carnivores",
-   "narrator": "Lysander"
-  },
-  "da:c7": {
-   "title": "The Calm",
+  "rr:c3": {
+   "title": "The Laurel",
    "narrator": "Darrow"
   },
-  "da:c8": {
-   "title": "The Machine",
-   "narrator": "Lysander"
-  },
-  "da:c9": {
-   "title": "Angelia",
+  "rr:c4": {
+   "title": "The Gift",
    "narrator": "Darrow"
   },
-  "da:c10": {
-   "title": "The Ash Rain",
-   "narrator": "Lysander"
-  },
-  "da:c11": {
-   "title": "Red Reach",
+  "rr:c5": {
+   "title": "The First Song",
    "narrator": "Darrow"
   },
-  "da:c12": {
-   "title": "White Golems",
-   "narrator": "Lysander"
-  },
-  "da:c13": {
-   "title": "Plains of Caduceus",
+  "rr:c6": {
+   "title": "The Martyr",
    "narrator": "Darrow"
   },
-  "da:c14": {
-   "title": "Into the Storm",
-   "narrator": "Lysander"
-  },
-  "da:c15": {
-   "title": "Tyche",
+  "rr:c7": {
+   "title": "Lazarus",
    "narrator": "Darrow"
   },
-  "da:c16": {
-   "title": "Rider of the Storm",
-   "narrator": "Lysander"
-  },
-  "da:c17": {
-   "title": "Heliopolis",
+  "rr:c8": {
+   "title": "Dancer",
    "narrator": "Darrow"
   },
-  "da:c18": {
-   "title": "Sovereign",
-   "narrator": "Virginia"
-  },
-  "da:c19": {
-   "title": "Stiletto",
-   "narrator": "Virginia"
-  },
-  "da:c20": {
-   "title": "Politicos",
-   "narrator": "Virginia"
-  },
-  "da:c21": {
-   "title": "Mauler, Brawler, Legacy Hauler",
-   "narrator": "Ephraim"
-  },
-  "da:c22": {
-   "title": "Unshorn",
-   "narrator": "Ephraim"
-  },
-  "da:c23": {
-   "title": "Queen",
-   "narrator": "Ephraim"
-  },
-  "da:c24": {
-   "title": "Skuggi",
-   "narrator": "Ephraim"
-  },
-  "da:c25": {
-   "title": "Oligarchs",
-   "narrator": "Virginia"
-  },
-  "da:c26": {
-   "title": "The Goblin's Prey",
-   "narrator": "Virginia"
-  },
-  "da:c27": {
-   "title": "Pack",
-   "narrator": "Virginia"
-  },
-  "da:c28": {
-   "title": "Karachi",
-   "narrator": "Ephraim"
-  },
-  "da:c29": {
-   "title": "The Dust of Reverie",
-   "narrator": "Virginia"
-  },
-  "da:c30": {
-   "title": "Ocular Sphere",
-   "narrator": "Virginia"
-  },
-  "da:c31": {
-   "title": "Day of Red Doves",
-   "narrator": "Virginia"
-  },
-  "da:c32": {
-   "title": "In Wake",
+  "rr:c9": {
+   "title": "The Lie",
    "narrator": "Darrow"
   },
-  "da:c33": {
-   "title": "The Devil's Deal",
+  "rr:c10": {
+   "title": "The Carver",
    "narrator": "Darrow"
   },
-  "da:c34": {
-   "title": "Shadows of War",
-   "narrator": "Lysander"
-  },
-  "da:c35": {
-   "title": "Endure",
+  "rr:c11": {
+   "title": "Mad",
    "narrator": "Darrow"
   },
-  "da:c36": {
-   "title": "Victim",
-   "narrator": "Lyria"
+  "rr:c12": {
+   "title": "The Carving",
+   "narrator": "Darrow"
   },
-  "da:c37": {
-   "title": "Heart of Venus",
-   "narrator": "Ephraim"
+  "rr:c13": {
+   "title": "Bad Things",
+   "narrator": "Darrow"
   },
-  "da:c38": {
-   "title": "The Horizon",
-   "narrator": "Lysander"
+  "rr:c14": {
+   "title": "Andromedus",
+   "narrator": "Darrow"
   },
-  "da:c39": {
-   "title": "The Mind's Eye",
-   "narrator": "Lysander"
+  "rr:c15": {
+   "title": "The Testing",
+   "narrator": "Darrow"
   },
-  "da:c40": {
-   "title": "Kjrdakan",
-   "narrator": "Ephraim"
+  "rr:c16": {
+   "title": "The Institute",
+   "narrator": "Darrow"
   },
-  "da:c41": {
-   "title": "Obsidian Rising",
-   "narrator": "Ephraim"
+  "rr:c17": {
+   "title": "The Draft",
+   "narrator": "Darrow"
   },
-  "da:c42": {
-   "title": "A Chorus Upon the Pale",
-   "narrator": "Lysander"
+  "rr:c18": {
+   "title": "Classmates",
+   "narrator": "Darrow"
   },
-  "da:c43": {
-   "title": "The Enemy",
-   "narrator": "Lysander"
+  "rr:c19": {
+   "title": "The Passage",
+   "narrator": "Darrow"
   },
-  "da:c44": {
-   "title": "Hunt of the Last Light",
-   "narrator": "Ephraim"
+  "rr:c20": {
+   "title": "The House Mars",
+   "narrator": "Darrow"
   },
-  "da:c45": {
-   "title": "Nightgaze",
-   "narrator": "Ephraim"
+  "rr:c21": {
+   "title": "Our Dominion",
+   "narrator": "Darrow"
   },
-  "da:c46": {
-   "title": "Whirlpool",
-   "narrator": "Ephraim"
+  "rr:c22": {
+   "title": "The Tribes",
+   "narrator": "Darrow"
   },
-  "da:c47": {
-   "title": "They Are Sleeping",
-   "narrator": "Lyria"
+  "rr:c23": {
+   "title": "Fracture",
+   "narrator": "Darrow"
   },
-  "da:c48": {
-   "title": "Monsters",
-   "narrator": "Lyria"
+  "rr:c24": {
+   "title": "Titus's War",
+   "narrator": "Darrow"
   },
-  "da:c49": {
-   "title": "Run",
-   "narrator": "Lyria"
+  "rr:c25": {
+   "title": "Tribal War",
+   "narrator": "Darrow"
   },
-  "da:c50": {
-   "title": "Parasite",
-   "narrator": "Lyria"
+  "rr:c26": {
+   "title": "Mustang",
+   "narrator": "Darrow"
   },
-  "da:c51": {
-   "title": "Jade Witch",
-   "narrator": "Lyria"
+  "rr:c27": {
+   "title": "The House of Rage",
+   "narrator": "Darrow"
   },
-  "da:c52": {
-   "title": "Pale Rain",
-   "narrator": "Ephraim"
+  "rr:c28": {
+   "title": "My Brother",
+   "narrator": "Darrow"
   },
-  "da:c53": {
-   "title": "Pandemonium",
-   "narrator": "Virginia"
+  "rr:c29": {
+   "title": "Unity",
+   "narrator": "Darrow"
   },
-  "da:c54": {
-   "title": "Justice of the Meek",
-   "narrator": "Virginia"
+  "rr:c30": {
+   "title": "House Diana",
+   "narrator": "Darrow"
   },
-  "da:c55": {
-   "title": "The Wolf and the Mother",
-   "narrator": "Virginia"
+  "rr:c31": {
+   "title": "The Fall of Mustang",
+   "narrator": "Darrow"
   },
-  "da:c56": {
-   "title": "A Maze With No Center",
-   "narrator": "Virginia"
+  "rr:c32": {
+   "title": "Antonia",
+   "narrator": "Darrow"
   },
-  "da:c57": {
-   "title": "Black Cathedral",
-   "narrator": "Virginia"
+  "rr:c33": {
+   "title": "Apologies",
+   "narrator": "Darrow"
+  },
+  "rr:c34": {
+   "title": "The Northwoods",
+   "narrator": "Darrow"
+  },
+  "rr:c35": {
+   "title": "Oathbreakers",
+   "narrator": "Darrow"
+  },
+  "rr:c36": {
+   "title": "A Second Test",
+   "narrator": "Darrow"
+  },
+  "rr:c37": {
+   "title": "South",
+   "narrator": "Darrow"
+  },
+  "rr:c38": {
+   "title": "The Fall of Apollo",
+   "narrator": "Darrow"
+  },
+  "rr:c39": {
+   "title": "The Proctor's Bounty",
+   "narrator": "Darrow"
+  },
+  "rr:c40": {
+   "title": "Paradigm",
+   "narrator": "Darrow"
+  },
+  "rr:c41": {
+   "title": "The Jackal",
+   "narrator": "Darrow"
+  },
+  "rr:c42": {
+   "title": "War on Heaven",
+   "narrator": "Darrow"
+  },
+  "rr:c43": {
+   "title": "The Last Test",
+   "narrator": "Darrow"
+  },
+  "rr:c44": {
+   "title": "Rise",
+   "narrator": "Darrow"
   },
   "gs:p": {
    "narrator": "Darrow"
@@ -886,201 +843,6 @@
   },
   "gs:c51": {
    "title": "Golden Son",
-   "narrator": "Darrow"
-  },
-  "ig:c1": {
-   "narrator": "Darrow"
-  },
-  "ig:c2": {
-   "narrator": "Darrow"
-  },
-  "ig:c3": {
-   "narrator": "Darrow"
-  },
-  "ig:c4": {
-   "narrator": "Lyria"
-  },
-  "ig:c5": {
-   "narrator": "Lyria"
-  },
-  "ig:c6": {
-   "narrator": "Ephraim"
-  },
-  "ig:c7": {
-   "narrator": "Ephraim"
-  },
-  "ig:c8": {
-   "narrator": "Lysander"
-  },
-  "ig:c9": {
-   "narrator": "Lysander"
-  },
-  "ig:c10": {
-   "narrator": "Darrow"
-  },
-  "ig:c11": {
-   "narrator": "Darrow"
-  },
-  "ig:c12": {
-   "narrator": "Lyria"
-  },
-  "ig:c13": {
-   "narrator": "Lyria"
-  },
-  "ig:c14": {
-   "narrator": "Ephraim"
-  },
-  "ig:c15": {
-   "narrator": "Lysander"
-  },
-  "ig:c16": {
-   "narrator": "Darrow"
-  },
-  "ig:c17": {
-   "narrator": "Lyria"
-  },
-  "ig:c18": {
-   "narrator": "Ephraim"
-  },
-  "ig:c19": {
-   "narrator": "Ephraim"
-  },
-  "ig:c20": {
-   "narrator": "Lysander"
-  },
-  "ig:c21": {
-   "narrator": "Darrow"
-  },
-  "ig:c22": {
-   "narrator": "Lysander"
-  },
-  "ig:c23": {
-   "narrator": "Lyria"
-  },
-  "ig:c24": {
-   "narrator": "Ephraim"
-  },
-  "ig:c25": {
-   "narrator": "Lysander"
-  },
-  "ig:c26": {
-   "narrator": "Lysander"
-  },
-  "ig:c27": {
-   "narrator": "Darrow"
-  },
-  "ig:c28": {
-   "narrator": "Darrow"
-  },
-  "ig:c29": {
-   "narrator": "Lyria"
-  },
-  "ig:c30": {
-   "narrator": "Darrow"
-  },
-  "ig:c31": {
-   "narrator": "Ephraim"
-  },
-  "ig:c32": {
-   "narrator": "Lysander"
-  },
-  "ig:c33": {
-   "narrator": "Lysander"
-  },
-  "ig:c34": {
-   "narrator": "Darrow"
-  },
-  "ig:c35": {
-   "narrator": "Lyria"
-  },
-  "ig:c36": {
-   "narrator": "Lysander"
-  },
-  "ig:c37": {
-   "narrator": "Lysander"
-  },
-  "ig:c38": {
-   "narrator": "Lysander"
-  },
-  "ig:c39": {
-   "narrator": "Ephraim"
-  },
-  "ig:c40": {
-   "narrator": "Lysander"
-  },
-  "ig:c41": {
-   "narrator": "Lysander"
-  },
-  "ig:c42": {
-   "narrator": "Ephraim"
-  },
-  "ig:c43": {
-   "narrator": "Lyria"
-  },
-  "ig:c44": {
-   "narrator": "Lyria"
-  },
-  "ig:c45": {
-   "narrator": "Darrow"
-  },
-  "ig:c46": {
-   "narrator": "Darrow"
-  },
-  "ig:c47": {
-   "narrator": "Lysander"
-  },
-  "ig:c48": {
-   "narrator": "Lysander"
-  },
-  "ig:c49": {
-   "narrator": "Lyria"
-  },
-  "ig:c50": {
-   "narrator": "Lyria"
-  },
-  "ig:c51": {
-   "narrator": "Ephraim"
-  },
-  "ig:c52": {
-   "narrator": "Darrow"
-  },
-  "ig:c53": {
-   "narrator": "Darrow"
-  },
-  "ig:c54": {
-   "narrator": "Darrow"
-  },
-  "ig:c55": {
-   "narrator": "Lysander"
-  },
-  "ig:c56": {
-   "narrator": "Lysander"
-  },
-  "ig:c57": {
-   "narrator": "Ephraim"
-  },
-  "ig:c58": {
-   "narrator": "Ephraim"
-  },
-  "ig:c59": {
-   "narrator": "Lyria"
-  },
-  "ig:c60": {
-   "narrator": "Darrow"
-  },
-  "ig:c61": {
-   "narrator": "Lysander"
-  },
-  "ig:c62": {
-   "narrator": "Lysander"
-  },
-  "ig:c63": {
-   "narrator": "Lysander"
-  },
-  "ig:c64": {
-   "narrator": "Ephraim"
-  },
-  "ig:c65": {
    "narrator": "Darrow"
   },
   "ms:p": {
@@ -1349,184 +1111,428 @@
   "ms:e": {
    "narrator": "Darrow"
   },
-  "rr:p": {
+  "ig:c1": {
    "narrator": "Darrow"
   },
-  "rr:c1": {
-   "title": "Helldiver",
+  "ig:c2": {
    "narrator": "Darrow"
   },
-  "rr:c2": {
-   "title": "The Township",
+  "ig:c3": {
    "narrator": "Darrow"
   },
-  "rr:c3": {
-   "title": "The Laurel",
+  "ig:c4": {
+   "narrator": "Lyria"
+  },
+  "ig:c5": {
+   "narrator": "Lyria"
+  },
+  "ig:c6": {
+   "narrator": "Ephraim"
+  },
+  "ig:c7": {
+   "narrator": "Ephraim"
+  },
+  "ig:c8": {
+   "narrator": "Lysander"
+  },
+  "ig:c9": {
+   "narrator": "Lysander"
+  },
+  "ig:c10": {
    "narrator": "Darrow"
   },
-  "rr:c4": {
-   "title": "The Gift",
+  "ig:c11": {
    "narrator": "Darrow"
   },
-  "rr:c5": {
-   "title": "The First Song",
+  "ig:c12": {
+   "narrator": "Lyria"
+  },
+  "ig:c13": {
+   "narrator": "Lyria"
+  },
+  "ig:c14": {
+   "narrator": "Ephraim"
+  },
+  "ig:c15": {
+   "narrator": "Lysander"
+  },
+  "ig:c16": {
    "narrator": "Darrow"
   },
-  "rr:c6": {
-   "title": "The Martyr",
+  "ig:c17": {
+   "narrator": "Lyria"
+  },
+  "ig:c18": {
+   "narrator": "Ephraim"
+  },
+  "ig:c19": {
+   "narrator": "Ephraim"
+  },
+  "ig:c20": {
+   "narrator": "Lysander"
+  },
+  "ig:c21": {
    "narrator": "Darrow"
   },
-  "rr:c7": {
-   "title": "Lazarus",
+  "ig:c22": {
+   "narrator": "Lysander"
+  },
+  "ig:c23": {
+   "narrator": "Lyria"
+  },
+  "ig:c24": {
+   "narrator": "Ephraim"
+  },
+  "ig:c25": {
+   "narrator": "Lysander"
+  },
+  "ig:c26": {
+   "narrator": "Lysander"
+  },
+  "ig:c27": {
    "narrator": "Darrow"
   },
-  "rr:c8": {
-   "title": "Dancer",
+  "ig:c28": {
    "narrator": "Darrow"
   },
-  "rr:c9": {
-   "title": "The Lie",
+  "ig:c29": {
+   "narrator": "Lyria"
+  },
+  "ig:c30": {
    "narrator": "Darrow"
   },
-  "rr:c10": {
-   "title": "The Carver",
+  "ig:c31": {
+   "narrator": "Ephraim"
+  },
+  "ig:c32": {
+   "narrator": "Lysander"
+  },
+  "ig:c33": {
+   "narrator": "Lysander"
+  },
+  "ig:c34": {
    "narrator": "Darrow"
   },
-  "rr:c11": {
-   "title": "Mad",
+  "ig:c35": {
+   "narrator": "Lyria"
+  },
+  "ig:c36": {
+   "narrator": "Lysander"
+  },
+  "ig:c37": {
+   "narrator": "Lysander"
+  },
+  "ig:c38": {
+   "narrator": "Lysander"
+  },
+  "ig:c39": {
+   "narrator": "Ephraim"
+  },
+  "ig:c40": {
+   "narrator": "Lysander"
+  },
+  "ig:c41": {
+   "narrator": "Lysander"
+  },
+  "ig:c42": {
+   "narrator": "Ephraim"
+  },
+  "ig:c43": {
+   "narrator": "Lyria"
+  },
+  "ig:c44": {
+   "narrator": "Lyria"
+  },
+  "ig:c45": {
    "narrator": "Darrow"
   },
-  "rr:c12": {
-   "title": "The Carving",
+  "ig:c46": {
    "narrator": "Darrow"
   },
-  "rr:c13": {
-   "title": "Bad Things",
+  "ig:c47": {
+   "narrator": "Lysander"
+  },
+  "ig:c48": {
+   "narrator": "Lysander"
+  },
+  "ig:c49": {
+   "narrator": "Lyria"
+  },
+  "ig:c50": {
+   "narrator": "Lyria"
+  },
+  "ig:c51": {
+   "narrator": "Ephraim"
+  },
+  "ig:c52": {
    "narrator": "Darrow"
   },
-  "rr:c14": {
-   "title": "Andromedus",
+  "ig:c53": {
    "narrator": "Darrow"
   },
-  "rr:c15": {
-   "title": "The Testing",
+  "ig:c54": {
    "narrator": "Darrow"
   },
-  "rr:c16": {
-   "title": "The Institute",
+  "ig:c55": {
+   "narrator": "Lysander"
+  },
+  "ig:c56": {
+   "narrator": "Lysander"
+  },
+  "ig:c57": {
+   "narrator": "Ephraim"
+  },
+  "ig:c58": {
+   "narrator": "Ephraim"
+  },
+  "ig:c59": {
+   "narrator": "Lyria"
+  },
+  "ig:c60": {
    "narrator": "Darrow"
   },
-  "rr:c17": {
-   "title": "The Draft",
+  "ig:c61": {
+   "narrator": "Lysander"
+  },
+  "ig:c62": {
+   "narrator": "Lysander"
+  },
+  "ig:c63": {
+   "narrator": "Lysander"
+  },
+  "ig:c64": {
+   "narrator": "Ephraim"
+  },
+  "ig:c65": {
    "narrator": "Darrow"
   },
-  "rr:c18": {
-   "title": "Classmates",
+  "da:c1": {
+   "title": "Till the Vale",
    "narrator": "Darrow"
   },
-  "rr:c19": {
-   "title": "The Passage",
+  "da:c2": {
+   "title": "Annihilo",
+   "narrator": "Lysander"
+  },
+  "da:c3": {
+   "title": "Storm God",
    "narrator": "Darrow"
   },
-  "rr:c20": {
-   "title": "The House Mars",
+  "da:c4": {
+   "title": "Ajax, Son of Aja",
+   "narrator": "Lysander"
+  },
+  "da:c5": {
+   "title": "Voyager Cloak",
    "narrator": "Darrow"
   },
-  "rr:c21": {
-   "title": "Our Dominion",
+  "da:c6": {
+   "title": "Carnivores",
+   "narrator": "Lysander"
+  },
+  "da:c7": {
+   "title": "The Calm",
    "narrator": "Darrow"
   },
-  "rr:c22": {
-   "title": "The Tribes",
+  "da:c8": {
+   "title": "The Machine",
+   "narrator": "Lysander"
+  },
+  "da:c9": {
+   "title": "Angelia",
    "narrator": "Darrow"
   },
-  "rr:c23": {
-   "title": "Fracture",
+  "da:c10": {
+   "title": "The Ash Rain",
+   "narrator": "Lysander"
+  },
+  "da:c11": {
+   "title": "Red Reach",
    "narrator": "Darrow"
   },
-  "rr:c24": {
-   "title": "Titus's War",
+  "da:c12": {
+   "title": "White Golems",
+   "narrator": "Lysander"
+  },
+  "da:c13": {
+   "title": "Plains of Caduceus",
    "narrator": "Darrow"
   },
-  "rr:c25": {
-   "title": "Tribal War",
+  "da:c14": {
+   "title": "Into the Storm",
+   "narrator": "Lysander"
+  },
+  "da:c15": {
+   "title": "Tyche",
    "narrator": "Darrow"
   },
-  "rr:c26": {
-   "title": "Mustang",
+  "da:c16": {
+   "title": "Rider of the Storm",
+   "narrator": "Lysander"
+  },
+  "da:c17": {
+   "title": "Heliopolis",
    "narrator": "Darrow"
   },
-  "rr:c27": {
-   "title": "The House of Rage",
+  "da:c18": {
+   "title": "Sovereign",
+   "narrator": "Virginia"
+  },
+  "da:c19": {
+   "title": "Stiletto",
+   "narrator": "Virginia"
+  },
+  "da:c20": {
+   "title": "Politicos",
+   "narrator": "Virginia"
+  },
+  "da:c21": {
+   "title": "Mauler, Brawler, Legacy Hauler",
+   "narrator": "Ephraim"
+  },
+  "da:c22": {
+   "title": "Unshorn",
+   "narrator": "Ephraim"
+  },
+  "da:c23": {
+   "title": "Queen",
+   "narrator": "Ephraim"
+  },
+  "da:c24": {
+   "title": "Skuggi",
+   "narrator": "Ephraim"
+  },
+  "da:c25": {
+   "title": "Oligarchs",
+   "narrator": "Virginia"
+  },
+  "da:c26": {
+   "title": "The Goblin's Prey",
+   "narrator": "Virginia"
+  },
+  "da:c27": {
+   "title": "Pack",
+   "narrator": "Virginia"
+  },
+  "da:c28": {
+   "title": "Karachi",
+   "narrator": "Ephraim"
+  },
+  "da:c29": {
+   "title": "The Dust of Reverie",
+   "narrator": "Virginia"
+  },
+  "da:c30": {
+   "title": "Ocular Sphere",
+   "narrator": "Virginia"
+  },
+  "da:c31": {
+   "title": "Day of Red Doves",
+   "narrator": "Virginia"
+  },
+  "da:c32": {
+   "title": "In Wake",
    "narrator": "Darrow"
   },
-  "rr:c28": {
-   "title": "My Brother",
+  "da:c33": {
+   "title": "The Devil's Deal",
    "narrator": "Darrow"
   },
-  "rr:c29": {
-   "title": "Unity",
+  "da:c34": {
+   "title": "Shadows of War",
+   "narrator": "Lysander"
+  },
+  "da:c35": {
+   "title": "Endure",
    "narrator": "Darrow"
   },
-  "rr:c30": {
-   "title": "House Diana",
-   "narrator": "Darrow"
+  "da:c36": {
+   "title": "Victim",
+   "narrator": "Lyria"
   },
-  "rr:c31": {
-   "title": "The Fall of Mustang",
-   "narrator": "Darrow"
+  "da:c37": {
+   "title": "Heart of Venus",
+   "narrator": "Ephraim"
   },
-  "rr:c32": {
-   "title": "Antonia",
-   "narrator": "Darrow"
+  "da:c38": {
+   "title": "The Horizon",
+   "narrator": "Lysander"
   },
-  "rr:c33": {
-   "title": "Apologies",
-   "narrator": "Darrow"
+  "da:c39": {
+   "title": "The Mind's Eye",
+   "narrator": "Lysander"
   },
-  "rr:c34": {
-   "title": "The Northwoods",
-   "narrator": "Darrow"
+  "da:c40": {
+   "title": "Kjrdakan",
+   "narrator": "Ephraim"
   },
-  "rr:c35": {
-   "title": "Oathbreakers",
-   "narrator": "Darrow"
+  "da:c41": {
+   "title": "Obsidian Rising",
+   "narrator": "Ephraim"
   },
-  "rr:c36": {
-   "title": "A Second Test",
-   "narrator": "Darrow"
+  "da:c42": {
+   "title": "A Chorus Upon the Pale",
+   "narrator": "Lysander"
   },
-  "rr:c37": {
-   "title": "South",
-   "narrator": "Darrow"
+  "da:c43": {
+   "title": "The Enemy",
+   "narrator": "Lysander"
   },
-  "rr:c38": {
-   "title": "The Fall of Apollo",
-   "narrator": "Darrow"
+  "da:c44": {
+   "title": "Hunt of the Last Light",
+   "narrator": "Ephraim"
   },
-  "rr:c39": {
-   "title": "The Proctor's Bounty",
-   "narrator": "Darrow"
+  "da:c45": {
+   "title": "Nightgaze",
+   "narrator": "Ephraim"
   },
-  "rr:c40": {
-   "title": "Paradigm",
-   "narrator": "Darrow"
+  "da:c46": {
+   "title": "Whirlpool",
+   "narrator": "Ephraim"
   },
-  "rr:c41": {
-   "title": "The Jackal",
-   "narrator": "Darrow"
+  "da:c47": {
+   "title": "They Are Sleeping",
+   "narrator": "Lyria"
   },
-  "rr:c42": {
-   "title": "War on Heaven",
-   "narrator": "Darrow"
+  "da:c48": {
+   "title": "Monsters",
+   "narrator": "Lyria"
   },
-  "rr:c43": {
-   "title": "The Last Test",
-   "narrator": "Darrow"
+  "da:c49": {
+   "title": "Run",
+   "narrator": "Lyria"
   },
-  "rr:c44": {
-   "title": "Rise",
-   "narrator": "Darrow"
+  "da:c50": {
+   "title": "Parasite",
+   "narrator": "Lyria"
+  },
+  "da:c51": {
+   "title": "Jade Witch",
+   "narrator": "Lyria"
+  },
+  "da:c52": {
+   "title": "Pale Rain",
+   "narrator": "Ephraim"
+  },
+  "da:c53": {
+   "title": "Pandemonium",
+   "narrator": "Virginia"
+  },
+  "da:c54": {
+   "title": "Justice of the Meek",
+   "narrator": "Virginia"
+  },
+  "da:c55": {
+   "title": "The Wolf and the Mother",
+   "narrator": "Virginia"
+  },
+  "da:c56": {
+   "title": "A Maze With No Center",
+   "narrator": "Virginia"
+  },
+  "da:c57": {
+   "title": "Black Cathedral",
+   "narrator": "Virginia"
   }
  },
  "group_kinds": [

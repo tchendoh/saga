@@ -1,5 +1,5 @@
 {
- "release": 9,
+ "release": 10,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -8,27 +8,33 @@
  "books": [
   {
    "id": "rr",
-   "title": "Red Rising"
+   "title": "Red Rising",
+   "short": "RR"
   },
   {
    "id": "gs",
-   "title": "Golden Son"
+   "title": "Golden Son",
+   "short": "GS"
   },
   {
    "id": "ms",
-   "title": "Morning Star"
+   "title": "Morning Star",
+   "short": "MS"
   },
   {
    "id": "ig",
-   "title": "Iron Gold"
+   "title": "Iron Gold",
+   "short": "IG"
   },
   {
    "id": "da",
-   "title": "Dark Age"
+   "title": "Dark Age",
+   "short": "DA"
   },
   {
    "id": "lb",
-   "title": "Light Bringer"
+   "title": "Light Bringer",
+   "short": "LB"
   }
  ],
  "positions": [
@@ -453,176 +459,140 @@
   "lb:c89"
  ],
  "chapters": {
-  "da:c1": {
+  "rr:p": {
    "narrator": "Darrow"
   },
-  "da:c2": {
-   "narrator": "Lysander"
-  },
-  "da:c3": {
+  "rr:c1": {
    "narrator": "Darrow"
   },
-  "da:c4": {
-   "narrator": "Lysander"
-  },
-  "da:c5": {
+  "rr:c2": {
    "narrator": "Darrow"
   },
-  "da:c6": {
-   "narrator": "Lysander"
-  },
-  "da:c7": {
+  "rr:c3": {
    "narrator": "Darrow"
   },
-  "da:c8": {
-   "narrator": "Lysander"
-  },
-  "da:c9": {
+  "rr:c4": {
    "narrator": "Darrow"
   },
-  "da:c10": {
-   "narrator": "Lysander"
-  },
-  "da:c11": {
+  "rr:c5": {
    "narrator": "Darrow"
   },
-  "da:c12": {
-   "narrator": "Lysander"
-  },
-  "da:c13": {
+  "rr:c6": {
    "narrator": "Darrow"
   },
-  "da:c14": {
-   "narrator": "Lysander"
-  },
-  "da:c15": {
+  "rr:c7": {
    "narrator": "Darrow"
   },
-  "da:c16": {
-   "narrator": "Lysander"
-  },
-  "da:c17": {
+  "rr:c8": {
    "narrator": "Darrow"
   },
-  "da:c18": {
-   "narrator": "Virginia"
-  },
-  "da:c19": {
-   "narrator": "Virginia"
-  },
-  "da:c20": {
-   "narrator": "Virginia"
-  },
-  "da:c21": {
-   "narrator": "Ephraim"
-  },
-  "da:c22": {
-   "narrator": "Ephraim"
-  },
-  "da:c23": {
-   "narrator": "Ephraim"
-  },
-  "da:c24": {
-   "narrator": "Ephraim"
-  },
-  "da:c25": {
-   "narrator": "Virginia"
-  },
-  "da:c26": {
-   "narrator": "Virginia"
-  },
-  "da:c27": {
-   "narrator": "Virginia"
-  },
-  "da:c28": {
-   "narrator": "Ephraim"
-  },
-  "da:c29": {
-   "narrator": "Virginia"
-  },
-  "da:c30": {
-   "narrator": "Virginia"
-  },
-  "da:c31": {
-   "narrator": "Virginia"
-  },
-  "da:c32": {
+  "rr:c9": {
    "narrator": "Darrow"
   },
-  "da:c33": {
+  "rr:c10": {
    "narrator": "Darrow"
   },
-  "da:c34": {
-   "narrator": "Lysander"
-  },
-  "da:c35": {
+  "rr:c11": {
    "narrator": "Darrow"
   },
-  "da:c36": {
-   "narrator": "Lyria"
+  "rr:c12": {
+   "narrator": "Darrow"
   },
-  "da:c37": {
-   "narrator": "Ephraim"
+  "rr:c13": {
+   "narrator": "Darrow"
   },
-  "da:c38": {
-   "narrator": "Lysander"
+  "rr:c14": {
+   "narrator": "Darrow"
   },
-  "da:c39": {
-   "narrator": "Lysander"
+  "rr:c15": {
+   "narrator": "Darrow"
   },
-  "da:c40": {
-   "narrator": "Ephraim"
+  "rr:c16": {
+   "narrator": "Darrow"
   },
-  "da:c41": {
-   "narrator": "Ephraim"
+  "rr:c17": {
+   "narrator": "Darrow"
   },
-  "da:c42": {
-   "narrator": "Lysander"
+  "rr:c18": {
+   "narrator": "Darrow"
   },
-  "da:c43": {
-   "narrator": "Lysander"
+  "rr:c19": {
+   "narrator": "Darrow"
   },
-  "da:c44": {
-   "narrator": "Ephraim"
+  "rr:c20": {
+   "narrator": "Darrow"
   },
-  "da:c45": {
-   "narrator": "Ephraim"
+  "rr:c21": {
+   "narrator": "Darrow"
   },
-  "da:c46": {
-   "narrator": "Ephraim"
+  "rr:c22": {
+   "narrator": "Darrow"
   },
-  "da:c47": {
-   "narrator": "Lyria"
+  "rr:c23": {
+   "narrator": "Darrow"
   },
-  "da:c48": {
-   "narrator": "Lyria"
+  "rr:c24": {
+   "narrator": "Darrow"
   },
-  "da:c49": {
-   "narrator": "Lyria"
+  "rr:c25": {
+   "narrator": "Darrow"
   },
-  "da:c50": {
-   "narrator": "Lyria"
+  "rr:c26": {
+   "narrator": "Darrow"
   },
-  "da:c51": {
-   "narrator": "Lyria"
+  "rr:c27": {
+   "narrator": "Darrow"
   },
-  "da:c52": {
-   "narrator": "Ephraim"
+  "rr:c28": {
+   "narrator": "Darrow"
   },
-  "da:c53": {
-   "narrator": "Virginia"
+  "rr:c29": {
+   "narrator": "Darrow"
   },
-  "da:c54": {
-   "narrator": "Virginia"
+  "rr:c30": {
+   "narrator": "Darrow"
   },
-  "da:c55": {
-   "narrator": "Virginia"
+  "rr:c31": {
+   "narrator": "Darrow"
   },
-  "da:c56": {
-   "narrator": "Virginia"
+  "rr:c32": {
+   "narrator": "Darrow"
   },
-  "da:c57": {
-   "narrator": "Virginia"
+  "rr:c33": {
+   "narrator": "Darrow"
+  },
+  "rr:c34": {
+   "narrator": "Darrow"
+  },
+  "rr:c35": {
+   "narrator": "Darrow"
+  },
+  "rr:c36": {
+   "narrator": "Darrow"
+  },
+  "rr:c37": {
+   "narrator": "Darrow"
+  },
+  "rr:c38": {
+   "narrator": "Darrow"
+  },
+  "rr:c39": {
+   "narrator": "Darrow"
+  },
+  "rr:c40": {
+   "narrator": "Darrow"
+  },
+  "rr:c41": {
+   "narrator": "Darrow"
+  },
+  "rr:c42": {
+   "narrator": "Darrow"
+  },
+  "rr:c43": {
+   "narrator": "Darrow"
+  },
+  "rr:c44": {
+   "narrator": "Darrow"
   },
   "gs:p": {
    "narrator": "Darrow"
@@ -778,201 +748,6 @@
    "narrator": "Darrow"
   },
   "gs:c51": {
-   "narrator": "Darrow"
-  },
-  "ig:c1": {
-   "narrator": "Darrow"
-  },
-  "ig:c2": {
-   "narrator": "Darrow"
-  },
-  "ig:c3": {
-   "narrator": "Darrow"
-  },
-  "ig:c4": {
-   "narrator": "Lyria"
-  },
-  "ig:c5": {
-   "narrator": "Lyria"
-  },
-  "ig:c6": {
-   "narrator": "Ephraim"
-  },
-  "ig:c7": {
-   "narrator": "Ephraim"
-  },
-  "ig:c8": {
-   "narrator": "Lysander"
-  },
-  "ig:c9": {
-   "narrator": "Lysander"
-  },
-  "ig:c10": {
-   "narrator": "Darrow"
-  },
-  "ig:c11": {
-   "narrator": "Darrow"
-  },
-  "ig:c12": {
-   "narrator": "Lyria"
-  },
-  "ig:c13": {
-   "narrator": "Lyria"
-  },
-  "ig:c14": {
-   "narrator": "Ephraim"
-  },
-  "ig:c15": {
-   "narrator": "Lysander"
-  },
-  "ig:c16": {
-   "narrator": "Darrow"
-  },
-  "ig:c17": {
-   "narrator": "Lyria"
-  },
-  "ig:c18": {
-   "narrator": "Ephraim"
-  },
-  "ig:c19": {
-   "narrator": "Ephraim"
-  },
-  "ig:c20": {
-   "narrator": "Lysander"
-  },
-  "ig:c21": {
-   "narrator": "Darrow"
-  },
-  "ig:c22": {
-   "narrator": "Lysander"
-  },
-  "ig:c23": {
-   "narrator": "Lyria"
-  },
-  "ig:c24": {
-   "narrator": "Ephraim"
-  },
-  "ig:c25": {
-   "narrator": "Lysander"
-  },
-  "ig:c26": {
-   "narrator": "Lysander"
-  },
-  "ig:c27": {
-   "narrator": "Darrow"
-  },
-  "ig:c28": {
-   "narrator": "Darrow"
-  },
-  "ig:c29": {
-   "narrator": "Lyria"
-  },
-  "ig:c30": {
-   "narrator": "Darrow"
-  },
-  "ig:c31": {
-   "narrator": "Ephraim"
-  },
-  "ig:c32": {
-   "narrator": "Lysander"
-  },
-  "ig:c33": {
-   "narrator": "Lysander"
-  },
-  "ig:c34": {
-   "narrator": "Darrow"
-  },
-  "ig:c35": {
-   "narrator": "Lyria"
-  },
-  "ig:c36": {
-   "narrator": "Lysander"
-  },
-  "ig:c37": {
-   "narrator": "Lysander"
-  },
-  "ig:c38": {
-   "narrator": "Lysander"
-  },
-  "ig:c39": {
-   "narrator": "Ephraim"
-  },
-  "ig:c40": {
-   "narrator": "Lysander"
-  },
-  "ig:c41": {
-   "narrator": "Lysander"
-  },
-  "ig:c42": {
-   "narrator": "Ephraim"
-  },
-  "ig:c43": {
-   "narrator": "Lyria"
-  },
-  "ig:c44": {
-   "narrator": "Lyria"
-  },
-  "ig:c45": {
-   "narrator": "Darrow"
-  },
-  "ig:c46": {
-   "narrator": "Darrow"
-  },
-  "ig:c47": {
-   "narrator": "Lysander"
-  },
-  "ig:c48": {
-   "narrator": "Lysander"
-  },
-  "ig:c49": {
-   "narrator": "Lyria"
-  },
-  "ig:c50": {
-   "narrator": "Lyria"
-  },
-  "ig:c51": {
-   "narrator": "Ephraim"
-  },
-  "ig:c52": {
-   "narrator": "Darrow"
-  },
-  "ig:c53": {
-   "narrator": "Darrow"
-  },
-  "ig:c54": {
-   "narrator": "Darrow"
-  },
-  "ig:c55": {
-   "narrator": "Lysander"
-  },
-  "ig:c56": {
-   "narrator": "Lysander"
-  },
-  "ig:c57": {
-   "narrator": "Ephraim"
-  },
-  "ig:c58": {
-   "narrator": "Ephraim"
-  },
-  "ig:c59": {
-   "narrator": "Lyria"
-  },
-  "ig:c60": {
-   "narrator": "Darrow"
-  },
-  "ig:c61": {
-   "narrator": "Lysander"
-  },
-  "ig:c62": {
-   "narrator": "Lysander"
-  },
-  "ig:c63": {
-   "narrator": "Lysander"
-  },
-  "ig:c64": {
-   "narrator": "Ephraim"
-  },
-  "ig:c65": {
    "narrator": "Darrow"
   },
   "ms:p": {
@@ -1176,140 +951,371 @@
   "ms:e": {
    "narrator": "Darrow"
   },
-  "rr:p": {
+  "ig:c1": {
    "narrator": "Darrow"
   },
-  "rr:c1": {
+  "ig:c2": {
    "narrator": "Darrow"
   },
-  "rr:c2": {
+  "ig:c3": {
    "narrator": "Darrow"
   },
-  "rr:c3": {
+  "ig:c4": {
+   "narrator": "Lyria"
+  },
+  "ig:c5": {
+   "narrator": "Lyria"
+  },
+  "ig:c6": {
+   "narrator": "Ephraim"
+  },
+  "ig:c7": {
+   "narrator": "Ephraim"
+  },
+  "ig:c8": {
+   "narrator": "Lysander"
+  },
+  "ig:c9": {
+   "narrator": "Lysander"
+  },
+  "ig:c10": {
    "narrator": "Darrow"
   },
-  "rr:c4": {
+  "ig:c11": {
    "narrator": "Darrow"
   },
-  "rr:c5": {
+  "ig:c12": {
+   "narrator": "Lyria"
+  },
+  "ig:c13": {
+   "narrator": "Lyria"
+  },
+  "ig:c14": {
+   "narrator": "Ephraim"
+  },
+  "ig:c15": {
+   "narrator": "Lysander"
+  },
+  "ig:c16": {
    "narrator": "Darrow"
   },
-  "rr:c6": {
+  "ig:c17": {
+   "narrator": "Lyria"
+  },
+  "ig:c18": {
+   "narrator": "Ephraim"
+  },
+  "ig:c19": {
+   "narrator": "Ephraim"
+  },
+  "ig:c20": {
+   "narrator": "Lysander"
+  },
+  "ig:c21": {
    "narrator": "Darrow"
   },
-  "rr:c7": {
+  "ig:c22": {
+   "narrator": "Lysander"
+  },
+  "ig:c23": {
+   "narrator": "Lyria"
+  },
+  "ig:c24": {
+   "narrator": "Ephraim"
+  },
+  "ig:c25": {
+   "narrator": "Lysander"
+  },
+  "ig:c26": {
+   "narrator": "Lysander"
+  },
+  "ig:c27": {
    "narrator": "Darrow"
   },
-  "rr:c8": {
+  "ig:c28": {
    "narrator": "Darrow"
   },
-  "rr:c9": {
+  "ig:c29": {
+   "narrator": "Lyria"
+  },
+  "ig:c30": {
    "narrator": "Darrow"
   },
-  "rr:c10": {
+  "ig:c31": {
+   "narrator": "Ephraim"
+  },
+  "ig:c32": {
+   "narrator": "Lysander"
+  },
+  "ig:c33": {
+   "narrator": "Lysander"
+  },
+  "ig:c34": {
    "narrator": "Darrow"
   },
-  "rr:c11": {
+  "ig:c35": {
+   "narrator": "Lyria"
+  },
+  "ig:c36": {
+   "narrator": "Lysander"
+  },
+  "ig:c37": {
+   "narrator": "Lysander"
+  },
+  "ig:c38": {
+   "narrator": "Lysander"
+  },
+  "ig:c39": {
+   "narrator": "Ephraim"
+  },
+  "ig:c40": {
+   "narrator": "Lysander"
+  },
+  "ig:c41": {
+   "narrator": "Lysander"
+  },
+  "ig:c42": {
+   "narrator": "Ephraim"
+  },
+  "ig:c43": {
+   "narrator": "Lyria"
+  },
+  "ig:c44": {
+   "narrator": "Lyria"
+  },
+  "ig:c45": {
    "narrator": "Darrow"
   },
-  "rr:c12": {
+  "ig:c46": {
    "narrator": "Darrow"
   },
-  "rr:c13": {
+  "ig:c47": {
+   "narrator": "Lysander"
+  },
+  "ig:c48": {
+   "narrator": "Lysander"
+  },
+  "ig:c49": {
+   "narrator": "Lyria"
+  },
+  "ig:c50": {
+   "narrator": "Lyria"
+  },
+  "ig:c51": {
+   "narrator": "Ephraim"
+  },
+  "ig:c52": {
    "narrator": "Darrow"
   },
-  "rr:c14": {
+  "ig:c53": {
    "narrator": "Darrow"
   },
-  "rr:c15": {
+  "ig:c54": {
    "narrator": "Darrow"
   },
-  "rr:c16": {
+  "ig:c55": {
+   "narrator": "Lysander"
+  },
+  "ig:c56": {
+   "narrator": "Lysander"
+  },
+  "ig:c57": {
+   "narrator": "Ephraim"
+  },
+  "ig:c58": {
+   "narrator": "Ephraim"
+  },
+  "ig:c59": {
+   "narrator": "Lyria"
+  },
+  "ig:c60": {
    "narrator": "Darrow"
   },
-  "rr:c17": {
+  "ig:c61": {
+   "narrator": "Lysander"
+  },
+  "ig:c62": {
+   "narrator": "Lysander"
+  },
+  "ig:c63": {
+   "narrator": "Lysander"
+  },
+  "ig:c64": {
+   "narrator": "Ephraim"
+  },
+  "ig:c65": {
    "narrator": "Darrow"
   },
-  "rr:c18": {
+  "da:c1": {
    "narrator": "Darrow"
   },
-  "rr:c19": {
+  "da:c2": {
+   "narrator": "Lysander"
+  },
+  "da:c3": {
    "narrator": "Darrow"
   },
-  "rr:c20": {
+  "da:c4": {
+   "narrator": "Lysander"
+  },
+  "da:c5": {
    "narrator": "Darrow"
   },
-  "rr:c21": {
+  "da:c6": {
+   "narrator": "Lysander"
+  },
+  "da:c7": {
    "narrator": "Darrow"
   },
-  "rr:c22": {
+  "da:c8": {
+   "narrator": "Lysander"
+  },
+  "da:c9": {
    "narrator": "Darrow"
   },
-  "rr:c23": {
+  "da:c10": {
+   "narrator": "Lysander"
+  },
+  "da:c11": {
    "narrator": "Darrow"
   },
-  "rr:c24": {
+  "da:c12": {
+   "narrator": "Lysander"
+  },
+  "da:c13": {
    "narrator": "Darrow"
   },
-  "rr:c25": {
+  "da:c14": {
+   "narrator": "Lysander"
+  },
+  "da:c15": {
    "narrator": "Darrow"
   },
-  "rr:c26": {
+  "da:c16": {
+   "narrator": "Lysander"
+  },
+  "da:c17": {
    "narrator": "Darrow"
   },
-  "rr:c27": {
+  "da:c18": {
+   "narrator": "Virginia"
+  },
+  "da:c19": {
+   "narrator": "Virginia"
+  },
+  "da:c20": {
+   "narrator": "Virginia"
+  },
+  "da:c21": {
+   "narrator": "Ephraim"
+  },
+  "da:c22": {
+   "narrator": "Ephraim"
+  },
+  "da:c23": {
+   "narrator": "Ephraim"
+  },
+  "da:c24": {
+   "narrator": "Ephraim"
+  },
+  "da:c25": {
+   "narrator": "Virginia"
+  },
+  "da:c26": {
+   "narrator": "Virginia"
+  },
+  "da:c27": {
+   "narrator": "Virginia"
+  },
+  "da:c28": {
+   "narrator": "Ephraim"
+  },
+  "da:c29": {
+   "narrator": "Virginia"
+  },
+  "da:c30": {
+   "narrator": "Virginia"
+  },
+  "da:c31": {
+   "narrator": "Virginia"
+  },
+  "da:c32": {
    "narrator": "Darrow"
   },
-  "rr:c28": {
+  "da:c33": {
    "narrator": "Darrow"
   },
-  "rr:c29": {
+  "da:c34": {
+   "narrator": "Lysander"
+  },
+  "da:c35": {
    "narrator": "Darrow"
   },
-  "rr:c30": {
-   "narrator": "Darrow"
+  "da:c36": {
+   "narrator": "Lyria"
   },
-  "rr:c31": {
-   "narrator": "Darrow"
+  "da:c37": {
+   "narrator": "Ephraim"
   },
-  "rr:c32": {
-   "narrator": "Darrow"
+  "da:c38": {
+   "narrator": "Lysander"
   },
-  "rr:c33": {
-   "narrator": "Darrow"
+  "da:c39": {
+   "narrator": "Lysander"
   },
-  "rr:c34": {
-   "narrator": "Darrow"
+  "da:c40": {
+   "narrator": "Ephraim"
   },
-  "rr:c35": {
-   "narrator": "Darrow"
+  "da:c41": {
+   "narrator": "Ephraim"
   },
-  "rr:c36": {
-   "narrator": "Darrow"
+  "da:c42": {
+   "narrator": "Lysander"
   },
-  "rr:c37": {
-   "narrator": "Darrow"
+  "da:c43": {
+   "narrator": "Lysander"
   },
-  "rr:c38": {
-   "narrator": "Darrow"
+  "da:c44": {
+   "narrator": "Ephraim"
   },
-  "rr:c39": {
-   "narrator": "Darrow"
+  "da:c45": {
+   "narrator": "Ephraim"
   },
-  "rr:c40": {
-   "narrator": "Darrow"
+  "da:c46": {
+   "narrator": "Ephraim"
   },
-  "rr:c41": {
-   "narrator": "Darrow"
+  "da:c47": {
+   "narrator": "Lyria"
   },
-  "rr:c42": {
-   "narrator": "Darrow"
+  "da:c48": {
+   "narrator": "Lyria"
   },
-  "rr:c43": {
-   "narrator": "Darrow"
+  "da:c49": {
+   "narrator": "Lyria"
   },
-  "rr:c44": {
-   "narrator": "Darrow"
+  "da:c50": {
+   "narrator": "Lyria"
+  },
+  "da:c51": {
+   "narrator": "Lyria"
+  },
+  "da:c52": {
+   "narrator": "Ephraim"
+  },
+  "da:c53": {
+   "narrator": "Virginia"
+  },
+  "da:c54": {
+   "narrator": "Virginia"
+  },
+  "da:c55": {
+   "narrator": "Virginia"
+  },
+  "da:c56": {
+   "narrator": "Virginia"
+  },
+  "da:c57": {
+   "narrator": "Virginia"
   }
  },
  "group_kinds": [

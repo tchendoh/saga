@@ -247,6 +247,7 @@ Chaque tome déclare ses sections dans `series.yaml` :
 books:
   - id: da
     title: Dark Age
+    short: DA              # deux ou trois lettres, pour le bouton de l'app (« S2 » pour une saison)
     opening: [sovereign]   # sections d'ouverture, dans l'ordre (codes réservés : p, e, c<n>)
     prologue: true
     chapters: 92

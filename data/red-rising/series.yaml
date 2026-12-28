@@ -12,28 +12,34 @@ groupLabels:
 books:
   - id: rr
     title: Red Rising
+    short: RR
     prologue: true
     chapters: 44
   - id: gs
     title: Golden Son
+    short: GS
     prologue: true
     chapters: 51
   - id: ms
     title: Morning Star
+    short: MS
     prologue: true
     chapters: 65
     epilogue: true
   - id: ig
     title: Iron Gold
+    short: IG
     opening: [mercury] # « The Fall of Mercury »
     chapters: 65
   - id: da
     title: Dark Age
+    short: DA
     opening: [sovereign] # « The Sovereign »
     prologue: true
     chapters: 92
   - id: lb
     title: Light Bringer
+    short: LB
     chapters: 89
 colors:
   - { id: gold, hex: "#d4a72c", finish: polished, particle: au, name: { en: Gold, fr: Or } }

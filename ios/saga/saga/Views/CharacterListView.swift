@@ -23,6 +23,8 @@ struct CharacterListView: View {
         .navigationTitle("Personnages")
         #if DEBUG
         .toolbar {
+            // Pour détacher ces essais du bouton du tome.
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
             ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink {
                     StyleLabView(content: content, position: position)

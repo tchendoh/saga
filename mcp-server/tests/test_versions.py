@@ -74,6 +74,11 @@ def test_group_kinds_come_with_their_labels(content):
     assert (content["title"], content["medium"]) == ("Red Rising", "books")
 
 
+def test_books_have_a_short_name_for_the_app_button(content):
+    shorts = [book["short"] for book in content["books"]]
+    assert shorts == ["RR", "GS", "MS", "IG", "DA", "LB"]
+
+
 def test_relation_gives_the_id_and_the_known_name(versions):
     assert versions["darrow"][0]["relations"] == [{"type": "spouse", "id": "eo", "name": "Eo of Lykos"}]
 

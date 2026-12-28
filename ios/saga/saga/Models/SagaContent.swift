@@ -78,6 +78,8 @@ nonisolated struct SagaContent: Decodable, Sendable {
     struct Book: Decodable, Identifiable, Sendable {
         let id: String
         let title: String
+        /// Deux ou trois lettres : « GS », « S2 ».
+        let short: String
     }
 
     /// Ce que le livre annonce en tête d'une section. Nil : on ne le connait pas.

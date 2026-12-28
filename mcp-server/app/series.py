@@ -38,6 +38,8 @@ class Book(StrictModel):
 
     id: str
     title: EditionText = ""
+    # Deux ou trois lettres pour le bouton de l'app : « GS », « S2 ».
+    short: EditionText = ""
     opening: list[str] = []
     prologue: bool = False
     chapters: int = 0

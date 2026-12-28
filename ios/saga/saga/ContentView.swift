@@ -43,6 +43,7 @@ private struct SagaView: View {
                 let current = Binding { position } set: { savedPosition = $0 }
                 CharacterListView(content: content, position: position)
                     .bottomBar(content: content, position: current, depth: path.count, keepsSearch: true, onOpen: open)
+                    .toolbar { BookMenu(content: content, position: current) }
                     .navigationDestination(for: CharacterLink.self) { link in
                         page(at: current) {
                             if let character = content.character(id: link.id, at: position) {
@@ -80,10 +81,11 @@ private struct SagaView: View {
         path.append(CharacterLink(id: character.id))
     }
 
-    /// Un écran ouvert depuis la liste, avec la même barre au bas.
+    /// Un écran ouvert depuis la liste, avec le même tome en haut et la même barre au bas.
     private func page(at position: Binding<String>, @ViewBuilder _ screen: () -> some View) -> some View {
         Group(content: screen)
             .bottomBar(content: content, position: position, depth: path.count, onOpen: open)
+            .toolbar { BookMenu(content: content, position: position) }
     }
 
     /// Le lecteur a reculé avant la première apparition de ce qu'il regardait.
