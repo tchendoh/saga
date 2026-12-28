@@ -36,13 +36,13 @@ books:
     title: Light Bringer
     chapters: 89
 colors:
-  - { id: gold, hex: "#d4a72c", finish: metal, particle: au, name: { en: Gold, fr: Or } }
+  - { id: gold, hex: "#d4a72c", finish: polished, particle: au, name: { en: Gold, fr: Or } }
   - { id: red, hex: "#e5534b", particle: { en: of, fr: de }, name: { en: Red, fr: Rouge } }
   - { id: gray, hex: "#8b949e", name: { en: Gray, fr: Gris } }
   - { id: blue, hex: "#539bf5", name: { en: Blue, fr: Bleu } }
   - { id: orange, hex: "#e0823d", name: { en: Orange, fr: Orange } }
-  - { id: silver, hex: "#c9d1d9", finish: metal, particle: ag, name: { en: Silver, fr: Argent } }
-  - { id: copper, hex: "#c07a45", finish: metal, particle: cu, name: { en: Copper, fr: Cuivre } }
+  - { id: silver, hex: "#c9d1d9", finish: satin, particle: ag, name: { en: Silver, fr: Argent } }
+  - { id: copper, hex: "#c07a45", finish: satin, particle: cu, name: { en: Copper, fr: Cuivre } }
   - { id: pink, hex: "#f08cb8", name: { en: Pink, fr: Rose } }
   - { id: green, hex: "#57ab5a", name: { en: Green, fr: Vert } }
   - { id: obsidian, hex: "#9da7b3", finish: glass, name: { en: Obsidian, fr: Obsidienne } }

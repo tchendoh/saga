@@ -1,5 +1,5 @@
 {
- "release": 8,
+ "release": 9,
  "series": "red-rising",
  "title": "Red Rising",
  "medium": "books",
@@ -489,7 +489,7 @@
   {
    "name": "Gold",
    "hex": "#d4a72c",
-   "finish": "metal",
+   "finish": "polished",
    "particle": "au"
   },
   {
@@ -512,13 +512,13 @@
   {
    "name": "Silver",
    "hex": "#c9d1d9",
-   "finish": "metal",
+   "finish": "satin",
    "particle": "ag"
   },
   {
    "name": "Copper",
    "hex": "#c07a45",
-   "finish": "metal",
+   "finish": "satin",
    "particle": "cu"
   },
   {

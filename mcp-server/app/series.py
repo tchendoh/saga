@@ -58,8 +58,8 @@ class Color(StrictModel):
     id: str
     name: EditionText
     hex: str
-    # Ce que la caste évoque : l'app donne des reflets au métal, et des éclats et une ombre au verre noir. Mate sinon.
-    finish: Literal["metal", "glass"] | None = None
+    # La matière que la caste évoque : métal poli (des rayons), métal satiné (une lueur) ou verre noir (une ombre). Mate sinon.
+    finish: Literal["polished", "satin", "glass"] | None = None
     particle: EditionText | None = None
 
 

@@ -62,9 +62,14 @@ nonisolated struct SagaContent: Decodable, Sendable {
         let particle: String?
 
         enum Finish: String, Decodable, Sendable {
-            case metal
+            /// Un métal poli, comme l'or.
+            case polished
+            /// Un métal satiné, aux reflets plus doux.
+            case satin
             /// Un verre noir, comme l'obsidienne.
             case glass
+
+            var isMetal: Bool { self != .glass }
         }
     }
 

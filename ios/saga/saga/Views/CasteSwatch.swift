@@ -20,7 +20,7 @@ struct CasteSwatch: View {
 
 private func casteFill(_ color: SagaContent.SheetColor?) -> AnyShapeStyle {
     let base = Color(of: color)
-    guard color?.finish == .metal else { return AnyShapeStyle(base) }
+    guard color?.finish?.isMetal == true else { return AnyShapeStyle(base) }
     // Le reflet : une bande presque blanche en travers du métal.
     return AnyShapeStyle(LinearGradient(
         stops: [
