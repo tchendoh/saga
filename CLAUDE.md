@@ -29,7 +29,7 @@ Le projet actif est le **serveur MCP en Python** (`mcp-server/`), puis l'**app i
 
 ## Commandes du serveur MCP
 
-Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute une dépendance. `uv run python export_app.py` produit les fichiers de l'app iOS (`export/v1/<saga>.<langue>-<édition>.json`, quatre par saga), à relancer après une modification de `data/`. L'app ne reçoit que Red Rising : elle ne lit pas encore une série télé. `uv run python edit_summaries.py` ouvre l'éditeur local des résumés de chapitres (http://localhost:8765) ; dans VS Code, Cmd+Shift+B puis « summaries ».
+Dans `mcp-server/` : `uv run pytest` lance les tests, `uv add <paquet>` ajoute une dépendance. `uv run python export_app.py` produit les fichiers de l'app iOS (`export/v1/<saga>.<langue>-<édition>.json`, quatre par saga), à relancer après une modification de `data/`. L'app reçoit la version `fr-en` de Red Rising et de Game of Thrones, mais n'ouvre encore que Red Rising. `uv run python edit_summaries.py` ouvre l'éditeur local des résumés de chapitres (http://localhost:8765) ; dans VS Code, Cmd+Shift+B puis « summaries ».
 
 Parcours des données dans `mcp-server/app/` : `loading.py` lit et valide les YAML (`group_sheets.py` pour les fiches de groupe), `positions.py` donne l'ordre de lecture, `visibility.py` contient les règles, `search.py` trouve un personnage parmi les noms connus du lecteur, `character_view.py` construit la fiche filtrée. `versions.py` en tire les fichiers de l'app. Rien ne sort du serveur sans passer par `character_view.py`.
 
@@ -40,7 +40,7 @@ Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de vers
 - Le fichier contient toute la saga : ses fiches brutes restent `private`, et le reste de l'app passe par `characters(at:)` et `character(id:at:)`.
 - Ne jamais afficher un `id`.
 - Rien de propre à une saga dans le code Swift : les sortes de groupes, leurs libellés et les couleurs des castes viennent du fichier.
-- `Data/red-rising.fr-en.json` est copié par `export_app.py` : ne pas le modifier à la main.
+- Les fichiers de `Data/` sont copiés par `export_app.py` : ne pas les modifier à la main.
 
 ## Règles du serveur MCP
 

@@ -106,3 +106,9 @@ def test_episode_in_the_wrong_season_file_is_refused(tmp_path):
     (tmp_path / "appearances" / "s02.yaml").write_text("s01e01: [paul]\n", encoding="utf-8")
     with pytest.raises(ValueError, match="épisode inconnu"):
         read_episodes(tmp_path, ["s01e01", "s02e01"])
+
+
+def test_season_title_follows_the_language_of_the_texts(game_of_thrones):
+    """« Saison 1 » dans une app en français, même si on regarde la version originale."""
+    assert app_content(game_of_thrones, "fr", "en")["books"][0]["title"] == "Saison 1"
+    assert app_content(game_of_thrones, "en", "fr")["books"][0]["title"] == "Season 1"

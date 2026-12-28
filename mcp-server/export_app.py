@@ -13,8 +13,8 @@ from app.paths import APP_DATA_DIR, EXPORT_DIR
 from app.series import Edition, Language
 from app.versions import app_content, with_release
 
-# L'app commence en français, avec les noms de l'édition anglaise. Elle ne sait pas encore lire une série télé.
-BUNDLED = ["red-rising.fr-en.json"]
+# L'app commence en français, avec les noms de l'édition anglaise.
+BUNDLED = ["red-rising.fr-en.json", "game-of-thrones-tv.fr-en.json"]
 
 
 def main() -> None:

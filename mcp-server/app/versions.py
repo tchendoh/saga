@@ -22,7 +22,12 @@ def app_content(data: SeriesData, language: Language, edition: Edition) -> dict[
         "language": language,
         "edition": edition,
         "books": [
-            {"id": book.id, "title": in_edition(book.title, edition), "short": in_edition(book.short, edition)}
+            {
+                "id": book.id,
+                # Le titre d'un tome vient du livre lu ; « Saison 1 » est un mot de l'app.
+                "title": in_edition(book.title, language if data.series.medium == "tv" else edition),
+                "short": in_edition(book.short, edition),
+            }
             for book in data.series.books
         ],
         "positions": data.positions,

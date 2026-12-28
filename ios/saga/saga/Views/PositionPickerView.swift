@@ -28,7 +28,7 @@ struct PositionPickerView: View {
     var body: some View {
         List {
             Section {
-                Picker("Tome", selection: book) {
+                Picker(content.medium.bookName, selection: book) {
                     ForEach(content.books) { Text($0.title).tag($0.id) }
                 }
                 // Un menu : on change rarement de tome, et une touche accidentelle ne doit rien changer.
@@ -38,7 +38,7 @@ struct PositionPickerView: View {
             Section {
                 sectionControls
             } header: {
-                Text("En cours")
+                Text(content.medium == .tv ? "Dernier épisode vu" : "En cours")
             } footer: {
                 Text(message)
                     .font(.subheadline)
@@ -130,14 +130,17 @@ struct PositionPickerView: View {
     private var distance: Int { current.flatMap { content.distance(from: $0, to: selection) } ?? 0 }
     private var isLargeJump: Bool { distance > Self.largeJump }
 
+    private var sectionName: String { content.medium.sectionName.lowercased() }
+
     private var message: String {
         if isLargeJump {
-            return "Vous avancez de \(distance) chapitres. Saga montrera tout ce qui s'y passe."
+            return "Vous avancez de \(distance) \(sectionName)s. Saga montrera tout ce qui s'y passe."
         }
         if distance < 0 {
-            let chapters = distance == -1 ? "1 chapitre" : "\(-distance) chapitres"
-            return "Vous reculez de \(chapters). Ce qui vient après sera caché de nouveau."
+            let sections = distance == -1 ? "1 \(sectionName)" : "\(-distance) \(sectionName)s"
+            return "Vous reculez de \(sections). Ce qui vient après sera caché de nouveau."
         }
+        if content.medium == .tv { return "Saga montre ce qui arrive jusqu'à la fin de cet épisode." }
         return "Ce qui arrive dans ce chapitre restera caché jusqu'au suivant."
     }
 

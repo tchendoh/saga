@@ -1,5 +1,5 @@
 {
- "release": 1,
+ "release": 2,
  "series": "game-of-thrones-tv",
  "title": "Game of Thrones",
  "medium": "tv",
@@ -8,42 +8,42 @@
  "books": [
   {
    "id": "s01",
-   "title": "Saison 1",
+   "title": "Season 1",
    "short": "S1"
   },
   {
    "id": "s02",
-   "title": "Saison 2",
+   "title": "Season 2",
    "short": "S2"
   },
   {
    "id": "s03",
-   "title": "Saison 3",
+   "title": "Season 3",
    "short": "S3"
   },
   {
    "id": "s04",
-   "title": "Saison 4",
+   "title": "Season 4",
    "short": "S4"
   },
   {
    "id": "s05",
-   "title": "Saison 5",
+   "title": "Season 5",
    "short": "S5"
   },
   {
    "id": "s06",
-   "title": "Saison 6",
+   "title": "Season 6",
    "short": "S6"
   },
   {
    "id": "s07",
-   "title": "Saison 7",
+   "title": "Season 7",
    "short": "S7"
   },
   {
    "id": "s08",
-   "title": "Saison 8",
+   "title": "Season 8",
    "short": "S8"
   }
  ],

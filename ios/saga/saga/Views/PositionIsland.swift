@@ -22,7 +22,7 @@ struct PositionIsland: View {
             ChapterLabel(content: content, position: picked ?? position)
         }
         .buttonStyle(.plain)
-        .accessibilityHint("Changer de chapitre")
+        .accessibilityHint(content.medium == .tv ? "Changer d'épisode" : "Changer de chapitre")
         .sensoryFeedback(.selection, trigger: picked ?? position)
         // La transition est celle d'iOS : l'ile de verre devient la carte.
         .popover(isPresented: isOpen) {
@@ -72,8 +72,7 @@ struct ChapterLabel: View {
     var body: some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: -4) {
-                // Sans titre connu, « Prologue » ou « Chapitre 4 » en tient lieu.
-                Text(chapter?.title ?? content.sectionLabel(ofPosition: position))
+                Text(content.sectionHeading(ofPosition: position))
                     .font(.chapterTitle)
                     .minimumScaleFactor(0.7)
                 if let narrator = chapter?.narrator {
@@ -84,7 +83,7 @@ struct ChapterLabel: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            if let number = content.chapterNumber(ofPosition: position) {
+            if let number = content.sectionNumber(ofPosition: position) {
                 Text(String(number))
                     .font(.title2.weight(.bold))
                     .monospacedDigit()

@@ -14,20 +14,22 @@ struct ChapterDial: View {
         VStack(spacing: 12) {
             HStack(spacing: 16) {
                 VStack(alignment: .leading, spacing: 2) {
-                    // Sans titre connu, « Prologue » ou « Chapitre 4 » en tient lieu.
-                    Text(chapter?.title ?? content.sectionLabel(ofPosition: position))
+                    Text(content.sectionHeading(ofPosition: position))
                         .font(.characterName)
                         .minimumScaleFactor(0.7)
-                    // Une ligne vide garde sa place : la règle ne doit pas bouger sous le pouce.
-                    Text(chapter?.narrator ?? " ")
-                        .font(.sheetText)
-                        .foregroundStyle(.secondary)
-                        // À l'écran, le nom seul suffit ; à l'oreille, non.
-                        .accessibilityLabel(chapter?.narrator.map { "Raconté par \($0)" } ?? "")
+                    // Une série télé n'a pas de narrateur.
+                    if content.medium == .books {
+                        // Une ligne vide garde sa place : la règle ne doit pas bouger sous le pouce.
+                        Text(chapter?.narrator ?? " ")
+                            .font(.sheetText)
+                            .foregroundStyle(.secondary)
+                            // À l'écran, le nom seul suffit ; à l'oreille, non.
+                            .accessibilityLabel(chapter?.narrator.map { "Raconté par \($0)" } ?? "")
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                Text(content.chapterNumber(ofPosition: position).map(String.init) ?? " ")
+                Text(content.sectionNumber(ofPosition: position).map(String.init) ?? " ")
                     .font(.system(.largeTitle, weight: .bold))
                     .monospacedDigit()
                     .accessibilityHidden(true)
