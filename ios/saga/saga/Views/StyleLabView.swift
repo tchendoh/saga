@@ -17,6 +17,11 @@ struct StyleLabView: View {
         CardList {
             Section {
                 Toggle("Mode sombre", isOn: $isDark).card().cardRow()
+                NavigationLink("Essayer le choix du chapitre") {
+                    PositionLabView(content: content, position: position)
+                }
+                .card()
+                .cardRow()
             }
             Section("Étiquettes") {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 80), alignment: .leading)], alignment: .leading, spacing: 10) {
