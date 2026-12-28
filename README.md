@@ -4,7 +4,7 @@
 
 A spoiler-free reading or binge-watching companion for epic sagas, whether books or TV series. Tell it where you are in the story, and it only shows what has been revealed so far. Current series: **Red Rising** by Pierce Brown and **Game of Thrones**, the HBO series.
 
-Live site: [saga.chummey.com](https://saga.chummey.com)
+The website ([saga.chummey.com](https://saga.chummey.com)) is being rebuilt and shows a placeholder page.
 
 ## How it works
 
@@ -53,7 +53,7 @@ npm run dev        # validates the data, then starts Vite
 | `npm run lint` | Lints with oxlint (type-aware) |
 | `npm run build` | Generates the data, type-checks and builds to `web/dist/` |
 
-Pushing to `main` deploys the site through GitHub Actions.
+The site in `web/` is on hold and does not read the current data format. Pushing to `main` only publishes `placeholder-site/` through GitHub Actions.
 
 ## Documentation
 

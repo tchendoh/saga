@@ -4,7 +4,7 @@
 
 Un compagnon de lecture ou de binge-watching sans spoiler pour les grandes sagas, en livres ou en série télé. Vous indiquez où vous en êtes dans l'histoire, et le site n'affiche que ce qui a été révélé jusque-là. Séries : **Red Rising** de Pierce Brown et **Game of Thrones**, la série de HBO.
 
-Site : [saga.chummey.com](https://saga.chummey.com)
+Le site ([saga.chummey.com](https://saga.chummey.com)) est en restructuration et montre une page d'attente.
 
 ## Fonctionnement
 
@@ -53,7 +53,7 @@ npm run dev        # valide les données, puis lance Vite
 | `npm run lint` | Analyse le code avec oxlint (avec les types) |
 | `npm run build` | Génère les données, vérifie les types et construit `web/dist/` |
 
-Un push sur `main` déploie le site par GitHub Actions.
+Le site de `web/` est mis de côté et ne lit pas le format actuel des données. Un push sur `main` publie seulement `placeholder-site/` par GitHub Actions.
 
 ## Documentation
 

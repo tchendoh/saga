@@ -7,35 +7,10 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # The site lives in web/. This applies to `run` steps only: paths given to actions start at the repo root.
-    defaults:
-      run:
-        working-directory: web
+    # The old site in web/ is on hold: only a static placeholder page is published.
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
-
-      - name: Set up Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 26
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Validate data and generate JSON
-        run: npm run data
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Test (includes data validation)
-        run: npx vitest run
-
-      - name: Build
-        run: npm run build
 
       - name: Deploy via SCP
         uses: appleboy/scp-action@v0.1.7
@@ -45,7 +20,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           port: 22
-          source: "web/dist/*"
-          strip_components: 2
+          source: "placeholder-site/*"
+          strip_components: 1
           target: ${{ secrets.REMOTE_TARGET }}
           rm: false

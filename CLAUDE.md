@@ -6,11 +6,11 @@ Compagnon sans divulgâcheur pour les grandes sagas : le lecteur indique où il 
 
 Le projet actif est le **serveur MCP en Python** (`mcp-server/`), puis l'**app iOS** (`ios/`, plus tard). Le plan et l'ordre de travail sont dans `docs/plan-agentique.md`.
 
-`web/` est l'**ancien site** (React, TypeScript, Zod), encore en ligne sur saga.chummey.com :
+`web/` est l'**ancien site** (React, TypeScript, Zod), mis de côté le 28 décembre 2026. saga.chummey.com ne montre plus que la page d'attente de `placeholder-site/` :
 
 - Ne pas s'en servir comme référence d'architecture ou de code pour le serveur MCP ou l'app.
 - Ne pas le modifier, sauf demande explicite.
-- Il sert encore à deux choses : le site public, et la page `/edit` pour réécrire les brouillons.
+- Il ne lit pas le format actuel de `data/` (`chapters/` a remplacé `appearances/` pour Red Rising) : `npm run data`, `npm run dev` et la page `/edit` échouent tant qu'il n'est pas adapté.
 
 ## Dossiers
 
@@ -53,4 +53,4 @@ Projet Xcode dans `ios/saga/`. `Models/SagaContent.swift` lit le fichier de vers
 ## Attention
 
 - Le dépôt GitHub est public : les résumés de `sources/` ne servent que de référence dans l'éditeur local. Ne jamais en copier le texte dans `data/`, ni les servir ailleurs.
-- Un push sur `main` déploie l'ancien site, qui valide `data/` avec Zod. L'ancien site n'est plus une contrainte pour le format des données. Après une modification du format de `data/`, lancer tout de même `npm run data` dans `web/` et signaler à Eric si le site refuse les fiches : le déploiement échouerait.
+- Un push sur `main` publie seulement `placeholder-site/`. L'ancien site n'est plus une contrainte pour le format des données, et on ne lance plus `npm run data`.
