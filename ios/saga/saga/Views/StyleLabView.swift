@@ -18,6 +18,12 @@ struct StyleLabView: View {
             Section {
                 Toggle("Mode sombre", isOn: $isDark).card().cardRow()
             }
+            Section("Chapitre : règle graduée") {
+                ChapterDialSample(content: content, control: .ruler, position: position).card().cardRow()
+            }
+            Section("Chapitre : curseur d'Apple") {
+                ChapterDialSample(content: content, control: .slider, position: position).card().cardRow()
+            }
             Section("Étiquettes") {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 80), alignment: .leading)], alignment: .leading, spacing: 10) {
                     Tag(text: SheetLabels.narrator(gender: "m"))
