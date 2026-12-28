@@ -6,7 +6,7 @@
 #if DEBUG
 import SwiftUI
 
-/// Un essai : toucher l'ile fait entrer une roue par le bord droit. La position est à part : la vraie ne change pas.
+/// Un essai : toucher l'ile fait entrer une roue par le bord droit, un appui long offre les tomes. La position est à part : la vraie ne change pas.
 struct ChapterWheelLab: View {
     let content: SagaContent
     @State var position: String
@@ -38,8 +38,8 @@ struct ChapterWheelLab: View {
                     numbers: sections.map(content.chapterNumber(ofPosition:)),
                     style: style, glass: isClear ? .clear : .regular, index: index
                 )
-                    // Les crans n'ont pas le même espacement : on repart d'une roue neuve.
-                    .id(style)
+                    // Un autre dessin ou un autre tome n'a pas les mêmes crans : on repart d'une roue neuve.
+                    .id("\(style) \(bookID)")
                     .padding(.bottom, 24)
                     .transition(.move(edge: .trailing))
             }
@@ -56,9 +56,17 @@ struct ChapterWheelLab: View {
                 }
             }
             ToolbarItem(placement: .bottomBar) {
-                Button(action: toggle) {
+                Menu {
+                    Picker("Tome", selection: book) {
+                        ForEach(content.books) { Text($0.title).tag($0.id) }
+                    }
+                } label: {
                     ChapterLabel(content: content, position: picked ?? position)
+                } primaryAction: {
+                    toggle()
                 }
+                // Sans cela, iOS inverse la liste quand le menu s'ouvre vers le haut.
+                .menuOrder(.fixed)
                 .buttonStyle(.plain)
             }
         }
@@ -79,8 +87,18 @@ struct ChapterWheelLab: View {
         }
     }
 
-    private var sections: [String] {
-        content.sections(ofBook: content.book(ofPosition: position)?.id ?? "")
+    private var bookID: String { content.book(ofPosition: picked ?? position)?.id ?? "" }
+    private var sections: [String] { content.sections(ofBook: bookID) }
+
+    /// Changer de tome amène la roue à son début. Revenir au tome de la liste ramène au chapitre du lecteur.
+    private var book: Binding<String> {
+        Binding {
+            bookID
+        } set: { newBook in
+            let isCurrent = newBook == content.book(ofPosition: position)?.id
+            guard newBook != bookID, let start = isCurrent ? position : content.sections(ofBook: newBook).first else { return }
+            withAnimation { picked = start }
+        }
     }
 
     private var index: Binding<Int> {
