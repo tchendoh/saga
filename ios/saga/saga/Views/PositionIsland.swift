@@ -11,43 +11,14 @@ struct PositionIsland: View {
     @Binding var position: String
 
     @State private var isChoosing = false
-    @Environment(\.screenWidth) private var screenWidth
-
-    /// La loupe, le micro et les marges qui entourent l'ile.
-    private static let surroundings: CGFloat = 200
 
     var body: some View {
         Button {
             isChoosing = true
         } label: {
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: -4) {
-                    // Sans titre connu, « Prologue » ou « Chapitre 4 » en tient lieu.
-                    Text(chapter?.title ?? content.sectionLabel(ofPosition: position))
-                        .font(.chapterTitle)
-                        .minimumScaleFactor(0.7)
-                    if let narrator = chapter?.narrator {
-                        Text(narrator)
-                            .font(.chapterNarrator)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                if let number = content.chapterNumber(ofPosition: position) {
-                    Text(String(number))
-                        .font(.title2.weight(.bold))
-                        .monospacedDigit()
-                }
-            }
-            .lineLimit(1)
-            .padding(.horizontal, 6)
-            // Une largeur fixe : l'ile ne doit pas changer de taille à chaque titre.
-            .frame(width: min(max(screenWidth - Self.surroundings, 140), 320))
-            .contentShape(.rect)
+            ChapterLabel(content: content, position: position)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(accessibilityLabel)
         .accessibilityHint("Changer de position")
         .sensoryFeedback(.selection, trigger: position)
         .sheet(isPresented: $isChoosing) {
@@ -59,6 +30,47 @@ struct PositionIsland: View {
             }
             .presentationDetents([.medium, .large])
         }
+    }
+}
+
+/// Le titre et le narrateur d'un chapitre à gauche, son numéro à droite.
+struct ChapterLabel: View {
+    let content: SagaContent
+    let position: String
+
+    @Environment(\.screenWidth) private var screenWidth
+
+    /// La loupe, le micro et les marges qui entourent l'ile.
+    private static let surroundings: CGFloat = 200
+
+    var body: some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: -4) {
+                // Sans titre connu, « Prologue » ou « Chapitre 4 » en tient lieu.
+                Text(chapter?.title ?? content.sectionLabel(ofPosition: position))
+                    .font(.chapterTitle)
+                    .minimumScaleFactor(0.7)
+                if let narrator = chapter?.narrator {
+                    Text(narrator)
+                        .font(.chapterNarrator)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if let number = content.chapterNumber(ofPosition: position) {
+                Text(String(number))
+                    .font(.title2.weight(.bold))
+                    .monospacedDigit()
+            }
+        }
+        .lineLimit(1)
+        .padding(.horizontal, 6)
+        // Une largeur fixe : l'ile ne doit pas changer de taille à chaque titre.
+        .frame(width: min(max(screenWidth - Self.surroundings, 140), 320))
+        .contentShape(.rect)
+        .accessibilityElement()
+        .accessibilityLabel(accessibilityLabel)
     }
 
     private var chapter: SagaContent.Chapter? { content.chapterForPicking(at: position) }
