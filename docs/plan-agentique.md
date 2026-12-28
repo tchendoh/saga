@@ -54,6 +54,15 @@ Pour être utilisable dans l’application Claude, le serveur doit être accessi
 - Vérifié dans cPanel : applications Python offertes, version 3.14.11, par Passenger (WSGI).
 - À tester : un adaptateur entre WSGI et le serveur MCP (ASGI), d’abord sur le Mac, puis chez Funio. Si l’essai échoue, l’hébergement est à revoir.
 
+## Décisions (28 décembre 2026)
+
+**L’app gère plusieurs sagas, en deux modes seulement** : les livres (tome et chapitre) et les séries télé (saison et épisode). Une nouvelle saga entre dans l’un des deux ; ses sortes de groupes, elles, lui sont propres.
+
+- Red Rising et Game of Thrones sont livrés avec l’app. On passe de l’une à l’autre par le bouton du haut (« GOT | S1 »), qui offre aussi les tomes ou les saisons.
+- Un lecteur peut suivre deux sagas en parallèle : l’app retient sa position dans chaque saga, et l’endroit où il a laissé chaque tome.
+- Une saga jamais ouverte commence à son début, sans rien demander.
+- Un chapitre se choisit pendant qu’on le lit, un épisode une fois vu : la règle de `rules.md` est appliquée par le filtre Python.
+
 ## Ce que le projet permet d’apprendre
 
 1. **Les données comme garde-fou** : chaque fait est daté selon le livre qui le révèle (YAML validé par Pydantic). Ce que le serveur transmet ne dépend pas de la bonne volonté du modèle.

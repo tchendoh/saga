@@ -7,7 +7,7 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 À décider :
 
 - **Tests qui font travailler Claude** : à la main ou à chaque push ? Ils consomment des jetons, contrairement aux tests du filtre. À trancher avant l'étape 4.
-- **Ancien site** : il n'est plus une contrainte pour le format des YAML (décidé le 26 décembre 2026). Si un changement le casse, son déploiement échoue et la page `/edit` peut cesser de fonctionner. Reste à décider quand le retirer, et comment réécrire les brouillons sans `/edit`.
+- **Ancien site** : mis de côté le 28 décembre 2026, il ne lit plus le format actuel de `data/`, et la page `/edit` ne fonctionne plus. Reste à décider quand retirer `web/`, et comment réécrire les brouillons sans `/edit`. Le déploiement remplace la page d'accueil, mais n'efface pas du serveur les autres fichiers de l'ancien site (`rm: false`).
 
 - **Révélation dans un type montré tout de suite** : un nom, un titre ou une appartenance qui serait une révélation au chapitre même où le personnage apparait demanderait un marqueur dans la fiche, par exemple `reveal: true`. À concevoir au premier cas réel, en restant compatible avec l'ancien site.
 - **Dates au tome seul** : une révélation dont le chapitre est inconnu est datée du tome suivant, ce qui contredit le principe de `rules.md` (une date dit où l'information arrive vraiment). Trouver les vrais chapitres, ou une autre façon de noter « quelque part dans ce tome ».
@@ -24,6 +24,14 @@ Les étapes sont dans `plan-agentique.md`. Ici : les idées, les petits travaux 
 - **Photos de Game of Thrones** : 47 photos notées « usage privé » sont dans le dépôt public (`web/public/portraits/`). Décider quoi en faire ; les supprimer ne les efface pas de l'historique de git.
 - **README** : présenter le serveur MCP quand un premier outil fonctionnera ; le texte actuel décrit l'ancien site.
 - **Avertissement des README** : ajouter HBO et George R. R. Martin.
+
+## App iOS : la suite
+
+- **Couleur des maisons** : les cartes de Game of Thrones ont toutes une bande grise, faute de castes. Neuf maisons ont déjà un `hex` dans `groups/` ; il n'est pas encore dans le fichier de l'app. Maquette d'abord.
+- **Pages de groupe** : elles ont encore l'ancien style. Maquette d'abord.
+- **Micro** : à essayer sur une fiche et une page de groupe avec une vraie voix ; la dictée ne fonctionne pas dans le simulateur.
+- **Titres de chapitres** : à vérifier dans les livres. Aucun n'est écrit après le chapitre 57 de *Dark Age*, et ceux de l'édition française manquent.
+- **À vérifier à l'écran** : la largeur de la carte du chapitre sur un petit iPhone, les titres très longs et le mode sombre.
 
 ## Idées pour l'app
 
