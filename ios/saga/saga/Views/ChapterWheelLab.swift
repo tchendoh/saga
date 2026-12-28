@@ -6,14 +6,16 @@
 #if DEBUG
 import SwiftUI
 
-/// Un essai : toucher l'ile fait entrer une roue par le bord droit, un appui long offre les tomes. La position est à part : la vraie ne change pas.
+/// Un essai : toucher l'ile l'ouvre en carte, ou fait entrer une roue par le bord droit. Un appui long offre les tomes. La position est à part : la vraie ne change pas.
 struct ChapterWheelLab: View {
     let content: SagaContent
     @State var position: String
 
-    /// La section sous le repère de la roue. Nil quand la roue est rangée.
+    /// La section sous le repère. Nil quand la carte ou la roue est rangée.
     @State private var picked: String?
-    @State private var style = ChapterWheel.Style.ruler
+    /// Nil : la carte qui sort de l'ile, plutôt qu'une roue.
+    @State private var style: ChapterWheel.Style?
+    @Environment(\.screenWidth) private var screenWidth
     @State private var isClear = false
 
     var body: some View {
@@ -23,7 +25,7 @@ struct ChapterWheelLab: View {
             }
         }
         .overlay {
-            if picked != nil {
+            if picked != nil, style != nil {
                 // Toucher à côté range la roue, comme pour un menu.
                 Color.clear
                     .contentShape(.rect)
@@ -32,7 +34,7 @@ struct ChapterWheelLab: View {
             }
         }
         .overlay(alignment: .bottomTrailing) {
-            if picked != nil {
+            if picked != nil, let style {
                 ChapterWheel(
                     labels: sections.map(content.sectionLabel(ofPosition:)),
                     numbers: sections.map(content.chapterNumber(ofPosition:)),
@@ -48,9 +50,10 @@ struct ChapterWheelLab: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("Réglages de l'essai", systemImage: "slider.horizontal.3") {
                     Picker("Crans", selection: $style) {
-                        Text("Règle verticale").tag(ChapterWheel.Style.ruler)
-                        Text("Roue, chiffres aux gros crans").tag(ChapterWheel.Style.numberedNotches)
-                        Text("Roue, chiffres seulement").tag(ChapterWheel.Style.numbers)
+                        Text("Carte qui sort de l'ile").tag(ChapterWheel.Style?.none)
+                        Text("Règle verticale").tag(ChapterWheel.Style?.some(.ruler))
+                        Text("Roue, chiffres aux gros crans").tag(ChapterWheel.Style?.some(.numberedNotches))
+                        Text("Roue, chiffres seulement").tag(ChapterWheel.Style?.some(.numbers))
                     }
                     Toggle("Verre plus transparent", isOn: $isClear)
                 }
@@ -68,6 +71,14 @@ struct ChapterWheelLab: View {
                 // Sans cela, iOS inverse la liste quand le menu s'ouvre vers le haut.
                 .menuOrder(.fixed)
                 .buttonStyle(.plain)
+                // La transition est celle d'iOS : l'ile de verre devient la carte.
+                .popover(isPresented: isCardOpen) {
+                    ChapterDial(content: content, position: pickedInCard)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 18)
+                        .frame(width: min(screenWidth - 48, 360))
+                        .presentationCompactAdaptation(.popover)
+                }
             }
         }
         .sensoryFeedback(.selection, trigger: picked ?? position)
@@ -84,6 +95,23 @@ struct ChapterWheelLab: View {
             } else {
                 picked = position
             }
+        }
+    }
+
+    private var isCardOpen: Binding<Bool> {
+        Binding {
+            picked != nil && style == nil
+        } set: { isOpen in
+            if !isOpen, picked != nil { toggle() }
+        }
+    }
+
+    private var pickedInCard: Binding<String> {
+        Binding {
+            picked ?? position
+        } set: { newPosition in
+            // L'élan peut durer pendant que la carte se ferme : elle ne doit pas se rouvrir.
+            if picked != nil { picked = newPosition }
         }
     }
 

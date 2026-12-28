@@ -6,10 +6,21 @@
 #if DEBUG
 import SwiftUI
 
-/// Un essai du choix du chapitre, dans le tome en cours. La position est à part : la vraie ne change pas.
+/// La carte seule, dans le Lab. La position est à part : la vraie ne change pas.
 struct ChapterDialSample: View {
     let content: SagaContent
     @State var position: String
+
+    var body: some View {
+        ChapterDial(content: content, position: $position)
+            .sensoryFeedback(.selection, trigger: position)
+    }
+}
+
+/// Le chapitre et la règle pour en changer, dans le tome en cours.
+struct ChapterDial: View {
+    let content: SagaContent
+    @Binding var position: String
 
     var body: some View {
         VStack(spacing: 12) {
@@ -40,7 +51,6 @@ struct ChapterDialSample: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .sensoryFeedback(.selection, trigger: position)
     }
 
     private var chapter: SagaContent.Chapter? { content.chapterForPicking(at: position) }
@@ -98,7 +108,8 @@ private struct ChapterRuler: View {
             LinearGradient(colors: [.clear, .black, .black, .clear], startPoint: .leading, endPoint: .trailing)
         }
         .overlay {
-            Capsule().fill(.primary).frame(width: 3, height: 36).allowsHitTesting(false)
+            // La couleur d'UIKit : sur le verre, « primary » devient translucide.
+            Capsule().fill(Color(uiColor: .label)).frame(width: 3, height: 36).allowsHitTesting(false)
         }
         .accessibilityElement()
         .accessibilityLabel("Section")
