@@ -17,12 +17,14 @@ struct ChapterDialSample: View {
                 VStack(alignment: .leading, spacing: 2) {
                     // Sans titre connu, « Prologue » ou « Chapitre 4 » en tient lieu.
                     Text(chapter?.title ?? content.sectionLabel(ofPosition: position))
-                        .font(.title3.weight(.semibold))
+                        .font(.characterName)
                         .minimumScaleFactor(0.7)
                     // Une ligne vide garde sa place : la règle ne doit pas bouger sous le pouce.
-                    Text(chapter?.narrator.map { "Raconté par \($0)" } ?? " ")
-                        .font(.subheadline)
+                    Text(chapter?.narrator ?? " ")
+                        .font(.sheetText)
                         .foregroundStyle(.secondary)
+                        // À l'écran, le nom seul suffit ; à l'oreille, non.
+                        .accessibilityLabel(chapter?.narrator.map { "Raconté par \($0)" } ?? "")
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
