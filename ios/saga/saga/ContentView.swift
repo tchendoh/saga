@@ -41,7 +41,8 @@ private struct SagaView: View {
         NavigationStack(path: $path) {
             if let position {
                 let current = Binding { position } set: { savedPosition = $0 }
-                CharacterListView(content: content, position: current) { path.append(CharacterLink(id: $0.id)) }
+                CharacterListView(content: content, position: position)
+                    .bottomBar(content: content, position: current, depth: path.count, keepsSearch: true, onOpen: open)
                     .navigationDestination(for: CharacterLink.self) { link in
                         page(at: current) {
                             if let character = content.character(id: link.id, at: position) {
@@ -75,10 +76,14 @@ private struct SagaView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { screenWidth = $0 }
     }
 
-    /// Un écran ouvert depuis la liste, avec la position au bas.
+    private func open(_ character: KnownCharacter) {
+        path.append(CharacterLink(id: character.id))
+    }
+
+    /// Un écran ouvert depuis la liste, avec la même barre au bas.
     private func page(at position: Binding<String>, @ViewBuilder _ screen: () -> some View) -> some View {
         Group(content: screen)
-            .toolbar { PositionIslandItem(content: content, position: position) }
+            .bottomBar(content: content, position: position, depth: path.count, onOpen: open)
     }
 
     /// Le lecteur a reculé avant la première apparition de ce qu'il regardait.

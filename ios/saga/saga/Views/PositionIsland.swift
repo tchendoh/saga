@@ -118,15 +118,3 @@ extension EnvironmentValues {
     /// La largeur de l'app, que la barre du bas ne connait pas.
     @Entry var screenWidth: CGFloat = 0
 }
-
-/// L'ile au bas d'un écran, dans la barre d'iOS.
-struct PositionIslandItem: ToolbarContent {
-    let content: SagaContent
-    @Binding var position: String
-
-    var body: some ToolbarContent {
-        ToolbarItem(placement: .bottomBar) {
-            PositionIsland(content: content, position: $position)
-        }
-    }
-}
