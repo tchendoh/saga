@@ -4,8 +4,9 @@ from pathlib import Path
 
 import yaml
 
-from app.chapters import Chapter, read_chapters
+from app.chapters import Chapter, read_chapters, read_episodes
 from app.character import Character
+from app.group_sheets import GroupSheet, read_group_sheets
 from app.paths import DATA_DIR
 from app.positions import series_positions
 from app.series import Series, StrictModel
@@ -22,13 +23,13 @@ class SeriesData(StrictModel):
 
 
 def load_series(folder: Path) -> SeriesData:
-    """Lit et valide toutes les fiches d'une série de livres."""
+    """Lit et valide toutes les fiches d'une série, en livres ou télé."""
     series = Series.model_validate(_read_yaml(folder / "series.yaml"))
-    if series.medium != "books":
-        raise NotImplementedError("les séries télé ne sont pas encore prises en charge")
+    # Un groupe est déclaré dans series.yaml, ou dans sa propre fiche s'il a plus à dire.
+    series.groups += read_group_sheets(folder)
     positions = series_positions(series.books)
 
-    chapters = read_chapters(folder, positions)
+    chapters = read_episodes(folder, positions) if series.medium == "tv" else read_chapters(folder, positions)
     first_mentions = find_first_mentions({position: chapter.characters for position, chapter in chapters.items()}, positions)
     characters: dict[str, Character] = {}
     for path in sorted((folder / "characters").glob("*.yaml")):
@@ -50,6 +51,10 @@ def load_series(folder: Path) -> SeriesData:
 
 def load_red_rising() -> SeriesData:
     return load_series(DATA_DIR / "red-rising")
+
+
+def load_game_of_thrones() -> SeriesData:
+    return load_series(DATA_DIR / "game-of-thrones-tv")
 
 
 def find_first_mentions(appearances: dict[str, list[str]], positions: list[str]) -> dict[str, str]:
@@ -91,11 +96,17 @@ def find_problems(data: SeriesData) -> list[str]:
 
 
 def find_group_problems(data: SeriesData) -> list[str]:
-    """Sortes de groupes non déclarées, ou qui se terminent à une position qui n'existe pas."""
+    """Groupes déclarés deux fois, sortes non déclarées, ou positions qui n'existent pas."""
     kinds = {kind.id for kind in data.series.groupKinds}
     problems = [
         f"groupe {group.id} : sorte inconnue « {group.kind} »" for group in data.series.groups if group.kind not in kinds
     ]
+    ids = [group.id for group in data.series.groups]
+    problems += [f"groupe {group_id} : déclaré deux fois" for group_id in sorted(set(ids)) if ids.count(group_id) > 1]
+    for group in data.series.groups:
+        for label in group.labels() if isinstance(group, GroupSheet) else []:
+            if label not in data.positions:
+                problems.append(f"groupe {group.id} : position inconnue « {label} »")
     for kind in data.series.groupKinds:
         if kind.until and kind.until not in data.positions:
             problems.append(f"sorte {kind.id} : position inconnue « {kind.until} »")

@@ -37,3 +37,9 @@ def test_books_follow_each_other_in_reading_order():
 
 def test_series_without_books_has_no_positions():
     assert series_positions([]) == []
+
+
+def test_season_is_a_list_of_episodes():
+    """La saison seule n'est pas une position : on choisit le dernier épisode vu."""
+    assert book_positions(Book(id="s07", episodes=2)) == ["s07e01", "s07e02"]
+    assert book_positions(Book(id="s01", episodes=10))[-1] == "s01e10"

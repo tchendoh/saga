@@ -22,7 +22,7 @@ def find_characters(query: str, reader_position: str, data: SeriesData) -> list[
     for character in data.characters.values():
         if not is_reached(character.introduced, reader_position, data.positions):
             continue
-        names = known_names(character, reader_position, data.positions)
+        names = known_names(character, reader_position, data)
         if searched in names:
             exact.append(character.id)
         elif any(set(searched.split()) <= set(name.split()) for name in names):
@@ -34,14 +34,14 @@ def find_characters(query: str, reader_position: str, data: SeriesData) -> list[
     return exact + by_word or partial
 
 
-def known_names(character: Character, reader_position: str, positions: list[str]) -> list[str]:
+def known_names(character: Character, reader_position: str, data: SeriesData) -> list[str]:
     """Noms, surnoms et titres visibles, dans toutes les éditions, prêts à comparer."""
     entries = [
-        *visible_entries("names", character.names, character, reader_position, positions),
-        *visible_entries("aliases", character.aliases, character, reader_position, positions),
+        *visible_entries("names", character.names, character, reader_position, data),
+        *visible_entries("aliases", character.aliases, character, reader_position, data),
         *[
             title
-            for title in visible_entries("titles", character.titles, character, reader_position, positions)
+            for title in visible_entries("titles", character.titles, character, reader_position, data)
             if title.until != "unknown"
         ],
     ]

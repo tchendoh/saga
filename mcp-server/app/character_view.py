@@ -7,7 +7,7 @@ from pydantic import Field
 from app.character import Character, Dated, Membership, Ranged
 from app.loading import SeriesData
 from app.series import Edition, Language, StrictModel, in_edition
-from app.visibility import can_show_now, is_passed, is_reached, is_visible
+from app.visibility import can_show_now, has_happened, is_reached, is_visible
 
 
 class GroupView(StrictModel):
@@ -58,10 +58,13 @@ def view_character(
         return None
 
     def visible[T: Dated](info_type: str, entries: list[T]) -> list[T]:
-        return visible_entries(info_type, entries, character, reader_position, data.positions)
+        return visible_entries(info_type, entries, character, reader_position, data)
+
+    def happened(label: str) -> bool:
+        return has_happened(label, reader_position, data.positions, data.series.medium)
 
     def ended(entry: Ranged) -> bool:
-        return entry.until is not None and is_passed(entry.until, reader_position, data.positions)
+        return entry.until is not None and happened(entry.until)
 
     # Un lien dont la fin n'est pas datée reste caché, pour ne rien divulguer.
     memberships = [m for m in visible("memberships", character.memberships) if m.until != "unknown"]
@@ -85,7 +88,7 @@ def view_character(
     def membership_ended(membership: Membership) -> bool:
         """La fin notée dans la fiche ou, à défaut, celle de la sorte : l'Institut se termine pour tous en même temps."""
         until = membership.until or kinds[groups[membership.group].kind].until
-        return until is not None and is_passed(until, reader_position, data.positions)
+        return until is not None and happened(until)
 
     color_names = {color.id: in_edition(color.name, edition) for color in data.series.colors}
 
@@ -96,10 +99,8 @@ def view_character(
             # Une relation ne doit pas révéler un personnage que le lecteur n'a pas rencontré.
             if not is_reached(target.introduced, reader_position, data.positions):
                 continue
-            disproved = relation.disproved is not None and is_passed(
-                relation.disproved, reader_position, data.positions
-            )
-            name = known_name(target, reader_position, data.positions, edition)
+            disproved = relation.disproved is not None and happened(relation.disproved)
+            name = known_name(target, reader_position, data, edition)
             views.append(
                 RelationView(type=relation.value.type, name=name, target_id=target.id, disproved=disproved)
             )
@@ -121,7 +122,7 @@ def view_character(
 
     return CharacterView(
         reader_position=reader_position,
-        name=known_name(character, reader_position, data.positions, edition),
+        name=known_name(character, reader_position, data, edition),
         is_new=character.introduced == reader_position,
         previous_names=names[:-1],
         aliases=[in_edition(alias.value, edition) for alias in visible("aliases", character.aliases)],
@@ -142,23 +143,24 @@ def view_character(
 
 
 def visible_entries[T: Dated](
-    info_type: str, entries: list[T], character: Character, reader_position: str, positions: list[str]
+    info_type: str, entries: list[T], character: Character, reader_position: str, data: SeriesData
 ) -> list[T]:
     """Les informations que le lecteur a le droit de voir, de la plus ancienne à la plus récente."""
     shown = []
     for entry in entries:
-        show_now = can_show_now(info_type, entry.since, character.introduced)
-        if is_visible(entry.since, reader_position, positions, show_now):
+        # Un épisode vu montre tout ce qu'il contient ; un chapitre en cours, seulement certains types.
+        show_now = data.series.medium == "tv" or can_show_now(info_type, entry.since, character.introduced)
+        if is_visible(entry.since, reader_position, data.positions, show_now):
             shown.append(entry)
-    return sorted(shown, key=lambda entry: positions.index(entry.since))
+    return sorted(shown, key=lambda entry: data.positions.index(entry.since))
 
 
-def known_name(character: Character, reader_position: str, positions: list[str], edition: Edition) -> str:
+def known_name(character: Character, reader_position: str, data: SeriesData, edition: Edition) -> str:
     """Le dernier nom connu du lecteur ou, si aucun n'est révélé, le premier surnom."""
-    names = visible_entries("names", character.names, character, reader_position, positions)
+    names = visible_entries("names", character.names, character, reader_position, data)
     if names:
         return in_edition(names[-1].value, edition)
-    aliases = visible_entries("aliases", character.aliases, character, reader_position, positions)
+    aliases = visible_entries("aliases", character.aliases, character, reader_position, data)
     return in_edition(aliases[0].value, edition)
 
 

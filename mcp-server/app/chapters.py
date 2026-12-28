@@ -74,6 +74,17 @@ def read_chapters(folder: Path, positions: list[str]) -> dict[str, Chapter]:
     return {position: chapters[position] for position in positions if position in chapters}
 
 
+def read_episodes(folder: Path, positions: list[str]) -> dict[str, Chapter]:
+    """Les présences d'une série télé, dans l'ordre : « s01e01 » -> les personnages qui comptent dans l'épisode."""
+    episodes = {}
+    for path in sorted((folder / "appearances").glob("*.yaml")):
+        for position, characters in _parse(path.read_text(encoding="utf-8")).items():
+            if position not in positions or not position.startswith(path.stem):
+                raise ValueError(f"{path.name} : épisode inconnu « {position} »")
+            episodes[position] = Chapter(characters=characters)
+    return {position: episodes[position] for position in positions if position in episodes}
+
+
 def write_book(folder: Path, book_id: str, chapters: dict[str, Chapter]) -> None:
     """Réécrit le fichier d'un tome. Les commentaires du haut sont gardés, ceux entre les chapitres sont perdus."""
     path = folder / "chapters" / f"{book_id}.yaml"

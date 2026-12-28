@@ -8,7 +8,7 @@ id: game-of-thrones-tv
 title: Game of Thrones
 author: HBO
 medium: tv
-# Les familles de cette série sont des maisons.
+# Pour l'ancien site seulement : l'app et le serveur MCP utilisent groupKinds.
 groupLabels:
   family: { fr: Maison, en: House }
 books:
@@ -45,6 +45,20 @@ books:
     short: S8
     episodes: 6
 colors: []
+# Dans l'ordre d'affichage sur une fiche.
+groupKinds:
+  - id: family
+    label: { fr: Maison, en: House }
+    plural: { fr: Maisons, en: Houses }
+  - id: faction
+    label: { fr: Faction, en: Faction }
+    plural: { fr: Factions, en: Factions }
+  - id: institution
+    label: { fr: Institution, en: Institution }
+    plural: { fr: Institutions, en: Institutions }
+  - id: people
+    label: { fr: Peuple, en: People }
+    plural: { fr: Peuples, en: Peoples }
 groups:
   - { id: asshai, name: Asshai, kind: people }
   - { id: braavos, name: Braavos, kind: people }

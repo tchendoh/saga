@@ -123,7 +123,7 @@ def version_content(view: CharacterView) -> dict[str, Any]:
 
 def search_names(character_id: str, position: str, data: SeriesData) -> list[str]:
     """Les noms connus du lecteur, dans toutes les éditions, en minuscules et sans accents."""
-    names = known_names(data.characters[character_id], position, data.positions)
+    names = known_names(data.characters[character_id], position, data)
     return list(dict.fromkeys(names))
 
 

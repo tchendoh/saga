@@ -1,27 +1,28 @@
 """Produit les fichiers de l'app iOS. À lancer après une modification des fiches : uv run python export_app.py
 
 Un fichier par combinaison : red-rising.fr-en.json = descriptions en français, édition anglaise des livres.
+Pour une série télé, l'édition est la version regardée : originale (en) ou doublée (fr).
 """
 
 import json
 import shutil
 from typing import get_args
 
-from app.loading import SeriesData, load_red_rising
+from app.loading import SeriesData, load_game_of_thrones, load_red_rising
 from app.paths import APP_DATA_DIR, EXPORT_DIR
 from app.series import Edition, Language
 from app.versions import app_content, with_release
 
-# L'app commence en français, avec les noms de l'édition anglaise.
+# L'app commence en français, avec les noms de l'édition anglaise. Elle ne sait pas encore lire une série télé.
 BUNDLED = ["red-rising.fr-en.json"]
 
 
 def main() -> None:
-    data = load_red_rising()
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
-    for language in get_args(Language):
-        for edition in get_args(Edition):
-            export(data, language, edition)
+    for data in (load_red_rising(), load_game_of_thrones()):
+        for language in get_args(Language):
+            for edition in get_args(Edition):
+                export(data, language, edition)
 
     APP_DATA_DIR.mkdir(parents=True, exist_ok=True)
     for name in BUNDLED:

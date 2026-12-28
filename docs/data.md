@@ -62,7 +62,7 @@ groupKinds:
 - Après `until`, l'appartenance passe dans les anciennes (`former_groups`), pour tous les personnages à la fois. Une fiche peut préciser sa propre fin avec le `until` de l'appartenance.
 - La `description` n'a pas de date : elle reste générale, vraie et sans divulgâcheur dès le début de la saga. Elle dit ce qu'est une Maison, jamais ce qui arrive à l'une d'elles.
 - Le `kind` de chaque groupe doit être déclaré dans cette liste, sinon les données sont refusées.
-- **Red Rising seulement pour l'instant.** Game of Thrones utilise encore les sept sortes communes de l'ancien site, ci-dessous. L'ancien site n'accepte que ces `id`, mais une nouvelle saga n'a pas à s'y limiter.
+- L'ancien site n'accepte que les sept `id` ci-dessous, mais une nouvelle saga n'a pas à s'y limiter.
 
 | `kind` | Ce que c'est | Ligne de la fiche | Exemples |
 |---|---|---|---|
@@ -134,7 +134,7 @@ relations:
 
 ### Une fiche de groupe
 
-Un groupe qui a des choses à dire reçoit sa fiche `groups/<id>.yaml`. Elle reprend `id`, `name`, `kind` et `hex`, et peut ajouter : `introduced`, `region`, `words` (devise), `sigil` (blason, dans nos mots), `seats` (sièges, qui peuvent prendre fin avec `until`), `overlords` (groupes suzerains) et `facts`. Mêmes règles de datation que les personnages.
+Un groupe qui a des choses à dire reçoit sa fiche `groups/<id>.yaml`. Elle reprend `id`, `name`, `kind` et `hex`, et peut ajouter : `introduced`, `region`, `words` (devise), `sigil` (blason, dans nos mots), `seats` (sièges, qui peuvent prendre fin avec `until`), `overlords` (groupes suzerains) et `facts`. Mêmes règles de datation que les personnages. Python ne lit pas encore `sigil`, `overlords` ni `facts`, qu'aucune fiche n'utilise : il les refuse.
 
 ```yaml
 id: stark
@@ -213,7 +213,7 @@ Avec `npm run dev` (lancé dans `web/`), la page <http://localhost:5173/edit> pr
 
 ## Les tomes et le marqueur `since`
 
-Les tomes sont déclarés dans `series.yaml`, dans l'ordre de lecture, avec un identifiant court (`rr`, `gs`, `ms`, `ig`, `da`, `lb`) : lettres minuscules et chiffres, en commençant par une lettre. Pour une série télé, chaque saison joue le rôle d’un tome (`s01`, `s02`…) et déclare son nombre d’épisodes (`episodes: 10`). Les `since` et `introduced` d’une série télé désignent l’épisode où l’information apparait (`s03e09`) ; une saison seule (`s03`) vaut son dernier épisode. Voir `rules.md`.
+Les tomes sont déclarés dans `series.yaml`, dans l'ordre de lecture, avec un identifiant court (`rr`, `gs`, `ms`, `ig`, `da`, `lb`) : lettres minuscules et chiffres, en commençant par une lettre. Pour une série télé, chaque saison joue le rôle d’un tome (`s01`, `s02`…) et déclare son nombre d’épisodes (`episodes: 10`). Les `since` et `introduced` d’une série télé désignent l’épisode où l’information apparait (`s03e09`) ; une saison seule (`s03`) vaut son dernier épisode, mais Python la refuse encore : écrire l'épisode (`s03e10`). Voir `rules.md`.
 
 Presque chaque information d'une fiche est **datée** : elle porte un `since` qui indique à partir de quel tome le lecteur la connait.
 

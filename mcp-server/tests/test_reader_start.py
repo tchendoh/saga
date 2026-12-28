@@ -29,3 +29,7 @@ def test_chapter_does_not_change():
 
 def test_book_without_sections_does_not_change():
     assert reader_start("new", BOOKS) == "new"
+
+
+def test_season_alone_is_not_replaced_by_an_episode():
+    assert reader_start("s03", [Book(id="s03", episodes=10)]) == "s03"
